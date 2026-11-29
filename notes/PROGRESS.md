@@ -8,18 +8,18 @@ log: `notes/archive/PROGRESS-minidb.md`.
 **Target (changed 2026-11-15):** `rcnc/`, a small machine controller in Rust for a laser
 metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the videos.
 **Now:** S1 · Z plate job (ROADMAP pull 4, known Rust only), at the student's request 2026-11-22 ("give me some practical ideas to focus on"). Traits concept (car world) paused after 4 days of silence; `trait Status` + empty `impl Status for Axis` stay in rcnc for the job after ▶ 1.5.3. L2 `fn move_to` parked
-**Hook:** 2026-11-27 17:51 PC. HOLD 1/3 till 22:00 ("will come by 10 clock"), coach paused till 21:59; back after 22:15 = broken-return wicket. On return: `score.py back --chat` first, then re-show the 4 z lines and the same closing. Before the hold, 17:45: Over 11 open, 0 runs, par 118.1 (follow-on). Ardan sync skipped (budget; 0 runs since 11-16, a watch comes as "watched N"). Teacher put the Z plate on rcnc: `let mut z` (max 0.0, pos 0.0) + `for layer in 1..=4 { z.pos = z.pos - 0.04; ... }`, prints `layer 1 z at -0.04` .. `layer 4 z at -0.16`. OPEN closing (Predict, size 1): "Layer 5: where is z?" Answer -0.2 (checked: no float drift at 5). On the answer: change `1..=4` to `1..=5`, run, show `layer 5 z at -0.2`; then job card (ROADMAP job 4) JOB: the plate runs from 0 down to -200; refuse both ends / DONE WHEN: z refuses -250 and +10 and accepts -0.04 (Axis has no `min` yet; twist: a max-only guard lets -250 through). Pocket if they leave: "The plate's floor is -200: how many layers until it hits?" (5000). ▶ 1.5.3 link given twice: never a 3rd. Do NOT ask for the plan promised 11-22. Last forms: Pocket, Pocket, Predict. rcnc now ends `layer 4 z at -0.16`
+**Hook:** 2026-11-29 12:40 PC (Sunday). Student stopped the session at the open: "stop the learn rust secession you cyrrently assume how i am learning not obeying to you so how to take this further we needed to take another step". Teacher showed facts only (machine 11-16/17 15 of 16 answered, car world 0 of 10, 5 broken returns 11-23..27, 0 videos since 11-16) and asked by dialog: blocker = "Can't sit long"; next step = "Didn't know explore any scientific way to focus my mind to it". Given: evidence list (spacing, tiny start, if-then anchor, phone out, video at 1.5-2x, one typed line after each video) and a 3-day trial of 10-min blocks. OPEN closing: "After which daily thing does your 10-min block start?" Build the block from their anchor; no lesson before that. rcnc untouched, ends `layer 4 z at -0.16`. Layer-5 z question asked 3x in all (11-24, 11-25, 11-27): never again, teacher changes `1..=4` to `1..=5` himself. Planned machine move, not shown: z guard copied from x's max-only guard, order -250 goes through (Catch), then job 4 card. ▶ 1.5.3 link given twice. Last forms: Pocket, Predict, dialog.
 **Deadline:** Ardan access ends **2026-12-28**. Videos first; a boss may finish later.
 **Innings (student's rules, v2 2026-11-16):** chasing 2572 runs (1 run = 1 video minute; PDF / quiz 1), 1 over = 1 day ending 03:00, over 1 = 2026-11-17, last 2026-12-27. Rules in skill §11. State `notes/innings.json`, board `python tools/score.py --chat`. The weekly table in the skill only says which stage closes when.
 
 | Scoreboard | |
 |---|---|
 | Chapters | 35 / 301 items · runs 132 / 2572 (5 %) |
-| Pace needed | RRR 78.7 runs a day (2440 off 31 overs; 1 run = 1 video min) |
+| Pace needed | RRR 84.1 runs a day (2440 off 29 overs; 1 run = 1 video min) |
 | Layers printed | 1 (build height 0.04 mm; 1 layer = 0.04 mm) |
 | Bosses beaten | 0 / 9 |
 | Streak | 1 day |
-| Innings | innings 2 · 10 wkts · below par 1/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
+| Innings | innings 2 · 8 wkts · below par 0/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
 
 PDF, quiz, exam = open it, mark complete, 1 run, no reading. The level check is the boss on `rcnc`.
 
@@ -126,3 +126,4 @@ bacon, cargo-watch, protoc 36, Docker, VS Code.
 - 2026-11-22 (PC, Sunday 20:09-22:06) Student asked for practical ideas instead of the course, then for an analysis ("tell me whats wrong with me"). Data given: machine days 15 of 16 steps answered, car-world chat 0 of 10, 0 videos since 11-16. Offered machine-only jobs (Z plate), 5-min phone videos, a fixed shift, park traits for Enums; none taken. Hold 1/3 till 22:00, then "not learning today, new plan tomorrow, bye". 0 runs in over 6.
 - 2026-11-23 (PC) No lesson. Holds 10:00, 11:00, 13:00 (3 in a day = WICKET 132/7), back 18:51 (broken return, spared), 18:52 "i will come by 8" (hold 4, spared), 18:55 "will come by tommorow". The plan promised 11-22 was not given. Offered ▶ 1.5.3 Traits (6 min) and the Z plate job. 0 runs in over 7.
 - 2026-11-26 (PC): hold 1/3 at 12:20 till 18:00 ("will come by evening"), back 19:23 = broken return, WICKET 132/10, ALL OUT; follow-on innings 2. At once "i will learn by tommorow". ▶ 1.5.3 link given (2nd time). 0 runs in over 10. Coach paused till 09:40.
+- 2026-11-29 (PC, Sunday): student stopped the session at the open ("you currently assume how i am learning"). Facts shown, blocker picked by dialog: "Can't sit long"; asked for a scientific way to focus. Evidence-based 10-min block plan given; anchor time open. 0 runs in over 13.
