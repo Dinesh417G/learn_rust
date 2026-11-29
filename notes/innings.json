@@ -36,10 +36,13 @@
     "2026-11-28"
   ],
   "holds": {
-    "date": "2026-11-27",
+    "date": "2026-11-29",
     "count": 1
   },
-  "hold_open": null,
+  "hold_open": {
+    "at": "2026-11-29T14:37+05:30",
+    "until": "2026-11-29T22:00+05:30"
+  },
   "below_par": 0,
   "green_run": 0,
   "rain_days": [],
