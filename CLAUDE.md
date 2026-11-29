@@ -94,6 +94,9 @@ PC: append one dated line to `D:\RustroverProjects\rust_learn\memory\HISTORY.md`
 Everywhere: commit and push (`rtk git add -A`, `rtk git commit`, `rtk git push`).
 
 ## Layer loop (one step per reply)
+Since 2026-11-29 a layer is a **10-minute part** (skill §14): a separate small project in
+`parts/`, combined into `rcnc` at the stage boss. Student's words: "a 10 min project each
+seprate project comabin them into big one, do it like that a real world project".
 A layer = one concept, about 10 minutes, ends with new machine output.
 Order (student's rule, 2026-11-18: "this real world examples are very useful in learning
 process so teach the concepts like this first after i say i am done suggest me the course

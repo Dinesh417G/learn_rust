@@ -308,3 +308,21 @@ only explain me concepts and find a way to syn with it". Where this section and 
 - **Cloud**: concepts only. The Stop hook `tools/cloud_autosync.py` commits and pushes
   after every reply; the PC start hook (`tools/session_sync.py`) merges the branch. A PC
   session reads the last entry of `notes/chat_examples.md` and continues there.
+
+## 14. Parts: 10-minute projects (student's rule, 2026-11-29)
+In the student's words: "okay we can do a 10 min project each seprate project comabin
+them into big one,do it like that a real world project". Blocker they picked the same
+day: "Can't sit long". Where this section and §12 or §13 differ, this section wins.
+- **A part** = one small cargo project in `parts/pNN_<name>/`: one real job of the metal
+  printer, about 10 minutes, done when its DONE WHEN line appears in a real run. The job
+  card has three lines: `JOB:`, `DONE WHEN:`, `TIME: 10 min`.
+- **Each part stands alone**: own `main.rs`, own copy of the structs it needs. The teacher
+  types the frame (struct, data, one comment where their code goes); the student types
+  the job. Run: `rtk cargo run --manifest-path parts/pNN_<name>/Cargo.toml`.
+- **New idea**: a part that needs a concept not met yet starts with that video's
+  `score.py next` line (watch at 1.5x); the part uses the idea at once. Concept chat only
+  when the student asks for it.
+- **Combine**: the stage boss is the assembly. The parts of a stage move into `rcnc` as
+  modules, one part per 10-minute block, until the boss line prints.
+- **List**: `notes/ROADMAP.md` section "Parts". One part per block; a session may run
+  several blocks; stopping on time is allowed and is not a hold.

@@ -130,3 +130,18 @@ is only where they would fit:
 | Date | Release | What the student ran into on `rcnc` |
 |---|---|---|
 | | | |
+
+## Parts (student's rule, 2026-11-29: "a 10 min project each seprate project comabin them into big one")
+Each part is its own cargo project in `parts/`, about 10 minutes. Stage boss = combine
+the parts into `rcnc`. Rules: skill §14.
+| Part | Job on the metal printer | Needs |
+|---|---|---|
+| P01 z_plate | build plate travels 0 to -200; refuses both ends | known Rust |
+| P02 laser | laser power 0 to 400 W; refuses more; on / off | known Rust |
+| P03 status_panel | one `report()` for Axis and Laser | ▶ 1.5.3 Traits |
+| P04 axes | X, Z, W in one list, all printed | ▶ 1.5.5 Collections |
+| P05 pins | pin table name -> value (mini HAL) | ▶ 1.5.5 |
+| P06 drive | CiA 402 drive states + `match` | ▶ 1.5.7 Enums |
+| P07 oxygen | O2 above 1000 ppm stops the build | P06 |
+| P08 layer_loop | recoater sweep, laser, plate drop, 5 layers | P01, P02 |
+| BOSS M1 | P01-P08 combined in `rcnc`: Z = -0.200, W = 0.400, X = 0 | all |
