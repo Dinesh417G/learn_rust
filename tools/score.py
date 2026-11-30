@@ -17,6 +17,9 @@ Rain     2 days for the whole chase, declared at least the day before: that over
            not bowled, its par spreads over the rest, nothing falls.
 All out  10 wickets: match lost and logged; follow-on at once with 10 new wickets, and
            the next over's par is 1.5 x.
+Redraw   (student's rule, 2026-11-30: "redraw thw innings", picked "Fresh innings
+           today"): the innings is logged as redrawn and a new one starts with 10
+           wickets in hand; same target, same last over, runs kept, no x1.5.
 
 Usage:  python tools/score.py [command] [--chat]
   show                     the board (default)
@@ -25,6 +28,7 @@ Usage:  python tools/score.py [command] [--chat]
   back                     the student is back after a hold
   rain YYYY-MM-DD          declare a rain day (tomorrow or later)
   boss M1                  a boss beaten: one wicket back
+  redraw                   fresh innings at the student's word: 10 wickets, same chase
   card                     the scorecard (Sundays)
   alert [--dry|--test]     phone push via the coach's ntfy if this over is not green;
                            reads origin/main, never writes (Windows task "rcnc innings alert")
@@ -576,6 +580,18 @@ def main(argv):
             sys.exit("boss: give M1..M9, each once")
         st["bosses"].append(name)
         restore(st, f"boss {name} beaten", ev)
+    elif cmd == "redraw":
+        st["matches"].append({"innings": st["innings"], "result": "redrawn",
+                              "score": st["last_score"], "wickets": len(st["wickets"]),
+                              "date": today.isoformat()})
+        ev.append(f"Innings {st['innings']} redrawn at {st['last_score']}/{len(st['wickets'])}. "
+                  f"Innings {st['innings'] + 1}: 10 wickets in hand, same chase.")
+        st["innings"] += 1
+        st["wickets"] = []
+        st["below_par"] = 0
+        st["green_run"] = 0
+        st["follow_on_next"] = False
+        st["open_follow_on"] = False
     elif cmd == "next":
         n = int(args[1]) if len(args) > 1 else 1
         for line in next_items(st, items, n):

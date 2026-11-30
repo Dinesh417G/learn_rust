@@ -220,6 +220,10 @@ Chapters, Pace needed and Innings rows in PROGRESS.md. Commands: top of the scri
   par, where red counts 1 and orange 0.5. A hold that ends on time is free.
 - **Wicket back**: a boss beaten (`boss M1`) · 5 green overs in a row (partnership).
   Never more than 10.
+- **Redraw** (student's rule, 2026-11-30: "redraw thw innings", picked "Fresh innings
+  today" in a dialog): `score.py redraw` logs the innings as redrawn and starts a new one
+  with 10 wickets in hand; same target, same last over, runs kept, no x1.5 par. Only on
+  the student's own word.
 - **Rain days**: 2 for the whole chase, declared at least the day before (`rain
   YYYY-MM-DD`). That over is not bowled, its par spreads over the rest, nothing falls.
   Offer it only when the student names a real reason (travel, illness, a site day).
