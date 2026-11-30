@@ -32,22 +32,22 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-11-26 21:45:31 +05:30 (trigger: SessionEnd)
-- Branch: main    HEAD: f968ee1
-- Budget band: **winddown** - 5h at 94% -> winddown. 7-day at 86% is over 70%, so dropped one band tighter to winddown.
-- 5h used: 94%    7-day used: 86%
+- Refreshed: 2026-11-29 20:51:34 +05:30 (trigger: SessionEnd)
+- Branch: main    HEAD: c9383c3
+- Budget band: **normal** - 5h at 2% -> normal.
+- 5h used: 2%    7-day used: 3%
 
 ### Working tree
 ```
-(clean)
+M .claude/session/HANDOFF.md
 ```
 
 ### Last 5 commits
 ```
-f968ee1 docs: back 19:23 broken return, all out, follow-on; back tomorrow
-6b9b27e docs: hold 1/3 till 18:00 (11-26), last wicket, video offered
-0b764ae docs: hold 1/3 till 18:00 (11-25), pocket Z plate again
-c9c65b6 docs: hold 1/3 till 18:00, pocket Z plate
-dc3533c docs: session end 11-23 evening, back tomorrow
+c9383c3 docs: hold 1/3 till 22:00 (11-29), P01 line 15 open
+4a8983e parts: 10-min separate projects (student rule), P01 z_plate frame
+f46bb47 docs: 11-29 session stopped at open; blocker 'can't sit long', focus plan given
+7b4a9db docs: hold 1/3 till 22:00 (11-27), z layer 5 open
+e744a5e rcnc: Z plate drops 0.04 per layer (4 layers); hook 11-27
 ```
 <!-- AUTO:END -->

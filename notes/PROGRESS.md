@@ -8,18 +8,18 @@ log: `notes/archive/PROGRESS-minidb.md`.
 **Target (changed 2026-11-15):** `rcnc/`, a small machine controller in Rust for a laser
 metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the videos.
 **Now:** S1 · Parts (skill §14, student's rule 2026-11-29): 10-min separate projects in `parts/`, combined into `rcnc` at the boss. P01 z_plate open. Part list: ROADMAP "Parts". `rcnc` itself rests till the combine step (ends `layer 4 z at -0.16`)
-**Hook:** 2026-11-29 14:37 HOLD 1/3 till 22:00 ("i will come by 10"), coach paused till 21:58; back after 22:15 = broken-return wicket. On return: `score.py back --chat` first, then P01 line 15 closing again. Before the hold, 12:50 PC (Sunday). New rule from the student: "okay we can do a 10 min project each seprate project comabin them into big one,do it like that a real world project" (blocker picked earlier: "Can't sit long"; anchor question left unanswered, do not re-ask). P01 z_plate frame typed by the teacher: `struct Axis {name, min, max, pos}`, z min -200 max 0, `for order in [-0.04, -250.0, 10.0]` with an empty guard slot on line 15; prints `z at 0` x3. JOB: the plate takes operator orders; refuse anything outside 0 .. -200 / DONE WHEN: z moves to -0.04, refuses -250 and 10, stays at -0.04 / TIME: 10 min. OPEN closing (Your move, size 3): "Line 15: write the guard that moves z to `order` or refuses it." Twist if their guard checks max only: -250 gets through. Pocket: "Floor -200, 0.04 per layer: how many layers fit?" (5000). Last forms: Predict, dialog, Your move.
+**Hook:** 2026-11-30 08:16 PC (Mon). 11-29 hold ended in a broken-return wicket (132/3); no `back` needed (hold closed by score.py). P01 line 15 given once (11-29) with no answer, so shrunk to a Catch: the teacher typed the guard checking max only (`if order <= z.max { z.pos = order; } else { println!("refused {}", order); }`, lines 15-19). Real run: `z at -0.04` / `z at -250` / `refused 10` / `z at -250`. JOB: the plate takes operator orders; refuse anything outside 0 .. -200 / DONE WHEN: z moves to -0.04, refuses -250 and 10, stays at -0.04 / TIME: 10 min. OPEN closing (Catch, size 1): "Line 15 lets -250 through: which wall does it never check?" (answer: min / the floor -200). Next after a hit: they type the min check into line 15 (Your move). Do not give line 15 a third time as a write-the-guard order. Pocket: "Floor -200, 0.04 per layer: how many layers fit?" (5000). Last forms: dialog, Your move, Catch.
 **Deadline:** Ardan access ends **2026-12-28**. Videos first; a boss may finish later.
 **Innings (student's rules, v2 2026-11-16):** chasing 2572 runs (1 run = 1 video minute; PDF / quiz 1), 1 over = 1 day ending 03:00, over 1 = 2026-11-17, last 2026-12-27. Rules in skill §11. State `notes/innings.json`, board `python tools/score.py --chat`. The weekly table in the skill only says which stage closes when.
 
 | Scoreboard | |
 |---|---|
 | Chapters | 35 / 301 items · runs 132 / 2572 (5 %) |
-| Pace needed | RRR 84.1 runs a day (2440 off 29 overs; 1 run = 1 video min) |
+| Pace needed | RRR 87.1 runs a day (2440 off 28 overs; 1 run = 1 video min) |
 | Layers printed | 1 (build height 0.04 mm; 1 layer = 0.04 mm) |
 | Bosses beaten | 0 / 9 |
 | Streak | 1 day |
-| Innings | innings 2 · 8 wkts · below par 0/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
+| Innings | innings 2 · 7 wkts · below par 1/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
 
 PDF, quiz, exam = open it, mark complete, 1 run, no reading. The level check is the boss on `rcnc`.
 

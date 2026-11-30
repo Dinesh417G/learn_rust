@@ -12,7 +12,11 @@ fn main() {
 
     // Operator orders, one after the other.
     for order in [-0.04, -250.0, 10.0] {
-        // guard: move z to `order`, or print a refusal
+        if order <= z.max {
+            z.pos = order;
+        } else {
+            println!("refused {}", order);
+        }
 
         println!("{} at {}", z.name, z.pos);
     }

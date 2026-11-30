@@ -108,3 +108,5 @@ graph LR
 | 11-26 | Pocket (▶ 1.5.3 Traits, 6 min, link only) | silence | hold till 18:00, back 19:23 (broken return, ALL OUT), then "i will learn by tommorow"; link given a 2nd time, never a 3rd |
 | 11-27 | Predict, size 1, rcnc (teacher wrote the Z plate loop for 4 layers: "Layer 5: where is z?") | silence | first machine closing since 11-22; 2 min later "will come by 10 clock" (hold till 22:00), left as the pocket; silence (not back; 11-29 session stopped at the open) |
 | 11-29 | Dialog (AskUserQuestion), meta: blocker + next step, facts shown first, no interpretation | answered | first meta answer since 11-22: "Can't sit long"; "explore any scientific way to focus my mind to it". A pick-list got what open chat questions did not |
+| 11-29 | Your move ("Line 15: write the guard that moves z to `order` or refuses it.") | silence | hold till 22:00, broken return |
+| 11-30 | Catch, size 1 ("Line 15 lets -250 through: which wall does it never check?") | open | teacher typed the max-only guard |
