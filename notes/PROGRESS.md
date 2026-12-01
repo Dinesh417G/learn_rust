@@ -8,18 +8,18 @@ log: `notes/archive/PROGRESS-minidb.md`.
 **Target (changed 2026-11-15):** `rcnc/`, a small machine controller in Rust for a laser
 metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the videos.
 **Now:** S1 · Parts (skill §14, student's rule 2026-11-29): 10-min separate projects in `parts/`, combined into `rcnc` at the boss. P01 z_plate open. Part list: ROADMAP "Parts". `rcnc` itself rests till the combine step (ends `layer 4 z at -0.16`)
-**Hook:** 2026-11-30 15:08 back from HOLD 1/3 (promised 14:00) = broken-return WICKET, innings 3 at 132/1. Innings redrawn this morning at the student's word (innings 3, `score.py redraw`). P01: the teacher typed the max-only guard (lines 15-19, `if order <= z.max { z.pos = order; } else { println!("refused {}", order); }`); real run `z at -0.04` / `z at -250` / `refused 10` / `z at -250`. JOB: the plate takes operator orders; refuse anything outside 0 .. -200 / DONE WHEN: z moves to -0.04, refuses -250 and 10, stays at -0.04 / TIME: 10 min. OPEN closing (Catch, shrunk to size 0, 2nd contact, lines 11 + 15 shown): "Line 15 only asks `z.max`: which field from line 11 does it never ask?" (answer: `min`). After a hit: they type the min check into line 15 (Your move). No answer at the 3rd contact: the teacher types `order >= z.min &&` and leaves the run as a Predict. Never give line 15 as a write-the-whole-guard order again. Pocket still open: "Floor -200, 0.04 per layer: how many layers fit?" (5000). Last forms: Catch, Pocket.
+**Hook:** 2026-12-01 open (3rd contact on line 15, no answer since 11-29). The teacher typed the min check: line 15 now `if order >= z.min && order <= z.max {` (builds; not run in front of the student). JOB: the plate takes operator orders; refuse anything outside 0 .. -200 / DONE WHEN: z moves to -0.04, refuses -250 and 10, stays at -0.04 / TIME: 10 min. OPEN closing (Predict, size 1): "Order -250 is next: where does z stand after it?" (answer: -0.04). After the guess: run it, DONE WHEN shows -> P01 done, layer marked, P02 laser card (ROADMAP Parts). Day has 0 runs: offer the shortest unwatched video (`score.py next`) once P01 closes. Pocket still open: "Floor -200, 0.04 per layer: how many layers fit?" (5000). Last forms: Pocket, Predict.
 **Deadline:** Ardan access ends **2026-12-28**. Videos first; a boss may finish later.
 **Innings (student's rules, v2 2026-11-16):** chasing 2572 runs (1 run = 1 video minute; PDF / quiz 1), 1 over = 1 day ending 03:00, over 1 = 2026-11-17, last 2026-12-27. Rules in skill §11. State `notes/innings.json`, board `python tools/score.py --chat`. The weekly table in the skill only says which stage closes when.
 
 | Scoreboard | |
 |---|---|
 | Chapters | 35 / 301 items · runs 132 / 2572 (5 %) |
-| Pace needed | RRR 87.1 runs a day (2440 off 28 overs; 1 run = 1 video min) |
+| Pace needed | RRR 90.4 runs a day (2440 off 27 overs; 1 run = 1 video min) |
 | Layers printed | 1 (build height 0.04 mm; 1 layer = 0.04 mm) |
 | Bosses beaten | 0 / 9 |
 | Streak | 1 day |
-| Innings | innings 3 · 9 wkts · below par 0/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
+| Innings | innings 3 · 9 wkts · below par 1/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
 
 PDF, quiz, exam = open it, mark complete, 1 run, no reading. The level check is the boss on `rcnc`.
 

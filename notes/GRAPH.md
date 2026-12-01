@@ -110,4 +110,5 @@ graph LR
 | 11-29 | Dialog (AskUserQuestion), meta: blocker + next step, facts shown first, no interpretation | answered | first meta answer since 11-22: "Can't sit long"; "explore any scientific way to focus my mind to it". A pick-list got what open chat questions did not |
 | 11-29 | Your move ("Line 15: write the guard that moves z to `order` or refuses it.") | silence | hold till 22:00, broken return |
 | 11-30 | Catch, size 1 ("Line 15 lets -250 through: which wall does it never check?") | silence | teacher typed the max-only guard | hold till 14:00, back 15:08 (broken return) |
-| 11-30 | Catch, size 0, 2nd contact, lines 11 + 15 shown ("Line 15 only asks `z.max`: which field from line 11 does it never ask?") | open | answer on screen: `min` |
+| 11-30 | Catch, size 0, 2nd contact, lines 11 + 15 shown ("Line 15 only asks `z.max`: which field from line 11 does it never ask?") | silence | 3rd contact 12-01: teacher typed `order >= z.min &&` |
+| 12-01 | Predict, size 1, P01 (teacher typed the min check into line 15; "Order -250 is next: where does z stand after it?") | open | answer: -0.04 (refused). Hit: run, DONE WHEN shows, P01 done, P02 laser card |

@@ -12,7 +12,7 @@ fn main() {
 
     // Operator orders, one after the other.
     for order in [-0.04, -250.0, 10.0] {
-        if order <= z.max {
+        if order >= z.min && order <= z.max {
             z.pos = order;
         } else {
             println!("refused {}", order);
