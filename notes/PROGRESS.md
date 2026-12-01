@@ -8,7 +8,7 @@ log: `notes/archive/PROGRESS-minidb.md`.
 **Target (changed 2026-11-15):** `rcnc/`, a small machine controller in Rust for a laser
 metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the videos.
 **Now:** S1 · Parts (skill §14, student's rule 2026-11-29): 10-min separate projects in `parts/`, combined into `rcnc` at the boss. P01 z_plate open. Part list: ROADMAP "Parts". `rcnc` itself rests till the combine step (ends `layer 4 z at -0.16`)
-**Hook:** 2026-12-01 09:30 HOLD 1/3 till 14:00 ("i will come by afternoon"; coach paused to 13:59). Pocket = the open Predict. Earlier: open (3rd contact on line 15, no answer since 11-29). The teacher typed the min check: line 15 now `if order >= z.min && order <= z.max {` (builds; not run in front of the student). JOB: the plate takes operator orders; refuse anything outside 0 .. -200 / DONE WHEN: z moves to -0.04, refuses -250 and 10, stays at -0.04 / TIME: 10 min. OPEN closing (Predict, size 1): "Order -250 is next: where does z stand after it?" (answer: -0.04). After the guess: run it, DONE WHEN shows -> P01 done, layer marked, P02 laser card (ROADMAP Parts). Day has 0 runs: offer the shortest unwatched video (`score.py next`) once P01 closes. Pocket still open: "Floor -200, 0.04 per layer: how many layers fit?" (5000). Last forms: Pocket, Predict.
+**Hook:** 2026-12-01 15:40 HOLD 2/3 till 22:00 ("i will come by 10"; coach paused to 21:59). Back 15:39 from the 14:00 hold = broken return, WICKET 132/2. P01 run by the teacher 15:39, not shown to the student: `z at -0.04 / refused -250 / z at -0.04 / refused 10 / z at -0.04` = DONE WHEN met. JOB: the plate takes operator orders; refuse anything outside 0 .. -200 / DONE WHEN: z moves to -0.04, refuses -250 and 10, stays at -0.04 / TIME: 10 min. OPEN closing (Predict, size 1, given as pocket): "Z sits at -0.04 and the next order is -250: where does z stand after it?" (answer: -0.04). After the guess: show the real run, P01 done, MARK layer, P02 laser card (ROADMAP Parts). Day has 0 runs: offer the shortest unwatched video (`score.py next`) once P01 closes. Pocket still open: "Floor -200, 0.04 per layer: how many layers fit?" (5000). Last forms: Pocket, Predict.
 **Deadline:** Ardan access ends **2026-12-28**. Videos first; a boss may finish later.
 **Innings (student's rules, v2 2026-11-16):** chasing 2572 runs (1 run = 1 video minute; PDF / quiz 1), 1 over = 1 day ending 03:00, over 1 = 2026-11-17, last 2026-12-27. Rules in skill §11. State `notes/innings.json`, board `python tools/score.py --chat`. The weekly table in the skill only says which stage closes when.
 
@@ -19,7 +19,7 @@ metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the v
 | Layers printed | 1 (build height 0.04 mm; 1 layer = 0.04 mm) |
 | Bosses beaten | 0 / 9 |
 | Streak | 1 day |
-| Innings | innings 3 · 9 wkts · below par 1/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
+| Innings | innings 3 · 8 wkts · below par 1/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
 
 PDF, quiz, exam = open it, mark complete, 1 run, no reading. The level check is the boss on `rcnc`.
 
