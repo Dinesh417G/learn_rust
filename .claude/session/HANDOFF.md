@@ -32,22 +32,22 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-11-29 20:51:34 +05:30 (trigger: SessionEnd)
-- Branch: main    HEAD: c9383c3
-- Budget band: **normal** - 5h at 2% -> normal.
-- 5h used: 2%    7-day used: 3%
+- Refreshed: 2026-12-01 12:44:52 +05:30 (trigger: SessionEnd)
+- Branch: main    HEAD: 08c2796
+- Budget band: **unknown** - No 5-hour rate_limits reading yet (the statusline has not seen an API response this session, or this is not a Pro/Max OAuth login). Treat as normal, but re-check after the first completed task.
+- 5h used: %    7-day used: 34%
 
 ### Working tree
 ```
-M .claude/session/HANDOFF.md
+(clean)
 ```
 
 ### Last 5 commits
 ```
-c9383c3 docs: hold 1/3 till 22:00 (11-29), P01 line 15 open
-4a8983e parts: 10-min separate projects (student rule), P01 z_plate frame
-f46bb47 docs: 11-29 session stopped at open; blocker 'can't sit long', focus plan given
-7b4a9db docs: hold 1/3 till 22:00 (11-27), z layer 5 open
-e744a5e rcnc: Z plate drops 0.04 per layer (4 layers); hook 11-27
+08c2796 docs: hold 1/3 till 14:00 (12-01), P01 predict open
+497ae45 parts: P01 line 15 min check typed by teacher (3rd contact); hook 12-01
+9971351 docs: back 15:08 (broken return, 132/1); P01 catch re-asked at size 0
+d6d3200 score: redraw command (student rule 11-30), innings 3; hold till 14:00
+069cc56 parts: P01 catch, max-only guard lets -250 through; hook 11-30
 ```
 <!-- AUTO:END -->
