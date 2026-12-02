@@ -32,10 +32,10 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-01 12:44:52 +05:30 (trigger: SessionEnd)
-- Branch: main    HEAD: 08c2796
-- Budget band: **unknown** - No 5-hour rate_limits reading yet (the statusline has not seen an API response this session, or this is not a Pro/Max OAuth login). Treat as normal, but re-check after the first completed task.
-- 5h used: %    7-day used: 34%
+- Refreshed: 2026-12-02 08:23:15 +05:30 (trigger: SessionEnd)
+- Branch: main    HEAD: 187cd3d
+- Budget band: **limited** - 5h at 52% -> limited.
+- 5h used: 52%    7-day used: 59%
 
 ### Working tree
 ```
@@ -44,10 +44,10 @@ _Not yet written._
 
 ### Last 5 commits
 ```
+187cd3d docs: hold 1/3 till 18:00 (12-02), P01 predict pocketed again
+961bbe9 score: over 15 closed (0 runs, spared), board refresh
+dbfe573 docs: broken return 132/2, hold 2/3 till 22:00 (12-01); P01 predict pocketed
 08c2796 docs: hold 1/3 till 14:00 (12-01), P01 predict open
 497ae45 parts: P01 line 15 min check typed by teacher (3rd contact); hook 12-01
-9971351 docs: back 15:08 (broken return, 132/1); P01 catch re-asked at size 0
-d6d3200 score: redraw command (student rule 11-30), innings 3; hold till 14:00
-069cc56 parts: P01 catch, max-only guard lets -250 through; hook 11-30
 ```
 <!-- AUTO:END -->
