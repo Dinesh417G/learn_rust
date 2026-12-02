@@ -32,22 +32,22 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-02 08:23:15 +05:30 (trigger: SessionEnd)
-- Branch: main    HEAD: 187cd3d
-- Budget band: **limited** - 5h at 52% -> limited.
-- 5h used: 52%    7-day used: 59%
+- Refreshed: 2026-12-02 19:00:40 +05:30 (trigger: SessionEnd)
+- Branch: main    HEAD: e668000
+- Budget band: **normal** - 5h at 5% -> normal.
+- 5h used: 5%    7-day used: 67%
 
 ### Working tree
 ```
-(clean)
+M .claude/session/HANDOFF.md
 ```
 
 ### Last 5 commits
 ```
+e668000 docs: hold 2/3 till 22:00 (12-02), new-angle P01 pocket
 187cd3d docs: hold 1/3 till 18:00 (12-02), P01 predict pocketed again
 961bbe9 score: over 15 closed (0 runs, spared), board refresh
 dbfe573 docs: broken return 132/2, hold 2/3 till 22:00 (12-01); P01 predict pocketed
 08c2796 docs: hold 1/3 till 14:00 (12-01), P01 predict open
-497ae45 parts: P01 line 15 min check typed by teacher (3rd contact); hook 12-01
 ```
 <!-- AUTO:END -->

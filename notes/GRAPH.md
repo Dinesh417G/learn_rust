@@ -112,4 +112,5 @@ graph LR
 | 11-30 | Catch, size 1 ("Line 15 lets -250 through: which wall does it never check?") | silence | teacher typed the max-only guard | hold till 14:00, back 15:08 (broken return) |
 | 11-30 | Catch, size 0, 2nd contact, lines 11 + 15 shown ("Line 15 only asks `z.max`: which field from line 11 does it never ask?") | silence | 3rd contact 12-01: teacher typed `order >= z.min &&` |
 | 12-01 | Predict, size 1, P01 (teacher typed the min check into line 15; "Order -250 is next: where does z stand after it?") | silence | answer: -0.04 (refused). Hold till 22:00 not returned |
-| 12-02 | Pocket, same Predict reworded, given at 06:30 with hold till 18:00 | open | 2nd contact; if silent again, teacher shows the run (no 3rd ask) |
+| 12-02 | Pocket, same Predict reworded, given at 06:30 with hold till 18:00 | silence | 2nd contact; if silent again, teacher shows the run (no 3rd ask) |
+| 12-02 | Pocket, new angle, 17:43 and 21:xx ("Plate at -0.04, operator orders -250 three times: how many moves?") | silence | 22:20 "will come by tommorow 10", hold broken (WICKET 132/3). Next contact: teacher shows the run, one gap |

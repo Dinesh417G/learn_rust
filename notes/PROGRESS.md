@@ -8,7 +8,7 @@ log: `notes/archive/PROGRESS-minidb.md`.
 **Target (changed 2026-11-15):** `rcnc/`, a small machine controller in Rust for a laser
 metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the videos.
 **Now:** S1 · Parts (skill §14, student's rule 2026-11-29): 10-min separate projects in `parts/`, combined into `rcnc` at the boss. P01 z_plate open. Part list: ROADMAP "Parts". `rcnc` itself rests till the combine step (ends `layer 4 z at -0.16`)
-**Hook:** 2026-12-02 17:43 HOLD 2/3 till 22:00 ("i wi come by 10", sent mid-reply right after the 17:41 "Start my Rust lesson"; the 06:30 hold till 18:00 was replaced before its time, not broken). Coach paused to 21:59. Over 18 still 0 runs: no run by 03:00 = wicket. On return: `score.py back --chat` first. P01 Predict was pocketed twice, so this hold got a new-angle pocket (Pocket, size 1): "Plate at -0.04, operator orders -250 three times in a row: how many times does the plate move?" (answer: 0). Next contact = 3rd on P01: teacher shows the run (`z at -0.04 / refused -250 / z at -0.04 / refused 10 / z at -0.04` = DONE WHEN), one gap left for the student, then MARK, P02 laser card (ROADMAP Parts). 0 runs today: offer the shortest unwatched video (`score.py next` lists only PDF 0.0.1; pick the shortest video from `notes/ardan_links.tsv`). Pocket still open: "Floor -200, 0.04 per layer: how many layers fit?" (5000). Last forms: Predict, Pocket.
+**Hook:** 2026-12-02 22:20 session end, no hold: "will come by tommorow 10" (10:00 on 12-03). Hold till 22:00 broke (message at 22:20) = WICKET broken return 132/3, over 16's one wicket. Coach paused to 10:00. Next contact: no hold open, so no `score.py back`. 3rd contact on P01: teacher shows the run (`z at -0.04 / refused -250 / z at -0.04 / refused 10 / z at -0.04` = DONE WHEN), one gap left for the student, then MARK, P02 laser card (ROADMAP Parts). Over 17 at 0 runs: offer the shortest unwatched video first (`score.py next` lists only PDF 0.0.1; pick from `notes/ardan_links.tsv`). Pockets open: "Plate at -0.04, -250 ordered three times: how many moves?" (0); "Floor -200, 0.04 per layer: how many layers fit?" (5000). Last forms: Predict, Pocket.
 **Deadline:** Ardan access ends **2026-12-28**. Videos first; a boss may finish later.
 **Innings (student's rules, v2 2026-11-16):** chasing 2572 runs (1 run = 1 video minute; PDF / quiz 1), 1 over = 1 day ending 03:00, over 1 = 2026-11-17, last 2026-12-27. Rules in skill §11. State `notes/innings.json`, board `python tools/score.py --chat`. The weekly table in the skill only says which stage closes when.
 
@@ -19,7 +19,7 @@ metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the v
 | Layers printed | 1 (build height 0.04 mm; 1 layer = 0.04 mm) |
 | Bosses beaten | 0 / 9 |
 | Streak | 1 day |
-| Innings | innings 3 · 8 wkts · below par 2/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
+| Innings | innings 3 · 7 wkts · below par 2/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
 
 PDF, quiz, exam = open it, mark complete, 1 run, no reading. The level check is the boss on `rcnc`.
 
@@ -128,3 +128,4 @@ bacon, cargo-watch, protoc 36, Docker, VS Code.
 - 2026-11-26 (PC): hold 1/3 at 12:20 till 18:00 ("will come by evening"), back 19:23 = broken return, WICKET 132/10, ALL OUT; follow-on innings 2. At once "i will learn by tommorow". ▶ 1.5.3 link given (2nd time). 0 runs in over 10. Coach paused till 09:40.
 - 2026-11-29 (PC, Sunday): student stopped the session at the open ("you currently assume how i am learning"). Facts shown, blocker picked by dialog: "Can't sit long"; asked for a scientific way to focus. Evidence-based 10-min block plan given; anchor time open. 0 runs in over 13.
 - 2026-11-30 (PC, Monday 08:16) Open: P01 Catch, max-only guard lets z to -250. Student: "redraw thw innings i will come by afternoon will study"; dialog picked "Fresh innings today" and 14:00. Innings 2 redrawn at 132/3, innings 3 at 132/0 (`score.py redraw`, rule in skill §11). Hold 1/3 till 14:00.
+- 2026-12-02 (PC): hold 06:30 till 18:00 (replaced at 17:43), hold 2/3 till 22:00; 19:27 bare start kept on hold; 22:20 "will come by tommorow 10" = broken return, WICKET 132/3. P01 Predict pocketed three times, no answer. 0 runs in over 16.
