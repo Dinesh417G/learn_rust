@@ -114,4 +114,5 @@ graph LR
 | 12-01 | Predict, size 1, P01 (teacher typed the min check into line 15; "Order -250 is next: where does z stand after it?") | silence | answer: -0.04 (refused). Hold till 22:00 not returned |
 | 12-02 | Pocket, same Predict reworded, given at 06:30 with hold till 18:00 | silence | 2nd contact; if silent again, teacher shows the run (no 3rd ask) |
 | 12-02 | Pocket, new angle, 17:43 and 21:xx ("Plate at -0.04, operator orders -250 three times: how many moves?") | silence | 22:20 "will come by tommorow 10", hold broken (WICKET 132/3). Next contact: teacher shows the run, one gap |
-| 12-03 | Gap, size 2, P01 run shown first (`[-0.04, -250.0, 10.0, ____]` "Put the floor into the gap.") | pending | answer -200.0; the floor wall itself is allowed by `>=` |
+| 12-03 | Gap, size 2, P01 run shown first (`[-0.04, -250.0, 10.0, ____]` "Put the floor into the gap.") | silence | 3 min later "i will come by 10 pm" (hold 1/3 till 22:00) |
+| 12-03 | Pocket, Bet, for hold till 22:00 ("Order exactly -200: moves or refused?") | pending | answer: moves |
