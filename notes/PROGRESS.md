@@ -8,18 +8,18 @@ log: `notes/archive/PROGRESS-minidb.md`.
 **Target (changed 2026-11-15):** `rcnc/`, a small machine controller in Rust for a laser
 metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the videos.
 **Now:** S1 · Parts (skill §14, student's rule 2026-11-29): 10-min separate projects in `parts/`, combined into `rcnc` at the boss. P01 z_plate open. Part list: ROADMAP "Parts". `rcnc` itself rests till the combine step (ends `layer 4 z at -0.16`)
-**Hook:** 2026-12-02 22:20 session end, no hold: "will come by tommorow 10" (10:00 on 12-03). Hold till 22:00 broke (message at 22:20) = WICKET broken return 132/3, over 16's one wicket. Coach paused to 10:00. Next contact: no hold open, so no `score.py back`. 3rd contact on P01: teacher shows the run (`z at -0.04 / refused -250 / z at -0.04 / refused 10 / z at -0.04` = DONE WHEN), one gap left for the student, then MARK, P02 laser card (ROADMAP Parts). Over 17 at 0 runs: offer the shortest unwatched video first (`score.py next` lists only PDF 0.0.1; pick from `notes/ardan_links.tsv`). Pockets open: "Plate at -0.04, -250 ordered three times: how many moves?" (0); "Floor -200, 0.04 per layer: how many layers fit?" (5000). Last forms: Predict, Pocket.
+**Hook:** 2026-12-03 08:09 open (early for "10", no hold, coach left paused till 10:00). P01 run shown: `z at -0.04 / refused -250 / z at -0.04 / refused 10 / z at -0.04` (DONE WHEN met). Open (Gap, size 2): `for order in [-0.04, -250.0, 10.0, ____]` "Put the floor into the gap." (answer -200.0: `>=` lets the wall itself through, prints `z at -200`). Then MARK P01 (layer 2), then over 17 still 0 runs: shortest unwatched video (not 1.5.3, linked twice already), then P02 laser card. Pocket if they leave: "Floor -200, 0.04 per layer: how many layers fit?" (5000). Last forms: Pocket, Gap.
 **Deadline:** Ardan access ends **2026-12-28**. Videos first; a boss may finish later.
 **Innings (student's rules, v2 2026-11-16):** chasing 2572 runs (1 run = 1 video minute; PDF / quiz 1), 1 over = 1 day ending 03:00, over 1 = 2026-11-17, last 2026-12-27. Rules in skill §11. State `notes/innings.json`, board `python tools/score.py --chat`. The weekly table in the skill only says which stage closes when.
 
 | Scoreboard | |
 |---|---|
 | Chapters | 35 / 301 items · runs 132 / 2572 (5 %) |
-| Pace needed | RRR 93.8 runs a day (2440 off 26 overs; 1 run = 1 video min) |
+| Pace needed | RRR 97.6 runs a day (2440 off 25 overs; 1 run = 1 video min) |
 | Layers printed | 1 (build height 0.04 mm; 1 layer = 0.04 mm) |
 | Bosses beaten | 0 / 9 |
 | Streak | 1 day |
-| Innings | innings 3 · 7 wkts · below par 2/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
+| Innings | innings 3 · 7 wkts · below par 0/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
 
 PDF, quiz, exam = open it, mark complete, 1 run, no reading. The level check is the boss on `rcnc`.
 
