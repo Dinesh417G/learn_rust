@@ -116,4 +116,5 @@ graph LR
 | 12-02 | Pocket, new angle, 17:43 and 21:xx ("Plate at -0.04, operator orders -250 three times: how many moves?") | silence | 22:20 "will come by tommorow 10", hold broken (WICKET 132/3). Next contact: teacher shows the run, one gap |
 | 12-03 | Gap, size 2, P01 run shown first (`[-0.04, -250.0, 10.0, ____]` "Put the floor into the gap.") | silence | 3 min later "i will come by 10 pm" (hold 1/3 till 22:00) |
 | 12-03 | Pocket, Bet, for hold till 22:00 ("Order exactly -200: moves or refused?") | silence | answer: moves; broken return 22:00 (WICKET 132/4) |
-| 12-04 | Broken, size 1, P01 line 14 `floor` -> E0425 ("Line 14: what number goes where `floor` stands?") | pending | 2nd contact of the floor step; silent again -> teacher types -200.0 and shows the run |
+| 12-04 | Broken, size 1, P01 line 14 `floor` -> E0425 ("Line 14: what number goes where `floor` stands?") | turned aside | 1 min later "i will come by 10pm today" (hold 1/3 till 22:00) |
+| 12-04 | Pocket, for hold till 22:00 ("The plate floor is 200 mm below the top: what number stands in for `floor`?") + ▶ 1.5.5 link | pending | 3rd contact of the floor step: next time teacher types it |
