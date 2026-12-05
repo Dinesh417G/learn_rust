@@ -32,10 +32,10 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-02 19:00:40 +05:30 (trigger: SessionEnd)
-- Branch: main    HEAD: e668000
-- Budget band: **normal** - 5h at 5% -> normal.
-- 5h used: 5%    7-day used: 67%
+- Refreshed: 2026-12-04 16:06:33 +05:30 (trigger: SessionEnd)
+- Branch: main    HEAD: 1e1254f
+- Budget band: **limited** - 5h at 3% -> normal. 7-day at 96% is over 70%, so dropped one band tighter to limited.
+- 5h used: 3%    7-day used: 96%
 
 ### Working tree
 ```
@@ -44,10 +44,10 @@ M .claude/session/HANDOFF.md
 
 ### Last 5 commits
 ```
-e668000 docs: hold 2/3 till 22:00 (12-02), new-angle P01 pocket
-187cd3d docs: hold 1/3 till 18:00 (12-02), P01 predict pocketed again
-961bbe9 score: over 15 closed (0 runs, spared), board refresh
-dbfe573 docs: broken return 132/2, hold 2/3 till 22:00 (12-01); P01 predict pocketed
-08c2796 docs: hold 1/3 till 14:00 (12-01), P01 predict open
+1e1254f docs: hold 1/3 till 22:00 (12-04), floor pocket
+9038db6 docs: 12-04 open, P01 floor as Broken (E0425)
+b9439ee docs: hold 1/3 till 22:00 (12-03), floor bet pocketed
+d2b644a docs: 12-03 open, P01 run shown, floor gap open
+d363d19 docs: broken return 132/3 (12-02), back 12-03 10:00; P01 run shown next
 ```
 <!-- AUTO:END -->
