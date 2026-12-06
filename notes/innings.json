@@ -31,6 +31,10 @@
     {
       "date": "2026-12-04",
       "how": "broken return (promised back at 22:00)"
+    },
+    {
+      "date": "2026-12-05",
+      "how": "broken return (promised back at 22:00)"
     }
   ],
   "wicket_days": [
@@ -51,25 +55,26 @@
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-05"
   ],
   "holds": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "count": 1
   },
   "hold_open": {
-    "at": "2026-12-05T16:36+05:30",
-    "until": "2026-12-05T22:00+05:30"
+    "at": "2026-12-06T07:14+05:30",
+    "until": "2026-12-06T22:00+05:30"
   },
-  "below_par": 2,
+  "below_par": 0,
   "green_run": 0,
   "rain_days": [],
   "rain_left": 2,
   "bosses": [],
   "follow_on_next": false,
-  "open_day": "2026-12-05",
+  "open_day": "2026-12-06",
   "open_start": 132,
-  "open_par": 106.08695652173913,
+  "open_par": 110.9090909090909,
   "open_follow_on": false,
   "overs": [
     {
@@ -194,6 +199,13 @@
     {
       "date": "2026-12-04",
       "par": 101.7,
+      "runs": 0,
+      "colour": "red",
+      "follow_on": false
+    },
+    {
+      "date": "2026-12-05",
+      "par": 106.1,
       "runs": 0,
       "colour": "red",
       "follow_on": false
