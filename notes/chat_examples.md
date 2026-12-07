@@ -296,3 +296,32 @@ Corner, real: `horn_test(Bike)` with no Horn wiring -> `error[E0277]: the trait 
 `Bike: Horn` is not satisfied` (line 24, "unsatisfied trait bound").
 Open (Your move, size 3): "Wire Bike so the bay lets it in: its sound is ring ring."
 (answer: `impl Horn for Bike { fn get_sound(&self) -> &str { "ring ring" } }`)
+
+2026-12-07 10:30 (PC). Student: "can you expanin me in diagram cant understand the words".
+Diagram given (same code as bin/bay.rs, outputs from the real runs above):
+```
+ RULE BOOK = trait Horn
+ +------------------------------+
+ | every vehicle: get_sound()   |
+ +------------------------------+
+     |      wiring = impl      |
+     v            v            v
+ +--------+   +--------+   +--------+
+ |  Car   |   | Truck  |   |  Bike  |
+ | "beep" |   |"HOOONK"|   |  ???   |
+ +--------+   +--------+   +--------+
+     |            |            |
+     v            v            v
+ +------------------------------+
+ | TEST BAY  horn_test<T: Horn> |
+ | gate: wired to the rule?     |
+ +------------------------------+
+     |            |            |
+   beep        HOOONK     STOP E0277
+
+ NO trait:
+ Car   --> [bay for Car] --> beep
+ Truck --> [bay for Car] --> STOP E0308
+```
+Open (Gap, size 1): "Bike's box shows ???: what goes there so the gate opens?" (answer: ring ring,
+i.e. `impl Horn for Bike { fn get_sound(&self) -> &str { "ring ring" } }`)
