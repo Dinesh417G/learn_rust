@@ -203,3 +203,10 @@ channels, sending functions to workers, once_cell Lazy), which are not captured 
   CPUs busy, spread work over cores); sending functions into waiting threads; then Rayon simplifying most of
   it. Next module: async/await (more for input/output and servers than CPU crunching), then combining
   threads and async; the big high-performance servers use everything in this module.
+
+## Real runs added 2026-12-07 22:05 (crates downloaded at the student's word: "Okay go ahead")
+- core_affinity 0.8.3: on this PC (Windows, 12 logical cores) all 12 threads were pinned, core 0 included
+  (`code/ws_affinity.out`). Same as the video on Windows.
+- thread-priority 3.1.1: after 5 s, Low / Medium / High = 36,950,452 / 36,941,786 / 37,033,570 (debug) and
+  37,597,260 / 37,612,134 / 37,500,143 (release): within 0.3 %, high not always first. Three busy threads on
+  12 cores never queue for a core, so the tags have nothing to decide (`code/ws_tprio*.out`).

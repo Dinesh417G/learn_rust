@@ -1,3 +1,3 @@
 [workspace]
-members = ["workqueue", "rayon_iter", "rayon_pool"]
+members = ["workqueue", "rayon_iter", "rayon_pool", "affinity", "tprio"]
 resolver = "2"

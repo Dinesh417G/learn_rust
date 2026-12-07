@@ -176,7 +176,10 @@ if WAIT:
     b.p("<b>Not run on this PC yet:</b> the core_affinity crate has not been downloaded. In the video, on Windows, every "
         "thread was pinned successfully. (It loads the Windows API; Mac, Linux and FreeBSD each have their own code.)")
 else:
-    panel("On this PC", "", outbox("ws_affinity"))
+    panel("On this PC: twelve threads, twelve cores", "", outbox("ws_affinity"),
+          after="Windows, 12 logical cores: every thread was pinned, core 0 included, as in the video. The order of the "
+                "lines is the scheduler's, as always. (The crate loads the Windows API; Mac, Linux and FreeBSD each have "
+                "their own code inside it.)")
 b.table(["Platform", "What happens"], [
     ["macOS", "not running as root: pinning to CPU 0 is refused."],
     ["many systems", "protect CPU 0 heavily, because a lot of system work runs there, so pinning to 0 often fails. Other cores should work, but the OS decides."],
@@ -213,14 +216,19 @@ panel("Three counters, three tags, five seconds", "",
             "but a nice thing to do. " + k("spawn(low_prio)") + " passes the function itself, so no parentheses. "
             "(In the video: low and regular first, then high against max. Here all three race at once.)")
 if WAIT:
-    b.p("<b>Not run on this PC yet:</b> the thread-priority crate has not been downloaded. What the video showed on "
-        "Windows: after 5 s the low and regular counters differed by a minuscule amount ('honestly shocking how little "
+    b.p("<b>Not run on this PC yet:</b> the thread-priority crate has not been downloaded.")
+b.p("<b>What the video showed</b> on Windows: after 5 s the low and regular counters differed by a minuscule amount ('honestly shocking how little "
         "difference it made'), because the scheduler keeps adjusting priorities anyway. Then the max-priority thread did "
         "WORSE: interactive systems penalise a thread that grabs maximum priority (it is scheduled often, but interrupted "
         "more often, so the rest of the system keeps working). Windows has a special Realtime class ('jump through a few "
         "hoops') that really gives massive priority; max priority is said to be far more effective on Linux.")
-else:
-    panel("On this PC", "", outbox("ws_tprio"))
+if not WAIT:
+    panel("On this PC: the tags change nothing", "The same race, a debug build and a release build:",
+          outbox("ws_tprio"), outbox("ws_tprio_release", "THE MACHINE SAYS (real run, release)"),
+          after="Low, regular and high finish within a third of a percent of each other, and high is not even always "
+                "first. Three busy threads on twelve cores: each can have a core of its own, so nobody waits for anyone, "
+                "and an urgency tag only matters when threads queue for a core. The next table says the same: a tag is "
+                "worth something only when there are many threads and few cores.")
 b.table(["Do not defeat yourself", ""], [
     ["a whole core for a low-priority thread", "pointless: on its own core it only competes with itself."],
     ["affinity", "useful when you dedicate whole chunks of hardware."],

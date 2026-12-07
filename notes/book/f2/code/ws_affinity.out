@@ -1,0 +1,13 @@
+$ cargo run -p affinity
+Hello from a thread on core CoreId { id: 3 }
+Hello from a thread on core CoreId { id: 5 }
+Hello from a thread on core CoreId { id: 1 }
+Hello from a thread on core CoreId { id: 2 }
+Hello from a thread on core CoreId { id: 6 }
+Hello from a thread on core CoreId { id: 8 }
+Hello from a thread on core CoreId { id: 9 }
+Hello from a thread on core CoreId { id: 10 }
+Hello from a thread on core CoreId { id: 0 }
+Hello from a thread on core CoreId { id: 4 }
+Hello from a thread on core CoreId { id: 7 }
+Hello from a thread on core CoreId { id: 11 }

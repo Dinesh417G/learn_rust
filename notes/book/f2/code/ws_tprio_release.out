@@ -1,0 +1,4 @@
+$ cargo run --release -p tprio
+Low    :     37597260
+Medium :     37612134
+High   :     37500143

@@ -1,6 +1,6 @@
 """Run the threads workspace (ws/) and save the REAL output of each program as ws_<name>.out.
 
-Usage: python notes/book/f2/code/ws_run.py
+Usage: python notes/book/f2/code/ws_run.py [crates]
 Thread output order differs from run to run: the book shows one real run. Build times masked.
 """
 import pathlib
@@ -22,6 +22,12 @@ def run(args, label):
     out = [f"$ {label}"] + r.stdout.rstrip().splitlines()
     out += [l for l in r.stderr.splitlines() if l.strip() and not l.lstrip().startswith(("Compiling", "Finished", "Running", "Blocking"))]
     return [re.sub(r"\d+\.\d+s$", "N.NNs", l) for l in out]
+
+
+def crates():
+    save("affinity", run(["run", "-p", "affinity"], "cargo run -p affinity"))
+    save("tprio", run(["run", "-p", "tprio"], "cargo run -p tprio"))
+    save("tprio_release", run(["run", "--release", "-p", "tprio"], "cargo run --release -p tprio"))
 
 
 def main():
@@ -47,4 +53,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["crates"]:  # only the affinity / priority programs (crates added 2026-12-07)
+        crates()
+    else:
+        main()
+        crates()

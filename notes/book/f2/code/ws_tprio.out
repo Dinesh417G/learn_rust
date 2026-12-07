@@ -1,0 +1,4 @@
+$ cargo run -p tprio
+Low    :     36950452
+Medium :     36941786
+High   :     37033570

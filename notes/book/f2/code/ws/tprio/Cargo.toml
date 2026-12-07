@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-# needs: cargo add thread-priority (not on this PC yet)
+thread-priority = "3.1.1"

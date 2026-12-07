@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-# needs: cargo add core_affinity (not on this PC yet)
+core_affinity = "0.8.3"
