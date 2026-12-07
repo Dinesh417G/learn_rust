@@ -346,3 +346,16 @@ Car/Truck wired, Bike not wired -> test bay `horn_test<T: Horn>` -> beep, HOOONK
 red strip: bay `<T>` with no rule = E0599. Right: 4-20 mA rule -> Siemens / E+H / 0-10 V
 sensor -> AI card -> value, value, ?.
 Open unchanged: "A 0-10 V sensor is wired into the 4-20 mA card: what does the card do?"
+
+2026-12-07 10:38 (PC). Student: "show me" (0-10 V question asked twice, no answer). Picture
+opened on the PC screen. Shown: the card cannot read the 0-10 V sensor (not the 4-20 mA
+rule) = Bike stopped with E0277. Fix shown by the teacher: one wiring line in bin/bay.rs
+`impl Horn for Bike  { fn get_sound(&self) -> &str { "ring ring" } }`; horn_test untouched.
+Real run:
+```
+bay hears: beep
+bay hears: HOOONK
+bay hears: ring ring
+```
+Open (Your move, size 3, new vehicle): "A Bus joins the depot: wire its horn, sound PAAP."
+(answer: `impl Horn for Bus { fn get_sound(&self) -> &str { "PAAP" } }` + `struct Bus;`)
