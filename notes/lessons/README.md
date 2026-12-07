@@ -11,7 +11,7 @@ never in git (paid material, public repo). Everything below is in git.
 | 1.5.2 Exercise H | `1.5.1_structs.md` | `notes/img/exercise_h_video_map.png` | `bin/video_1_5_2.rs` | ticked in Oct (minidb) | captured + retold 12-07; challenges open |
 | Module 5 overview | - | `notes/img/module5_review_map.png` | - | 1.5.9 Review PDF: tick on the student's "done" | one tile per chapter |
 | 1.5.3 Traits | `1.5.3_traits.md` | `notes/img/traits_video_map.png` | `bin/video_1_5_3.rs`, `bin/bay.rs`, `bin/horn.rs`, `src/main.rs` | ticked 12-07 (+6) | understood (own words below); tiles 3-6, 8 shown, not yet used in code |
-| 1.5.4 Exercise I | `1.5.4_exercise_i.md` | `notes/img/exercise_i_video_map.png` | `bin/video_1_5_4.rs` | not ticked | picture sent 11:25; open: fortune Gap |
+| 1.5.4 Exercise I | `1.5.4_exercise_i.md` | `notes/img/exercise_i_video_map.png` | `bin/video_1_5_4.rs` | not ticked | picture sent 11:25, redone 12:45 from the full clean capture; open: fortune Gap |
 | 1.5.5 Collections | `1.5.5_collections.md` | `notes/img/collections_video_map.png` | `bin/video_1_5_5.rs` | not ticked | ready, not sent |
 | 1.5.6 Exercise J | `1.5.6_exercise_j.md` | `notes/img/exercise_j_video_map.png` | `bin/video_1_5_6.rs` | not ticked | explained 12-07 (no questions: student's rule) |
 | 1.5.7 Enums | `1.5.7_enums.md` | `notes/img/enums_video_map.png` | `bin/video_1_5_7.rs` | not ticked | explained 12-07 (no questions) |

@@ -1,21 +1,21 @@
 TITLE = "Video 1.5.4 Exercise I - Traits, as a paint shop"
-SUB = "The video solves exercise i_traits step by step. Same steps, cars instead of hats. Real runs: bin video_1_5_4."
+SUB = "His steps from the full captured video, cars instead of hats. Real runs: bin video_1_5_4."
 TILES = [
  ("1a  THE RULE: CAN TELL ITS COLOUR", "#e0a000", False,
   "Video: trait Colorful with one color() method",
   ["trait Paint {", "    fn color(&self) -> String;", "}"],
   "A rule only: no wiring yet.", "#222"),
  ("1b  CAR'S WIRING", "#1565c0", False,
-  "Video: impl Colorful for Hat, by size",
-  ["impl Paint for Car {", "  fn color(&self) -> String {", "    // size 0-5 red, 6 or 7 green, else blue", "  }", "}"],
-  "small red, medium green, large blue", "#2e7d32"),
+  "Video: match on self.size; quick fix writes the boilerplate",
+  ["match self.size {", "    0..=5 => \"red\",  6 | 7 => \"green\",", "    _ => \"blue\",", "}.to_string()   // no ; = returned"],
+  "cargo build: compiles", "#2e7d32"),
  ("1c  THE GIVEN CODE RUNS", "#1565c0", False,
   "Video: uncomment describe_three_hats",
   ["describe_three_cars(&small, &medium, &large);", "// it calls car.color() on each"],
   "The small car is red / medium green / large blue", "#2e7d32"),
  ("2  THE RULE ON A PLATE NUMBER", "#1565c0", False,
-  "Video: impl Colorful for i32, even / odd",
-  ["impl Paint for i32 {", "  // even plate = orange, odd plate = purple", "}", "4.color()   5.color()"],
+  "Video: is_even(*self): self is &i32, * copies the number out",
+  ["impl Paint for i32 {", "  if is_even(*self) { orange } else { purple }", "}", "4.color()   5.color()"],
   "4 is orange   5 is purple", "#2e7d32"),
  ("3  A FUNCTION BECOMES A RULE", "#1565c0", False,
   "Video: replace is_even() with trait EvenOdd",

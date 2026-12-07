@@ -1,5 +1,6 @@
 // ▶ 1.5.4 Exercise I - Traits, retold as a paint shop (2026-12-07).
 // The video solves exercise i_traits step by step; same steps, vehicles instead of hats.
+// Full clean capture 2026-12-07: his 1b is a match with ranges, as here.
 
 // 1a. The rule: every painted thing can tell its colour.
 trait Paint {
@@ -13,13 +14,12 @@ struct Car {
 // 1b. Car's wiring: size 0-5 red, 6 or 7 green, anything else blue.
 impl Paint for Car {
     fn color(&self) -> String {
-        if self.size >= 0 && self.size <= 5 {
-            "red".to_string()
-        } else if self.size == 6 || self.size == 7 {
-            "green".to_string()
-        } else {
-            "blue".to_string()
+        match self.size {
+            0..=5 => "red",      // 0 through 5, both ends in
+            6 | 7 => "green",    // 6 or 7
+            _ => "blue",         // every other size
         }
+        .to_string()             // no semicolon: the tail expression is returned
     }
 }
 
