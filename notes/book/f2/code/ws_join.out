@@ -1,0 +1,4 @@
+$ cargo run -p rayon_pool --bin join
+test
+test
+both finished

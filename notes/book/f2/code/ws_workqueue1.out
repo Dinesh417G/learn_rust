@@ -1,0 +1,32 @@
+$ cargo run -p workqueue -- 1
+There are 0 items in the queue
+CPU 0 got work: Hello
+There are 0 items in the queue
+CPU 0 finished
+CPU 0 got work: Hello
+There are 0 items in the queue
+There are 1 items in the queue
+CPU 0 finished
+CPU 0 got work: Hello
+There are 1 items in the queue
+There are 2 items in the queue
+CPU 0 finished
+CPU 0 got work: Hello
+There are 2 items in the queue
+There are 3 items in the queue
+CPU 0 finished
+CPU 0 got work: Hello
+There are 3 items in the queue
+There are 4 items in the queue
+CPU 0 finished
+CPU 0 got work: Hello
+CPU 0 finished
+CPU 0 got work: Hello
+CPU 0 finished
+CPU 0 got work: Hello
+CPU 0 finished
+CPU 0 got work: Hello
+CPU 0 finished
+CPU 0 got work: Hello
+CPU 0 finished
+left in the queue: 0

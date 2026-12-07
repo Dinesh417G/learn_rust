@@ -1,0 +1,5 @@
+$ cargo run -p rayon_iter
+sum of 0..1_000_000 = 499999500000
+below 1000: found 170 primes in 0.0005 seconds, first five [0, 1, 2, 3, 5]
+below 100000: found 9594 primes in 0.5979 seconds, first five [0, 1, 2, 3, 5]
+threads in the global pool: 12

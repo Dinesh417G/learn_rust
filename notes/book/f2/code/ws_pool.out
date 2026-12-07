@@ -1,0 +1,23 @@
+$ cargo run -p rayon_pool
+Hello from pooled thread
+Hello from scoped thread 19
+Hello from scoped thread 2
+Hello from scoped thread 1
+Hello from scoped thread 4
+Hello from scoped thread 5
+Hello from scoped thread 0
+Hello from scoped thread 3
+Hello from scoped thread 8
+Hello from scoped thread 9
+Hello from scoped thread 18
+Hello from scoped thread 17
+Hello from scoped thread 16
+Hello from scoped thread 15
+Hello from scoped thread 14
+Hello from scoped thread 7
+Hello from scoped thread 11
+Hello from scoped thread 10
+Hello from scoped thread 6
+Hello from scoped thread 13
+Hello from scoped thread 12
+Hello from main thread

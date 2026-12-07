@@ -121,7 +121,7 @@ b.raw(svg(700, 330,
           key(20, 150, 1.0, "operator"), arrow(60, 145, 70, 112),
           text(600, 150, "the office clerk", 12, italic=True), arrow(600, 140, 600, 112)))
 b.table(["In the story", "In Rust (course name)", "On the PLC panel"], [
-    ["the register of who may enter", "users.json, a HashMap<String, User>", "the HMI user database"],
+    ["the register of who may enter", E("users.json, a HashMap<String, User>"), "the HMI user database"],
     ["a licence card (one line)", "struct User { username, password, role }", "a DUT / STRUCT"],
     ["foreman's master badge / mechanic's badge", "LoginRole::Admin / LoginRole::User", "user level Administrator / Operator"],
     ["the gate lamps", "LoginAction::Granted(role) / Denied", "the login result bits"],
@@ -611,7 +611,7 @@ b.scene("Lend the register, or hand it over", k(".iter()") + " lends a reference
         + k(".collect()") + " turns the iterator back into a collection. " + k("retain") + " is the most useful vector function "
         "for really removing things; filter + collect gives a similar result. (User and LoginRole as in chapter 10, now with Debug and Clone.)",
         code="vc_users", out="vc_users", keep=(21, 49),
-        after="filter then " + k(".map(|u| u.username)") + " gives a Vec<String> of admin names, no passwords (you could also "
+        after="filter then " + k(".map(|u| u.username)") + " gives a Vec&lt;String&gt; of admin names, no passwords (you could also "
               "blank the passwords): the video's get-admin-users example. To keep the users list, use .iter(); then you "
               "get references (or clone into the new vector).")
 b.scene("Reading a register you gave away", "", code="vc_intoiter_used", out="vc_intoiter_used")

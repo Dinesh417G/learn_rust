@@ -71,9 +71,10 @@ tone or pacing, the skill wins.
    any finished overs and drops wickets. Open exactly as the skill's "Open" section says: the board,
    the machine's real last line, one closing line.
 2. PC only: `D:\RustroverProjects\rust_learn\bin\coach.exe report yesterday` and `... status`.
-   One line about yesterday. If the daemon is not running, `coach start`.
+   Skipped since 2026-12-07: the coach is retired (see Focus coach). Never `coach start` unless the student asks.
 
 ## Focus coach (PC; the student put the teacher in charge of focus, 2026-10-16)
+**RETIRED 2026-12-07** (student: "the rust teacher is always calling we have changed the concept of reading so terminate it"; they now learn from the printed story books). Daemon quit, its logon shortcut moved to `rust_learn/disabled-startup/`. Do not start it or route pauses through it; `score.py hold/back` still apply. Restore only on the student's word (move the shortcut back to the Startup folder, `coach start`).
 Act on these at once, no confirmation, with `D:\RustroverProjects\rust_learn\bin\coach.exe`:
 - "pause" / "hold" / "pause for N min" / "leave me for N hrs" / "back in N" -> first offer the
   guess-only layer in one line (see below), then `coach pause <N>m|<N>h <reason>`

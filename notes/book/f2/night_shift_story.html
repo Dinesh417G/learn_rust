@@ -1,0 +1,325 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Night Shift - Foundations 2.16-2.20</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.scene { break-inside: avoid; } h2 { break-after: avoid; font-family: Arial, sans-serif; font-size: 15pt; margin: 4mm 0 2mm 0; }</style><div class="cover"><h1>The Night Shift</h1><h2>A side road of Rustpur: the job board, the fixed bays, the urgency tags and the staffing agency (Ultimate Rust Foundations, Module 2, lessons 2.16 to 2.20)</h2><svg viewBox="0 0 700 230" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="10" width="200" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="41.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">JOB BOARD</text><text x="350.0" y="60.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Hello</text><text x="350.0" y="79.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Hello</text><text x="350.0" y="98.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Hello</text><circle cx="80" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="69" y="71" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="80" y="112" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">mechanic 0</text><circle cx="160" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="149" y="71" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="160" y="112" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">mechanic 1</text><circle cx="540" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="529" y="71" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="540" y="112" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">mechanic 2</text><circle cx="620" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="609" y="71" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="620" y="112" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">mechanic 3</text><line x1="180" y1="80" x2="248" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="520" y1="80" x2="452" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="0" y1="170" x2="700" y2="170" stroke="#000" stroke-width="3"/><text x="350" y="200" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">black body = working · white body = waiting for the bell</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the shift</div><h1>How to read this story</h1><p class="story">Night fell over Rustpur, but the workshop did not sleep. Orders kept arriving from other towns, and one mechanic could not keep up. The foreman hired a crew. 'A crew is not faster by itself,' warned the Old Mechanic. 'It is faster when every hand knows where the next job is, who may touch the board, and when to rest.' This story is the last five lessons of the threads module, told as that night shift.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>a mechanic</td><td>a thread</td><td>a task</td></tr><tr><td>the job board</td><td>VecDeque&lt;String&gt; (a queue)</td><td>a FIFO buffer</td></tr><tr><td>the one pen tied to the board</td><td>Mutex: one writer at a time</td><td>a semaphore / lock around shared data</td></tr><tr><td>the doorbell at each bench</td><td>an mpsc channel of () : 'wake up'</td><td>an event that starts an event task</td></tr><tr><td>a fixed service bay</td><td>core affinity: pin a thread to a core</td><td>binding a task to one core (multicore PLC)</td></tr><tr><td>the urgency tag</td><td>thread priority</td><td>task priority 0..31</td></tr><tr><td>the yard manager</td><td>the operating system's scheduler</td><td>the PLC's task scheduler</td></tr><tr><td>the staffing agency</td><td>Rayon</td><td>a library that distributes work for you</td></tr><tr><td>the agency's crew of four</td><td>a Rayon ThreadPool</td><td>a fixed set of worker tasks</td></tr></table><div class="road"><b>What came before tonight (lessons 2.0 to 2.15, from the wrap-up of 2.20)</b><br>a system thread that says hello in the background; join waits for it to finish<br>parameters into a thread, data out through the join handle<br>a workload divided into chunks across several threads<br>sharing data safely: atomics, Mutex, read-write locks; poisoning and deadlocks<br>channels between threads; sending functions to worker threads<br>Those lessons are not in this story; tonight builds on them.</div><div class="chap"><div class="num">The Night Shift · Chapter 1</div><h1>The job board</h1><div class="video">video 2.2.17 · 2.16 Let&#x27;s build a work queue with a thread pool (9:27)</div><p class="story">The foreman nailed a board to the wall and tied one pen to it. &#x27;Orders go on the board. Whoever is free takes the top one. Nobody stands staring at the board: you sit at your bench, and when I ring your bell, you look.&#x27;</p></div><p>A work queue is a set of threads whose only purpose is to do jobs. Very common: a program sits in the background waiting for other servers to send work (making thumbnails from images, parsing text files, reading log files), does it as soon as possible and sends the result on. Jobs come in; whichever thread is free takes one.</p><svg viewBox="0 0 700 230" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="150" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="85.0" y="50.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">FOREMAN</text><text x="85.0" y="68.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">main: loop</text><line x1="162" y1="55" x2="268" y2="55" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="215" y="45" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">push_back</text><rect x="270" y="10" width="170" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="355.0" y="42.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">JOB BOARD</text><text x="355.0" y="60.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">VecDeque</text><text x="355.0" y="78.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">inside a Mutex</text><text x="355.0" y="96.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">(the tied pen)</text><line x1="85" y1="92" x2="85" y2="150" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="95" y="125" font-size="11" text-anchor="start" font-weight="normal" fill="#000">ring every bell</text><rect x="10" y="152" width="160" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="176.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">bells: channel&lt;()&gt;</text><line x1="172" y1="172" x2="488" y2="172" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><circle cx="520" cy="140" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="509" y="151" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="520" y="192" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">CPU 0</text><circle cx="620" cy="140" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="609" y="151" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="620" y="192" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">CPU 1</text><line x1="500" y1="135" x2="442" y2="85" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="470" y="100" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">pop_front</text></svg><table class="t"><tr><th>Part</th><th>What and why</th></tr><tr><td><code>num_cpus</code> crate</td><td>'there isn't a built-in way in Rust right now to count how many CPUs you have, and everyone uses num_cpus'.</td></tr><tr><td><code>once_cell</code> Lazy</td><td>used again: the queue is created the first time it is touched.</td></tr><tr><td><code>Mutex</code></td><td>protects the work queue: a synchronization primitive, as before.</td></tr><tr><td><code>VecDeque</code></td><td>new: a queue from std::collections. First in, first out: items work their way down and come off the end. Built on a vector ('vector always seems to win on performance'), hence the name. Very standard, stable and fast: use it when you need a queue.</td></tr><tr><td><code>Duration</code></td><td>for the sleeps.</td></tr><tr><td><code>Vec::with_capacity(n)</code></td><td>a vector with no entries but room for n: avoids reallocating, a tiny speed-up.</td></tr><tr><td>a channel of <code>()</code></td><td>carries no data: it exists only to say 'there is work, wake up'. One sender per worker, kept in the broadcast list: many producers, each worker one consumer.</td></tr><tr><td><code>pop_front()</code></td><td>takes the item at the front: Some(item) if there is one, else nothing to do.</td></tr><tr><td><code>std::mem::drop(lock)</code></td><td>let go of the board as fast as possible: done with it.</td></tr></table><div class="mentor"><b>The Old Mechanic:</b> He shows this example already written: &#x27;otherwise you get to watch me make a whole lot of typos&#x27;. Workers sleep 2 s per job (&#x27;sleeping on the job is a time-honoured tradition&#x27;); the foreman adds a job every second, never more than 5 waiting.</div><div class="scene"><h3>The board, the bells and the crew</h3><div class="lbl">WRITTEN (ws/workqueue/src/main.rs)</div><div class="code">// 2.16 A work queue: jobs go into one shared queue; whichever worker is free takes the next.
+use once_cell::sync::Lazy;
+use std::collections::VecDeque;
+use std::sync::Mutex;
+use std::time::Duration;
+
+static WORK_QUEUE: Lazy&lt;Mutex&lt;VecDeque&lt;String&gt;&gt;&gt; = Lazy::new(|| Mutex::new(VecDeque::new()));
+
+fn main() {
+    // workers from the command line (default 2); available_parallelism() would give every core
+    let cpu_count: usize = std::env::args().nth(1).and_then(|a| a.parse().ok()).unwrap_or(2);
+    let mut threads = Vec::with_capacity(cpu_count);
+    let mut broadcast = Vec::with_capacity(cpu_count);
+
+    for cpu in 0..cpu_count {
+        let (tx, rx) = std::sync::mpsc::channel::&lt;()&gt;(); // no data: only &quot;wake up&quot;
+        broadcast.push(tx);
+
+        let thread = std::thread::spawn(move || {
+            while rx.recv().is_ok() {
+                let mut lock = WORK_QUEUE.lock().unwrap();
+                if let Some(work) = lock.pop_front() {
+                    std::mem::drop(lock); // let go of the queue at once
+                    println!(&quot;CPU {cpu} got work: {work}&quot;);
+                    std::thread::sleep(Duration::from_secs(2)); // pretend to work
+                    println!(&quot;CPU {cpu} finished&quot;);
+                } else {
+                    println!(&quot;CPU {cpu} found no work&quot;);
+                }
+            }
+        });
+        threads.push(thread);
+    }
+
+    // The video loops forever. Here: 10 ticks, then close the channels so the workers stop.
+    for _tick in 0..10 {
+        let sent = {
+            let mut lock = WORK_QUEUE.lock().unwrap();
+            let len = lock.len();
+            println!(&quot;There are {len} items in the queue&quot;);
+            if len &lt; 5 {
+                lock.push_back(&quot;Hello&quot;.to_string());
+                true
+            } else {
+                false
+            }
+        };
+        if sent {
+            broadcast.iter().for_each(|tx| tx.send(()).unwrap());
+        }
+        std::thread::sleep(Duration::from_secs(1));
+    }
+    drop(broadcast);
+    for t in threads {
+        t.join().unwrap();
+    }
+    println!(&quot;left in the queue: {}&quot;, WORK_QUEUE.lock().unwrap().len());
+}</div><p>The video's main loops forever. Here it runs 10 ticks, then drops the bells so the workers stop, so the program can end and be printed. The worker count comes from the command line (default 2).</p></div><div class="scene"><h3>Two mechanics on the night shift</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p workqueue
+There are 0 items in the queue
+CPU 0 got work: Hello
+CPU 1 found no work
+There are 0 items in the queue
+CPU 1 got work: Hello
+CPU 0 finished
+There are 0 items in the queue
+CPU 0 got work: Hello
+CPU 1 finished
+There are 0 items in the queue
+CPU 1 got work: Hello
+CPU 0 finished
+There are 0 items in the queue
+CPU 0 got work: Hello
+CPU 1 finished
+There are 0 items in the queue
+CPU 1 got work: Hello
+CPU 0 finished
+There are 0 items in the queue
+CPU 0 got work: Hello
+CPU 1 finished
+There are 0 items in the queue
+CPU 1 got work: Hello
+CPU 0 finished
+There are 0 items in the queue
+CPU 0 got work: Hello
+CPU 1 finished
+CPU 1 found no work
+CPU 1 found no work
+CPU 1 found no work
+CPU 1 found no work
+There are 0 items in the queue
+CPU 1 got work: Hello
+CPU 0 finished
+CPU 0 found no work
+CPU 0 found no work
+CPU 0 found no work
+CPU 0 found no work
+CPU 0 found no work
+CPU 1 finished
+left in the queue: 0</div><p>Every bell rings at both benches, so one mechanic gets the job and the other 'found no work'. Who gets it is never known in advance. In the video the list slowly grows. On this PC, two mechanics × 2 s per job exactly match one new job per second, so the board stays empty.</p></div><div class="scene"><h3>One mechanic: the board fills up</h3><p>The same program with one worker:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p workqueue -- 1
+There are 0 items in the queue
+CPU 0 got work: Hello
+There are 0 items in the queue
+CPU 0 finished
+CPU 0 got work: Hello
+There are 0 items in the queue
+There are 1 items in the queue
+CPU 0 finished
+CPU 0 got work: Hello
+There are 1 items in the queue
+There are 2 items in the queue
+CPU 0 finished
+CPU 0 got work: Hello
+There are 2 items in the queue
+There are 3 items in the queue
+CPU 0 finished
+CPU 0 got work: Hello
+There are 3 items in the queue
+There are 4 items in the queue
+CPU 0 finished
+CPU 0 got work: Hello
+CPU 0 finished
+CPU 0 got work: Hello
+CPU 0 finished
+CPU 0 got work: Hello
+CPU 0 finished
+CPU 0 got work: Hello
+CPU 0 finished
+CPU 0 got work: Hello
+CPU 0 finished
+left in the queue: 0</div><p>Now jobs arrive faster than they are finished: 1, 2, 3, 4 waiting. The 'fewer than 5' rule is the safety bound he asks for: in the real world, when there is too much work, add a server or pause. Always put those safeties in.</p></div><p>Idle workers cost no CPU: they sit waiting on the channel. 'A highly efficient system that can sit idle for hours': a burst arrives, the bells ring, 'boom, zoom through', back to idle. Continuous work simply queues up. This is a simplified work queue; for an 'all singing, all dancing' one with <b>work stealing</b>, the <b>crossbeam</b> crate has a beautiful implementation that major projects later in the class use underneath.</p><div class="mentor"><b>On the PLC panel:</b> A FIFO in a global variable with a lock around it, and event tasks that start when a flag is set: the same work queue every packaging line has, between the infeed and the stations.</div><div class="chap"><div class="num">The Night Shift · Chapter 2</div><h1>The fixed bay</h1><div class="video">video 2.2.18 · 2.17 Thread CPU/Core Affinity (7:46)</div><p class="story">One mechanic asked for his own bay. &#x27;Give me bay six and let nobody else in, and my urgent orders will fly.&#x27; Half the workshop said yes, half said no. The Old Mechanic shrugged. &#x27;I will show you how to do it. Whether to do it, test and see.&#x27;</p></div><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="75" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="47.5" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">bay 0</text><rect x="95" y="20" width="75" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="132.5" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">bay 1</text><rect x="180" y="20" width="75" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="217.5" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">bay 2</text><rect x="265" y="20" width="75" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="302.5" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">bay 3</text><rect x="350" y="20" width="75" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="387.5" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">bay 4</text><rect x="435" y="20" width="75" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="472.5" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">bay 5</text><rect x="520" y="20" width="75" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="557.5" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">bay 6</text><rect x="605" y="20" width="75" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="642.5" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">bay 7</text><circle cx="570" cy="55" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="559" y="66" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="565" y="128" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">pinned to bay 6</text><text x="52" y="128" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">office work</text></svg><p><b>Affinity</b> binds a thread to one CPU core: locked onto it, or on some systems only preferred. His laptop has 16 physical and 20 virtual cores. For an extremely low-latency job: bind its thread to, say, core 6 and keep everything else off core 6; the thread keeps that CPU to itself and runs at great speed.</p><table class="t"><tr><th>For it</th><th>Against it</th></tr><tr><td>Long a backbone of high-frequency trading and similar systems; some games too.</td><td>Operating-system developers now say 'please don't': modern schedulers are complicated and often decide better than you. With modern schedulers a high priority, or excessive affinity, can even slow things down when you wait on anything.</td></tr></table><p>He takes no side ('slightly controversial'): benchmark it on your workload. Affinity is very platform specific, so a crate does the hard work: <code>cargo add core_affinity</code>.</p><div class="scene"><h3>One thread per core, each asking for its own core</h3><div class="lbl">WRITTEN (ws/affinity/src/main.rs)</div><div class="code">// 2.17 Core affinity: one thread per core, each asks to be pinned to its own core.
+fn main() {
+    let core_ids = core_affinity::get_core_ids().unwrap();
+
+    let handles = core_ids
+        .into_iter()
+        .map(|id| {
+            std::thread::spawn(move || {
+                let success = core_affinity::set_for_current(id);
+                if success {
+                    println!(&quot;Hello from a thread on core {id:?}&quot;);
+                } else {
+                    println!(&quot;Unable to set affinity to core {id:?}&quot;);
+                }
+            })
+        })
+        .collect::&lt;Vec&lt;_&gt;&gt;();
+
+    for handle in handles {
+        handle.join().unwrap();
+    }
+}</div><p><code>get_core_ids()</code> lists every core that can be used. <code>into_iter()</code> consumes that list. <code>map</code> turns each core id into a thread that works with that id: no semicolon after spawn, so the handle comes out of the map. <code>collect::&lt;Vec&lt;_&gt;&gt;()</code> puts the handles in a vector; <code>_</code> means 'figure out the type', a nice feature when you genuinely don't care. <code>set_for_current(id)</code> returns true or false.</p></div><p><b>Not run on this PC yet:</b> the core_affinity crate has not been downloaded. In the video, on Windows, every thread was pinned successfully. (It loads the Windows API; Mac, Linux and FreeBSD each have their own code.)</p><table class="t"><tr><th>Platform</th><th>What happens</th></tr><tr><td>macOS</td><td>not running as root: pinning to CPU 0 is refused.</td></tr><tr><td>many systems</td><td>protect CPU 0 heavily, because a lot of system work runs there, so pinning to 0 often fails. Other cores should work, but the OS decides.</td></tr><tr><td>Windows</td><td>affinity is 'a guideline more than a guarantee': the thread runs there unless there is a big reason to move it.</td></tr></table><p>Use: a server where you really want a couple of cores dedicated to one task. 'Some people have strong opinions that you should, some very strong opinions that you shouldn't. Test it, see what works for your workload.'</p><div class="mentor"><b>On the PLC panel:</b> A multicore PLC lets you bind a task to one core; LinuxCNC keeps its servo thread on a core the rest of Linux is kept away from (isolcpus). That is affinity, used where latency really matters.</div><div class="chap"><div class="num">The Night Shift · Chapter 3</div><h1>The urgency tags</h1><div class="video">video 2.2.19 · 2.18 Thread Priority (12:19)</div><p class="story">Next the mechanics asked for red URGENT tags. The yard manager handed them out, then quietly kept shuffling who got the tools next anyway. &#x27;When everything is urgent,&#x27; he said, &#x27;nothing is.&#x27;</p></div><p>A little less controversial than affinity, but it is never entirely clear what it will do, and operating systems differ: Windows has real-time, high, low...; on Unix <code>nice</code> changes the priority of a whole process, and how that mixes with thread priority is 'a bit of a mystery', less documented than you would think.</p><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="210" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="53.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">EVERYTHING URGENT</text><text x="115.0" y="70.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the fast thread waits</text><text x="115.0" y="87.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">for a slow one, so</text><text x="115.0" y="104.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">you raise that one too...</text><rect x="245" y="20" width="210" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="53.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">PRIORITY INVERSION</text><text x="350.0" y="70.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the low job hardly runs,</text><text x="350.0" y="87.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">but everyone needs</text><text x="350.0" y="104.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">its result</text><rect x="480" y="20" width="210" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="53.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">CFS</text><text x="585.0" y="70.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Linux&#x27;s Completely Fair</text><text x="585.0" y="87.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Scheduler: low jobs DO</text><text x="585.0" y="104.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">run, so low is not so low</text></svg><p>Setting high priority by hand can make things slower: the high-priority thread runs fast, then waits for something that at normal priority it would not wait on as much. 'As you probably know from business, when everything is high priority, nothing is.' Often better: schedule with channels, inter-thread communication, signals, waits, sleeps. 'Thread priority is a band-aid. It can help. Benchmark to see if it is what you need.' It is not built into Rust (a crate) and not cross-platform.</p><p>His project folder is called tprio: naming a project like a crate it depends on (thread_priority) makes a mess (fixable, but messy). <code>cargo add thread-priority</code>, then <code>use thread_priority::*;</code> (the wildcard: it is front and centre here).</p><div class="scene"><h3>Three counters, three tags, five seconds</h3><div class="lbl">WRITTEN (ws/tprio/src/main.rs)</div><div class="code">// 2.18 Thread priority: three counting threads, Min / default / Max, five seconds each race.
+use std::sync::atomic::{AtomicI32, Ordering};
+use std::time::Duration;
+use thread_priority::*;
+
+static LOW_COUNT: AtomicI32 = AtomicI32::new(0);
+static MEDIUM_COUNT: AtomicI32 = AtomicI32::new(0);
+static HIGH_COUNT: AtomicI32 = AtomicI32::new(0);
+
+fn low_prio() {
+    set_current_thread_priority(ThreadPriority::Min).unwrap();
+    loop {
+        LOW_COUNT.fetch_add(1, Ordering::Relaxed);
+        std::thread::yield_now();
+    }
+}
+
+fn regular_prio() {
+    loop {
+        MEDIUM_COUNT.fetch_add(1, Ordering::Relaxed);
+        std::thread::yield_now();
+    }
+}
+
+fn high_prio() {
+    set_current_thread_priority(ThreadPriority::Max).unwrap();
+    loop {
+        HIGH_COUNT.fetch_add(1, Ordering::Relaxed);
+        std::thread::yield_now();
+    }
+}
+
+fn main() {
+    std::thread::spawn(low_prio);
+    std::thread::spawn(regular_prio);
+    std::thread::spawn(high_prio);
+    std::thread::sleep(Duration::from_secs(5));
+    println!(&quot;Low    : {:&gt;12}&quot;, LOW_COUNT.load(Ordering::Relaxed));
+    println!(&quot;Medium : {:&gt;12}&quot;, MEDIUM_COUNT.load(Ordering::Relaxed));
+    println!(&quot;High   : {:&gt;12}&quot;, HIGH_COUNT.load(Ordering::Relaxed));
+}</div><p><code>fetch_add(1, Ordering::Relaxed)</code>: fetch the value, add one; the order does not matter here. <code>yield_now()</code> = 'I'm done for now, you may schedule another thread': a hint to the OS, no guarantee, but a nice thing to do. <code>spawn(low_prio)</code> passes the function itself, so no parentheses. (In the video: low and regular first, then high against max. Here all three race at once.)</p></div><p><b>Not run on this PC yet:</b> the thread-priority crate has not been downloaded. What the video showed on Windows: after 5 s the low and regular counters differed by a minuscule amount ('honestly shocking how little difference it made'), because the scheduler keeps adjusting priorities anyway. Then the max-priority thread did WORSE: interactive systems penalise a thread that grabs maximum priority (it is scheduled often, but interrupted more often, so the rest of the system keeps working). Windows has a special Realtime class ('jump through a few hoops') that really gives massive priority; max priority is said to be far more effective on Linux.</p><table class="t"><tr><th>Do not defeat yourself</th><th></th></tr><tr><td>a whole core for a low-priority thread</td><td>pointless: on its own core it only competes with itself.</td></tr><tr><td>affinity</td><td>useful when you dedicate whole chunks of hardware.</td></tr><tr><td>priority</td><td>useful when you have many threads and want some to stay responsive.</td></tr><tr><td>real-time needs</td><td>use a real-time operating system instead of faking it with thread priority: 'you'll get much better results'.</td></tr></table><div class="mentor"><b>On the PLC panel:</b> Task priorities 0 to 31 in the CODESYS task configuration work because the PLC runtime IS a real-time system. On a desktop OS the same number is only a wish. LinuxCNC runs on a PREEMPT_RT kernel for the same reason.</div><div class="chap"><div class="num">The Night Shift · Chapter 4</div><h1>The staffing agency</h1><div class="video">video 2.2.20 · 2.19 Making it Easy with Rayon (16:33)</div><p class="story">By midnight the foreman was tired of drawing up crews by hand. A man from the staffing agency knocked. &#x27;Hand me the whole list,&#x27; he said. &#x27;I bring one mechanic per bay, split the list, and give you the answer.&#x27;</p></div><p>Most of the module did things the hard way (system threads, scoped threads, built-in and long-winded) so you understand how they work: 'much better than blindly copying'. In a few hours you built systems that parallelise big blocks of work, protect data from races, chunk work, run work queues and send functions to other threads. <b>Rayon</b> (R-A-Y-O-N), a very popular crate, automates much of it and adds iterator syntax: 'you've learned the hard way, now the easy way'. Use the hard way a couple of times first.</p><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="200" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="110.0" y="53.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">THE HARD WAY</text><text x="110.0" y="70.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">split into chunks</text><text x="110.0" y="87.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">a thread per chunk</text><text x="110.0" y="104.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">sum the chunk sums</text><line x1="212" y1="75" x2="268" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="270" y="40" width="160" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="70.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">numbers</text><text x="350.0" y="88.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">.par_iter().sum()</text><line x1="432" y1="75" x2="488" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="490" y="20" width="200" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="590.0" y="53.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">RAYON&#x27;S POOL</text><text x="590.0" y="70.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">one thread per core</text><text x="590.0" y="87.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">work stealing</text><text x="590.0" y="104.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">(crossbeam inside)</text></svg><table class="t"><tr><th>Step</th><th>What and why</th></tr><tr><td><code>cargo add rayon</code></td><td>he forgot to add the project to the workspace first: 'a common issue'. Rayon is a relatively small dependency, self-contained by default, heavily updated (1.7 in the video; still 0.x when he first used it).</td></tr><tr><td><code>use rayon::prelude::*;</code></td><td>the common convention: a prelude module holds the things you most likely want.</td></tr><tr><td><code>(0..1_000_000).collect()</code></td><td>one million numbers; _ is a digit separator for readability.</td></tr><tr><td><code>par_iter()</code></td><td>parallel iterator instead of iter: most iterator functions work in parallel (not all). It uses Rayon's pool, created at startup with one thread per core. It replaced the whole chunking code: 'easy mode'.</td></tr></table><p>Heavy CPU work through it can 'bring your computer to its knees': every core. That can be tamed (next chapter).</p><div class="scene"><h3>A sum and the world&#x27;s least efficient prime detector</h3><div class="lbl">WRITTEN (ws/rayon_iter/src/main.rs)</div><div class="code">// 2.19 Rayon: par_iter instead of iter, and the work is spread over every core.
+use rayon::prelude::*;
+use std::time::Instant;
+
+// &quot;The world&#x27;s least efficient prime number detector&quot;
+fn is_prime(n: u32) -&gt; bool {
+    (2..=n / 2).into_par_iter().all(|i| n % i != 0)
+}
+
+fn main() {
+    let numbers: Vec&lt;u64&gt; = (0..1_000_000).collect();
+    let sum = numbers.par_iter().sum::&lt;u64&gt;();
+    println!(&quot;sum of 0..1_000_000 = {sum}&quot;);
+
+    for limit in [1_000u32, 100_000] {
+        let now = Instant::now();
+        let numbers: Vec&lt;u32&gt; = (0..limit).collect();
+        let mut primes: Vec&lt;&amp;u32&gt; = numbers.par_iter().filter(|n| is_prime(**n)).collect();
+        primes.par_sort_unstable();
+        let elapsed = now.elapsed().as_secs_f32();
+        println!(&quot;below {limit}: found {} primes in {elapsed:.4} seconds, first five {:?}&quot;, primes.len(), &amp;primes[..5]);
+    }
+    println!(&quot;threads in the global pool: {}&quot;, rayon::current_num_threads());
+}</div><p><code>is_prime</code> tries every divisor from 2 to half of n (an inclusive range) and uses <code>into_par_iter</code> even inside. <code>all</code> is true only if every check holds. Outside, <code>par_iter().filter(..)</code> keeps the primes as references (no clones). The work does not explode into threads: it goes into queues shared by work stealing. <code>par_sort_unstable</code> is Rayon's parallel sort; unstable may reorder equal items, which allows a faster sort. The program checks 100,000 numbers as well, to give the pool real work.</p></div><div class="scene"><h3>Debug build</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p rayon_iter
+sum of 0..1_000_000 = 499999500000
+below 1000: found 170 primes in 0.0005 seconds, first five [0, 1, 2, 3, 5]
+below 100000: found 9594 primes in 0.5979 seconds, first five [0, 1, 2, 3, 5]
+threads in the global pool: 12</div></div><div class="scene"><h3>Release build</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --release -p rayon_iter
+sum of 0..1_000_000 = 499999500000
+below 1000: found 170 primes in 0.0001 seconds, first five [0, 1, 2, 3, 5]
+below 100000: found 9594 primes in 0.0434 seconds, first five [0, 1, 2, 3, 5]
+threads in the global pool: 12</div><p>170 'primes' below 1000, as in the video, which found them in about 0.003 s debug. Notice the first five: 0 and 1 slip through, because for them the range is empty and 'all' of nothing is true. The world's least efficient detector is also a little wrong. Below 100,000 the release build is about 14 times faster here. By hand (chunks plus a parallel sort) this would be 50 to 100 lines; with Rayon his main grew from 9 to 15 lines, two of them the benchmark.</p></div><div class="scene"><h3>The friendly inspector has a word</h3><p>Today's clippy knows a newer way to say 'n is not divisible by i':</p><div class="lbl">CLIPPY SAYS (real run)</div><div class="out">$ cargo clippy -p rayon_iter
+warning: manual implementation of `.is_multiple_of()`
+ --&gt; rayon_iter/src/main.rs:7:41
+  |
+7 |     (2..=n / 2).into_par_iter().all(|i| n % i != 0)
+  |                                         ^^^^^^^^^^ help: replace with: `!n.is_multiple_of(i)`
+  |
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#manual_is_multiple_of
+  = note: `#[warn(clippy::manual_is_multiple_of)]` on by default</div></div><p>How to think: start naive (for each number, is_prime, count it), then chunks with atomics or per-chunk sums. Once you think in iterators (iterate, filter, map, reduce: chains), Rayon helps almost for free: <code>iter</code> becomes <code>par_iter</code>, <code>into_iter</code> becomes <code>into_par_iter</code>.</p><div class="mentor"><b>The Old Mechanic:</b> Calling the agency is not free. Its mechanics are already waiting, so it is faster than hiring new ones, but for a list of three jobs it may be slower than doing them yourself. Use it when there is real work.</div><p>Next module, async/await: Rayon still works there, but be careful with blocking, because Tokio keeps its own threads: two sets, one per CPU each.</p><div class="mentor"><b>On the PLC panel:</b> par_iter is what a motion controller does with its axis loop when it has cores to spare: the same calculation for every axis, split across the hardware, results gathered at the end of the cycle.</div><div class="chap"><div class="num">The Night Shift · Chapter 5</div><h1>The agency&#x27;s own crew</h1><div class="video">video 2.2.21 · 2.20 Scopes and Pooled Threads with Rayon (17:17)</div><p class="story">&#x27;Your agency takes every bay in the workshop,&#x27; complained the foreman, &#x27;and I still have a gate to run.&#x27; &#x27;Then hire exactly four,&#x27; said the agency man. &#x27;They arrive tonight, they stay, and they take any job you give them, in any order, until the work is done.&#x27;</p></div><p>Rayon has its own scoped thread system. Rust's built-in scoped threads came later and were partly inspired by it; Rayon's is still slightly more capable. By default Rayon's pool uses every CPU, assuming they are all its own: often not true on a server that does more than one thing ('and honestly, most servers do').</p><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="680" height="150" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350" y="32" font-size="14" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">pool: ThreadPoolBuilder::new().num_threads(4)</text><circle cx="110" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="99" y="71" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="110" y="112" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">0</text><circle cx="270" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="259" y="71" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="270" y="112" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">1</text><circle cx="430" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="419" y="71" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="430" y="112" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">2</text><circle cx="590" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="579" y="71" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="590" y="112" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">3</text><line x1="445" y1="80" x2="560" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="500" y="72" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">steals a job</text><text x="350" y="150" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">built once, up front; work stealing keeps every one of the four busy</text></svg><div class="scene"><h3>Four threads, one task, a scope of twenty</h3><div class="lbl">WRITTEN (ws/rayon_pool/src/main.rs)</div><div class="code">// 2.20 A Rayon pool of exactly 4 threads, a task spawned into it, and a scope inside it.
+fn main() {
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(4)
+        .build()
+        .unwrap();
+
+    pool.spawn(|| println!(&quot;Hello from pooled thread&quot;));
+
+    pool.scope(|scope| {
+        for n in 0..20 {
+            scope.spawn(move |_| {
+                println!(&quot;Hello from scoped thread {n}&quot;);
+            });
+        }
+    });
+
+    println!(&quot;Hello from main thread&quot;);
+}</div><p><code>rayon::ThreadPoolBuilder</code> is written out in full to show it is Rayon's builder, not std's. Builder pattern, many options; build can fail, so unwrap. <code>pool.spawn</code> puts a task into the pool: the four threads are made up front, and they are yours. Spawn into them as much as you like: a queue of functions, as in chapter 1. <b>Work stealing</b>: an idle thread peeks at the others' queues and steals a job not yet started, which keeps the CPUs busy and hides a lot of complexity.</p></div><div class="scene"><h3>The scope&#x27;s twenty jobs, in whatever order they finish</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p rayon_pool
+Hello from pooled thread
+Hello from scoped thread 19
+Hello from scoped thread 2
+Hello from scoped thread 1
+Hello from scoped thread 4
+Hello from scoped thread 5
+Hello from scoped thread 0
+Hello from scoped thread 3
+Hello from scoped thread 8
+Hello from scoped thread 9
+Hello from scoped thread 18
+Hello from scoped thread 17
+Hello from scoped thread 16
+Hello from scoped thread 15
+Hello from scoped thread 14
+Hello from scoped thread 7
+Hello from scoped thread 11
+Hello from scoped thread 10
+Hello from scoped thread 6
+Hello from scoped thread 13
+Hello from scoped thread 12
+Hello from main thread</div><p><code>pool.scope</code> works like std scoped threads: it does not return until its tasks are done, but the threads are not destroyed. You pay for creating threads once, up front, not at run time, and the scope is still well defined (less trouble passing data in). Each spawned closure receives the scope, so it can add jobs without confusion over who owns it; unused here: <code>move |_|</code> ('looks like a smiley face'). No join needed: Rayon is task oriented; once no tasks are left, the program may finish.</p></div><p>Several pools are allowed: parts of a program whose tasks compete with each other but should be scheduled separately. Pools can even nest (a new ThreadPoolBuilder deep inside). Generally: one pool, the right size.</p><div class="scene"><h3>The same order to every crew member</h3><p><code>spawn_broadcast</code> makes one copy of the job for every thread in the pool. The closure gets the scope and a BroadcastContext; its <code>index()</code> tells each copy which one it is.</p><div class="lbl">WRITTEN (ws/rayon_pool/src/bin/broadcast.rs)</div><div class="code">// 2.20 spawn_broadcast: one copy of the job on every thread of the pool, each told its index.
+fn main() {
+    let pool = rayon::ThreadPoolBuilder::new().num_threads(4).build().unwrap();
+    pool.scope(|scope| {
+        scope.spawn_broadcast(|_scope, ctx| {
+            println!(&quot;Hello from broadcast thread {}&quot;, ctx.index());
+        });
+    });
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p rayon_pool --bin broadcast
+Hello from broadcast thread 1
+Hello from broadcast thread 0
+Hello from broadcast thread 2
+Hello from broadcast thread 3</div><p>Four tasks from one call, each knowing whether it is 0, 1, 2 or 3: useful to label which chunk of data is whose. 'A little esoteric. You don't need it very often, but it's there.'</p></div><div class="scene"><h3>Two jobs side by side</h3><p>Rayon's spawn gives no join handle. <code>join</code> takes exactly two functions, runs them at the same time, and returns when both are done.</p><div class="lbl">WRITTEN (ws/rayon_pool/src/bin/join.rs)</div><div class="code">// 2.20 join: exactly two jobs, run side by side; returns when both are done.
+fn test() {
+    println!(&quot;test&quot;);
+}
+
+fn main() {
+    let pool = rayon::ThreadPoolBuilder::new().num_threads(4).build().unwrap();
+    pool.join(test, test);
+    println!(&quot;both finished&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p rayon_pool --bin join
+test
+test
+both finished</div><p>Less flexible than thread handles. Rayon's examples show dependencies between jobs ('it starts getting very complicated'). spawn returns nothing: Rayon assumes the task runs in the background; to get a result its example uses a static and atomics. For results, Rayon leans on its iterators.</p></div><div class="road"><b>The wrap-up of Module 2, as he gives it</b><br>a system thread that says hello; join to wait for it<br>parameters in, data out through the join handle<br>many threads dividing the workload; sharing data without data races<br>read-write locks; poisoning and other trouble with synchronization primitives<br>work queues that keep every core busy; functions sent to waiting threads<br>then Rayon, which makes most of it easy<br>Next: async/await, for input/output and servers rather than number crunching, then both together.</div><div class="mentor"><b>On the PLC panel:</b> A fixed pool of four is a PLC with four worker tasks configured at download time: no task is created while the machine runs, and the configuration says exactly how much of the CPU they get.</div><div class="chap"><div class="num">Notes from the road</div><h1>Where today's road differs from the video</h1></div><table class="t"><tr><th>In the video</th><th>Today (Rust 1.96, this PC)</th><th>Ch</th></tr><tr><td>num_cpus: 'no built-in way to count CPUs'</td><td><code>std::thread::available_parallelism()</code> is built in (since Rust 1.59). Rayon reports 12 threads here.</td><td>1</td></tr><tr><td>once_cell's Lazy</td><td><code>std::sync::LazyLock</code> is in the standard library (since 1.80). This book keeps once_cell, as in the video.</td><td>1</td></tr><tr><td>the list slowly grows with 2 workers</td><td>with 2 workers it stays empty here; with 1 it grows to 4 (both runs shown)</td><td>1</td></tr><tr><td><code>n % i != 0</code></td><td>clippy suggests <code>!n.is_multiple_of(i)</code></td><td>4</td></tr><tr><td>Rayon 1.7</td><td>Rayon 1.12</td><td>4</td></tr></table><div class="chap"><div class="num">Dawn</div><h1>Your own machine</h1><p class="story">At dawn the board was empty and the crew asleep at their benches, waiting for the bell. Arun looked at the printer in the corner. 'The servo loop of my machine,' he said, 'is the mechanic in the fixed bay with the red tag.'</p></div><table class="t"><tr><th>rcnc, stage S5 (the servo thread)</th><th>From tonight</th></tr><tr><td>a command queue into the motion thread</td><td>the job board: VecDeque + Mutex + bells (ch 1)</td></tr><tr><td>what LinuxCNC does to its servo thread</td><td>affinity (isolcpus) and real-time priority (ch 2, 3)</td></tr><tr><td>'use a real-time OS, don't fake it'</td><td>the reason LinuxCNC runs on a PREEMPT_RT kernel (ch 3)</td></tr><tr><td>hatch every layer in parallel</td><td>par_iter over the layers (ch 4)</td></tr><tr><td>leave cores for the console and the network</td><td>a Rayon pool of fixed size (ch 5)</td></tr></table><div class="wisdom">A crew is not faster by itself. It is faster when every hand knows where the next job is.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the night</h1></div><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>work queue</td><td>jobs in one queue; whichever thread is free takes the next</td><td>1</td></tr><tr><td>VecDeque / push_back / pop_front</td><td>a first-in-first-out queue built on a vector / add at the back / take from the front</td><td>1</td></tr><tr><td>Vec::with_capacity</td><td>an empty vector with room reserved</td><td>1</td></tr><tr><td>channel of ()</td><td>a wake-up signal that carries no data</td><td>1</td></tr><tr><td>std::mem::drop</td><td>release a value (here: the lock) right now</td><td>1</td></tr><tr><td>crossbeam</td><td>the crate with a full work queue and work stealing</td><td>1</td></tr><tr><td>core affinity</td><td>pin a thread to one CPU core</td><td>2</td></tr><tr><td>core_affinity crate</td><td>get_core_ids, set_for_current</td><td>2</td></tr><tr><td>collect::&lt;Vec&lt;_&gt;&gt;</td><td>collect into a Vec; _ = let the compiler find the type</td><td>2</td></tr><tr><td>thread priority</td><td>how much the scheduler favours a thread</td><td>3</td></tr><tr><td>nice</td><td>Unix process priority</td><td>3</td></tr><tr><td>priority inversion</td><td>important work stuck behind a low priority</td><td>3</td></tr><tr><td>CFS</td><td>Linux's Completely Fair Scheduler</td><td>3</td></tr><tr><td>fetch_add / Ordering::Relaxed</td><td>atomic add that returns the old value / no ordering promise needed</td><td>3</td></tr><tr><td>yield_now</td><td>a hint: schedule someone else now</td><td>3</td></tr><tr><td>real-time OS</td><td>an OS that guarantees timing; better than faking it with priority</td><td>3</td></tr><tr><td>Rayon / prelude</td><td>the parallelism crate / its 'use everything common' module</td><td>4</td></tr><tr><td>par_iter / into_par_iter</td><td>parallel versions of iter / into_iter</td><td>4</td></tr><tr><td>all</td><td>true if every item passes the test</td><td>4</td></tr><tr><td>par_sort_unstable</td><td>parallel sort; equal items may change order</td><td>4</td></tr><tr><td>release build</td><td>optimised: cargo run --release</td><td>4</td></tr><tr><td>ThreadPoolBuilder / num_threads</td><td>Rayon's builder for a pool of chosen size</td><td>5</td></tr><tr><td>work stealing</td><td>an idle thread takes unstarted work from a busy one</td><td>5</td></tr><tr><td>pool.scope / scope.spawn</td><td>a block that waits for its tasks; the threads stay</td><td>5</td></tr><tr><td>spawn_broadcast / BroadcastContext::index</td><td>one copy per thread / which copy am I</td><td>5</td></tr><tr><td>pool.join</td><td>run exactly two jobs side by side, wait for both</td><td>5</td></tr></table></body></html>

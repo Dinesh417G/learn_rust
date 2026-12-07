@@ -1,0 +1,7 @@
+[package]
+name = "tprio"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# needs: cargo add thread-priority (not on this PC yet)

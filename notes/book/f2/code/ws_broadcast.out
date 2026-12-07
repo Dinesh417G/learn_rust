@@ -1,0 +1,5 @@
+$ cargo run -p rayon_pool --bin broadcast
+Hello from broadcast thread 1
+Hello from broadcast thread 0
+Hello from broadcast thread 2
+Hello from broadcast thread 3
