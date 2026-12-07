@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Segoe UI,Arial,sans-serif}</style></head><body>
+<svg width="1200" height="1050" xmlns="http://www.w3.org/2000/svg">
+<style>.h{font-size:30px;font-weight:700;fill:#222}.tt{font-size:21px;font-weight:700;fill:#fff}.v{font-size:16px;fill:#666;font-style:italic}.c{font-family:Consolas,monospace;font-size:17px;fill:#e8e8e8}.r{font-family:Consolas,monospace;font-size:16px;font-weight:700}.k{font-size:15px;font-weight:700;fill:#2e7d32}</style>
+<text x="20" y="44" class="h">Video 1.5.2 Exercise H (Polygon), retold as a truck</text>
+<text x="20" y="74" font-size="18" fill="#555">His 5 steps, from the captured video. Polygon -&gt; Truck, sides -&gt; axles. Real runs: bin video_1_5_2.</text>
+<rect x="20" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="120" class="tt">STEP 1  THE PARTS LIST</text>
+<text x="574" y="120" text-anchor="end" class="tt">&#10004; known</text>
+<text x="36" y="162" class="v">Polygon: name String, sides u32, visible bool. cargo build</text>
+<rect x="34" y="176" width="542" height="140" rx="8" fill="#272822"/>
+<text x="48" y="202" class="c" xml:space="preserve">struct Truck {</text>
+<text x="48" y="226" class="c" xml:space="preserve">    name: String,</text>
+<text x="48" y="250" class="c" xml:space="preserve">    axles: u32,</text>
+<text x="48" y="274" class="c" xml:space="preserve">    ready: bool,</text>
+<text x="48" y="298" class="c" xml:space="preserve">}</text>
+<text x="36" y="368" class="r" fill="#222">Builds. Last comma: no going back to the line before.</text>
+<rect x="610" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="120" class="tt">STEP 2  THE BUILDER new</text>
+<text x="1164" y="120" text-anchor="end" class="tt">&#10004; known</text>
+<text x="626" y="162" class="v">"Inside impl, use Self instead of Polygon"</text>
+<rect x="624" y="176" width="542" height="92" rx="8" fill="#272822"/>
+<text x="638" y="202" class="c" xml:space="preserve">fn new(name: String) -&gt; Self {</text>
+<text x="638" y="226" class="c" xml:space="preserve">    Self { name, axles: 2, ready: true }</text>
+<text x="638" y="250" class="c" xml:space="preserve">}   // no ; on the last line = returned</text>
+<text x="626" y="368" class="r" fill="#222">`name` alone = `name: name` (shorthand)</text>
+<rect x="20" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="440" class="tt">STEP 3  CALL IT WITH ::</text>
+<text x="36" y="482" class="v">"Name the struct, scope operator, new, pass the name"</text>
+<rect x="34" y="496" width="542" height="68" rx="8" fill="#272822"/>
+<text x="48" y="522" class="c" xml:space="preserve">let mut truck = Truck::new("Tata".to_string());</text>
+<text x="48" y="546" class="c" xml:space="preserve">// "Tata" is &amp;str: .to_string() makes a String</text>
+<text x="36" y="688" class="r" fill="#2e7d32">I see a 2-axle truck named Tata!</text>
+<rect x="610" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="440" class="tt">STEP 4  class(&amp;self) WITH match</text>
+<text x="626" y="482" class="v">"&amp;self is short for self: &amp;Self"</text>
+<rect x="624" y="496" width="542" height="116" rx="8" fill="#272822"/>
+<text x="638" y="522" class="c" xml:space="preserve">match self.axles {</text>
+<text x="638" y="546" class="c" xml:space="preserve">    2 =&gt; "light", 3 =&gt; "medium",</text>
+<text x="638" y="570" class="c" xml:space="preserve">    4 =&gt; "heavy", _ =&gt; "road train",</text>
+<text x="638" y="594" class="c" xml:space="preserve">}.to_string()   // his tip: once, not per arm</text>
+<text x="626" y="688" class="r" fill="#2e7d32">The truck named Tata is light</text>
+<rect x="20" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#c62828" stroke-width="3"/>
+<rect x="20" y="730" width="570" height="44" rx="12" fill="#c62828"/><rect x="20" y="760" width="570" height="14" fill="#c62828"/>
+<text x="36" y="760" class="tt">WHY THE _ ARM</text>
+<text x="36" y="802" class="v">"match must be exhaustive, and there are a lot of integers"</text>
+<rect x="34" y="816" width="542" height="44" rx="8" fill="#272822"/>
+<text x="48" y="842" class="c" xml:space="preserve">// _ =&gt; "road train",   &lt;- left out</text>
+<text x="36" y="1008" class="r" fill="#c62828">E0004: `0..=1` and `5..=u32::MAX` not covered</text>
+<rect x="610" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="730" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="760" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="760" class="tt">STEP 5  add_axle(&amp;mut self), 3 TIMES</text>
+<text x="626" y="802" class="v">increment_sides: change a field, return nothing</text>
+<rect x="624" y="816" width="542" height="68" rx="8" fill="#272822"/>
+<text x="638" y="842" class="c" xml:space="preserve">fn add_axle(&amp;mut self) { self.axles += 1; }</text>
+<text x="638" y="866" class="c" xml:space="preserve">for _ in 0..3 { truck.add_axle(); ... }</text>
+<text x="626" y="1008" class="r" fill="#2e7d32">3 medium  -&gt;  4 heavy  -&gt;  5 road train</text>
+</svg></body></html>

@@ -1,0 +1,28 @@
+TITLE = "Video 1.5.2 Exercise H (Polygon), retold as a truck"
+SUB = "His 5 steps, from the captured video. Polygon -> Truck, sides -> axles. Real runs: bin video_1_5_2."
+TILES = [
+ ("STEP 1  THE PARTS LIST", "#1565c0", True,
+  "Polygon: name String, sides u32, visible bool. cargo build",
+  ["struct Truck {", "    name: String,", "    axles: u32,", "    ready: bool,", "}"],
+  "Builds. Last comma: no going back to the line before.", "#222"),
+ ("STEP 2  THE BUILDER new", "#1565c0", True,
+  "\"Inside impl, use Self instead of Polygon\"",
+  ["fn new(name: String) -> Self {", "    Self { name, axles: 2, ready: true }", "}   // no ; on the last line = returned"],
+  "`name` alone = `name: name` (shorthand)", "#222"),
+ ("STEP 3  CALL IT WITH ::", "#1565c0", False,
+  "\"Name the struct, scope operator, new, pass the name\"",
+  ["let mut truck = Truck::new(\"Tata\".to_string());", "// \"Tata\" is &str: .to_string() makes a String"],
+  "I see a 2-axle truck named Tata!", "#2e7d32"),
+ ("STEP 4  class(&self) WITH match", "#1565c0", False,
+  "\"&self is short for self: &Self\"",
+  ["match self.axles {", "    2 => \"light\", 3 => \"medium\",", "    4 => \"heavy\", _ => \"road train\",", "}.to_string()   // his tip: once, not per arm"],
+  "The truck named Tata is light", "#2e7d32"),
+ ("WHY THE _ ARM", "#c62828", False,
+  "\"match must be exhaustive, and there are a lot of integers\"",
+  ["// _ => \"road train\",   <- left out"],
+  "E0004: `0..=1` and `5..=u32::MAX` not covered", "#c62828"),
+ ("STEP 5  add_axle(&mut self), 3 TIMES", "#1565c0", False,
+  "increment_sides: change a field, return nothing",
+  ["fn add_axle(&mut self) { self.axles += 1; }", "for _ in 0..3 { truck.add_axle(); ... }"],
+  "3 medium  ->  4 heavy  ->  5 road train", "#2e7d32"),
+]

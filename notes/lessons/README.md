@@ -7,7 +7,8 @@ never in git (paid material, public repo). Everything below is in git.
 
 | Video | Lesson file | Picture | Code (`exercises/vehicle_rules`) | Board | Where the student is |
 |---|---|---|---|---|---|
-| 1.5.1 Structs + 1.5.2 Exercise H | `1.5.1_structs.md` | `notes/img/structs_video_map.png` | `bin/video_1_5_1.rs` | ticked in Oct (minidb) | retold from the Review PDF 12-07 |
+| 1.5.1 Structs | `1.5.1_structs.md` | `notes/img/structs_video_map.png` | `bin/video_1_5_1.rs` | ticked in Oct (minidb) | captured + retold 12-07 (first from the Review PDF, redone from the video) |
+| 1.5.2 Exercise H | `1.5.1_structs.md` | `notes/img/exercise_h_video_map.png` | `bin/video_1_5_2.rs` | ticked in Oct (minidb) | captured + retold 12-07; challenges open |
 | Module 5 overview | - | `notes/img/module5_review_map.png` | - | 1.5.9 Review PDF: tick on the student's "done" | one tile per chapter |
 | 1.5.3 Traits | `1.5.3_traits.md` | `notes/img/traits_video_map.png` | `bin/video_1_5_3.rs`, `bin/bay.rs`, `bin/horn.rs`, `src/main.rs` | ticked 12-07 (+6) | understood (own words below); tiles 3-6, 8 shown, not yet used in code |
 | 1.5.4 Exercise I | `1.5.4_exercise_i.md` | `notes/img/exercise_i_video_map.png` | `bin/video_1_5_4.rs` | not ticked | picture sent 11:25; open: fortune Gap |

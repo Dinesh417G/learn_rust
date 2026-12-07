@@ -1,14 +1,14 @@
 TITLE = "Module 5 Review: The Meat of Rust, one tile per chapter"
-SUB = "From the Review PDF. Each chapter has its own picture in notes/img (name in the tile). Vehicles all the way."
+SUB = "Checked against the Review PDF; every tile comes from its captured video. Each chapter has its own picture in notes/img (name in the tile). Vehicles all the way."
 TILES = [
  ("5.1  STRUCTS", "#1565c0", True,
-  "struct + impl; new with ::; &self reads, &mut self changes",
+  "No classes: struct + impl; new with ::; no inheritance -> traits",
   ["struct Car { plate: String, fuel: u32 }", "Car::new(...)   swift.refuel(30)"],
   "structs_video_map.png", "#222"),
  ("5.2  EXERCISE H", "#1565c0", True,
-  "Self, shorthand init, defaults in new, match on own field",
-  ["Truck::new -> axles 2;  add_axle(&mut self)", "class(): match self.axles"],
-  "structs_video_map.png (tiles 5-6)", "#222"),
+  "Polygon as a truck: Self, shorthand, match with _, &mut self x3",
+  ["Truck::new -> axles 2;  add_axle(&mut self)", "class(): match self.axles { ..., _ => }"],
+  "exercise_h_video_map.png", "#222"),
  ("5.3  TRAITS", "#e0a000", True,
   "Rule book; generic bay; rule on u8; Copy; supertrait; default; no fields",
   ["trait Horn { fn get_sound(&self) -> &str; }", "fn horn_test<T: Horn>(v: T)"],

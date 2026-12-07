@@ -1,56 +1,40 @@
-// ▶ 1.5.1 Structs + 1.5.2 Exercise H, retold from the Module 5 Review PDF (2026-12-07).
+// ▶ 1.5.1 Structs, retold as vehicles from the captured video (2026-12-07).
+// His order: other languages have classes, Rust has structs -> fields -> verbose
+// instantiation -> impl block + associated fn `new` (Self) -> `::` and `.` -> methods
+// (some form of self first) -> no struct inheritance: traits instead (next video).
 
-// 5.1 struct = your own data type: a vehicle and its parts. CapitalCamelCase. No inheritance.
+// 1. The struct: keyword, CapitalCamelCase name, fields with their types.
+//    Trailing comma after the last field is fine: adding a field later touches one line.
 struct Car {
     plate: String,
     fuel: u32,
 }
 
-// The impl block holds what a Car can do.
+// 3. The impl block lives apart from the struct: the workshop next to the vehicle.
 impl Car {
-    // Associated function: no self, called on the TYPE with :: (Car::new). Usually the builder.
-    fn new(plate: String) -> Self {   // Self = Car (5.2)
-        Self { plate, fuel: 0 }       // shorthand: `plate` = `plate: plate`
+    // Associated function: no self ("class method" elsewhere). `new` = the builder with
+    // default values. `Self` = sugar for `Car`, the idiomatic way.
+    fn new(plate: String) -> Self {
+        Self { plate, fuel: 0 }
     }
-    // Method with &self: reads the car.
+    // 5. Methods always take some form of self first.
     fn report(&self) {
         println!("{} has {} l", self.plate, self.fuel);
     }
-    // Method with &mut self: changes the car.
     fn refuel(&mut self, litres: u32) {
         self.fuel += litres;
     }
 }
 
-// 5.2 Exercise H (Polygon) as a truck: default in new, &mut to change, match on own state.
-struct Truck {
-    name: String,
-    axles: u32,
-}
-impl Truck {
-    fn new(name: String) -> Self {
-        Self { name, axles: 2 }       // default value: every truck starts with 2 axles
-    }
-    fn add_axle(&mut self) {
-        self.axles += 1;
-    }
-    fn class(&self) -> &str {
-        match self.axles {            // match on the struct's own field
-            2 => "light",
-            3 => "medium",
-            _ => "heavy",
-        }
-    }
-}
-
 fn main() {
+    // 2. Without the builder: every field, every time (verbose).
+    let bus = Car { plate: "TN02".to_string(), fuel: 50 };
+    bus.report();
+
+    // 4. `::` reaches into the type (like in `use`), `.` reaches into the value.
     let mut swift = Car::new("TN01".to_string());
     swift.report();
-    swift.refuel(30);
+    swift.fuel = 5;          // set a field with dot syntax
+    swift.refuel(30);        // call a method with dot syntax
     swift.report();
-
-    let mut tata = Truck::new("Tata".to_string());
-    println!("{} has {} axles: {}", tata.name, tata.axles, tata.class());
-    tata.add_axle();
-    println!("{} has {} axles: {}", tata.name, tata.axles, tata.class());
 }

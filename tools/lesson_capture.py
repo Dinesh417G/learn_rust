@@ -83,7 +83,15 @@ def transcribe(outdir: Path) -> None:
     x = x.reshape(-1, ch).mean(axis=1)
     n = int(len(x) * 16000 / rate)
     x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
-    x = x / max(float(np.abs(x).max()), 1e-6) * 0.9   # player may run at low volume: normalise
+    # Player runs at low volume and the coach's voice is loud: level each 0.5 s window to the
+    # same RMS (gain capped at 40x, silence left alone), so a quiet video is not dropped by VAD.
+    win = 8000
+    for i in range(0, len(x), win):
+        seg = x[i:i + win]
+        rms = float(np.sqrt((seg ** 2).mean())) if len(seg) else 0.0
+        if rms > 3e-4:
+            x[i:i + win] = seg * min(0.08 / rms, 40.0)
+    x = np.clip(x, -0.99, 0.99).astype(np.float32)
     segs, _ = model.transcribe(x, language="en", vad_filter=True)
     lines = []
     for s in segs:

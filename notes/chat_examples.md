@@ -413,3 +413,28 @@ in the pdf.js viewer, retold 1.5.1 Structs + 1.5.2 Exercise H (`notes/lessons/1.
 picture `structs_video_map.png`, bin video_1_5_1: `TN01 has 0 l` / `TN01 has 30 l` /
 `Tata has 2 axles: light` / `Tata has 3 axles: medium`; E0063, E0596 real) and made the
 Module 5 overview `module5_review_map.png` (one tile per chapter). Every Module 5 chapter has a picture.
+
+## 2026-12-07 12:25 (PC) 1.5.1 Structs + 1.5.2 Exercise H, pictures redone from the videos
+Student: "Watch vedio understand their perspective on the topic and do pictures after that".
+Both videos captured; his angle in 1.5.1: "other languages have classes, Rust has structs",
+instantiation is verbose so write `new`, `::` is the same operator as in `use`, methods take
+some form of self, and there is no struct inheritance: traits solve it better. 1.5.2 is the
+five Polygon steps typed live, here a Truck:
+
+```rust
+fn class(&self) -> String {
+    match self.axles { 2 => "light", 3 => "medium", 4 => "heavy", _ => "road train" }
+        .to_string()
+}
+```
+Real output (bin video_1_5_2):
+```
+I see a 2-axle truck named Tata!
+The truck named Tata is light
+The truck now has 3 axles: medium
+The truck now has 4 axles: heavy
+The truck now has 5 axles: road train
+```
+Without the `_` arm: `error[E0004]: non-exhaustive patterns: 0_u32..=1_u32 and 5_u32..=u32::MAX not covered`.
+`struct Truck: Car {}`: `error: expected where, {, (, or ; after struct name, found :` (no inheritance).
+Pictures: notes/img/structs_video_map.png, notes/img/exercise_h_video_map.png. No question asked (student's rule).

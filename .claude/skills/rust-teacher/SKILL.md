@@ -350,3 +350,6 @@ the words", then "image please".
 - **Teach** the picture one tile per message, the known tiles skipped. The student's "done"
   ticks the video (the retold lesson counts as the watch); they also mark it complete in Ardan.
 - Each reply stays one picture or one tile, one question at the end.
+- **Video first, always** (student, 2026-12-07: "Watch vedio understand their perspective on
+  the topic and do pictures after that"): a picture is built from the captured video, never
+  from the Review PDF alone. The PDF may add a check afterwards.
