@@ -956,6 +956,6 @@ GARAGE = [
 for i in range(0, len(GARAGE), 27):
     b.table(["Word", "In one line", "Ch"], GARAGE[i:i + 27])
 
-b.render(HERE / "foundations1_story.html", HERE / "foundations1_story.pdf",
+b.render(HERE / "foundations1_story.html", (HERE.parents[2] / "books" / "3_foundations_1_gate_register.pdf"),
          pathlib.Path(tempfile.gettempdir()) / "bookkit_edge")
-print("pdf:", HERE / "foundations1_story.pdf")
+print("pdf:", (HERE.parents[2] / "books" / "3_foundations_1_gate_register.pdf"))

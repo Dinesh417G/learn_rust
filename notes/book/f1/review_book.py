@@ -114,5 +114,5 @@ b.table(["#", "The question", "The answer, and why"], [
 ])
 b.wisdom("Ticking a checklist is not the job. Seeing the job in your head is.")
 
-b.render(HERE / "review_story.html", HERE / "review_story.pdf", pathlib.Path(tempfile.gettempdir()) / "bookkit_edge")
-print("pdf:", HERE / "review_story.pdf")
+b.render(HERE / "review_story.html", (HERE.parents[2] / "books" / "4_foundations_1_review.pdf"), pathlib.Path(tempfile.gettempdir()) / "bookkit_edge")
+print("pdf:", (HERE.parents[2] / "books" / "4_foundations_1_review.pdf"))

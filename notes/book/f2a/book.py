@@ -619,5 +619,5 @@ b.table(["Word", "In one line", "Ch"], [
     ["Box / dyn FnOnce / Send / 'static", "heap pointer / any run-once function / may cross threads / lives for ever", "16"],
 ])
 
-b.render(HERE / "day_shift_story.html", HERE / "day_shift_story.pdf", pathlib.Path(tempfile.gettempdir()) / "bookkit_edge")
-print("pdf:", HERE / "day_shift_story.pdf")
+b.render(HERE / "day_shift_story.html", (HERE.parents[2] / "books" / "5_foundations_2_day_shift.pdf"), pathlib.Path(tempfile.gettempdir()) / "bookkit_edge")
+print("pdf:", (HERE.parents[2] / "books" / "5_foundations_2_day_shift.pdf"))

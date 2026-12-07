@@ -680,6 +680,6 @@ b.raw(svg(700, 500,
 b.wisdom("The road does not end at the workshop. It begins there.")
 
 out_dir = HERE
-b.render(out_dir / "module5_story.html", out_dir / "module5_story.pdf",
+b.render(out_dir / "module5_story.html", (HERE.parents[2] / "books" / "2_crash_course_module_5.pdf"),
          pathlib.Path(tempfile.gettempdir()) / "bookkit_edge")
-print("pdf:", out_dir / "module5_story.pdf")
+print("pdf:", (HERE.parents[2] / "books" / "2_crash_course_module_5.pdf"))

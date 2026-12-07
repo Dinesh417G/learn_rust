@@ -395,5 +395,5 @@ b.table(["Word", "In one line", "Ch"], [
     ["pool.join", "run exactly two jobs side by side, wait for both", "5"],
 ])
 
-b.render(HERE / "night_shift_story.html", HERE / "night_shift_story.pdf", pathlib.Path(tempfile.gettempdir()) / "bookkit_edge")
-print("pdf:", HERE / "night_shift_story.pdf")
+b.render(HERE / "night_shift_story.html", (HERE.parents[2] / "books" / "6_foundations_2_night_shift.pdf"), pathlib.Path(tempfile.gettempdir()) / "bookkit_edge")
+print("pdf:", (HERE.parents[2] / "books" / "6_foundations_2_night_shift.pdf"))

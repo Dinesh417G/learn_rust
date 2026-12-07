@@ -717,6 +717,6 @@ b.raw(svg(700, 430,
           text(350, 412, "next: Book 1, Module 5, the Meat of Rust", 13, italic=True)))
 b.wisdom("If it compiles, it works. The Gatekeeper is not your enemy; it is the friend who checks the brakes.")
 
-b.render(HERE / "modules234_story.html", HERE / "modules234_story.pdf",
+b.render(HERE / "modules234_story.html", (HERE.parents[2] / "books" / "1_crash_course_modules_2-4.pdf"),
          pathlib.Path(tempfile.gettempdir()) / "bookkit_edge")
-print("pdf:", HERE / "modules234_story.pdf")
+print("pdf:", (HERE.parents[2] / "books" / "1_crash_course_modules_2-4.pdf"))
