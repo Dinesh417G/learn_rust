@@ -1,0 +1,10 @@
+error[E0382]: use of moved value: `swift`
+ --> t_move.rs:8:13
+  |
+6 |     let swift = Car { fuel: 40 };
+  |         ----- move occurs because `swift` has type `Car`, which does not implement the `Copy` trait
+7 |     inspect(swift);    // the car itself drives into the bay
+  |             ----- value moved here
+8 |     inspect(swift);    // and again?
+  |             ^^^^^ value used here after move
+  |

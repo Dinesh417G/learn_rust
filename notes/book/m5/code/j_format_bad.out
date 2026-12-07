@@ -1,0 +1,8 @@
+error: invalid format string: expected `}`, found `.`
+ --> j_format_bad.rs:3:17
+  |
+3 |     println!("{v.len()} letters");
+  |               - ^ expected `}` in format string
+  |               |
+  |               because of this opening brace
+  |

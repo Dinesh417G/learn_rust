@@ -1,0 +1,6 @@
+error[E0277]: the trait bound `Pickup: Move` is not satisfied
+ --> t_super_missing.rs:5:14
+  |
+5 | impl Tow for Pickup {}     // Tow, but no Move
+  |              ^^^^^^ unsatisfied trait bound
+  |

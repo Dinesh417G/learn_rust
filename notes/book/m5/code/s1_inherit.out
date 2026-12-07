@@ -1,0 +1,5 @@
+error: expected `where`, `{`, `(`, or `;` after struct name, found `:`
+ --> s1_inherit.rs:2:13
+  |
+2 | struct Truck: Car { axles: u32 }   // "a Truck is a Car plus axles"?
+  |             ^ expected `where`, `{`, `(`, or `;` after struct name

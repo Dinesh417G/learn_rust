@@ -1,0 +1,6 @@
+error[E0596]: cannot borrow `swift` as mutable, as it is not declared as mutable
+ --> s1_nomut.rs:7:5
+  |
+7 |     swift.refuel(30);
+  |     ^^^^^ cannot borrow as mutable
+  |

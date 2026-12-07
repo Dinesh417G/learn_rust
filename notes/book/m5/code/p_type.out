@@ -1,0 +1,7 @@
+error[E0308]: mismatched types
+ --> p_type.rs:3:21
+  |
+3 |     let fuel: u32 = "full";
+  |               ---   ^^^^^^ expected `u32`, found `&str`
+  |               |
+  |               expected due to this

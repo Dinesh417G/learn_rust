@@ -1,0 +1,10 @@
+warning: unreachable pattern
+ --> e_unreachable.rs:5:9
+  |
+4 |         _ => "fast",
+  |         - matches any value
+5 |         0 => "neutral",
+  |         ^ no value can reach this
+  |
+--- runs anyway:
+fast

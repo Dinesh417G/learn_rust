@@ -1,0 +1,4 @@
+get TN02: Some(300)
+remove TN01: Some(40)
+remove TN09: None
+TN02: 310 l

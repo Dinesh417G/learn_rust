@@ -1,0 +1,10 @@
+warning: for loop over an `Option`. This is more readably written as an `if let` statement
+  --> e_option.rs:14:14
+   |
+14 |     for l in litres {                         // like a Vec of 0 or 1 items
+   |              ^^^^^^
+   |
+--- runs anyway:
+spare key for TN09
+spare is_some true, lost is_none true
+tank has 40 l

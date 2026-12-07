@@ -1,0 +1,9 @@
+error: expected one of `!` or `::`, found `:`
+ --> t_field.rs:2:9
+  |
+1 | trait Tank {
+  |            - while parsing this item list starting here
+2 |     fuel: u32,
+  |         ^ expected one of `!` or `::`
+3 | }
+  | - the item list ends here

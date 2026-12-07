@@ -1,5 +1,7 @@
 # Retold videos: index (read this to continue)
 
+**Printed book (2026-12-07):** `notes/book/m5/module5_story.pdf`, the whole module as one story with vehicle pictures (build: `python tools/book_run.py notes/book/m5/code`, then `python notes/book/m5/book.py`).
+
 Student's rule (2026-12-07, skill §15): the Ardan narrator feels alien, so the teacher records
 each video, retells it in the vehicle world as one picture of tiles, and teaches one tile per
 message. Raw transcripts are PC-only in `ardan/capture/` (index: `ardan/capture/INDEX.md`),

@@ -1,0 +1,10 @@
+error[E0382]: borrow of moved value: `truck`
+ --> j_moved.rs:5:20
+  |
+3 |     let truck = String::from("tata");
+  |         ----- move occurs because `truck` has type `String`, which does not implement the `Copy` trait
+4 |     let depot = vec![car, truck];
+  |                           ----- value moved here
+5 |     println!("{}", truck);
+  |                    ^^^^^ value borrowed here after move
+  |

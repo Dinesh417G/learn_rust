@@ -1,0 +1,5 @@
+error[E0063]: missing field `fuel` in initializer of `Car`
+ --> s1_missing.rs:7:15
+  |
+7 |     let bus = Car { plate: "TN02".to_string() };
+  |               ^^^ missing `fuel`

@@ -1,0 +1,8 @@
+error[E0277]: the trait bound `Bike: Horn` is not satisfied
+ --> t_bike.rs:9:15
+  |
+9 |     horn_test(Bike);
+  |     --------- ^^^^ unsatisfied trait bound
+  |     |
+  |     required by a bound introduced by this call
+  |

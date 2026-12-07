@@ -1,0 +1,9 @@
+seaplane:
+  flies
+  floats
+flying car:
+  flies
+  drives on the road
+amphibian:
+  floats
+  drives on the road

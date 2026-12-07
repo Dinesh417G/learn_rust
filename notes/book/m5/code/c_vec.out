@@ -1,0 +1,6 @@
+row ["TN01", "TN02"], drove out Some("TN03")
+bay 0 holds TN01, 2 cars
+sorted [12, 40, 40, 300]
+after insert/remove [25, 40, 40, 300]
+binary_search 300: Ok(3)
+repeat: ["cone", "cone", "cone"]

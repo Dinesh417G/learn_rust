@@ -1,0 +1,6 @@
+error[E0004]: non-exhaustive patterns: `0_u32..=1_u32` and `5_u32..=u32::MAX` not covered
+ --> h_nowild.rs:4:15
+  |
+4 |         match self.axles {
+  |               ^^^^^^^^^^ patterns `0_u32..=1_u32` and `5_u32..=u32::MAX` not covered
+  |

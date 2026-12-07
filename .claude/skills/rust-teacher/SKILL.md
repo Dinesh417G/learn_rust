@@ -353,3 +353,18 @@ the words", then "image please".
 - **Video first, always** (student, 2026-12-07: "Watch vedio understand their perspective on
   the topic and do pictures after that"): a picture is built from the captured video, never
   from the Review PDF alone. The PDF may add a check afterwards.
+
+## 16. Story book per module (student's rule, 2026-12-07)
+In the student's words: "teach me this module entirely without elimitimg a single things ...
+get all these chaters as the example of vechile ... i needed mostly image's flow chart ...
+limited wordings i going to take printout ... black and white copy only so make a pdf document
+like a story narration ... I read a book alchemist ... the future modules i am going to learn
+in this way". Inheritance, class and similar words were the wall: the videos assume them.
+- One A4 PDF per module: `notes/book/<m>/book.py` (story: Arun + the Old Mechanic on the road
+  to Rustpur; the compiler is the Gatekeeper), kit `tools/bookkit.py` (B&W line-art vehicles,
+  boxes, gates, flowcharts), code runner `tools/book_run.py`.
+- Source = the captured transcripts (§15): every point of every video, in order. Words from
+  other languages get a Word Garage entry. Each concept: a vehicle picture first, few words.
+- Every code box is a real file in `<m>/code/`, every output box is its real `.out`; never
+  hand-typed. Challenges stay "Your road", unsolved.
+- Look at the rendered pages (contact sheet via PyMuPDF) before sending; send with SendUserFile.

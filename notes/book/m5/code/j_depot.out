@@ -1,0 +1,8 @@
+["swift", "tata", "volvo", "pulsar"]
+depot has 4 vehicles
+Who is in bay 1? tata
+Sorted: ["pulsar", "swift", "tata", "volvo"]
+checking pulsar
+checking swift
+checking tata
+checking volvo

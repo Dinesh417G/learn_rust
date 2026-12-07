@@ -1,0 +1,11 @@
+error[E0308]: `match` arms have incompatible types
+ --> e_armtypes.rs:5:14
+  |
+3 |       let word = match gear {
+  |  ________________-
+4 | |         0 => "neutral",
+  | |              --------- this is found to be of type `&str`
+5 | |         _ => 5,
+  | |              ^ expected `&str`, found integer
+6 | |     };
+  | |_____- `match` arms have incompatible types

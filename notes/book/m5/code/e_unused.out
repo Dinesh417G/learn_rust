@@ -1,0 +1,8 @@
+warning: unused `Result` that must be used
+ --> e_unused.rs:3:5
+  |
+3 |     File::open("logbook.txt");     // a Result dropped on the floor
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+--- runs anyway:
+carried on

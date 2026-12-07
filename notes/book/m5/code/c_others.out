@@ -1,0 +1,6 @@
+VecDeque front out: Some("ambulance")
+LinkedList: ["truck 1", "truck 2"]
+HashSet (no repeats): 2 plates
+BinaryHeap pop: Some(9)
+BTreeMap (sorted keys): {"KA01": 50, "MH12": 7, "TN03": 12}
+BTreeSet (sorted, no repeats): {10, 20, 30}

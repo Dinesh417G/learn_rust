@@ -1,0 +1,2 @@
+thread 'main' panicked at e_expect.rs:3:39:
+logbook must be in the cab: Os { code: 2, kind: NotFound, message: "The system cannot find the file specified." }

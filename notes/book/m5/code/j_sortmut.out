@@ -1,0 +1,6 @@
+error[E0596]: cannot borrow `depot` as mutable, as it is not declared as mutable
+ --> j_sortmut.rs:3:5
+  |
+3 |     depot.sort();
+  |     ^^^^^ cannot borrow as mutable
+  |
