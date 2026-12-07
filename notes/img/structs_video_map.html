@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Segoe UI,Arial,sans-serif}</style></head><body>
+<svg width="1200" height="1050" xmlns="http://www.w3.org/2000/svg">
+<style>.h{font-size:30px;font-weight:700;fill:#222}.tt{font-size:21px;font-weight:700;fill:#fff}.v{font-size:16px;fill:#666;font-style:italic}.c{font-family:Consolas,monospace;font-size:17px;fill:#e8e8e8}.r{font-family:Consolas,monospace;font-size:16px;font-weight:700}.k{font-size:15px;font-weight:700;fill:#2e7d32}</style>
+<text x="20" y="44" class="h">Videos 1.5.1 Structs + 1.5.2 Exercise H, from the Module 5 Review</text>
+<text x="20" y="74" font-size="18" fill="#555">Retold from the Review PDF as vehicles. Real runs: exercises/vehicle_rules, bin video_1_5_1.</text>
+<rect x="20" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="120" class="tt">1  STRUCT = YOUR OWN VEHICLE TYPE</text>
+<text x="36" y="162" class="v">Review: custom type with fields, CapitalCamelCase, no inheritance</text>
+<rect x="34" y="176" width="542" height="116" rx="8" fill="#272822"/>
+<text x="48" y="202" class="c" xml:space="preserve">struct Car {</text>
+<text x="48" y="226" class="c" xml:space="preserve">    plate: String,</text>
+<text x="48" y="250" class="c" xml:space="preserve">    fuel: u32,</text>
+<text x="48" y="274" class="c" xml:space="preserve">}</text>
+<text x="36" y="368" class="r" fill="#222">The vehicle and its parts.</text>
+<rect x="610" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#c62828" stroke-width="3"/>
+<rect x="610" y="90" width="570" height="44" rx="12" fill="#c62828"/><rect x="610" y="120" width="570" height="14" fill="#c62828"/>
+<text x="626" y="120" class="tt">2  EVERY FIELD, EVERY TIME</text>
+<text x="626" y="162" class="v">Review: instantiation needs a value for every field</text>
+<rect x="624" y="176" width="542" height="68" rx="8" fill="#272822"/>
+<text x="638" y="202" class="c" xml:space="preserve">Self { plate }            // fuel forgotten</text>
+<text x="638" y="226" class="c" xml:space="preserve">Self { plate, fuel: 0 }   // shorthand: plate = plate</text>
+<text x="626" y="368" class="r" fill="#c62828">error[E0063]: missing field `fuel` in initializer of `Car`</text>
+<rect x="20" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="440" class="tt">3  ASSOCIATED FN = THE BUILDER</text>
+<text x="36" y="482" class="v">Review: no self, called on the type with ::, usually new</text>
+<rect x="34" y="496" width="542" height="116" rx="8" fill="#272822"/>
+<text x="48" y="522" class="c" xml:space="preserve">fn new(plate: String) -&gt; Self {</text>
+<text x="48" y="546" class="c" xml:space="preserve">    Self { plate, fuel: 0 }</text>
+<text x="48" y="570" class="c" xml:space="preserve">}</text>
+<text x="48" y="594" class="c" xml:space="preserve">let mut swift = Car::new("TN01".to_string());</text>
+<text x="36" y="688" class="r" fill="#222">Self = Car inside impl (Exercise H)</text>
+<rect x="610" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="440" class="tt">4  &amp;self READS, &amp;mut self CHANGES</text>
+<text x="626" y="482" class="v">Review: methods take some form of self first</text>
+<rect x="624" y="496" width="542" height="92" rx="8" fill="#272822"/>
+<text x="638" y="522" class="c" xml:space="preserve">fn report(&amp;self) { ... }</text>
+<text x="638" y="546" class="c" xml:space="preserve">fn refuel(&amp;mut self, l: u32) { self.fuel += l; }</text>
+<text x="638" y="570" class="c" xml:space="preserve">swift.refuel(30);   // needs `let mut swift`</text>
+<text x="626" y="688" class="r" fill="#2e7d32">TN01 has 0 l  -&gt;  TN01 has 30 l.  No mut: E0596</text>
+<rect x="20" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="730" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="760" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="760" class="tt">5  EXERCISE H: DEFAULTS IN new</text>
+<text x="36" y="802" class="v">Review: Polygon::new gave default field values</text>
+<rect x="34" y="816" width="542" height="92" rx="8" fill="#272822"/>
+<text x="48" y="842" class="c" xml:space="preserve">fn new(name: String) -&gt; Self {</text>
+<text x="48" y="866" class="c" xml:space="preserve">    Self { name, axles: 2 }  // starts at 2</text>
+<text x="48" y="890" class="c" xml:space="preserve">}</text>
+<text x="36" y="1008" class="r" fill="#2e7d32">Tata has 2 axles</text>
+<rect x="610" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="730" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="760" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="760" class="tt">6  EXERCISE H: MATCH ON OWN STATE</text>
+<text x="626" y="802" class="v">Review: increment_sides (&amp;mut) + shape() matching self.sides</text>
+<rect x="624" y="816" width="542" height="140" rx="8" fill="#272822"/>
+<text x="638" y="842" class="c" xml:space="preserve">fn add_axle(&amp;mut self) { self.axles += 1; }</text>
+<text x="638" y="866" class="c" xml:space="preserve">fn class(&amp;self) -&gt; &amp;str {</text>
+<text x="638" y="890" class="c" xml:space="preserve">  match self.axles {</text>
+<text x="638" y="914" class="c" xml:space="preserve">    2 =&gt; "light", 3 =&gt; "medium", _ =&gt; "heavy" }</text>
+<text x="638" y="938" class="c" xml:space="preserve">}</text>
+<text x="626" y="1008" class="r" fill="#2e7d32">light  -&gt;  after add_axle: medium</text>
+</svg></body></html>

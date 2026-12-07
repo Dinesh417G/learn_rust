@@ -1,0 +1,28 @@
+TITLE = "Videos 1.5.1 Structs + 1.5.2 Exercise H, from the Module 5 Review"
+SUB = "Retold from the Review PDF as vehicles. Real runs: exercises/vehicle_rules, bin video_1_5_1."
+TILES = [
+ ("1  STRUCT = YOUR OWN VEHICLE TYPE", "#1565c0", False,
+  "Review: custom type with fields, CapitalCamelCase, no inheritance",
+  ["struct Car {", "    plate: String,", "    fuel: u32,", "}"],
+  "The vehicle and its parts.", "#222"),
+ ("2  EVERY FIELD, EVERY TIME", "#c62828", False,
+  "Review: instantiation needs a value for every field",
+  ["Self { plate }            // fuel forgotten", "Self { plate, fuel: 0 }   // shorthand: plate = plate"],
+  "error[E0063]: missing field `fuel` in initializer of `Car`", "#c62828"),
+ ("3  ASSOCIATED FN = THE BUILDER", "#1565c0", False,
+  "Review: no self, called on the type with ::, usually new",
+  ["fn new(plate: String) -> Self {", "    Self { plate, fuel: 0 }", "}", "let mut swift = Car::new(\"TN01\".to_string());"],
+  "Self = Car inside impl (Exercise H)", "#222"),
+ ("4  &self READS, &mut self CHANGES", "#1565c0", False,
+  "Review: methods take some form of self first",
+  ["fn report(&self) { ... }", "fn refuel(&mut self, l: u32) { self.fuel += l; }", "swift.refuel(30);   // needs `let mut swift`"],
+  "TN01 has 0 l  ->  TN01 has 30 l.  No mut: E0596", "#2e7d32"),
+ ("5  EXERCISE H: DEFAULTS IN new", "#1565c0", False,
+  "Review: Polygon::new gave default field values",
+  ["fn new(name: String) -> Self {", "    Self { name, axles: 2 }  // starts at 2", "}"],
+  "Tata has 2 axles", "#2e7d32"),
+ ("6  EXERCISE H: MATCH ON OWN STATE", "#1565c0", False,
+  "Review: increment_sides (&mut) + shape() matching self.sides",
+  ["fn add_axle(&mut self) { self.axles += 1; }", "fn class(&self) -> &str {", "  match self.axles {", "    2 => \"light\", 3 => \"medium\", _ => \"heavy\" }", "}"],
+  "light  ->  after add_axle: medium", "#2e7d32"),
+]

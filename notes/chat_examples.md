@@ -406,3 +406,10 @@ explain me". Teacher captured ▶ 1.5.6, 1.5.7, 1.5.8 (quiet, 1.5x) and retold t
 (service station); pictures `exercise_j_video_map.png`, `enums_video_map.png`,
 `exercise_k_video_map.png`; real runs in bins video_1_5_6/7/8 (E0382, E0596, E0004, unused
 Result warning, expect panic all real). Sent with 1.5.5's picture; explanation only, no questions.
+
+2026-12-07 12:20 (PC). Student: "try the review pdf based on it make a picture like this for every
+chapter in this module and tell me when finished". Teacher read the Module 5 Review PDF (1.5.9)
+in the pdf.js viewer, retold 1.5.1 Structs + 1.5.2 Exercise H (`notes/lessons/1.5.1_structs.md`,
+picture `structs_video_map.png`, bin video_1_5_1: `TN01 has 0 l` / `TN01 has 30 l` /
+`Tata has 2 axles: light` / `Tata has 3 axles: medium`; E0063, E0596 real) and made the
+Module 5 overview `module5_review_map.png` (one tile per chapter). Every Module 5 chapter has a picture.

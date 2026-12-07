@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Segoe UI,Arial,sans-serif}</style></head><body>
+<svg width="1200" height="1370" xmlns="http://www.w3.org/2000/svg">
+<style>.h{font-size:30px;font-weight:700;fill:#222}.tt{font-size:21px;font-weight:700;fill:#fff}.v{font-size:16px;fill:#666;font-style:italic}.c{font-family:Consolas,monospace;font-size:17px;fill:#e8e8e8}.r{font-family:Consolas,monospace;font-size:16px;font-weight:700}.k{font-size:15px;font-weight:700;fill:#2e7d32}</style>
+<text x="20" y="44" class="h">Module 5 Review: The Meat of Rust, one tile per chapter</text>
+<text x="20" y="74" font-size="18" fill="#555">From the Review PDF. Each chapter has its own picture in notes/img (name in the tile). Vehicles all the way.</text>
+<rect x="20" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="120" class="tt">5.1  STRUCTS</text>
+<text x="574" y="120" text-anchor="end" class="tt">&#10004; known</text>
+<text x="36" y="162" class="v">struct + impl; new with ::; &amp;self reads, &amp;mut self changes</text>
+<rect x="34" y="176" width="542" height="68" rx="8" fill="#272822"/>
+<text x="48" y="202" class="c" xml:space="preserve">struct Car { plate: String, fuel: u32 }</text>
+<text x="48" y="226" class="c" xml:space="preserve">Car::new(...)   swift.refuel(30)</text>
+<text x="36" y="368" class="r" fill="#222">structs_video_map.png</text>
+<rect x="610" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="120" class="tt">5.2  EXERCISE H</text>
+<text x="1164" y="120" text-anchor="end" class="tt">&#10004; known</text>
+<text x="626" y="162" class="v">Self, shorthand init, defaults in new, match on own field</text>
+<rect x="624" y="176" width="542" height="68" rx="8" fill="#272822"/>
+<text x="638" y="202" class="c" xml:space="preserve">Truck::new -&gt; axles 2;  add_axle(&amp;mut self)</text>
+<text x="638" y="226" class="c" xml:space="preserve">class(): match self.axles</text>
+<text x="626" y="368" class="r" fill="#222">structs_video_map.png (tiles 5-6)</text>
+<rect x="20" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#e0a000" stroke-width="3"/>
+<rect x="20" y="410" width="570" height="44" rx="12" fill="#e0a000"/><rect x="20" y="440" width="570" height="14" fill="#e0a000"/>
+<text x="36" y="440" class="tt">5.3  TRAITS</text>
+<text x="574" y="440" text-anchor="end" class="tt">&#10004; known</text>
+<text x="36" y="482" class="v">Rule book; generic bay; rule on u8; Copy; supertrait; default; no fields</text>
+<rect x="34" y="496" width="542" height="68" rx="8" fill="#272822"/>
+<text x="48" y="522" class="c" xml:space="preserve">trait Horn { fn get_sound(&amp;self) -&gt; &amp;str; }</text>
+<text x="48" y="546" class="c" xml:space="preserve">fn horn_test&lt;T: Horn&gt;(v: T)</text>
+<text x="36" y="688" class="r" fill="#222">traits_video_map.png</text>
+<rect x="610" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#e0a000" stroke-width="3"/>
+<rect x="610" y="410" width="570" height="44" rx="12" fill="#e0a000"/><rect x="610" y="440" width="570" height="14" fill="#e0a000"/>
+<text x="626" y="440" class="tt">5.4  EXERCISE I</text>
+<text x="626" y="482" class="v">Paint rule on Car and on i32; function -&gt; trait EvenOdd</text>
+<rect x="624" y="496" width="542" height="68" rx="8" fill="#272822"/>
+<text x="638" y="522" class="c" xml:space="preserve">impl Paint for i32 { even orange, odd purple }</text>
+<text x="638" y="546" class="c" xml:space="preserve">fortune&lt;T: Paint&gt;  // your challenge</text>
+<text x="626" y="688" class="r" fill="#222">exercise_i_video_map.png</text>
+<rect x="20" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#2e7d32" stroke-width="3"/>
+<rect x="20" y="730" width="570" height="44" rx="12" fill="#2e7d32"/><rect x="20" y="760" width="570" height="14" fill="#2e7d32"/>
+<text x="36" y="760" class="tt">5.5  COLLECTIONS</text>
+<text x="36" y="802" class="v">Vec row, push/pop, index panics, vec!; HashMap key cabinet; the rest</text>
+<rect x="34" y="816" width="542" height="68" rx="8" fill="#272822"/>
+<text x="48" y="842" class="c" xml:space="preserve">let mut row: Vec&lt;&amp;str&gt; = Vec::new();</text>
+<text x="48" y="866" class="c" xml:space="preserve">tank.insert("TN01", 40);</text>
+<text x="36" y="1008" class="r" fill="#222">collections_video_map.png</text>
+<rect x="610" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#2e7d32" stroke-width="3"/>
+<rect x="610" y="730" width="570" height="44" rx="12" fill="#2e7d32"/><rect x="610" y="760" width="570" height="14" fill="#2e7d32"/>
+<text x="626" y="760" class="tt">5.6  EXERCISE J</text>
+<text x="626" y="802" class="v">The row owns its cars; sort needs mut; for walks the row</text>
+<rect x="624" y="816" width="542" height="68" rx="8" fill="#272822"/>
+<text x="638" y="842" class="c" xml:space="preserve">let mut depot = vec![car, truck, bus, bike];</text>
+<text x="638" y="866" class="c" xml:space="preserve">depot[1]   depot.sort()</text>
+<text x="626" y="1008" class="r" fill="#222">exercise_j_video_map.png</text>
+<rect x="20" y="1050" width="570" height="300" rx="12" fill="#fafafa" stroke="#6a1b9a" stroke-width="3"/>
+<rect x="20" y="1050" width="570" height="44" rx="12" fill="#6a1b9a"/><rect x="20" y="1080" width="570" height="14" fill="#6a1b9a"/>
+<text x="36" y="1080" class="tt">5.7  ENUMS</text>
+<text x="36" y="1122" class="v">One variant at a time, with data; Option; if let; match = CASE; Result</text>
+<rect x="34" y="1136" width="542" height="68" rx="8" fill="#272822"/>
+<text x="48" y="1162" class="c" xml:space="preserve">enum Bay { Empty, Parked(String), ... }</text>
+<text x="48" y="1186" class="c" xml:space="preserve">match / if let Some(x) / Ok(x) Err(e)</text>
+<text x="36" y="1328" class="r" fill="#222">enums_video_map.png</text>
+<rect x="610" y="1050" width="570" height="300" rx="12" fill="#fafafa" stroke="#6a1b9a" stroke-width="3"/>
+<rect x="610" y="1050" width="570" height="44" rx="12" fill="#6a1b9a"/><rect x="610" y="1080" width="570" height="14" fill="#6a1b9a"/>
+<text x="626" y="1080" class="tt">5.8  EXERCISE K</text>
+<text x="626" y="1122" class="v">is_some + unwrap; if let in fn; match a Result; enum method price()</text>
+<rect x="624" y="1136" width="542" height="68" rx="8" fill="#272822"/>
+<text x="638" y="1162" class="c" xml:space="preserve">enum Service { Wash, Fuel(u8), Repair {..} }</text>
+<text x="638" y="1186" class="c" xml:space="preserve">wash $5 / 18 litres $36 / repair $12</text>
+<text x="626" y="1328" class="r" fill="#222">exercise_k_video_map.png</text>
+</svg></body></html>
