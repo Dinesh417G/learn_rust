@@ -57,7 +57,7 @@ graph LR
 | generic fn `<T: Trait>` | 1 | 12-07 | met through the test bay picture + E0599 / E0277 runs; not typed yet | fortune (1.5.4 challenge) |
 | default methods | 1 | 12-07 | named it first ("default wiring"); shown with brake / tow | Laser off as default |
 | mod / pub / use | 2 | 10-22 | E0603 on a private `use` | S2 lib + bin split |
-| Vec, HashMap, enum, Option | 0 | | not met | S1 pull sequence |
+| Vec, HashMap, enum, Option | 0 | 12-07 | shown only: videos 1.5.5-1.5.8 retold as pictures (depot, key cabinet, parking bays, service station); nothing typed yet | P04 axes, P05 pins, P06 drive |
 
 ## How this student thinks
 - Types first in the CODESYS way: `NAME : TYPE := value`, implicit numeric conversion, `LEN(x)`.

@@ -1,0 +1,28 @@
+TITLE = "Video 1.5.6 Exercise J - Collections, as a depot"
+SUB = "The video solves exercise j_collections step by step. Same steps, vehicles instead of socks and foxes. Real runs: bin video_1_5_6."
+TILES = [
+ ("1  PARK FOUR IN ONE ROW", "#1565c0", False,
+  "Video: Vec::new() + push works; vec![...] is shorter and faster",
+  ["let mut depot = Vec::new();   // needs mut to push", "depot.push(car); ...", "let depot = vec![car, truck, bus, bike];  // one line"],
+  "[\"swift\", \"tata\", \"volvo\", \"pulsar\"]", "#2e7d32"),
+ ("2  HOW MANY PARKED", "#1565c0", False,
+  "Video: the len method",
+  ["depot.len()"],
+  "depot has 4 vehicles", "#2e7d32"),
+ ("3  THE ROW OWNS ITS CARS", "#c62828", False,
+  "Video: \"a collection like vector owns all of its values\"",
+  ["println!(\"{}\", truck);     // truck moved into the row", "println!(\"{}\", depot[1]);  // ask the row: bay 1"],
+  "truck: E0382 borrow of moved value   depot[1]: tata", "#c62828"),
+ ("4  SORT NEEDS MUT", "#1565c0", False,
+  "Video: sort changes the order, so the Vec must be mut",
+  ["let mut depot = vec![...];", "depot.sort();", "// without mut: E0596 cannot borrow as mutable"],
+  "Sorted: [\"pulsar\", \"swift\", \"tata\", \"volvo\"]", "#2e7d32"),
+ ("5  WALK THE ROW", "#1565c0", False,
+  "Video: for loop; it may consume the Vec; {name} inside the braces",
+  ["for v in depot {", "    println!(\"checking {v}\");  // a name fits in {}", "}                              // an expression: {} , expr"],
+  "checking pulsar / swift / tata / volvo", "#2e7d32"),
+ ("CHALLENGES  YOURS, LATER", "#c62828", False,
+  "Video: \"that leaves the challenges for you to do\"",
+  ["let buffer = vec![0; 1024];   // 1024 zeroes", "for i in 0..buffer.len() {", "    // bay i gets i * 2", "}"],
+  "Not run yet: your job when questions are back on.", "#c62828"),
+]

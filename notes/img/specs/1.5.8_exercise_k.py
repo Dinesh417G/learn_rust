@@ -1,0 +1,28 @@
+TITLE = "Video 1.5.8 Exercise K - Enums, as a service station"
+SUB = "The video solves exercise k_enums step by step. Same steps, keys and services instead of fruit and snacks. Real runs: bin video_1_5_8."
+TILES = [
+ ("1  IS_SOME, THEN UNWRAP", "#1565c0", False,
+  "Video: maybe_fruit is Some(\"apple\"): check, then unwrap",
+  ["let spare: Option<&str> = Some(\"TN09\");", "if spare.is_some() {", "    let plate = spare.unwrap();   // safe: checked", "}"],
+  "TN09", "#2e7d32"),
+ ("2  IF LET IN A FUNCTION", "#1565c0", False,
+  "Video: fn inspect(item: Option<&str>), nothing on None",
+  ["fn inspect(bay: Option<&str>) {", "    if let Some(plate) = bay { println!(...) }", "}", "inspect(None);  inspect(Some(\"TN05\"));"],
+  "You passed in TN05   (None printed nothing)", "#2e7d32"),
+ ("3  MATCH ON A RESULT IN A LOOP", "#1565c0", False,
+  "Video: do_math returns Result<i32, String>",
+  ["for key in vec![0, 1] {", "  match start_engine(key) {", "    Ok(x) => println!(\"The result was {x}\"),", "    Err(msg) => println!(\"{msg}\"),", "  } }"],
+  "I wanted key 1 and you gave me 0 :(  /  The result was 100", "#2e7d32"),
+ ("4  AN ENUM WITH THREE SHAPES", "#1565c0", False,
+  "Video: Snack: Apple, Cookies(u8), Sandwich { lettuce, cheese }",
+  ["enum Service {", "    Wash,", "    Fuel(u8),", "    Repair { tyres: bool, oil: bool },", "}"],
+  "Fuel order: 18 litres   (if let Service::Fuel(l))", "#2e7d32"),
+ ("5  A METHOD ON THE ENUM", "#1565c0", False,
+  "Video: impl Snack { fn price(self) -> u8 } with match self",
+  ["match self {", "  Service::Wash => 5,", "  Service::Fuel(litres) => 2 * litres,", "  Service::Repair { tyres, oil } => 10 + ..,", "}"],
+  "wash $5 / 18 litres $36 / repair with oil $12", "#2e7d32"),
+ ("CHALLENGES  YOURS, LATER", "#c62828", False,
+  "Video: \"that leaves the two challenges for you to do\"",
+  ["// in exercise k_enums, after step 5"],
+  "Not run yet: your job when questions are back on.", "#c62828"),
+]

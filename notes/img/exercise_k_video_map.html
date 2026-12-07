@@ -1,0 +1,66 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Segoe UI,Arial,sans-serif}</style></head><body>
+<svg width="1200" height="1050" xmlns="http://www.w3.org/2000/svg">
+<style>.h{font-size:30px;font-weight:700;fill:#222}.tt{font-size:21px;font-weight:700;fill:#fff}.v{font-size:16px;fill:#666;font-style:italic}.c{font-family:Consolas,monospace;font-size:17px;fill:#e8e8e8}.r{font-family:Consolas,monospace;font-size:16px;font-weight:700}.k{font-size:15px;font-weight:700;fill:#2e7d32}</style>
+<text x="20" y="44" class="h">Video 1.5.8 Exercise K - Enums, as a service station</text>
+<text x="20" y="74" font-size="18" fill="#555">The video solves exercise k_enums step by step. Same steps, keys and services instead of fruit and snacks. Real runs: bin video_1_5_8.</text>
+<rect x="20" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="120" class="tt">1  IS_SOME, THEN UNWRAP</text>
+<text x="36" y="162" class="v">Video: maybe_fruit is Some("apple"): check, then unwrap</text>
+<rect x="34" y="176" width="542" height="116" rx="8" fill="#272822"/>
+<text x="48" y="202" class="c" xml:space="preserve">let spare: Option&lt;&amp;str&gt; = Some("TN09");</text>
+<text x="48" y="226" class="c" xml:space="preserve">if spare.is_some() {</text>
+<text x="48" y="250" class="c" xml:space="preserve">    let plate = spare.unwrap();   // safe: checked</text>
+<text x="48" y="274" class="c" xml:space="preserve">}</text>
+<text x="36" y="368" class="r" fill="#2e7d32">TN09</text>
+<rect x="610" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="120" class="tt">2  IF LET IN A FUNCTION</text>
+<text x="626" y="162" class="v">Video: fn inspect(item: Option&lt;&amp;str&gt;), nothing on None</text>
+<rect x="624" y="176" width="542" height="116" rx="8" fill="#272822"/>
+<text x="638" y="202" class="c" xml:space="preserve">fn inspect(bay: Option&lt;&amp;str&gt;) {</text>
+<text x="638" y="226" class="c" xml:space="preserve">    if let Some(plate) = bay { println!(...) }</text>
+<text x="638" y="250" class="c" xml:space="preserve">}</text>
+<text x="638" y="274" class="c" xml:space="preserve">inspect(None);  inspect(Some("TN05"));</text>
+<text x="626" y="368" class="r" fill="#2e7d32">You passed in TN05   (None printed nothing)</text>
+<rect x="20" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="440" class="tt">3  MATCH ON A RESULT IN A LOOP</text>
+<text x="36" y="482" class="v">Video: do_math returns Result&lt;i32, String&gt;</text>
+<rect x="34" y="496" width="542" height="140" rx="8" fill="#272822"/>
+<text x="48" y="522" class="c" xml:space="preserve">for key in vec![0, 1] {</text>
+<text x="48" y="546" class="c" xml:space="preserve">  match start_engine(key) {</text>
+<text x="48" y="570" class="c" xml:space="preserve">    Ok(x) =&gt; println!("The result was {x}"),</text>
+<text x="48" y="594" class="c" xml:space="preserve">    Err(msg) =&gt; println!("{msg}"),</text>
+<text x="48" y="618" class="c" xml:space="preserve">  } }</text>
+<text x="36" y="688" class="r" fill="#2e7d32">I wanted key 1 and you gave me 0 :(  /  The result was 100</text>
+<rect x="610" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="440" class="tt">4  AN ENUM WITH THREE SHAPES</text>
+<text x="626" y="482" class="v">Video: Snack: Apple, Cookies(u8), Sandwich { lettuce, cheese }</text>
+<rect x="624" y="496" width="542" height="140" rx="8" fill="#272822"/>
+<text x="638" y="522" class="c" xml:space="preserve">enum Service {</text>
+<text x="638" y="546" class="c" xml:space="preserve">    Wash,</text>
+<text x="638" y="570" class="c" xml:space="preserve">    Fuel(u8),</text>
+<text x="638" y="594" class="c" xml:space="preserve">    Repair { tyres: bool, oil: bool },</text>
+<text x="638" y="618" class="c" xml:space="preserve">}</text>
+<text x="626" y="688" class="r" fill="#2e7d32">Fuel order: 18 litres   (if let Service::Fuel(l))</text>
+<rect x="20" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="730" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="760" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="760" class="tt">5  A METHOD ON THE ENUM</text>
+<text x="36" y="802" class="v">Video: impl Snack { fn price(self) -&gt; u8 } with match self</text>
+<rect x="34" y="816" width="542" height="140" rx="8" fill="#272822"/>
+<text x="48" y="842" class="c" xml:space="preserve">match self {</text>
+<text x="48" y="866" class="c" xml:space="preserve">  Service::Wash =&gt; 5,</text>
+<text x="48" y="890" class="c" xml:space="preserve">  Service::Fuel(litres) =&gt; 2 * litres,</text>
+<text x="48" y="914" class="c" xml:space="preserve">  Service::Repair { tyres, oil } =&gt; 10 + ..,</text>
+<text x="48" y="938" class="c" xml:space="preserve">}</text>
+<text x="36" y="1008" class="r" fill="#2e7d32">wash $5 / 18 litres $36 / repair with oil $12</text>
+<rect x="610" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#c62828" stroke-width="3"/>
+<rect x="610" y="730" width="570" height="44" rx="12" fill="#c62828"/><rect x="610" y="760" width="570" height="14" fill="#c62828"/>
+<text x="626" y="760" class="tt">CHALLENGES  YOURS, LATER</text>
+<text x="626" y="802" class="v">Video: "that leaves the two challenges for you to do"</text>
+<rect x="624" y="816" width="542" height="44" rx="8" fill="#272822"/>
+<text x="638" y="842" class="c" xml:space="preserve">// in exercise k_enums, after step 5</text>
+<text x="626" y="1008" class="r" fill="#c62828">Not run yet: your job when questions are back on.</text>
+</svg></body></html>

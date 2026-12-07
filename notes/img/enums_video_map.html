@@ -1,0 +1,82 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Segoe UI,Arial,sans-serif}</style></head><body>
+<svg width="1200" height="1370" xmlns="http://www.w3.org/2000/svg">
+<style>.h{font-size:30px;font-weight:700;fill:#222}.tt{font-size:21px;font-weight:700;fill:#fff}.v{font-size:16px;fill:#666;font-style:italic}.c{font-family:Consolas,monospace;font-size:17px;fill:#e8e8e8}.r{font-family:Consolas,monospace;font-size:16px;font-weight:700}.k{font-size:15px;font-weight:700;fill:#2e7d32}</style>
+<text x="20" y="44" class="h">Video 1.5.7 Enums, on one page, as parking bays</text>
+<text x="20" y="74" font-size="18" fill="#555">All new. Real runs: exercises/vehicle_rules, bin video_1_5_7. PLC: an enum + match is your CASE state machine.</text>
+<rect x="20" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="120" class="tt">1  ENUM = ONE OF THESE, ONE AT A TIME</text>
+<text x="36" y="162" class="v">Video: enum + variants; more than a C enum</text>
+<rect x="34" y="176" width="542" height="140" rx="8" fill="#272822"/>
+<text x="48" y="202" class="c" xml:space="preserve">enum Bay {</text>
+<text x="48" y="226" class="c" xml:space="preserve">    Empty,</text>
+<text x="48" y="250" class="c" xml:space="preserve">    Parked(String),</text>
+<text x="48" y="274" class="c" xml:space="preserve">    ...</text>
+<text x="48" y="298" class="c" xml:space="preserve">}</text>
+<text x="36" y="368" class="r" fill="#222">A bay is Empty OR Parked OR ... never two.</text>
+<rect x="610" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="120" class="tt">2  A VARIANT CAN CARRY DATA</text>
+<text x="626" y="162" class="v">Video: no data / one value / a tuple / an anonymous struct</text>
+<rect x="624" y="176" width="542" height="116" rx="8" fill="#272822"/>
+<text x="638" y="202" class="c" xml:space="preserve">Empty                       // nothing</text>
+<text x="638" y="226" class="c" xml:space="preserve">Parked(String)              // the plate</text>
+<text x="638" y="250" class="c" xml:space="preserve">Charging(String, u32)       // plate + %</text>
+<text x="638" y="274" class="c" xml:space="preserve">Blocked { from: u32, to: u32 }</text>
+<text x="626" y="368" class="r" fill="#2e7d32">TN01 parked / KA05 charging 80% / blocked 22:00-6:00</text>
+<rect x="20" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="440" class="tt">3  OPTION = MAYBE A VALUE</text>
+<text x="36" y="482" class="v">Video: Option&lt;T&gt; is Some(x) or None; Rust's answer to null</text>
+<rect x="34" y="496" width="542" height="92" rx="8" fill="#272822"/>
+<text x="48" y="522" class="c" xml:space="preserve">let spare: Option&lt;&amp;str&gt; = Some("TN09");</text>
+<text x="48" y="546" class="c" xml:space="preserve">let lost:  Option&lt;&amp;str&gt; = None;</text>
+<text x="48" y="570" class="c" xml:space="preserve">lost.is_none()   // also is_some()</text>
+<text x="36" y="688" class="r" fill="#2e7d32">lost is_none: true</text>
+<rect x="610" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="440" class="tt">4  IF LET = CHECK ONE VARIANT</text>
+<text x="626" y="482" class="v">Video: if let takes a pattern; on a match its variables exist inside</text>
+<rect x="624" y="496" width="542" height="92" rx="8" fill="#272822"/>
+<text x="638" y="522" class="c" xml:space="preserve">if let Some(plate) = spare {</text>
+<text x="638" y="546" class="c" xml:space="preserve">    println!("spare key for {plate}");</text>
+<text x="638" y="570" class="c" xml:space="preserve">}</text>
+<text x="626" y="688" class="r" fill="#2e7d32">spare key for TN09</text>
+<rect x="20" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="730" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="760" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="760" class="tt">5  MATCH = CASE: EVERY VARIANT</text>
+<text x="36" y="802" class="v">Video: match like switch/case; _ = catch-all, always last</text>
+<rect x="34" y="816" width="542" height="140" rx="8" fill="#272822"/>
+<text x="48" y="842" class="c" xml:space="preserve">let word = match gear {</text>
+<text x="48" y="866" class="c" xml:space="preserve">    0 =&gt; "neutral",</text>
+<text x="48" y="890" class="c" xml:space="preserve">    1 | 2 =&gt; "slow",</text>
+<text x="48" y="914" class="c" xml:space="preserve">    _ =&gt; "fast",</text>
+<text x="48" y="938" class="c" xml:space="preserve">};   // the ; because the value is used</text>
+<text x="36" y="1008" class="r" fill="#2e7d32">gear 3 is fast. Arm missing: E0004 non-exhaustive</text>
+<rect x="610" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="730" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="760" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="760" class="tt">6  RESULT = WORKED OR FAILED</text>
+<text x="626" y="802" class="v">Video: Ok(T) or Err(E); no exceptions; #[must_use]</text>
+<rect x="624" y="816" width="542" height="116" rx="8" fill="#272822"/>
+<text x="638" y="842" class="c" xml:space="preserve">match File::open("logbook.txt") {</text>
+<text x="638" y="866" class="c" xml:space="preserve">    Ok(_) =&gt; ...,</text>
+<text x="638" y="890" class="c" xml:space="preserve">    Err(e) =&gt; println!("no logbook: {e}"),</text>
+<text x="638" y="914" class="c" xml:space="preserve">}</text>
+<text x="626" y="1008" class="r" fill="#2e7d32">no logbook: The system cannot find the file specified.</text>
+<rect x="20" y="1050" width="570" height="300" rx="12" fill="#fafafa" stroke="#c62828" stroke-width="3"/>
+<rect x="20" y="1050" width="570" height="44" rx="12" fill="#c62828"/><rect x="20" y="1080" width="570" height="14" fill="#c62828"/>
+<text x="36" y="1080" class="tt">7  IGNORE A RESULT? WARNING</text>
+<text x="36" y="1122" class="v">Video: dropping a Result silently is a compiler warning</text>
+<rect x="34" y="1136" width="542" height="44" rx="8" fill="#272822"/>
+<text x="48" y="1162" class="c" xml:space="preserve">File::open("logbook.txt");   // result thrown away</text>
+<text x="36" y="1328" class="r" fill="#c62828">warning: unused `Result` that must be used</text>
+<rect x="610" y="1050" width="570" height="300" rx="12" fill="#fafafa" stroke="#c62828" stroke-width="3"/>
+<rect x="610" y="1050" width="570" height="44" rx="12" fill="#c62828"/><rect x="610" y="1080" width="570" height="14" fill="#c62828"/>
+<text x="626" y="1080" class="tt">8  UNWRAP / EXPECT = TAKE IT OR CRASH</text>
+<text x="626" y="1122" class="v">Video: unwrap crashes on Err; expect adds your message</text>
+<rect x="624" y="1136" width="542" height="92" rx="8" fill="#272822"/>
+<text x="638" y="1162" class="c" xml:space="preserve">File::open("logbook.txt")</text>
+<text x="638" y="1186" class="c" xml:space="preserve">    .expect("logbook must exist");</text>
+<text x="638" y="1210" class="c" xml:space="preserve">r.is_ok()   r.is_err()   // check first, never crash</text>
+<text x="626" y="1328" class="r" fill="#c62828">panicked: logbook must exist: Os { code: 2, kind: NotFound ..</text>
+</svg></body></html>

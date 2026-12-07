@@ -10,7 +10,10 @@ never in git (paid material, public repo). Everything below is in git.
 | 1.5.3 Traits | `1.5.3_traits.md` | `notes/img/traits_video_map.png` | `bin/video_1_5_3.rs`, `bin/bay.rs`, `bin/horn.rs`, `src/main.rs` | ticked 12-07 (+6) | understood (own words below); tiles 3-6, 8 shown, not yet used in code |
 | 1.5.4 Exercise I | `1.5.4_exercise_i.md` | `notes/img/exercise_i_video_map.png` | `bin/video_1_5_4.rs` | not ticked | picture sent 11:25; open: fortune Gap |
 | 1.5.5 Collections | `1.5.5_collections.md` | `notes/img/collections_video_map.png` | `bin/video_1_5_5.rs` | not ticked | ready, not sent |
-| 1.5.6 Exercise J, 1.5.7 Enums, 1.5.8 Exercise K | - | - | - | - | not captured yet |
+| 1.5.6 Exercise J | `1.5.6_exercise_j.md` | `notes/img/exercise_j_video_map.png` | `bin/video_1_5_6.rs` | not ticked | explained 12-07 (no questions: student's rule) |
+| 1.5.7 Enums | `1.5.7_enums.md` | `notes/img/enums_video_map.png` | `bin/video_1_5_7.rs` | not ticked | explained 12-07 (no questions) |
+| 1.5.8 Exercise K | `1.5.8_exercise_k.md` | `notes/img/exercise_k_video_map.png` | `bin/video_1_5_8.rs` | not ticked | explained 12-07 (no questions) |
+| 1.5.9 Review (PDF), 1.5.10 Quiz, 1.6.x | - | - | - | - | open, mark complete, 1 run each |
 
 ## What the student understood about traits (their words, 2026-12-07)
 - Start of the day: "traits are rules like every vechile should have a horn,break or every
@@ -30,6 +33,7 @@ never in git (paid material, public repo). Everything below is in git.
 `trait_with_without.png` · `traits_video_map.png` · `exercise_i_video_map.png` · `collections_video_map.png`
 
 ## Next
+Student's rule 12-07 11:40: "Do[n't] ask me questions right now ... i will tell when I can take the question": explain only, no closing questions, until they say so. Open questions wait in the list above.
 1. Fortune Gap (1.5.4) -> on "done" tick 1.5.4, send the 1.5.5 picture.
 2. Collections -> P04 axes (`Vec<Axis>`) and P05 pins (`HashMap`) on the machine.
 3. Capture 1.5.6, 1.5.7, 1.5.8 when nothing else plays on the PC; re-record 1.5.4's middle.
