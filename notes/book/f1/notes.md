@@ -501,3 +501,97 @@ Course code: https://github.com/thebracket/ArdanUltimateRust-5Days (named on ite
   nowhere. Shows how easily crates add features and how a good type system makes extensions easy.
 - Next (after the break): a login manager program: add, remove, edit users; command-line parameters
   with the **Clap** library; everything so far put together.
+
+## 2.1.15 1.14 Start a CLI App (41:04) (retake 17:16; the first take was mixed with other audio)
+- Capstone of day 1: an application using everything learned: a command-line **login manager** built
+  with the **clap** crate (parses command-line parameters and builds a help system; "a good example
+  of a crate that makes life easier"). The basic CRUD pattern (create, read, update, delete) on the
+  command line; the same logic could later sit behind a web app or service (next days).
+- `cargo new login_manager` (already added to the workspace off camera). Depends on authentication
+  by path (same as login). `cargo add clap -F derive` (derive = helper macros, simpler code). clap's
+  default features: colour, error context, automatic help, usage suggestions.
+- Normally read the clap docs first (docs.rs explains Parser and Subcommand well); boilerplate
+  "pretty much cut and pasted from the clap instructions":
+  `use clap::{Parser, Subcommand};`
+  `#[derive(Parser)] #[command(author, version, about, long_about = None)] struct Args {
+  #[command(subcommand)] command: Option<Commands>, }`
+  `#[derive(Subcommand)] enum Commands { /// List all users
+  List, }` -> Args holds an *optional* command; procedural macros ("compile-time macro magic") write
+  the parsing code. Subcommands can nest further.
+- Rust has a built-in documentation system (like Go's): `///` doc comments. clap goes further: it
+  reads those comments through the derive macros and uses them as the help text of each command and
+  argument.
+- main: `let cli = Args::parse();` (clap goes through every argument; handles quoted strings with
+  spaces as one; "the de facto standard"). `match cli.command { Some(Commands::List) => {
+  println!("All Users Goes Here") } None => { println!("Run with --help to see instructions") } }`
+  (could use `todo!()`; println does not stop the program).
+- First build pulls more dependencies (clap links to OS-specific bits; serde, sha2 piling up).
+  `cargo run -- --help`: `--` ends cargo's own parameters, the rest goes to your program (same for
+  cargo test etc.) = running `login_manager --help`. Output: usage `login_manager.exe <COMMAND>`, the
+  command list with "list  List all users" (from the comment), automatic `help`, `-h`/`--help`. Each
+  subcommand gets its own help too (`list --help`). "Quite impressive in so little code."
+- `fn list_users()` (separate functions = smaller test targets):
+  `println!("{:<20}{:<20}", "Username", "Role"); println!("{:-<40}", "");`
+  - `{:<20}` = left-align and pad to 20 characters ("left pad without loading something from npm");
+    `{:<20?}`-style with `?` uses Debug to print the role without writing Display for it;
+    `{:-<40}` with an empty string = fill with `-` 40 times (no counting dashes). Rust's format docs
+    are full of such options.
+  - `get_users` must be `pub` in the library; rust-analyzer adds the `use authentication::get_users`.
+  - `users.iter().for_each(|(_, user)| { println!("{:<20}{:<20?}", user.username, user.role); });`
+    Iterating a HashMap yields (key, value) tuples; `_` = deliberately ignore (the key repeats the
+    username; an unnamed unused variable would warn). `into_iter` would do the same here (the list is
+    dropped right away). `for_each` = another way to write a for loop: sometimes faster code with an
+    iterator, and considered more idiomatic ("Rustacean").
+  - `cargo run -- list` creates users.json (with hashes, as before) and prints a neat table: admin
+    Admin, bob User; roles shown, never passwords.
+- Library: `pub fn save_users(users: HashMap<String, User>)` ("save the users, save the world"):
+  same path, `serde_json::to_string`, `std::fs::write`. Real code would return a Result (saving may
+  fail); later.
+- Add: `/// Add a user  Add { /// The user's login name  username: String, /// The user's password
+  (plaintext)  password: String, /// Optional - mark as an admin  #[arg(long)] admin: Option<bool>, }`
+  An enum variant can be **struct-like** (named fields), not just a tuple; variants need not match
+  each other. `admin` is an Option: you may leave it out. `#[arg(long)]` = a long-form flag
+  `--admin`.
+- The program stops compiling: the match is no longer exhaustive. Good: you cannot forget the new
+  command. `Some(Commands::Add { username, password, admin }) => add_user(username, password,
+  admin.unwrap_or(false))` (rust-analyzer fills in the fields). `add --help` shows
+  `login_manager add [OPTIONS] <USERNAME> <PASSWORD>` and `--admin <ADMIN>`.
+- `fn add_user(username: String, password: String, admin: bool) { let mut users = get_users();
+  let role = if admin { LoginRole::Admin } else { LoginRole::User };
+  let user = User::new(&username, &password, role); users.insert(username, user);
+  save_users(users); }` (`get_users` as a mutable map; insert key + value). `unwrap_or(false)` =
+  unwrap with a default: not an admin.
+- Tests: `add fred password` -> fred appears in users.json as User. `add fred2 password --admin`
+  -> "unexpected argument" at first (flag in the wrong place / needs a value): `--admin true` -> fred2
+  is Admin. "In a few minutes, a command-line app with list and add."
+- Delete: `/// Delete a user  Delete { /// The user to delete  username: String }`; match arm
+  `Some(Commands::Delete { username }) => delete_user(username)`.
+  `fn delete_user(username: String) { let mut users = get_users(); if users.contains_key(&username)
+  { users.remove(&username); save_users(users); } else { println!("{username} does not exist"); } }`
+  - Why not one global users list shared everywhere? Possible: tomorrow's topic.
+  - Most likely failure: the user is not in the list -> `contains_key` (just "is it there?"; `if let
+    ... else` also works, but we remove, not edit). `remove` = the opposite of insert, by key (a Vec
+    removes by index). Save only when something changed.
+  - `delete fred2` -> no message (you might want one), but fred2 is gone from the file.
+- Update = change password (usually handled apart from changing everything else about a user;
+  changing the username is left as homework: "you have everything you need").
+  `/// Change a user's password  ChangePassword { /// The user to change  username: String,
+  /// The new password  new_password: String }` -> command `change-password` (clap derives the
+  name from the variant; a Unix person would demand `passwd`; Herbert prefers readable). No
+  "type it twice" (you know how).
+  `fn change_password(username: String, password: String) { let mut users = get_users();
+  if let Some(user) = users.get_mut(&username) { user.password =
+  authentication::hash_password(&password); save_users(users); } else {
+  println!("{username} does not exist"); } }`
+  - `if let` = a match with one condition. `get_mut` instead of `get`: change the record in place in
+    the map instead of taking it out and putting it back. Most Rust collections offer get and
+    get_mut; the usual borrow rule applies (mutable access to several records at once is a pain:
+    borrow checker, later). "Simple code is more likely to work." `hash_password` must be pub.
+- `--help` now lists list, add, delete, change-password, help. `change-password bob parsword`
+  ("like password but all badly"): bob's hash in users.json differs from all the "password" hashes.
+- Wrap-up of the day: from hello world to a useful command-line app: reads a JSON user list into
+  strong types, lists, adds, deletes, updates, saves back, with generated instructions. Used arrays,
+  vectors, enums, HashMaps, serde, hashing, clap. Next session (day 2): system threads, using every
+  CPU core, sharing data between threads, why Rust often makes you think multi-threaded even in a
+  single thread, and how its safety guarantees save you from data corruption, crashes and security
+  problems.
