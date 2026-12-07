@@ -278,3 +278,21 @@ running true, fuel 40 l
 ```
 Open (Gap, size 2): `impl Horn for Truck { fn get_sound(&self) -> &str { ___ } }` so Tata
 says HOOONK (answer `"HOOONK"`).
+
+2026-12-07 10:26 (PC). Student's own questions from ▶ 1.5.3 (two slides: plain
+`impl RedFox { fn get_noise ... }`, and `fn print_noise<T: Noisy>(item: T)`): "why trait
+he is says we can easily do this insted" and "once we have a trait invloved we can start
+using generic function what that means?" (Truck Gap superseded by these.)
+Answer 1, real run (scratchpad no_trait.rs, plain impls, `fn horn_test(v: Car)`):
+`error[E0308]: mismatched types ... horn_test(Truck); expected `Car`, found `Truck``.
+A plain impl wires one vehicle; a bay built for Car turns every other vehicle away.
+Answer 2: `exercises/vehicle_rules/src/bin/bay.rs`, `fn horn_test<T: Horn>(v: T)` = one
+test bay for any vehicle type T that keeps the Horn rule. Real run:
+```
+bay hears: beep
+bay hears: HOOONK
+```
+Corner, real: `horn_test(Bike)` with no Horn wiring -> `error[E0277]: the trait bound
+`Bike: Horn` is not satisfied` (line 24, "unsatisfied trait bound").
+Open (Your move, size 3): "Wire Bike so the bay lets it in: its sound is ring ring."
+(answer: `impl Horn for Bike { fn get_sound(&self) -> &str { "ring ring" } }`)
