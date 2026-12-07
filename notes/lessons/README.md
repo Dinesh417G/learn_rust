@@ -1,0 +1,36 @@
+# Retold videos: index (read this to continue)
+
+Student's rule (2026-12-07, skill §15): the Ardan narrator feels alien, so the teacher records
+each video, retells it in the vehicle world as one picture of tiles, and teaches one tile per
+message. Raw transcripts are PC-only in `ardan/capture/` (index: `ardan/capture/INDEX.md`),
+never in git (paid material, public repo). Everything below is in git.
+
+| Video | Lesson file | Picture | Code (`exercises/vehicle_rules`) | Board | Where the student is |
+|---|---|---|---|---|---|
+| 1.5.3 Traits | `1.5.3_traits.md` | `notes/img/traits_video_map.png` | `bin/video_1_5_3.rs`, `bin/bay.rs`, `bin/horn.rs`, `src/main.rs` | ticked 12-07 (+6) | understood (own words below); tiles 3-6, 8 shown, not yet used in code |
+| 1.5.4 Exercise I | `1.5.4_exercise_i.md` | `notes/img/exercise_i_video_map.png` | `bin/video_1_5_4.rs` | not ticked | picture sent 11:25; open: fortune Gap |
+| 1.5.5 Collections | `1.5.5_collections.md` | `notes/img/collections_video_map.png` | `bin/video_1_5_5.rs` | not ticked | ready, not sent |
+| 1.5.6 Exercise J, 1.5.7 Enums, 1.5.8 Exercise K | - | - | - | - | not captured yet |
+
+## What the student understood about traits (their words, 2026-12-07)
+- Start of the day: "traits are rules like every vechile should have a horn,break or every
+  vechile has a switch its struct and traits are default wiring". Sorted: trait = rule book,
+  struct = the vehicle and its parts, impl = the wiring, default wiring = a trait method with a body.
+- From the video's slides they asked "why trait he is says we can easily do this insted" and
+  "once we have a trait invloved we can start using generic function what that means?".
+  Landed with pictures, not words ("cant understand the words", "image please"): the 4-20 mA
+  card (one AI card reads every brand that keeps the rule) and with / without
+  (`notes/img/trait_with_without.png`: without = one bay per vehicle, with = one bay).
+- Then: "okay perfect now i understood".
+- Not yet: typed any trait code themselves. Closings left open: Bus `"PAAP"`, bool `"CLICK"`,
+  fortune `item.color()`.
+
+## Pictures (all in `notes/img/`, html sources beside them; tiles from `specs/` via `tools/lesson_map.py`)
+`traits_diagram.png` (rule book -> vehicles -> test bay, plus the 4-20 mA card) ·
+`trait_with_without.png` · `traits_video_map.png` · `exercise_i_video_map.png` · `collections_video_map.png`
+
+## Next
+1. Fortune Gap (1.5.4) -> on "done" tick 1.5.4, send the 1.5.5 picture.
+2. Collections -> P04 axes (`Vec<Axis>`) and P05 pins (`HashMap`) on the machine.
+3. Capture 1.5.6, 1.5.7, 1.5.8 when nothing else plays on the PC; re-record 1.5.4's middle.
+4. Machine: P02 laser twist still parked (beam stays at 200 W after `refused 500`, line 18 gap).

@@ -21,7 +21,9 @@ graph LR
   st --> impl["impl, new, &self, &mut self"]:::s2
   bmut --> impl
   st --> dbg["derive Debug"]:::s2
-  impl --> tr["traits"]:::s1
+  impl --> tr["traits"]:::s2
+  tr --> gen["generic fn T: Trait"]:::s1
+  tr --> dft["default methods"]:::s1
   st --> vec["Vec"]:::s0
   vec --> map["HashMap"]:::s0
   st --> en["enum + match"]:::s0
@@ -51,7 +53,9 @@ graph LR
 | struct | 3 | 11-16 | wrote one on 10-25; read a struct literal on 11-15; 11-16 called E0609 before the run: "We are not having pos variable" | Axis, Laser |
 | impl / methods | 2 | 10-25 | wrote `set(&mut self)` unaided | `move_to` |
 | derive Debug | 2 | 10-25 | E0774 when put above `use` | print an Axis |
-| traits | 1 | 11-18 | idea only (4-20 mA rule); no code; a one-type trait step stalled for 20 days; cloud chat (pasted 11-18): vehicle example `trait Controls { fn honk(&self); fn lights(&self); }` for Car/Truck, inspect bay `fn inspect(v: &impl Controls)`, E0277 on `5`. Asked "how we can use trait in more useful ways" before coding, then of `&impl Controls`: "I can't properly understand what is what"; landed via `fn show(pos: f64)` side by side. 11-18 teacher wrote `trait Status` + empty impl in rcnc; 11-18 evening: "i still don't understand the concept the impl", asked for it with no code; then "does struct also have impl block", "We are learning about trait right?", "trait is similar to struct right" (trait and struct not yet told apart) | Axis + Laser, one `report` |
+| traits | 2 | 12-07 | idea only (4-20 mA rule); no code; a one-type trait step stalled for 20 days; cloud chat (pasted 11-18): vehicle example `trait Controls { fn honk(&self); fn lights(&self); }` for Car/Truck, inspect bay `fn inspect(v: &impl Controls)`, E0277 on `5`. Asked "how we can use trait in more useful ways" before coding, then of `&impl Controls`: "I can't properly understand what is what"; landed via `fn show(pos: f64)` side by side. 11-18 teacher wrote `trait Status` + empty impl in rcnc; 11-18 evening: "i still don't understand the concept the impl", asked for it with no code; then "does struct also have impl block", "We are learning about trait right?", "trait is similar to struct right" (trait and struct not yet told apart) | Axis + Laser, one `report`; 12-07 own words "traits are rules like every vechile should have a horn,break ... traits are default wiring" (hit), asked why trait vs plain impl and what generic means, landed with pictures (4-20 mA card, with/without), "okay perfect now i understood"; no trait code typed yet | P03 status_panel |
+| generic fn `<T: Trait>` | 1 | 12-07 | met through the test bay picture + E0599 / E0277 runs; not typed yet | fortune (1.5.4 challenge) |
+| default methods | 1 | 12-07 | named it first ("default wiring"); shown with brake / tow | Laser off as default |
 | mod / pub / use | 2 | 10-22 | E0603 on a private `use` | S2 lib + bin split |
 | Vec, HashMap, enum, Option | 0 | | not met | S1 pull sequence |
 
@@ -62,6 +66,7 @@ graph LR
 - Words do not land for layout or abstract ideas; a run or a picture does.
 - 11-22: "i still cant able to continue to the course give me some practical ideas to focus on", after 4 days of concept-only chat in the car world with every closing silent or turned aside. The machine days (11-16, 11-17) were all answered.
 - 11-22 (during the hold): "i am not learning from this kind of this tell me whats wrong with me". Both trait stalls had one type only: a trait with nothing to share has no visible job. Concrete before abstract.
+- 12-07: "i cant able to watch the vedio and understand it feel alienated likely he teaches in differen prespective". Videos retold as vehicle pictures (skill §15, `notes/lessons/README.md`) got own questions and "okay perfect now i understood". Pictures beat words: "cant understand the words", "image please".
 - Analogies that worked: one coil one writer; read-only HMI tag; the 4-20 mA rule; CASE state machine. CODESYS INTERFACE did not.
 
 ## Closing forms tried
