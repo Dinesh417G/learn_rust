@@ -5,7 +5,10 @@ video from start to finish, get the teaching he have done and the picture, refra
 way that I can learn like the car example".
 
 Runs with project_explore's venv (pyaudiowpatch WASAPI loopback + faster-whisper):
-  D:/project_explore/.venv/Scripts/python.exe tools/lesson_capture.py record <outdir> <seconds>
+  D:/project_explore/.venv/Scripts/python.exe tools/lesson_capture.py record <outdir> <seconds> [noscreen]
+  (quiet capture while the student uses the PC: in the lesson page's same-origin player
+  iframe, Wistia.api.all()[0] -> .volume(0.06), .playbackRate(1.5), .time(0), .play();
+  transcribe normalises the level)
   D:/project_explore/.venv/Scripts/python.exe tools/lesson_capture.py transcribe <outdir>
   D:/project_explore/.venv/Scripts/python.exe tools/lesson_capture.py slides <outdir>
 
@@ -24,7 +27,7 @@ from pathlib import Path
 FFMPEG = "ffmpeg"
 
 
-def record(outdir: Path, seconds: float) -> None:
+def record(outdir: Path, seconds: float, screen_on: bool = True) -> None:
     import pyaudiowpatch as pa
 
     outdir.mkdir(parents=True, exist_ok=True)
@@ -43,7 +46,7 @@ def record(outdir: Path, seconds: float) -> None:
             wav.writeframes(in_data)
         return (None, pa.paContinue)
 
-    screen = subprocess.Popen(
+    screen = None if not screen_on else subprocess.Popen(
         [FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-f", "gdigrab", "-framerate", "1",
          "-i", "desktop", "-t", str(seconds), "-c:v", "libx264", "-preset", "ultrafast",
          "-crf", "20", "-pix_fmt", "yuv420p", str(outdir / "screen.mp4")],
@@ -61,7 +64,8 @@ def record(outdir: Path, seconds: float) -> None:
     with lock:
         wav.close()
     p.terminate()
-    screen.wait(timeout=60)
+    if screen:
+        screen.wait(timeout=60)
     print("done", flush=True)
 
 
@@ -79,6 +83,7 @@ def transcribe(outdir: Path) -> None:
     x = x.reshape(-1, ch).mean(axis=1)
     n = int(len(x) * 16000 / rate)
     x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+    x = x / max(float(np.abs(x).max()), 1e-6) * 0.9   # player may run at low volume: normalise
     segs, _ = model.transcribe(x, language="en", vad_filter=True)
     lines = []
     for s in segs:
@@ -104,7 +109,7 @@ def slides(outdir: Path) -> None:
 if __name__ == "__main__":
     cmd, out = sys.argv[1], Path(sys.argv[2])
     if cmd == "record":
-        record(out, float(sys.argv[3]))
+        record(out, float(sys.argv[3]), screen_on="noscreen" not in sys.argv[4:])
     elif cmd == "transcribe":
         transcribe(out)
     elif cmd == "slides":

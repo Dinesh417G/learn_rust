@@ -1,0 +1,78 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Segoe UI,Arial,sans-serif}</style></head><body>
+<svg width="1200" height="1370" xmlns="http://www.w3.org/2000/svg">
+<style>.h{font-size:30px;font-weight:700;fill:#222}.tt{font-size:21px;font-weight:700;fill:#fff}.v{font-size:16px;fill:#666;font-style:italic}.c{font-family:Consolas,monospace;font-size:17px;fill:#e8e8e8}.r{font-family:Consolas,monospace;font-size:16px;font-weight:700}.k{font-size:15px;font-weight:700;fill:#2e7d32}</style>
+<text x="20" y="44" class="h">Video 1.5.5 Collections, on one page, as a vehicle depot</text>
+<text x="20" y="74" font-size="18" fill="#555">All new. Real runs: exercises/vehicle_rules, bin video_1_5_5. On the machine next: P04 axes = Vec, P05 pins = HashMap.</text>
+<rect x="20" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="120" class="tt">1  VEC = ONE PARKING ROW</text>
+<text x="36" y="162" class="v">Video: Vec holds many values of ONE type</text>
+<rect x="34" y="176" width="542" height="92" rx="8" fill="#272822"/>
+<text x="48" y="202" class="c" xml:space="preserve">let mut row: Vec&lt;&amp;str&gt; = Vec::new();</text>
+<text x="48" y="226" class="c" xml:space="preserve">// every bay holds the same kind of thing</text>
+<text x="48" y="250" class="c" xml:space="preserve">// PLC: ARRAY OF ..., but it can grow</text>
+<text x="36" y="368" class="r" fill="#222">Vec&lt;&amp;str&gt;: a row of plate numbers</text>
+<rect x="610" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="90" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="120" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="120" class="tt">2  PUSH = PARK, POP = LAST ONE OUT</text>
+<text x="626" y="162" class="v">Video: push adds at the end, pop takes the end off</text>
+<rect x="624" y="176" width="542" height="68" rx="8" fill="#272822"/>
+<text x="638" y="202" class="c" xml:space="preserve">row.push("TN01"); row.push("TN02"); row.push("TN03");</text>
+<text x="638" y="226" class="c" xml:space="preserve">let left = row.pop();</text>
+<text x="626" y="368" class="r" fill="#2e7d32">row ["TN01", "TN02"], drove out Some("TN03")</text>
+<rect x="20" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="440" class="tt">3  INDEX = BAY NUMBER, FROM 0</text>
+<text x="36" y="482" class="v">Video: index in; out of bounds = panic, not garbage</text>
+<rect x="34" y="496" width="542" height="92" rx="8" fill="#272822"/>
+<text x="48" y="522" class="c" xml:space="preserve">row[0]        // first bay: TN01</text>
+<text x="48" y="546" class="c" xml:space="preserve">row.len()     // 2 cars</text>
+<text x="48" y="570" class="c" xml:space="preserve">row[7]        // a bay that is not there</text>
+<text x="36" y="688" class="r" fill="#c62828">panicked: index out of bounds: the len is 3 but the index is 7</text>
+<rect x="610" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="440" class="tt">4  vec![...] = PARK A WHOLE ROW</text>
+<text x="626" y="482" class="v">Video: the vec! macro for known values</text>
+<rect x="624" y="496" width="542" height="92" rx="8" fill="#272822"/>
+<text x="638" y="522" class="c" xml:space="preserve">let mut fuel = vec![40, 300, 12];</text>
+<text x="638" y="546" class="c" xml:space="preserve">fuel.sort();</text>
+<text x="638" y="570" class="c" xml:space="preserve">// also insert, remove, split, binary search ...</text>
+<text x="626" y="688" class="r" fill="#2e7d32">fuel sorted [12, 40, 300]</text>
+<rect x="20" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="730" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="760" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="760" class="tt">5  HASHMAP = KEY CABINET</text>
+<text x="36" y="802" class="v">Video: HashMap&lt;K, V&gt;, look up by key in constant time</text>
+<rect x="34" y="816" width="542" height="116" rx="8" fill="#272822"/>
+<text x="48" y="842" class="c" xml:space="preserve">let mut tank: HashMap&lt;&amp;str, u32&gt; = HashMap::new();</text>
+<text x="48" y="866" class="c" xml:space="preserve">tank.insert("TN01", 40);</text>
+<text x="48" y="890" class="c" xml:space="preserve">tank.insert("TN02", 300);</text>
+<text x="48" y="914" class="c" xml:space="preserve">tank.get("TN02")    // PLC: tag name -&gt; value</text>
+<text x="36" y="1008" class="r" fill="#2e7d32">TN02 has Some(300) l</text>
+<rect x="610" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="730" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="760" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="760" class="tt">6  REMOVE GIVES A MAYBE</text>
+<text x="626" y="802" class="v">Video: remove returns an Option (enums: video 1.5.7)</text>
+<rect x="624" y="816" width="542" height="68" rx="8" fill="#272822"/>
+<text x="638" y="842" class="c" xml:space="preserve">tank.remove("TN01")   // key was there</text>
+<text x="638" y="866" class="c" xml:space="preserve">tank.remove("TN09")   // no such key</text>
+<text x="626" y="1008" class="r" fill="#2e7d32">Some(40)   then   None</text>
+<rect x="20" y="1050" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="1050" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="1080" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="1080" class="tt">7  WALK THE CABINET</text>
+<text x="36" y="1122" class="v">Video: iterate keys, values, or both</text>
+<rect x="34" y="1136" width="542" height="92" rx="8" fill="#272822"/>
+<text x="48" y="1162" class="c" xml:space="preserve">for (plate, litres) in &amp;tank {</text>
+<text x="48" y="1186" class="c" xml:space="preserve">    println!("{plate}: {litres} l");</text>
+<text x="48" y="1210" class="c" xml:space="preserve">}</text>
+<text x="36" y="1328" class="r" fill="#2e7d32">TN02: 300 l</text>
+<rect x="610" y="1050" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="1050" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="1080" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="1080" class="tt">8  THE REST, ONE LINE EACH</text>
+<text x="626" y="1122" class="v">Video: VecDeque, LinkedList, HashSet, BinaryHeap, BTree*</text>
+<rect x="624" y="1136" width="542" height="116" rx="8" fill="#272822"/>
+<text x="638" y="1162" class="c" xml:space="preserve">VecDeque   car-wash queue: in back, out front</text>
+<text x="638" y="1186" class="c" xml:space="preserve">BinaryHeap most urgent first (biggest number)</text>
+<text x="638" y="1210" class="c" xml:space="preserve">HashSet    banned plates, no duplicates</text>
+<text x="638" y="1234" class="c" xml:space="preserve">BTreeMap   board always sorted by plate</text>
+<text x="626" y="1328" class="r" fill="#2e7d32">Some("bus")  Some(9)  2  {"KA01": 50, "MH12": 7, "TN03": 12}</text>
+</svg></body></html>

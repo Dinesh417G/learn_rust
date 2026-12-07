@@ -383,3 +383,11 @@ corners real: E0382 (Car not Copy), E0277 (`Pickup: Drive`), field in a trait re
 Bus Gap retired (asked twice).
 Open (Your move, size 3, tile 3): "Fit your Horn rule to `bool` so `horn_test(true)` says CLICK."
 (answer: `impl Horn for bool { fn get_sound(&self) -> &str { "CLICK" } }`)
+
+2026-12-07 11:20 (PC). Student: "Okay I am starting reading it you continue for the next vedio
+or task in our scorecard". Teacher prepared the next two videos the same way (quiet capture:
+player volume 0.06, 1.5x, no screen): ▶ 1.5.4 Exercise I (`notes/lessons/1.5.4_exercise_i.md`,
+picture `notes/img/exercise_i_video_map.png`, bin video_1_5_4: `The small car is red` ...
+`4 is orange` / `5 is purple`) and ▶ 1.5.5 Collections (`notes/lessons/1.5.5_collections.md`,
+picture `notes/img/collections_video_map.png`, bin video_1_5_5, index panic real).
+Traits closing still open: "Fit your Horn rule to `bool` so `horn_test(true)` says CLICK."
