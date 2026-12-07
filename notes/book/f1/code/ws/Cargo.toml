@@ -1,0 +1,3 @@
+[workspace]
+members = ["authentication", "login", "login_manager"]
+resolver = "2"

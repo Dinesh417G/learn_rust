@@ -1,0 +1,8 @@
+cabinet holds 2 keys
+get bob      -> User
+get herbert  -> None
+admin password still: password
+cabinet holds 3 keys
+contains bob? true
+removed: Some("bob")
+contains bob? false

@@ -1,0 +1,16 @@
+Enter your username:
+> herbert
+Enter your password:
+> password
+New user system
+Enter your username:
+> Bob
+Enter your password:
+> wrong
+Incorrect username or password
+Enter your username:
+> bob
+Enter your password:
+> passwrd
+Incorrect username or password
+Too many failed logins

@@ -37,3 +37,6 @@ Cargo workspace `code/ws` (members authentication, login, login_manager, playgro
 (cached: serde 1.0.228/229, serde_json 1.0.149+, sha2 0.10.9/0.11.x, clap 4.x); a `ws_run.py`
 script runs cargo test / login with piped input / login_manager commands and saves `.out` files
 (mask build times like m234's cargo_demo.py). Code edition 2021, as in the video.
+
+## Status 2026-12-07 18:00
+DONE: `book.py` -> `foundations1_story.pdf` (57 pages). Workspace members are authentication, login, login_manager (no playground: stdin, clippy and privacy demos are single files in `code/extra/`, run by `ws_run.py`). sha2 pinned to "0.10" (0.11 breaks `{:X}`, kept as a real page in ch 14).

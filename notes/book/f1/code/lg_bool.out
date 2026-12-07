@@ -1,0 +1,4 @@
+admin / password      -> true
+ADMIN / password      -> true
+admin-not / password  -> false
+admin / not-password  -> false

@@ -1,0 +1,5 @@
+register holds 3 users
+admins (iter):      ["admin", "herbert"]
+register still holds 3 users
+after retain:       ["admin", "herbert"]
+names (into_iter):  ["admin", "herbert"]

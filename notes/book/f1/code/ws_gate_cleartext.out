@@ -1,0 +1,16 @@
+Enter your username:
+> admin
+Enter your password:
+> password
+Incorrect username or password
+Enter your username:
+> admin
+Enter your password:
+> password
+Incorrect username or password
+Enter your username:
+> admin
+Enter your password:
+> password
+Incorrect username or password
+Too many failed logins

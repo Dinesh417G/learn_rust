@@ -1,0 +1,888 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Gate Register - Foundations Module 1</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.scene { break-inside: avoid; } h2 { break-after: avoid; font-family: Arial, sans-serif; font-size: 15pt; margin: 4mm 0 2mm 0; }</style><div class="cover"><h1>The Gate Register</h1><h2>The Road to Rustpur, Foundations Day One: how Arun built the workshop gate, its register and the office desk that keeps it (Ultimate Rust Foundations, Module 1)</h2><svg viewBox="0 0 700 260" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><line x1="0" y1="215" x2="700" y2="215" stroke="#000" stroke-width="3"/><rect x="20" y="40" width="170" height="160" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="105.0" y="77.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">REGISTER</text><text x="105.0" y="96.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">OFFICE</text><text x="105.0" y="115.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="105.0" y="134.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">list · add</text><text x="105.0" y="153.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">delete</text><text x="105.0" y="172.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">change-password</text><path d="M20,40 L105,5 L190,40" fill="#fff" stroke="#000" stroke-width="2.5"/><rect x="250" y="95" width="120" height="105" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="310.0" y="134.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">THE</text><text x="310.0" y="152.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">REGISTER</text><text x="310.0" y="170.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">users.json</text><line x1="190" y1="145" x2="248" y2="145" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="372" y1="145" x2="430" y2="145" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="430" y="95" width="90" height="105" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="475.0" y="125.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">GATE</text><text x="475.0" y="143.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">GUARD</text><text x="475.0" y="161.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="475.0" y="179.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">3 tries</text><rect x="530" y="150" width="24" height="60" fill="url(#hatch)" stroke="#000" stroke-width="2"/><line x1="542" y1="156" x2="640" y2="156" stroke="#000" stroke-width="7" stroke-dasharray="14,8"/><g transform="translate(600,170) scale(0.7)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><text x="350" y="245" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">one parts store (the authentication library) serves both buildings</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the road</div><h1>How to read this book</h1><p class="story">Arun has reached Rustpur. The Foundations workshop runs for five days, and on the first day the foreman gives him one job: the workshop gate has no register. Anyone can walk in. By evening Arun must build the gate guard, the register it reads, and the office desk where the register is kept. The Old Mechanic walks beside him and explains each tool as it is needed. Each chapter is one video of the course, in the same order, and nothing the video says is left out.</p></div><table class="t"><tr><th>You see</th><th>It means</th></tr><tr><td>WRITTEN (file)</td><td>a real file in notes/book/f1/code: the program as typed.</td></tr><tr><td>THE MACHINE SAYS (real run)</td><td>what the compiler or the program printed on this PC. Nothing typed by hand.</td></tr><tr><td>> hello</td><td>what was typed at the keyboard (piped in; the terminal would echo it).</td></tr><tr><td>The Old Mechanic</td><td>the voice of the video (Herbert Wolverson), retold.</td></tr><tr><td>On the PLC panel</td><td>the same idea in your own trade: tags, POUs, HMI user levels, CODESYS.</td></tr><tr><td>The road today</td><td>a place where today's Rust (1.96, this PC) differs from the video. Checked by a real run.</td></tr></table><div class="road"><b>How the gate grows, chapter by chapter</b><br>Ch 1-4: tools on the bench, one shared store room (workspace).<br>Ch 5: the rules of boxes: let, mut, scopes, functions, owners and lent keys.<br>Ch 6: the speaking tube: read a line from the keyboard.<br>Ch 7: the parts store opens: a library with a test, used by a program.<br>Ch 8: the first guard: one name, one word, true or false, three tries.<br>Ch 9: lamps instead of yes/no: enums, match, Option.<br>Ch 10: licence cards in a fixed rack: struct, impl, array, find.<br>Ch 11: the register book that grows: Vec.<br>Ch 12: the key cabinet: HashMap.<br>Ch 13: the register goes on paper: serde, users.json.<br>Ch 14: fingerprints instead of secret words: sha2.<br>Ch 15: the control desk: clap, list, add, delete, change-password.</div><div class="chap"><div class="num">The job card</div><h1>The whole gate in one picture</h1><p class="story">"Before you cut metal, look at the drawing," said the Old Mechanic, and unrolled it on the bench. Three buildings, one register, one parts store. Everything in this book builds one of these boxes.</p></div><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="200" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="110.0" y="51.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">GATE GUARD</text><text x="110.0" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">program: login</text><text x="110.0" y="87.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">asks name + secret word</text><rect x="490" y="20" width="200" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="590.0" y="51.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">CONTROL DESK</text><text x="590.0" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">program: login_manager</text><text x="590.0" y="87.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">list add delete passwd</text><rect x="220" y="150" width="260" height="95" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="175.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">PARTS STORE</text><text x="350.0" y="193.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">library: authentication</text><text x="350.0" y="211.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">User, LoginRole, login(),</text><text x="350.0" y="229.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">hash_password(), get/save_users</text><rect x="270" y="275" width="160" height="48" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="294.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">REGISTER</text><text x="350.0" y="312.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">users.json</text><line x1="110" y1="112" x2="260" y2="150" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="140" y="142" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">uses</text><line x1="590" y1="112" x2="440" y2="150" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="565" y="142" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">uses</text><line x1="350" y1="247" x2="350" y2="273" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="470" y="300" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#000">read and written through serde</text><g transform="translate(20,150) scale(1.0)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/><text x="30" y="42" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">operator</text></g><line x1="60" y1="145" x2="70" y2="112" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="600" y="150" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the office clerk</text><line x1="600" y1="140" x2="600" y2="112" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><table class="t"><tr><th>In the story</th><th>In Rust (course name)</th><th>On the PLC panel</th></tr><tr><td>the register of who may enter</td><td>users.json, a HashMap<String, User></td><td>the HMI user database</td></tr><tr><td>a licence card (one line)</td><td>struct User { username, password, role }</td><td>a DUT / STRUCT</td></tr><tr><td>foreman's master badge / mechanic's badge</td><td>LoginRole::Admin / LoginRole::User</td><td>user level Administrator / Operator</td></tr><tr><td>the gate lamps</td><td>LoginAction::Granted(role) / Denied</td><td>the login result bits</td></tr><tr><td>no such name in the register</td><td>Option: None</td><td>the user is not configured</td></tr><tr><td>the gate guard</td><td>the login program, 3 tries</td><td>the HMI login dialog</td></tr><tr><td>the parts store</td><td>the authentication library crate</td><td>a library in the Library Manager</td></tr><tr><td>the control desk</td><td>login_manager with clap</td><td>the user-management page</td></tr><tr><td>writing the register on paper</td><td>serde + serde_json</td><td>recipe save / load to a file</td></tr><tr><td>a fingerprint, not the secret word</td><td>sha2: SHA-256 hash</td><td>passwords stored hashed in the PLC</td></tr></table><div class="chap"><div class="num">Foundations, Day One · Chapter 1</div><h1>Day one of five</h1><div class="video">video 2.1.1 · 1.0 Introduction (1:56)</div><p class="story">The foreman of the Foundations workshop met Arun at the door. &#x27;Five days. By the last one you will build real machines with Rust, every day. Today: from hello world to a working program the office can use.&#x27;</p></div><p>The course goes from beginner (hello world) to intermediate and a bit of advanced Rust. It is hands-on: the aim is to make you productive fast, with Rust you use every day. This is part 1 of 5 sessions (the five-day class). The course page links a GitHub repository with the whole curriculum.</p><p>The teacher, Herbert Wolverson, has written software for about 20 years (BASIC, Pascal, C, C++) and moved to Rust a few years ago. He wrote the books Hands-on Rust and Rust Brain Teasers (Pragmatic Bookshelf).</p><div class="road"><b>Today&#x27;s route (the plan of day one)</b><br>a working Rust install · VS Code tweaks · hello world · workspaces (keep some disk space)<br>Rust fundamentals · keyboard input · the first library ('hello library')<br>the world's simplest login system, and through it the data structures: enums, structs, vectors, hash maps<br>saving to and loading from disk as JSON · hashing passwords<br>a full command-line application that takes its orders from the command line</div><div class="mentor"><b>The Old Mechanic:</b> Every stop on that route is one box of the drawing. By tonight the gate works.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 2</div><h1>The tool supplier</h1><div class="video">video 2.1.2 · 1.1 Setup &amp; Update Rust (4:07)</div><p class="story">&#x27;Buy your tools from one supplier,&#x27; said the Old Mechanic, &#x27;the one who also keeps the old models, so a machine built last year can be repaired with the same spanner.&#x27;</p></div><p>Install Rust with <code>rustup</code> (from rustup.rs), not with the operating system's package manager. The instructions differ per system. On Windows, WSL (Windows Subsystem for Linux) is a bit more complicated to set up but probably the easiest to work in; Herbert mostly uses WSL.</p><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="200" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="110.0" y="60.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">rustup</text><text x="110.0" y="79.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the supplier</text><text x="110.0" y="98.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">latest + any old version</text><rect x="250" y="10" width="210" height="55" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="355.0" y="33.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">apt install rust</text><text x="355.0" y="51.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">no full cargo suite</text><rect x="250" y="85" width="210" height="55" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="355.0" y="108.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">Homebrew</text><text x="355.0" y="126.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">older, cannot pin</text><line x1="462" y1="19" x2="498" y2="55" stroke="#000" stroke-width="4"/><line x1="462" y1="55" x2="498" y2="19" stroke="#000" stroke-width="4"/><line x1="462" y1="94" x2="498" y2="130" stroke="#000" stroke-width="4"/><line x1="462" y1="130" x2="498" y2="94" stroke="#000" stroke-width="4"/><rect x="510" y="20" width="180" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="600.0" y="52.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">PINNED</text><text x="600.0" y="70.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">one project = one</text><text x="600.0" y="88.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">compiler version</text><text x="600.0" y="106.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">= repeatable builds</text><line x1="212" y1="75" x2="508" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><table class="t"><tr><th>Why rustup</th><th>What it means</th></tr><tr><td>the latest version</td><td>package managers lag behind and miss parts: Ubuntu's apt package lacks the full cargo suite; Homebrew is better but not the newest and cannot pin.</td></tr><tr><td>pinning</td><td>rustup can fix a project to one Rust version: on a big, long project with a frozen compiler every build is the same (repeatable builds).</td></tr><tr><td>the installer's questions</td><td>Windows: install the Visual Studio build tools. Mac: it says the environment is set. Linux: install LLVM. Follow what it asks.</td></tr></table><table class="t"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>rustup --version</code></td><td>shows the installed version (his screenshot is old, 1.25; everything in the course works from there up)</td></tr><tr><td><code>rustup self update</code></td><td>rustup updates itself</td></tr><tr><td><code>rustup update</code></td><td>updates Rust itself (a giant screen of text; not shown live, he was up to date)</td></tr><tr><td><code>rustup target add &lt;target&gt;</code></td><td>build for another platform: from Windows or Mac for Linux, or <code>wasm32-unknown-unknown</code> for WebAssembly; rustup lists the targets</td></tr><tr><td><code>cargo clippy</code></td><td>if it says not installed: <code>rustup component add clippy</code>. Then every tool of the class is there.</td></tr></table><div class="scene"><h3>The supplier&#x27;s stamp on this PC</h3><p>The same version commands, run here:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ rustup --version
+rustup 1.29.0 (28d1352db 2026-03-05)
+$ rustc --version
+rustc 1.96.0 (ac68faa20 2026-05-25)
+$ cargo --version
+cargo 1.96.0 (30a34c682 2026-05-25)
+$ cargo clippy --version
+clippy 0.1.96 (ac68faa20c 2026-05-25)</div><p>The video shows 1.25 on an old screenshot; this PC runs 1.96. Everything in the course still works.</p></div><div class="mentor"><b>On the PLC panel:</b> rustup is the CODESYS installer plus the compiler-version setting in the project: a project opened next year builds with the same compiler it was commissioned with.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 3</div><h1>The workbench and the inspection lamp</h1><div class="video">video 2.1.3 · 1.2 Setup Dev Environment (4:16)</div><p class="story">Arun&#x27;s bench had a lamp that lit up every fault while he worked, and a friendly inspector who tapped his shoulder: &#x27;that works, but there is a cleaner way&#x27;.</p></div><table class="t"><tr><th>Tool</th><th>What it gives you</th></tr><tr><td>Visual Studio Code</td><td>the editor in the videos. Any editor works; Neovim is popular and uses the same extensions. (You use RustRover.)</td></tr><tr><td>rust-analyzer</td><td>the main extension: highlighting, shows the types Rust inferred, expands macros, some debugger integration. Part of the core Rust distribution, updated with Rust.</td></tr><tr><td>CodeLLDB</td><td>interactive debugging: breakpoints, watching variables. Optional, not shown.</td></tr><tr><td>crates</td><td>tells you when a dependency in Cargo.toml is out of date.</td></tr><tr><td>Even Better TOML</td><td>makes the TOML configuration files easier to read. (Ignore his Jupyter extensions: those are for his Python teaching.)</td></tr></table><table class="t"><tr><th>Setting</th><th>Why</th></tr><tr><td>Debug: Allow Breakpoints Everywhere: ON</td><td>with optimisation on, a breakpoint still stops close to where you set it.</td></tr><tr><td>rust-analyzer Check: Command = clippy</td><td>the default is cargo check: a very quick compile that gives live red squiggles. With clippy the linter runs as you type. A bit slower (switch back on a huge project), but while learning it is the thing to turn on. In RustRover: Run external linter = Clippy.</td></tr></table><div class="scene"><h3>The friendly inspector at work</h3><p>This program compiles and runs. Clippy still has something to say:</p><div class="lbl">WRITTEN (extra/needless.rs)</div><div class="code">// 1.2 Clippy, the friendly inspector, reads code that already compiles.
+fn double(n: i32) -&gt; i32 {
+    return n * 2;
+}
+
+fn main() {
+    let x = 5;
+    if x == true as i32 {
+        println!(&quot;one&quot;);
+    }
+    println!(&quot;{}&quot;, double(x));
+}</div><div class="lbl">CLIPPY SAYS (real run)</div><div class="out">warning: unneeded `return` statement
+ --&gt; needless.rs:3:5
+  |
+3 |     return n * 2;
+  |     ^^^^^^^^^^^^
+  |
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_return
+  = note: `#[warn(clippy::needless_return)]` on by default
+help: remove `return`
+  |
+3 -     return n * 2;
+3 +     n * 2
+  |</div><p>It says what works but is not idiomatic, and what you did that you did not need to. A pair programmer, 'less irritating than the old Microsoft Office paperclip'.</p></div><div class="mentor"><b>On the PLC panel:</b> Clippy is the static analysis of CODESYS: the program already compiles, and it still points at the line that will confuse the next engineer.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 4</div><h1>One store room for every project</h1><div class="video">video 2.1.4 · 1.3 IDE Configuration (3:42)</div><p class="story">&#x27;If every car in the yard keeps its own spare parts,&#x27; said the Old Mechanic, &#x27;the yard fills up with the same bolts. Build one store room and let every car use it.&#x27;</p></div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="170" y="18" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">WITHOUT a workspace</text><rect x="10" y="30" width="100" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="60.0" y="59.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">hello</text><rect x="120" y="30" width="100" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="170.0" y="59.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">login</text><rect x="230" y="30" width="100" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="280.0" y="59.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">desk</text><rect x="10" y="100" width="100" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="60.0" y="129.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">target/</text><rect x="120" y="100" width="100" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="170.0" y="129.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">target/</text><rect x="230" y="100" width="100" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="280.0" y="129.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">target/</text><line x1="60" y1="82" x2="60" y2="98" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="170" y1="82" x2="170" y2="98" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="280" y1="82" x2="280" y2="98" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="530" y="18" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">WITH a workspace</text><rect x="380" y="30" width="100" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="430.0" y="59.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">hello</text><rect x="490" y="30" width="100" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="540.0" y="59.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">login</text><rect x="600" y="30" width="90" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="645.0" y="59.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">desk</text><rect x="430" y="100" width="220" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="540.0" y="120.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">ONE target/</text><text x="540.0" y="138.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">shared, built once</text><line x1="430" y1="82" x2="500" y2="98" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="540" y1="82" x2="540" y2="98" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="645" y1="82" x2="590" y2="98" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><p>Herbert keeps all the course code in one <b>workspace</b>. A plain <code>cargo new</code> or <code>cargo init</code> gives a Cargo.toml with no <code>[workspace]</code> section; his root Cargo.toml adds <code>[workspace] members = [&quot;session1/hello_world&quot;, ...]</code>.</p><p>Why: every build writes into <code>target/</code>, with every dependency. Without a workspace each program has its own target folder: it grows enormous, fills the disk, and builds are slower because the library work is not shared, so everything is compiled again per program. In a workspace all members share ONE target folder. (He says 'not shared' by a slip of the tongue; he means shared.) Space and time saved.</p><div class="scene"><h3>Our gate&#x27;s workspace</h3><p>The three buildings of the drawing are the three members:</p><div class="lbl">WRITTEN (ws/Cargo.toml)</div><div class="code">[workspace]
+members = [&quot;authentication&quot;, &quot;login&quot;, &quot;login_manager&quot;]
+resolver = &quot;2&quot;</div></div><table class="t"><tr><th>Cargo.toml line</th><th>Meaning</th></tr><tr><td><code>name</code></td><td>the program's name, and the name of the executable (.exe on Windows)</td></tr><tr><td><code>version</code></td><td>semantic versioning ('don't worry for now')</td></tr><tr><td><code>edition</code></td><td>Rust updates its syntax now and then; 2021 was current in the video. Leave it unless you need compatibility with old Rust.</td></tr></table><div class="mentor"><b>The road today:</b> cargo on this PC writes edition = &quot;2024&quot; into a new project. The gate in this book is built with 2021, as in the video; nothing in it changes between the two.</div><p>cargo writes hello world for you. First things to notice: <code>fn</code> (Rust is terse, no wasted letters) and <code>!</code> in <code>println!</code> (a macro: an extended syntax, not a plain function call). <code>cargo run</code> prints Hello, world!</p><div class="mentor"><b>On the PLC panel:</b> A workspace is one CODESYS project holding several applications that share one library repository, instead of a copy of every library in every project folder.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 5</div><h1>Boxes, rooms, owners and lent keys</h1><div class="video">video 2.1.5 · 1.4 Rust Fundamentals (28:55)</div><p class="story">Before the gate, the rules of the yard. &#x27;Every part here sits in a labelled box,&#x27; said the Old Mechanic. &#x27;Every box sits in a room. Every box has one owner. Learn those three and the rest of today is easy.&#x27;</p></div><div class="scene"><h3>A new member joins the store room</h3><p>In the video, <code>cargo new variables</code> inside the workspace only warned that the package was not a member, and said what to add, without doing it ('like a lot of Rust, it tells you what it wants'). He added <code>&quot;session1/variables&quot;</code> to <code>members</code> by hand (a trailing comma is fine). Every cargo new writes a hello world whether you want it or not.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo new variables
+    Creating binary (application) `variables` package
+      Adding `variables` as member of workspace at `ws`
+
+ws/Cargo.toml afterwards:
+[workspace]
+members = [&quot;authentication&quot;, &quot;login&quot;, &quot;login_manager&quot;, &quot;variables&quot;]
+resolver = &quot;2&quot;</div><p><b>The road today:</b> cargo 1.96 adds the new member to the list by itself.</p></div><h2>Boxes: let, mut and shadowing</h2><p><code>let n = 5;</code> needs no type: Rust infers it from the first use that cares. You may write one. <code>println!(&quot;{n}&quot;)</code> prints it. Lines end with a semicolon; the last line of a function is forgiven (see tail expressions below).</p><div class="scene"><h3>A sealed box</h3><p>Boxes are sealed (immutable) by default. Try to change one:</p><div class="lbl">WRITTEN (fu_mut.rs)</div><div class="code">// Rust boxes are sealed by default.
+fn main() {
+    let n = 5;
+    n += 1;
+    println!(&quot;{n}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0384]: cannot assign twice to immutable variable `n`
+ --&gt; fu_mut.rs:4:5
+  |
+3 |     let n = 5;
+  |         - first assignment to `n`
+4 |     n += 1;
+  |     ^^^^^^ cannot assign twice to immutable variable
+  |</div><p>Fix: <code>let mut n</code> (said 'mut' or 'mute', depending on who you ask).</p></div><div class="scene"><h3>Two ways to get a 6</h3><p>mut changes the box in place. Shadowing, the functional style, makes a NEW box with the same name; the old one still exists but is hidden from the namespace.</p><div class="lbl">WRITTEN (fu_shadow.rs)</div><div class="code">// mut changes the box; shadowing makes a new box with the same name.
+fn main() {
+    let mut fuel = 5;
+    fuel += 1;                     // changed in place
+    println!(&quot;mut: {fuel}&quot;);
+
+    let km = 5;
+    let km = km + 1;               // a NEW km hides the old one
+    println!(&quot;shadow: {km}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">mut: 6
+shadow: 6</div><p>Written as <code>let n = 5; let n = n + 1;</code> with nothing reading the first n in between, Rust warns that the first n is never used. A shadow made inside an inner room disappears with it, and the outer one is visible again.</p></div><h2>Rooms: scopes and the unit type</h2><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="680" height="120" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="80" y="32" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">main { }</text><rect x="30" y="45" width="120" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="74.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">n = 5</text><rect x="220" y="40" width="220" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="330" y="58" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">inner { }</text><rect x="270" y="68" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="330.0" y="92.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">n = 6</text><text x="560" y="60" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">leave the room:</text><text x="560" y="80" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">the inner n is gone,</text><text x="560" y="100" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">the outer n is back</text></svg><div class="scene"><h3>Same name, two boxes</h3><p>A scope is a block: the code between { }. Blocks nest; what is made inside lives only until you leave the block. main's braces are its scope, and a block may sit inside a function.</p><div class="lbl">WRITTEN (fu_scope.rs)</div><div class="code">// A scope is a block { }. It can hold its own n, and it can hand back a value.
+fn main() {
+    let n = 5;
+    {
+        let n = 6;                 // lives only inside this block
+        println!(&quot;inside: {n}&quot;);
+    }
+    println!(&quot;outside: {n}&quot;);
+
+    let m = { 6 };                 // last line, no semicolon: falls out of the block
+    println!(&quot;block gave: {m}&quot;);
+
+    let nothing = { let _x = 1; }; // ends with a semicolon: gives the unit type ()
+    println!(&quot;block with ; gave: {:?}&quot;, nothing);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">inside: 6
+outside: 5
+block gave: 6
+block with ; gave: ()</div><p>When a box leaves its room, it stops existing: this is the root of how Rust manages memory (later sessions). A room also hands back a value: the last line without a semicolon falls out. With a semicolon, the room gives the <b>unit type</b> <code>()</code>: 'nothing at all', and it can even be printed with <code>{:?}</code>. Everything in Rust returns something, seen or not; a function that 'returns nothing' secretly returns <code>()</code>.</p></div><h2>Machines: functions</h2><p>Rust is a hybrid: functional by inspiration (the ML family of languages) and imperative (its makers at Mozilla wanted to replace C and C++). Hence some odd syntax, and a habit of many small functions. A function is its own room: isolated, only its input and output matter (closures are the exception, later).</p><div class="scene"><h3>double, and double_or_nothing</h3><p>Parameters carry types, <code>-&gt;</code> names the return type.</p><div class="lbl">WRITTEN (fu_fn.rs)</div><div class="code">// Functions: parameters with types, -&gt; the return type, tail expression or return.
+fn double(n: i32) -&gt; i32 {
+    n * 2                          // idiomatic: no return, no semicolon
+}
+
+fn double_or_nothing(n: i32) -&gt; i32 {
+    if n &gt; 0 {
+        return n * 2;              // early return: say it out loud
+    }
+    0
+}
+
+fn main() {
+    let n = double(5);
+    println!(&quot;{}&quot;, n);             // long form
+    println!(&quot;{n}&quot;);               // short form
+    println!(&quot;{}&quot;, double_or_nothing(5));
+    println!(&quot;{}&quot;, double_or_nothing(-3));
+
+    let i = 5;
+    let m = if i == 5 { 6 } else { 0 };   // logic straight inside a let
+    println!(&quot;{m}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">10
+10
+10
+0
+6</div><p><code>return n * 2;</code> also works and reads well; idiomatic Rust writes just <code>n * 2</code> (maths-like, the ML heritage). For an early return from inside the body Herbert recommends writing <code>return</code>: easier to read, and the else may be skipped after it. Also possible: <code>if n &gt; 0 { n * 2 } else { 0 }</code> (both arms the same type, the if is the last expression). Logic can sit in a bare room instead of a function: <code>let n = { if i == 5 { 6 } else { 0 } };</code> or without the braces, as in the program. (He named it i, 'I recommend longer names normally', and slipped into <code>i = 5</code>, 'I'm doing assignment', then fixed it to <code>==</code>.) Rule of thumb: pretend any scope is a function; it returns explicitly or implicitly. <code>let x =</code> a block, an if or a match is common in real Rust.</p></div><div class="mentor"><b>On the PLC panel:</b> A function is a POU of type FUNCTION: inputs in, one result out, no memory of its own between calls. The tail expression is the last line that sets the result.</div><h2>Owners: move, move back, clone, borrow</h2><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="30" width="130" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="75.0" y="65.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">main</text><text x="75.0" y="84.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">owns name</text><line x1="142" y1="55" x2="268" y2="55" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="205" y="45" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">greet(name): MOVE</text><rect x="270" y="30" width="130" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="335.0" y="65.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">greet</text><text x="335.0" y="84.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">owns it now</text><line x1="268" y1="95" x2="142" y2="95" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><text x="205" y="115" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">-&gt; String: back</text><rect x="460" y="30" width="230" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="575.0" y="55.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">main tries again:</text><text x="575.0" y="74.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">greet(name)</text><text x="575.0" y="93.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">E0382 moved</text><line x1="657" y1="12" x2="693" y2="48" stroke="#000" stroke-width="4"/><line x1="657" y1="48" x2="693" y2="12" stroke="#000" stroke-width="4"/></svg><div class="scene"><h3>The key goes with the car</h3><p>A String handed to a function by value MOVES its ownership: main gives it away, greet owns it. That happens on every assignment and every plain-type parameter.</p><div class="lbl">WRITTEN (fu_move.rs)</div><div class="code">// Giving a String to a function MOVES it there.
+fn greet(s: String) {
+    println!(&quot;Hello {s}&quot;);
+}
+
+fn main() {
+    let name = &quot;Hello&quot;.to_string();
+    greet(name);
+    greet(name);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0382]: use of moved value: `name`
+ --&gt; fu_move.rs:9:11
+  |
+7 |     let name = &quot;Hello&quot;.to_string();
+  |         ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait
+8 |     greet(name);
+  |           ---- value moved here
+9 |     greet(name);
+  |           ^^^^ value used here after move
+  |</div></div><p>Why so strict: in C++, using a value after moving it out is undefined behaviour ('may work, may not, the spec does not say'). Rust makes that bug impossible and makes you think 'my data belongs to me'. Picture a data pipeline: data comes in (mine), goes to step 1 (theirs), then step 2 (theirs); cleaning up is the last step's job. No 'everyone refers to it and someone must remember to delete it' (garbage collection, or something complicated).</p><div class="scene"><h3>Fix 1: hand it back</h3><p>greet returns the String; shadowing catches it. Only one owner at a time: greet owns it ('its problem'), then hands it back. It makes a few memory copies the optimiser removes.</p><div class="lbl">WRITTEN (fu_moveback.rs)</div><div class="code">// Fix 1: the function hands it back, and shadowing catches it.
+fn greet(s: String) -&gt; String {
+    println!(&quot;Hello {s}&quot;);
+    s
+}
+
+fn main() {
+    let name = &quot;Hello&quot;.to_string();
+    let name = greet(name);
+    let _name = greet(name);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Hello Hello
+Hello Hello</div></div><div class="scene"><h3>Fix 2: clone</h3><p>A complete deep copy goes in; the original stays. Common, found in production code ('sometimes hard to avoid'), but a clone can be slow: not the best choice.</p><div class="lbl">WRITTEN (fu_clone.rs)</div><div class="code">// Fix 2: clone = a complete deep copy goes in; the original stays.
+fn greet(s: String) {
+    println!(&quot;Hello {s}&quot;);
+}
+
+fn main() {
+    let name = &quot;Hello&quot;.to_string();
+    greet(name.clone());
+    greet(name.clone());
+    println!(&quot;still mine: {name}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Hello Hello
+Hello Hello
+still mine: Hello</div></div><div class="scene"><h3>Fix 3: lend the keys</h3><p><code>&amp;</code> = 'do not take my car, just use it; it stays mine'. The friend may not change it, so it comes back exactly as lent. Any number of read-only loans at once. <code>&amp;mut</code> = 'take the car and the keys; paint it blue by next Tuesday if you like; if you paint it pink I can't stop you'.</p><div class="lbl">WRITTEN (fu_borrow.rs)</div><div class="code">// Fix 3: borrow. &amp; = &quot;use it, but it stays mine&quot;. &amp;mut = &quot;you may change it&quot;.
+fn greet_borrow(s: &amp;String) {
+    println!(&quot;Hello {s}&quot;);
+}
+
+fn greet_borrow_mut(s: &amp;mut String) {
+    *s = format!(&quot;Hello {s}&quot;);    // * = reach through the borrow to the value
+}
+
+fn main() {
+    let mut name = &quot;Hello&quot;.to_string();
+    greet_borrow(&amp;name);
+    greet_borrow(&amp;name);
+    greet_borrow_mut(&amp;mut name);
+    println!(&quot;{name}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Hello Hello
+Hello Hello
+Hello Hello</div><p><code>*s</code> dereferences: it reaches through the loan to the value (more later). <code>format!</code> works exactly like println! but gives a String. Output: the string really changed to Hello Hello; main owned it all the way through.</p></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="15" width="210" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="55.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">1. the box may change</text><text x="115.0" y="74.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">let mut name</text><rect x="245" y="15" width="210" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="55.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">2. the function asks</text><text x="350.0" y="74.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">s: &amp;mut String</text><rect x="480" y="15" width="210" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="55.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">3. the caller grants</text><text x="585.0" y="73.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">greet_borrow_mut(&amp;mut name)</text><line x1="222" y1="60" x2="243" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="457" y1="60" x2="478" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><div class="scene"><h3>Three layers of permission</h3><p>Change needs all three. Here the caller grants only a read-only loan:</p><div class="lbl">WRITTEN (fu_borrow_nomut.rs)</div><div class="code">// The function wants to change it, but the caller only lent it read-only.
+fn greet_borrow_mut(s: &amp;mut String) {
+    *s = format!(&quot;Hello {s}&quot;);
+}
+
+fn main() {
+    let mut name = &quot;Hello&quot;.to_string();
+    greet_borrow_mut(&amp;name);
+    println!(&quot;{name}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0308]: mismatched types
+ --&gt; fu_borrow_nomut.rs:8:22
+  |
+8 |     greet_borrow_mut(&amp;name);
+  |     ---------------- ^^^^^ types differ in mutability
+  |     |
+  |     arguments to this function are incorrect
+  |</div></div><table class="t"><tr><th>The borrow checker&#x27;s two rules</th><th>Why</th></tr><tr><td>as many read-only loans (&) as you like</td><td>looking is always safe</td></tr><tr><td>only ONE changing loan (&mut) at a time, even with 100 threads</td><td>so no two writers ever race: no data races</td></tr></table><p>The borrow checker is infamous; a whole section on it comes later in the course.</p><div class="mentor"><b>On the PLC panel:</b> One coil, one writer: a variable has one owner. &amp; is a read-only HMI tag: any number of screens may show it. &amp;mut is the one write access, granted by the program that owns the tag.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 6</div><h1>The speaking tube</h1><div class="video">video 2.1.6 · 1.5 Console Text Input (7:49)</div><p class="story">The gate guard cannot see the visitor; he listens through a speaking tube. &#x27;Whatever comes down the tube lands in a bucket,&#x27; said the Old Mechanic. &#x27;Bring a bucket.&#x27;</p></div><p>Recap: make variables, move them or lend them, mutable or not. Aside: prefer immutable when you can; it is easier to see which parts of a program change. Tip for writing a function: think what it should do, then what it naturally returns. The goal here: <code>read_line() -&gt; String</code>, used for the rest of the day.</p><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(10,50) scale(1.0)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/><text x="30" y="42" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">keyboard</text></g><line x1="80" y1="60" x2="175" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="128" y="50" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">OS</text><rect x="178" y="20" width="180" height="85" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="268.0" y="58.05" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">std::io::stdin()</text><text x="268.0" y="76.05" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">.read_line(&amp;mut input)</text><line x1="360" y1="60" x2="455" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="408" y="50" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">fills</text><rect x="458" y="20" width="230" height="85" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="573.0" y="49.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">the bucket</text><text x="573.0" y="67.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">let mut input =</text><text x="573.0" y="85.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">String::new();</text></svg><table class="t"><tr><th>Piece</th><th>Why</th></tr><tr><td>the buffer <code>let mut input = String::new();</code></td><td>standard input belongs to the operating system; the OS call needs somewhere to store what is typed. Mutable, because stdin will change it (not you). <code>&quot;&quot;.to_string()</code> also works; String::new() is a tiny optimisation (less memory in debug builds, no difference in release).</td></tr><tr><td><code>std::io::stdin()</code></td><td>everything in the standard library sits under std; io = input/output (also stdout, stderr). It works the same on Windows and Unix.</td></tr><tr><td><code>.read_line(&amp;mut input)</code></td><td>its signature asks for a mutable reference, so we lend it the bucket. It fills it with what was typed, up to Enter.</td></tr></table><div class="scene"><h3>Test as you go</h3><p>Square brackets show exactly what arrived:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; hello
+You typed: [hello
+]</div><p>The closing ] dropped to the next line: stdin also delivers the Enter (a line feed; on Windows carriage return + line feed). It surprises everybody the first time.</p></div><div class="scene"><h3>trim: cut the Enter off</h3><p>Return <code>input.trim().to_string()</code> instead:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; hello
+You typed: [hello]</div></div><table class="t"><tr><th>Type</th><th>What it is</th></tr><tr><td>String</td><td>text you edit in memory: change it, add to it, alter it.</td></tr><tr><td>&str</td><td>just a block of memory you point at. trim() returns one that points into the original string: no copy, very efficient. To hand back a String, add .to_string().</td></tr></table><p>Two idioms in one line: returning from the bottom of the function, and <b>chaining</b> methods (trim, then to_string; you could add .to_uppercase()): 'part of what makes Rust nice'.</p><p>The warning 'unused Result': reading stdin can fail (a platform without it, an embedded device with no keyboard, a keyboard locked by another program). <code>.unwrap()</code> takes the Ok value out 'like unwrapping a present' and stops the program on an error: fine when the program cannot work without a keyboard. <code>.expect(&quot;Stdin not working&quot;)</code> does the same with a readable message.</p><div class="scene"><h3>The tube as it stands in the parts store</h3><div class="lbl">WRITTEN (ws/authentication/src/lib.rs)</div><div class="code">/// 1.5 Read one line from the keyboard, without the Enter at the end.
+pub fn read_line() -&gt; String {
+    let mut input = String::new();
+    std::io::stdin()
+        .read_line(&amp;mut input)
+        .expect(&quot;Stdin not working&quot;);
+    input.trim().to_string()
+}</div></div><div class="mentor"><b>On the PLC panel:</b> stdin is the operator keypad. The buffer is the STRING tag the keypad writes into; trim is what you do before comparing it with a recipe name, or the CR/LF makes it never match.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 7</div><h1>The parts store opens</h1><div class="video">video 2.1.7 · 1.6 Create a Library (15:04)</div><p class="story">Two buildings will need the same parts: the gate guard and the office. &#x27;Do not make each part twice,&#x27; said the Old Mechanic. &#x27;Open a store, label what may leave it, and test every part on the shelf.&#x27;</p></div><p>Recap of section 1: setup, IDE, variables, mut, scopes, scopes vs functions, move by default vs borrowing, owning data, the input function.</p><p>A library is shared code used by several programs. In Rust it is a <b>crate</b> (Cargo, crates): usually a library, though the word is used loosely ('utility'). Crates are divided into <b>modules</b>.</p><table class="t"><tr><th>Step</th><th>What happens</th></tr><tr><td><code>cargo new --lib authentication</code></td><td>a library (forgot --lib? fixable by renaming a file). Add it to the workspace members: with libraries a workspace matters even more: no recompiling per program, one target.</td></tr><tr><td>Cargo.toml + src/lib.rs</td><td>a library has lib.rs instead of main.rs. The only difference: an application must have main.rs with fn main (where it starts); a library is used by programs, so it has none.</td></tr><tr><td><code>pub fn add(left: usize, right: usize) -&gt; usize</code></td><td>cargo's hello world of libraries. usize = the native size of the platform: unsigned 64-bit on a 64-bit system, 32-bit on 32-bit.</td></tr></table><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="330" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="20" y="28.55" font-size="13" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">#[cfg(test)]</text><text x="20" y="46.55" font-size="13" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">mod tests {</text><text x="20" y="64.55" font-size="13" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">  use super::*;</text><text x="20" y="82.55" font-size="13" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">  #[test] fn ...</text><text x="20" y="100.55" font-size="13" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">}</text><text x="520" y="25" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">#[cfg(test)]: compiled only by cargo test</text><text x="520" y="47" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">mod tests: a module, tests::name outside</text><text x="520" y="69" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">use super::*: everything of the parent</text><text x="520" y="91" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">#[test]: this function is a test</text></svg><p><code>#[cfg(...)]</code> (hash sign plus square brackets) checks the configuration at compile time and compiles the item only if it matches. So tests are not built into the library: no bloat; only cargo test compiles them. Tests in the same source file cost nothing in production. <code>super</code> = the module above in the tree (here the library root); <code>*</code> = wildcard. Unit testing is built in from the ground up.</p><p>'The next billion-dollar idea: Hello World as a service': remove add, keep <code>use super::*</code>, write <code>greet_user</code>. <code>&amp;str</code> is a pointer to characters somewhere in memory; a String becomes a &str just by borrowing it. A str cannot be changed: read it, delete it, or make a new one. greet_user returns a String instead of printing: the library may be used outside a terminal, so abstract a little. <code>format!</code> = println! that returns a String.</p><div class="scene"><h3>The first part on the shelf, and its test</h3><div class="lbl">WRITTEN (ws/authentication/src/lib.rs)</div><div class="code">/// 1.6 The first part in the store.
+pub fn greet_user(name: &amp;str) -&gt; String {
+    format!(&quot;Hello {name}&quot;)
+}</div><div class="lbl">WRITTEN (tests at the bottom of lib.rs)</div><div class="code">#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_greet_user() {
+        assert_eq!(&quot;Hello Herbert&quot;, greet_user(&quot;Herbert&quot;));
+    }
+
+    #[test]
+    fn same_word_same_fingerprint() {
+        assert_eq!(hash_password(&quot;password&quot;), hash_password(&quot;password&quot;));
+        assert_ne!(hash_password(&quot;password&quot;), hash_password(&quot;Password&quot;));
+    }
+
+    #[test]
+    fn new_user_is_lowercase_and_hashed() {
+        let u = User::new(&quot;ADMIN&quot;, &quot;password&quot;, LoginRole::Admin);
+        assert_eq!(u.username, &quot;admin&quot;);
+        assert_ne!(u.password, &quot;password&quot;);
+        assert_eq!(u.password.len(), 64);
+    }
+}</div><div class="lbl">cargo test SAYS (real run)</div><div class="out">running 3 tests
+test tests::test_greet_user ... ok
+test tests::new_user_is_lowercase_and_hashed ... ok
+test tests::same_word_same_fingerprint ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in N.NNs</div><p>The video's test is <code>assert_eq!(&quot;Hello Herbert&quot;, greet_user(&quot;Herbert&quot;))</code> (assert_ne! also exists). The two fingerprint tests belong to chapter 14.</p></div><div class="scene"><h3>A store cannot drive</h3><p>cargo run on the library fails: some code somewhere must use it.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p authentication
+error: a bin target must be available for `cargo run`</div></div><div class="scene"><h3>The guard&#x27;s order form</h3><p>A new program <code>cargo new login</code>, added to the members. Its Cargo.toml names the store by path. Other ways: a version number from crates.io, or <code>git = &quot;&lt;url&gt;&quot;</code>.</p><div class="lbl">WRITTEN (ws/login/Cargo.toml)</div><div class="code">[package]
+name = &quot;login&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2021&quot;
+
+[dependencies]
+authentication = { version = &quot;0.1.0&quot;, path = &quot;../authentication&quot; }</div></div><div class="scene"><h3>The shelf label</h3><p>A plain <code>fn</code> is usable inside the library (the same module) but not from outside:</p><div class="lbl">WRITTEN (extra/private.rs)</div><div class="code">// 1.6 A part in the store without pub: the shop floor cannot reach it.
+mod authentication {
+    fn greet_user(name: &amp;str) -&gt; String {
+        format!(&quot;Hello {name}&quot;)
+    }
+}
+
+fn main() {
+    println!(&quot;{}&quot;, authentication::greet_user(&quot;Herbert&quot;));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0603]: function `greet_user` is private
+ --&gt; private.rs:9:36
+  |
+9 |     println!(&quot;{}&quot;, authentication::greet_user(&quot;Herbert&quot;));
+  |                                    ^^^^^^^^^^ private function
+  |
+note: the function `greet_user` is defined here
+ --&gt; private.rs:3:5
+  |</div><p><code>pub fn</code> exports it. Use this to split a library into what users may call and internal helpers. Then <code>use authentication::greet_user;</code> and <code>println!(&quot;{}&quot;, greet_user(&quot;Herbert&quot;));</code> prints Hello Herbert: 'Congratulations, your first library'. Libraries are how you share code with friends and teammates.</p></div><div class="mentor"><b>On the PLC panel:</b> A crate is a library in the CODESYS Library Manager. pub is the difference between a POU in the library&#x27;s interface and an internal helper the project cannot see. The test module is a test POU that never gets downloaded to the PLC.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 8</div><h1>The first gate guard</h1><div class="video">video 2.1.8 · 1.7 World&#x27;s Simplest Login System (9:09)</div><p class="story">The first guard was simple. He knew one name and one secret word. Right name and right word: the gate opens. Anything else: shut. Three wrong tries and he stopped listening.</p></div><p>Why libraries again: they bundle code shared by several programs, and builds get faster: Rust compiles several crates at once in a big project, and an unchanged library is not compiled again.</p><div class="scene"><h3>One user, true or false</h3><p><code>&amp;str</code> because the inputs will not change. A comparison already gives true or false, so no if is needed. <code>==</code> compares, <code>&amp;&amp;</code> is logical AND: both must be true. Names are lowered first, so Herbert and herbert are the same visitor.</p><div class="lbl">WRITTEN (lg_bool.rs)</div><div class="code">// 1.7 The world&#x27;s simplest login: one user, true or false.
+pub fn login(username: &amp;str, password: &amp;str) -&gt; bool {
+    username.to_lowercase() == &quot;admin&quot; &amp;&amp; password == &quot;password&quot;
+}
+
+fn main() {
+    println!(&quot;admin / password      -&gt; {}&quot;, login(&quot;admin&quot;, &quot;password&quot;));
+    println!(&quot;ADMIN / password      -&gt; {}&quot;, login(&quot;ADMIN&quot;, &quot;password&quot;));
+    println!(&quot;admin-not / password  -&gt; {}&quot;, login(&quot;admin-not&quot;, &quot;password&quot;));
+    println!(&quot;admin / not-password  -&gt; {}&quot;, login(&quot;admin&quot;, &quot;not-password&quot;));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">admin / password      -&gt; true
+ADMIN / password      -&gt; true
+admin-not / password  -&gt; false
+admin / not-password  -&gt; false</div><p>The video tests it with <code>assert!(login(&quot;admin&quot;, &quot;password&quot;));</code> (passes if true), <code>assert!(!login(&quot;admin-not&quot;, &quot;password&quot;));</code> and <code>assert!(!login(&quot;admin&quot;, &quot;not-password&quot;));</code>, plus one for ADMIN after adding to_lowercase. (Something this simple usually does not need tests.)</p></div><p><code>read_line</code> moves into the library: everyone who uses the store gets an easy way to read the console. In login's main: <code>use authentication::{login, read_line};</code> (curly brackets = a list). <code>*</code> would import everything: fine when you use masses of a namespace. Herbert prefers listing items, or letting rust-analyzer add them: stop using one and you get a warning, a clue to clean up.</p><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="5" width="200" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="29.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">tries = 0</text><line x1="350" y1="47" x2="350" y2="65" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="220" y="67" width="260" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="87.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">ask name, ask word</text><text x="350.0" y="105.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">read_line() twice</text><line x1="350" y1="119" x2="350" y2="137" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><path d="M350,139.0 L450.0,170 L350,201.0 L250.0,170 Z" fill="#fff" stroke="#000" stroke-width="2"/><text x="350" y="166.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">login(&amp;u, &amp;p)</text><text x="350" y="183.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">granted?</text><line x1="450" y1="170" x2="540" y2="170" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="495" y="160" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">yes</text><rect x="542" y="148" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="617.0" y="165.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">Welcome!</text><text x="617.0" y="183.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">break</text><line x1="350" y1="201" x2="350" y2="222" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="365" y="213" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">no</text><rect x="250" y="224" width="200" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="243.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">tries += 1</text><path d="M350,258.0 L425.0,278 L350,298.0 L275.0,278 Z" fill="#fff" stroke="#000" stroke-width="2"/><text x="350" y="282.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">tries &gt;= 3 ?</text><line x1="425" y1="278" x2="540" y2="278" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="480" y="270" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">yes</text><rect x="542" y="258" width="150" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="617.0" y="273.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Too many failed</text><text x="617.0" y="290.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">logins · break</text><path d="M275,278 L120,278 L120,92 L218,92" fill="none" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="100" y="190" font-size="12" text-anchor="end" font-weight="normal" fill="#000">no: loop</text></svg><p><code>loop</code> runs forever until <code>break</code>. <code>&amp;username</code> lends the String as a &str. if/else works as in other languages; a counter counts the tries. In the video: herbert / password three times gives 'Too many failed logins' (the password is not masked); admin / password gives 'Welcome!'.</p><div class="scene"><h3>The guard as he stands at the end of the day</h3><p>The guard you will run grew through chapters 9 to 14 (lamps, Option, the register file, fingerprints), but the loop and the three tries are this chapter's:</p><div class="lbl">WRITTEN (ws/login/src/main.rs)</div><div class="code">// The gate guard: three tries, then the gate stays shut.
+use authentication::{greet_user, login, read_line, LoginAction, LoginRole};
+
+fn main() {
+    let mut tries = 0;
+    loop {
+        println!(&quot;Enter your username:&quot;);
+        let username = read_line();
+        println!(&quot;Enter your password:&quot;);
+        let password = read_line();
+        match login(&amp;username, &amp;password) {
+            Some(LoginAction::Granted(role)) =&gt; {
+                match role {
+                    LoginRole::Admin =&gt; println!(&quot;{} - Admin&quot;, greet_user(&amp;username)),
+                    LoginRole::User =&gt; println!(&quot;{} - User&quot;, greet_user(&amp;username)),
+                }
+                break;
+            }
+            Some(LoginAction::Denied) =&gt; println!(&quot;Incorrect username or password&quot;),
+            None =&gt; println!(&quot;New user system&quot;),
+        }
+        tries += 1;
+        if tries &gt;= 3 {
+            println!(&quot;Too many failed logins&quot;);
+            break;
+        }
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Enter your username:
+&gt; herbert
+Enter your password:
+&gt; password
+New user system
+Enter your username:
+&gt; Bob
+Enter your password:
+&gt; wrong
+Incorrect username or password
+Enter your username:
+&gt; bob
+Enter your password:
+&gt; passwrd
+Incorrect username or password
+Too many failed logins</div><p>Each wrong try costs one of the three. (In the video's version of chapter 9, the Denied arm does nothing and the loop simply goes on; the counter here keeps the three-tries rule of this chapter.)</p></div><div class="mentor"><b>On the PLC panel:</b> The guard is the HMI login dialog: a counter of failed attempts and a lockout after three. loop with break is a WHILE TRUE with an EXIT.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 9</div><h1>Three lamps and an empty line</h1><div class="video">video 2.1.9 · 1.8 Enumerations (23:40)</div><p class="story">&#x27;Yes or no is not enough,&#x27; said the foreman. &#x27;I want to know if it is my foreman with the master badge, a mechanic, a wrong secret word, or a stranger who is not in the register at all.&#x27; Arun fitted the gate with lamps.</p></div><p>Rust enums go far beyond C enums: they are full data types, from a plain list down to structured data inside. They act like a 'sum type': several options, but a value is always exactly ONE of them.</p><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="15" width="200" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="110.0" y="64.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">LoginAction::Admin</text><rect x="250" y="15" width="200" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="64.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">LoginAction::User</text><rect x="490" y="15" width="200" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="590.0" y="64.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">LoginAction::Denied</text><circle cx="110" cy="38" r="12" fill="#000"/><circle cx="350" cy="38" r="12" fill="#888"/><circle cx="590" cy="38" r="12" fill="#fff" stroke="#000" stroke-width="3"/><text x="350" y="118" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">exactly one lamp is lit at a time</text></svg><p>Step 1: <code>pub enum LoginAction { Admin, User, Denied }</code>, and login returns it: far more readable than true/false. <code>let username = username.to_lowercase();</code> shadows once, so no converting in every check. A layered if: admin/password gives Admin; else bob/password (Bob's password is also 'password', easy to remember) gives User; else Denied.</p><div class="scene"><h3>The tests cannot compare two lamps</h3><p>Rust implements very little on a type by default (with many fields, comparing may not be easy):</p><div class="lbl">WRITTEN (lg_enum_noeq.rs)</div><div class="code">// 1.8 An enum instead of bool... and a test that compares two of them.
+pub enum LoginAction {
+    Admin,
+    User,
+    Denied,
+}
+
+pub fn login(username: &amp;str, password: &amp;str) -&gt; LoginAction {
+    let username = username.to_lowercase();
+    if username == &quot;admin&quot; &amp;&amp; password == &quot;password&quot; {
+        LoginAction::Admin
+    } else if username == &quot;bob&quot; &amp;&amp; password == &quot;password&quot; {
+        LoginAction::User
+    } else {
+        LoginAction::Denied
+    }
+}
+
+fn main() {
+    assert_eq!(login(&quot;admin&quot;, &quot;password&quot;), LoginAction::Admin);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0369]: binary operation `==` cannot be applied to type `LoginAction`
+  --&gt; lg_enum_noeq.rs:20:5
+   |
+20 |     assert_eq!(login(&quot;admin&quot;, &quot;password&quot;), LoginAction::Admin);
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     LoginAction
+   |     LoginAction
+   |</div></div><div class="scene"><h3>derive writes the boilerplate</h3><p><code>#[derive(PartialEq, Debug)]</code>: PartialEq = the equality check (Eq = full equality, 'always accurate'); Debug, because a failing assert must print the value. On the way Rust also caught a typo: = (assign) instead of == (compare), and a leftover ! (not) was removed.</p><div class="lbl">WRITTEN (lg_enum.rs)</div><div class="code">// derive writes the boilerplate: PartialEq to compare, Debug to print.
+#[derive(PartialEq, Debug)]
+pub enum LoginAction {
+    Admin,
+    User,
+    Denied,
+}
+
+pub fn login(username: &amp;str, password: &amp;str) -&gt; LoginAction {
+    let username = username.to_lowercase();
+    if username == &quot;admin&quot; &amp;&amp; password == &quot;password&quot; {
+        LoginAction::Admin
+    } else if username == &quot;bob&quot; &amp;&amp; password == &quot;password&quot; {
+        LoginAction::User
+    } else {
+        LoginAction::Denied
+    }
+}
+
+fn main() {
+    assert_eq!(login(&quot;admin&quot;, &quot;password&quot;), LoginAction::Admin);
+    assert_eq!(login(&quot;bob&quot;, &quot;password&quot;), LoginAction::User);
+    assert_eq!(login(&quot;admin&quot;, &quot;not-password&quot;), LoginAction::Denied);
+    println!(&quot;{:?} {:?} {:?}&quot;, login(&quot;admin&quot;, &quot;password&quot;), login(&quot;bob&quot;, &quot;password&quot;), login(&quot;admin&quot;, &quot;x&quot;));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Admin User Denied</div></div><p>His summary: you can make an enum; plain variants are just numbers underneath; derive PartialEq / Eq to compare.</p><p>Step 2, data inside the lamp: <code>pub enum LoginRole { Admin, User }</code> and <code>pub enum LoginAction { Granted(LoginRole), Denied }</code>. It reads like the real thing: granted as an admin, granted as a regular user, denied; it matches what an authentication database would store. A variant holding values in brackets is a <b>tuple variant</b>: the inside is <code>.0</code>. Eq is dropped here (it would need full equality all the way down). Enums can keep growing data and can use struct-like syntax too (that comes in chapter 15). The unit tests break and are set aside for now.</p><p><code>if login(..)</code> no longer works. <b>match</b> is Rust's pattern matching: heavily optimised at compile time, easy to read, it matches nearly anything. <code>Granted(role)</code> is a capture: the inside is unpacked into <code>role</code> for that arm, after the fat arrow <code>=&gt;</code>. Like switch/case elsewhere, far more flexible. Patterns nest: <code>LoginAction::Granted(LoginRole::Admin) =&gt; ...</code>: 'enums all the way down, match all the way down'. There are ways to match several things at once, even slices of arrays (later).</p><div class="scene"><h3>Forget a lamp and the gate will not build</h3><p>Not covering every variant is a compile error (or acknowledge the rest with <code>_</code>):</p><div class="lbl">WRITTEN (lg_match_missing.rs)</div><div class="code">// A match must cover every lane. Here Denied and None were forgotten.
+#[derive(PartialEq, Debug)]
+pub enum LoginRole {
+    Admin,
+    User,
+}
+
+#[derive(PartialEq, Debug)]
+pub enum LoginAction {
+    Granted(LoginRole),
+    Denied,
+}
+
+fn main() {
+    let result: Option&lt;LoginAction&gt; = Some(LoginAction::Denied);
+    match result {
+        Some(LoginAction::Granted(role)) =&gt; println!(&quot;{:?}&quot;, role),
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0004]: non-exhaustive patterns: `None` not covered
+   --&gt; lg_match_missing.rs:16:11
+    |
+ 16 |     match result {
+    |           ^^^^^^ pattern `None` not covered
+    |</div><p>Good: add a variant later and every match on that enum is flagged, 'saving you from updates making your life miserable'. It protects against combinatorial explosions and forgotten options.</p></div><p>Step 3, is the visitor in the register at all? <b>Option</b> (a NewUser variant would also do). Option, like stdin's Result, is an enum underneath: <code>None</code> (no data) or <code>Some(value)</code> (the type comes from generics, later). Where other languages return null or nil, Rust returns None, and you cannot reach the contents without checking: a match, <code>if let</code> (a match with one arm), or <code>unwrap</code> (say out loud: 'crash here if there is nothing'). So there is no null dereference.</p><div class="scene"><h3>Four visitors at the lamps</h3><p>login returns <code>Option&lt;LoginAction&gt;</code>; the results are wrapped in Some. An early <code>return None</code> for names not in the register needs the explicit return: it is not at the end of the function (and it is not the final else, which assumes the name matched). The two enums are the ones above.</p><div class="lbl">WRITTEN (lg_option.rs)</div><div class="code">pub fn login(username: &amp;str, password: &amp;str) -&gt; Option&lt;LoginAction&gt; {
+    let username = username.to_lowercase();
+    if username != &quot;admin&quot; &amp;&amp; username != &quot;bob&quot; {
+        return None;               // not in the register at all
+    }
+    if username == &quot;admin&quot; &amp;&amp; password == &quot;password&quot; {
+        Some(LoginAction::Granted(LoginRole::Admin))
+    } else if username == &quot;bob&quot; &amp;&amp; password == &quot;password&quot; {
+        Some(LoginAction::Granted(LoginRole::User))
+    } else {
+        Some(LoginAction::Denied)
+    }
+}
+
+fn gate(username: &amp;str, password: &amp;str) {
+    print!(&quot;{username:&lt;8}&quot;);
+    match login(username, password) {
+        Some(LoginAction::Granted(role)) =&gt; match role {
+            LoginRole::Admin =&gt; println!(&quot;granted: Admin&quot;),
+            LoginRole::User =&gt; println!(&quot;granted: User&quot;),
+        },
+        Some(LoginAction::Denied) =&gt; println!(&quot;denied&quot;),
+        None =&gt; println!(&quot;no such user: offer a new account&quot;),
+    }
+}
+
+fn main() {
+    gate(&quot;admin&quot;, &quot;password&quot;);
+    gate(&quot;Bob&quot;, &quot;password&quot;);
+    gate(&quot;admin&quot;, &quot;wrong&quot;);
+    gate(&quot;herbert&quot;, &quot;password&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">admin   granted: Admin
+Bob     granted: User
+admin   denied
+herbert no such user: offer a new account</div><p>A web app might say 'Bob, you don't exist yet: join us'. In the video main prints 'New user system' for None ('just add Some to the match'). Enums describe everything a value can be; Option describes whether a value exists at all.</p></div><div class="mentor"><b>On the PLC panel:</b> enum + match is a CASE on a state variable, except the compiler refuses to build when a state has no branch. Option is the &#x27;valid&#x27; bit that travels with the value: you cannot read the value without looking at the bit first.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 10</div><h1>The licence card</h1><div class="video">video 2.1.10 · 1.9 Structures (14:55)</div><p class="story">Every visitor allowed in got a licence card: name, secret word, badge, all on one card, like a line in a record book. The first cards hung in a rack with exactly two slots.</p></div><p>Recap: enums when exactly one of several things is true and you want to store data (granted with a role, or denied); Option for 'the user does not exist' (for the program, not necessarily shown to users).</p><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="10" width="300" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="170" y="35" font-size="16" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">struct User</text><text x="40" y="65" font-size="14" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">username: String</text><text x="40" y="89" font-size="14" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">password: String</text><text x="40" y="113" font-size="14" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">role: LoginRole</text><rect x="380" y="10" width="300" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="530" y="35" font-size="16" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">impl User</text><text x="400" y="70" font-size="13" text-anchor="start" font-weight="normal" fill="#000">fn new(..) -&gt; Self</text><text x="400" y="94" font-size="13" text-anchor="start" font-weight="normal" fill="#000">the card printer:</text><text x="400" y="118" font-size="13" text-anchor="start" font-weight="normal" fill="#000">lowercase the name, fill the card</text><line x1="322" y1="75" x2="378" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><p>A <b>struct</b> puts everything about a user in one place, like a database record: <code>pub struct User { pub username: String, pub password: String, pub role: LoginRole }</code>. Structs and enums are the baseline building blocks of Rust. Each field is private unless marked pub (here all pub; 'generally you don't always want that'). The password is plain text for now ('worry later'). Enums can sit inside structs, and structs inside enums.</p><p>Rust is not object-oriented in the sense of inheritance, but you can attach functions to data with <code>impl User</code>. A <b>constructor</b> is nothing special, just a convention: an associated function in the User namespace that needs no existing card (Self only as a type), takes data and returns a card. Common names: new and default. <code>Self</code> (capital S) = the type being implemented: 'probably the only time capitalisation really matters'. Field shorthand: a parameter that needs no change is just listed (<code>role</code>). You can also build one directly with <code>User { username: ..., password: ..., role: ... }</code> (defaults later).</p><p>A fake database: <code>pub fn get_users() -&gt; [User; 2]</code>: static array syntax, type and count. Arrays never change length: 'you don't use static arrays often; vectors next'.</p><p>The new login body: <code>users.iter().find(|user| user.username == username)</code>. <code>.iter()</code> starts an <b>iterator</b> (used all through the class); <code>.find(...)</code> checks a <b>predicate</b> against each card. The predicate is a <b>closure</b>: an inline function that can use things from the local scope (later). Parameters sit between pipes <code>|user|</code>. Each call gets a reference to a card: a pointer, nothing moves. For bob: card 1 (admin) does not match, card 2 does. find checks only the name (exists or not); then the password; None if no such user: the same behaviour as before. <code>if let</code> = a match with only the arm you care about.</p><div class="scene"><h3>Taking the badge off a card you only borrowed</h3><p>Without Clone, hand the role out of a borrowed card (login only; the rest is the full program below):</p><div class="lbl">WRITTEN (st_user_noclone.rs)</div><div class="code">pub fn login(username: &amp;str, password: &amp;str) -&gt; Option&lt;LoginAction&gt; {
+    let users = get_users();
+    let username = username.to_lowercase();
+    if let Some(user) = users.iter().find(|user| user.username == username) {
+        if user.password == password {
+            return Some(LoginAction::Granted(user.role));
+        } else {
+            return Some(LoginAction::Denied);
+        }
+    }
+    None
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0507]: cannot move out of `user.role` which is behind a shared reference
+  --&gt; st_user_noclone.rs:42:46
+   |
+42 |             return Some(LoginAction::Granted(user.role));
+   |                                              ^^^^^^^^^ move occurs because `user.role` has type `LoginRole`, which does not implement the `Copy` trait
+   |</div><p>'Not very helpful as error messages go.' Meaning: you hold a reference; the users array owns the card, and the array dies at the end of the function. The borrow checker prevented an easy C bug. <code>user.role.clone()</code> alone fails too: the type must support cloning.</p></div><div class="scene"><h3>derive Clone, and copy the badge</h3><p><code>#[derive(Clone)]</code> on LoginRole (and LoginAction): anything that contains nothing un-cloneable can derive Clone.</p><div class="lbl">WRITTEN (st_user.rs)</div><div class="code">// 1.9 A struct for the user record, a constructor, a fixed array, and find.
+#[derive(PartialEq, Debug, Clone)]
+pub enum LoginRole {
+    Admin,
+    User,
+}
+
+#[derive(PartialEq, Debug, Clone)]
+pub enum LoginAction {
+    Granted(LoginRole),
+    Denied,
+}
+
+pub struct User {
+    pub username: String,
+    pub password: String,
+    pub role: LoginRole,
+}
+
+impl User {
+    pub fn new(username: &amp;str, password: &amp;str, role: LoginRole) -&gt; Self {
+        Self {
+            username: username.to_lowercase(),
+            password: password.to_string(),
+            role,                  // shorthand for role: role
+        }
+    }
+}
+
+pub fn get_users() -&gt; [User; 2] {
+    [
+        User::new(&quot;admin&quot;, &quot;password&quot;, LoginRole::Admin),
+        User::new(&quot;bob&quot;, &quot;password&quot;, LoginRole::User),
+    ]
+}
+
+pub fn login(username: &amp;str, password: &amp;str) -&gt; Option&lt;LoginAction&gt; {
+    let users = get_users();
+    let username = username.to_lowercase();
+    if let Some(user) = users.iter().find(|user| user.username == username) {
+        if user.password == password {
+            return Some(LoginAction::Granted(user.role.clone()));
+        } else {
+            return Some(LoginAction::Denied);
+        }
+    }
+    None
+}
+
+fn main() {
+    println!(&quot;{:?}&quot;, login(&quot;ADMIN&quot;, &quot;password&quot;));
+    println!(&quot;{:?}&quot;, login(&quot;bob&quot;, &quot;nope&quot;));
+    println!(&quot;{:?}&quot;, login(&quot;herbert&quot;, &quot;password&quot;));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Some(Granted(Admin))
+Some(Denied)
+None</div><p>main did not change at all: same interface, a new back end (an array instead of hard-coded ifs). Learned: a data structure (enums inside structs and back), derive Clone and PartialEq, arrays, an iterator to search one. C programmers have told him 'everything is a vector', 'and they're right. Everything really is a vector, unless it's not.'</p></div><div class="mentor"><b>On the PLC panel:</b> struct = a DUT (STRUCT ... END_STRUCT). impl = the methods of a FUNCTION_BLOCK, kept apart from the data. [User; 2] = ARRAY[0..1] OF User: the size is fixed at compile time, exactly like in a PLC.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 11</div><h1>The register book that grows</h1><div class="video">video 2.1.11 · 1.10 Vectors (12:10)</div><p class="story">The two-slot rack was full on the first morning. Arun bought a register book instead: when its pages ran out, the binder swapped in a book twice as thick and copied every line across.</p></div><p>A vector is an array that can change size (a list in other languages). It lives on the <b>heap</b>, not the stack: slightly slower (always a pointer to follow) but still very fast, and its contents are guaranteed <b>contiguous</b> like an array: once the CPU cache starts reading, it keeps reading forward. So almost everything in Rust boils down to a vector (a queue is a vector with nice access; hash maps too). Like a C++ vector, but safe by default (unsafe options exist); C++'s is unsafe by default unless you remember the safe version.</p><p><code>get_users() -&gt; Vec&lt;User&gt;</code> with <code>vec![ User::new(...), User::new(...) ]</code>: the vec! macro takes the array syntax. The other way: <code>let mut users = Vec::new(); users.push(User::new(..));</code>. Prefer vec! for a fixed starting list: easier, and optimised (less stack used while building). login and main need <b>no change at all</b>: arrays, vectors, queues, hash maps all support iterators. You gain add, remove and change, and lose nothing.</p><svg viewBox="0 0 700 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="31" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="52" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="73" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><text x="52" y="70" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">cap 4</text><rect x="140" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="161" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="182" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="203" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="224" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="245" y="20" width="19" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="266" y="20" width="19" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="287" y="20" width="19" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="224" y="70" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">5th push: cap 8</text><rect x="330" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="351" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="372" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="393" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="414" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="435" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="456" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="477" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="498" y="20" width="19" height="30" rx="8" fill="#000" stroke="#000" stroke-width="2"/><rect x="519" y="20" width="19" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="540" y="20" width="19" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="561" y="20" width="19" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="582" y="20" width="19" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="603" y="20" width="19" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="624" y="20" width="19" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="645" y="20" width="19" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="498" y="70" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">9th push: cap 16, every line copied across</text><text x="350" y="110" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">length = lines written (black) · capacity = pages bound in (all boxes)</text></svg><div class="scene"><h3>Watch the book get thicker</h3><p>Under the hood: <code>Vec::new()</code> has capacity and length 0, just a pointer meaning 'no data'. The first push allocates a block: the item plus slack. At capacity the whole vector doubles (memory may move, depending on the allocator).</p><div class="lbl">WRITTEN (vc_capacity.rs)</div><div class="code">// 1.10 Length = items stored. Capacity = room reserved. Watch the room double.
+fn main() {
+    let mut names: Vec&lt;i32&gt; = Vec::new();
+    println!(&quot;new:       len {:2}  capacity {:2}&quot;, names.len(), names.capacity());
+    let mut last = names.capacity();
+    for i in 1..=33 {
+        names.push(i);
+        if names.capacity() != last {
+            println!(&quot;push #{i:&lt;2}  len {:2}  capacity {:2}&quot;, names.len(), names.capacity());
+            last = names.capacity();
+        }
+    }
+    names.shrink_to_fit();
+    println!(&quot;shrink:    len {:2}  capacity {:2}&quot;, names.len(), names.capacity());
+    let ready: Vec&lt;i32&gt; = Vec::with_capacity(33);
+    println!(&quot;with_capacity(33): len {}  capacity {}&quot;, ready.len(), ready.capacity());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">new:       len  0  capacity  0
+push #1   len  1  capacity  4
+push #5   len  5  capacity  8
+push #9   len  9  capacity 16
+push #17  len 17  capacity 32
+push #33  len 33  capacity 64
+shrink:    len 33  capacity 33
+with_capacity(33): len 0  capacity 33</div><p>Exactly as in the video: 33 items added one at a time give capacity 64. Each growth costs a little, and no longer a little when a multi-megabyte vector must be resized and copied. With 1.2 million items, or on an embedded device, the spare space adds up: <code>shrink_to_fit()</code> brings capacity down to the length. Call it only when needed (it takes a moment): after loading a lot of data you will not add to. <code>Vec::with_capacity(n)</code> reserves up front (not in the video).</p></div><div class="scene"><h3>Lend the register, or hand it over</h3><p><code>.iter()</code> lends a reference to each item. <code>.into_iter()</code> is <b>destructive</b>: it consumes the vector, moving each item out. Iterators are about filtering and mapping: <code>.filter(|u| u.role == LoginRole::Admin)</code> keeps matching items; <code>.map(...)</code> transforms each; <code>.collect()</code> turns the iterator back into a collection. <code>retain</code> is the most useful vector function for really removing things; filter + collect gives a similar result. (User and LoginRole as in chapter 10, now with Debug and Clone.)</p><div class="lbl">WRITTEN (vc_users.rs)</div><div class="code">pub fn get_users() -&gt; Vec&lt;User&gt; {
+    vec![
+        User::new(&quot;admin&quot;, &quot;password&quot;, LoginRole::Admin),
+        User::new(&quot;bob&quot;, &quot;password&quot;, LoginRole::User),
+    ]
+}
+
+fn main() {
+    let mut users = get_users();
+    users.push(User::new(&quot;Herbert&quot;, &quot;secret&quot;, LoginRole::Admin));
+    println!(&quot;register holds {} users&quot;, users.len());
+
+    // iter(): lend each user. The register is still there afterwards.
+    let admin_names: Vec&lt;String&gt; = users
+        .iter()
+        .filter(|u| u.role == LoginRole::Admin)
+        .map(|u| u.username.clone())
+        .collect();
+    println!(&quot;admins (iter):      {:?}&quot;, admin_names);
+    println!(&quot;register still holds {} users&quot;, users.len());
+
+    // retain(): really remove the ones that do not match.
+    users.retain(|u| u.username != &quot;bob&quot;);
+    println!(&quot;after retain:       {:?}&quot;, users.iter().map(|u| &amp;u.username).collect::&lt;Vec&lt;_&gt;&gt;());
+
+    // into_iter(): hand the users over. The register is used up.
+    let names: Vec&lt;String&gt; = users.into_iter().map(|u| u.username).collect();
+    println!(&quot;names (into_iter):  {:?}&quot;, names);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">register holds 3 users
+admins (iter):      [&quot;admin&quot;, &quot;herbert&quot;]
+register still holds 3 users
+after retain:       [&quot;admin&quot;, &quot;herbert&quot;]
+names (into_iter):  [&quot;admin&quot;, &quot;herbert&quot;]</div><p>filter then <code>.map(|u| u.username)</code> gives a Vec<String> of admin names, no passwords (you could also blank the passwords): the video's get-admin-users example. To keep the users list, use .iter(); then you get references (or clone into the new vector).</p></div><div class="scene"><h3>Reading a register you gave away</h3><div class="lbl">WRITTEN (vc_intoiter_used.rs)</div><div class="code">// into_iter() moves every user out. Then try to read the register again.
+fn main() {
+    let users = vec![String::from(&quot;admin&quot;), String::from(&quot;bob&quot;)];
+    let shouted: Vec&lt;String&gt; = users.into_iter().map(|u| u.to_uppercase()).collect();
+    println!(&quot;{:?}&quot;, shouted);
+    println!(&quot;{} users left&quot;, users.len());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0382]: borrow of moved value: `users`
+   --&gt; vc_intoiter_used.rs:6:31
+    |
+  3 |     let users = vec![String::from(&quot;admin&quot;), String::from(&quot;bob&quot;)];
+    |         ----- move occurs because `users` has type `Vec&lt;String&gt;`, which does not implement the `Copy` trait
+  4 |     let shouted: Vec&lt;String&gt; = users.into_iter().map(|u| u.to_uppercase()).collect();
+    |                                      ----------- `users` moved due to this method call
+  5 |     println!(&quot;{:?}&quot;, shouted);
+  6 |     println!(&quot;{} users left&quot;, users.len());
+    |                               ^^^^^ value borrowed here after move
+    |</div></div><div class="scene"><h3>collect into what?</h3><p>collect can build many collection types (more in crates), so it needs a type annotation, e.g. <code>let admins: Vec&lt;User&gt; = ...</code>:</p><div class="lbl">WRITTEN (vc_collect_noty.rs)</div><div class="code">// collect() can build many kinds of collection. Which one? Nobody said.
+fn main() {
+    let users = vec![&quot;admin&quot;, &quot;bob&quot;, &quot;herbert&quot;];
+    let long = users.iter().filter(|u| u.len() &gt; 3).collect();
+    println!(&quot;{:?}&quot;, long);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0283]: type annotations needed
+    --&gt; vc_collect_noty.rs:4:9
+     |
+   4 |     let long = users.iter().filter(|u| u.len() &gt; 3).collect();
+     |         ^^^^                                        ------- type must be known at this point
+     |</div></div><p>Next: HashMap, which Rust builds internally as a vector plus a second vector as an index; from outside it is a different type with different characteristics.</p><div class="mentor"><b>On the PLC panel:</b> A Vec is a FIFO or a dynamic array the PLC does not have: an ARRAY whose upper bound grows at run time. Capacity is the memory you reserved; length is how many entries are valid.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 12</div><h1>The key cabinet</h1><div class="video">video 2.1.12 · 1.11 HashMaps (10:01)</div><p class="story">Searching the register book for one name meant reading line after line. The Old Mechanic hung a key cabinet by the gate: one hook per name. &#x27;Hanging a new key takes a moment longer. Finding one takes no time at all.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="300" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="160" y="32" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">REGISTER BOOK (Vec)</text><text x="30" y="60" font-size="13" text-anchor="start" font-weight="normal" fill="#000">line 1 ... line 2 ... line 3 ...</text><text x="30" y="84" font-size="13" text-anchor="start" font-weight="normal" fill="#000">find: read one by one</text><text x="30" y="108" font-size="13" text-anchor="start" font-weight="normal" fill="#000">until the name turns up</text><rect x="380" y="10" width="310" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="535" y="32" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">KEY CABINET (HashMap)</text><g transform="translate(400,55) scale(0.7)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g><g transform="translate(470,55) scale(0.7)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g><g transform="translate(540,55) scale(0.7)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g><g transform="translate(610,55) scale(0.7)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g><text x="535" y="115" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">name -&gt; hash -&gt; straight to the hook</text></svg><p>A vector keeps everything in consecutive memory, but find reads every item: a needle in a haystack of a million. A <b>HashMap</b> is a map or dictionary: indexed by a <b>key</b>, storing <b>values</b>. Inserting is much slower than into a vector; searching is massively faster. It is in the standard library: common. <code>use std::collections::HashMap;</code> (collections = where the standard collection types live). <code>HashMap&lt;K, V&gt;</code> = key type and value type. The key, the username String, is <b>hashed</b>: hash once, look the hash up, instead of walking every item.</p><p>Derive <code>Debug</code> (easy printing) and <code>Clone</code> (an extra copy of a user to work on) on User. The old vector get_users is commented out (kept for copy-paste); the get-admin-users demo is commented out too (it would not compile). There is no macro like vec! for hash maps ('sometimes I wish there was'; easier ways exist): <code>let mut users = HashMap::new();</code> then <code>insert</code> instead of push.</p><div class="scene"><h3>The cabinet&#x27;s moves</h3><p>In login, find on a HashMap is not idiomatic: <code>users.get(&amp;username)</code> goes straight to the hook. <code>entry(key).or_insert(...)</code> adds what was not found (not needed for the gate). (User as before.)</p><div class="lbl">WRITTEN (hm_users.rs)</div><div class="code">pub fn get_users() -&gt; HashMap&lt;String, User&gt; {
+    let mut users = HashMap::new();
+    users.insert(&quot;admin&quot;.to_string(), User::new(&quot;admin&quot;, &quot;password&quot;, LoginRole::Admin));
+    users.insert(&quot;bob&quot;.to_string(), User::new(&quot;bob&quot;, &quot;password&quot;, LoginRole::User));
+    users
+}
+
+fn main() {
+    let mut users = get_users();
+    println!(&quot;cabinet holds {} keys&quot;, users.len());
+
+    // get: straight to the hook. Some(user) or None.
+    match users.get(&quot;bob&quot;) {
+        Some(user) =&gt; println!(&quot;get bob      -&gt; {:?}&quot;, user.role),
+        None =&gt; println!(&quot;get bob      -&gt; no such hook&quot;),
+    }
+    println!(&quot;get herbert  -&gt; {:?}&quot;, users.get(&quot;herbert&quot;).map(|u| &amp;u.role));
+
+    // entry().or_insert(): give me the hook, or hang a new key if it is empty.
+    users.entry(&quot;herbert&quot;.to_string())
+        .or_insert(User::new(&quot;herbert&quot;, &quot;secret&quot;, LoginRole::User));
+    users.entry(&quot;admin&quot;.to_string())
+        .or_insert(User::new(&quot;admin&quot;, &quot;CHANGED?&quot;, LoginRole::User));
+    println!(&quot;admin password still: {}&quot;, users[&quot;admin&quot;].password);
+    println!(&quot;cabinet holds {} keys&quot;, users.len());
+
+    // contains_key / remove
+    println!(&quot;contains bob? {}&quot;, users.contains_key(&quot;bob&quot;));
+    let gone = users.remove(&quot;bob&quot;);
+    println!(&quot;removed: {:?}&quot;, gone.map(|u| u.username));
+    println!(&quot;contains bob? {}&quot;, users.contains_key(&quot;bob&quot;));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">cabinet holds 2 keys
+get bob      -&gt; User
+get herbert  -&gt; None
+admin password still: password
+cabinet holds 3 keys
+contains bob? true
+removed: Some(&quot;bob&quot;)
+contains bob? false</div><p>Again main does not change; login changed one line (iterator find becomes get).</p></div><p>Why insert is slower: hash the key (some maths; it need not be cryptographically secure unless you need that), check capacity, grow if needed, insert: extra steps. Search: hash once and look up instead of scanning; beyond a certain size far faster. Hash maps are an <b>index</b> over lots of data; vectors are bulk storage.</p><table class="t"><tr><th>His benchmark (work laptop, numbers as he says them)</th><th>Vec</th><th>HashMap</th></tr><tr><td>insert about 13 million elements</td><td>about 5,000 us</td><td>about 68,000 us (a bit worse than 10x slower; still faster than lists in some languages)</td></tr><tr><td>find one item near the end of a million</td><td>about 9,000 us debug, about 1,000 us release</td><td>about 110 us debug, about 107 us release</td></tr></table><div class="scene"><h3>The same race on this PC</h3><p>200,000 names, debug build, looking for the last one:</p><div class="lbl">WRITTEN (hm_vs_vec.rs)</div><div class="code">// Needle in a haystack: find the last of 200,000 users in a Vec and in a HashMap.
+use std::collections::HashMap;
+use std::time::Instant;
+
+fn main() {
+    let n = 200_000;
+    let target = format!(&quot;user{}&quot;, n - 1);
+
+    let t = Instant::now();
+    let vec: Vec&lt;String&gt; = (0..n).map(|i| format!(&quot;user{i}&quot;)).collect();
+    let vec_insert = t.elapsed();
+
+    let t = Instant::now();
+    let mut map: HashMap&lt;String, usize&gt; = HashMap::new();
+    for i in 0..n {
+        map.insert(format!(&quot;user{i}&quot;), i);
+    }
+    let map_insert = t.elapsed();
+
+    let t = Instant::now();
+    let mut looked = 0;
+    let found = vec.iter().find(|u| { looked += 1; **u == target });
+    let vec_find = t.elapsed();
+
+    let t = Instant::now();
+    let got = map.get(&amp;target);
+    let map_get = t.elapsed();
+
+    println!(&quot;insert {n}: Vec {:&gt;8} us   HashMap {:&gt;8} us&quot;, vec_insert.as_micros(), map_insert.as_micros());
+    println!(&quot;find last: Vec looked at {looked} names, {} us -&gt; {:?}&quot;, vec_find.as_micros(), found.is_some());
+    println!(&quot;get  last: HashMap hashed once, {} us -&gt; {:?}&quot;, map_get.as_micros(), got.is_some());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">insert 200000: Vec    15130 us   HashMap    64497 us
+find last: Vec looked at 200000 names, 1319 us -&gt; true
+get  last: HashMap hashed once, 0 us -&gt; true</div><p>Insert: the cabinet is slower. Search: the book read every line; the cabinet hashed once. The benchmark code of the video is in the course repository. Trade-off, like everything in computer science: searching matters, take a HashMap; bulk insertion and large data, take a vector.</p></div><div class="mentor"><b>On the PLC panel:</b> A HashMap is a lookup table you index by name instead of by number: like finding a recipe by its name in the recipe manager instead of scanning recipe 1, 2, 3...</div><div class="chap"><div class="num">Foundations, Day One · Chapter 13</div><h1>Writing the register on paper</h1><div class="video">video 2.1.13 · 1.12 Serialization/Deserialization (15:47)</div><p class="story">Every evening the gate&#x27;s register vanished when the lamps went out, and every morning it was built again from the drawing. &#x27;Write it on paper,&#x27; said the foreman, &#x27;and read it in the morning. And I will not rebuild the gate each time a mechanic joins.&#x27;</p></div><p>Recap: users in an array, then a vector (growable), then a HashMap (fast search); own data structures, enums, iterating. Users should not be hard-coded: recompiling and redeploying for every sign-up 'won't make you popular'. Data comes from outside. Serialisation is one of the things Rust does best; this is where Herbert began to see Rust's power.</p><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="25" width="170" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="95.0" y="55.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">HashMap&lt;String, User&gt;</text><text x="95.0" y="73.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">in memory</text><line x1="182" y1="45" x2="330" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="256" y="35" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">serde_json::to_string</text><line x1="330" y1="80" x2="182" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="256" y="100" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">serde_json::from_str</text><rect x="332" y="25" width="140" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="402.0" y="55.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">JSON text</text><text x="402.0" y="73.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">a String</text><line x1="474" y1="45" x2="540" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="507" y="35" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">fs::write</text><line x1="540" y1="80" x2="474" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="507" y="100" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">read_to_string</text><rect x="542" y="25" width="148" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="616.0" y="55.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">users.json</text><text x="616.0" y="73.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">on disk</text></svg><table class="t"><tr><th>Step</th><th>What and why</th></tr><tr><td><code>cargo add serde -F derive</code></td><td>serde = SERialize/DEserialize. Dependencies have <b>features</b>: flags that choose which parts are compiled in. serde's derive is near essential; many crates have a derive feature, off by default to keep compiling fast. cargo add checks crates.io for the latest version ('cargo add is relatively new').</td></tr><tr><td><code>cargo add serde_json</code></td><td>serde gives the framework and is format-agnostic (JSON, YAML, binary, protobuf...); a second crate gives the format. JSON is the lingua franca of the internet. Both crates are well trusted; everybody uses them. (His VS Code crates plugin lagged behind the versions.)</td></tr><tr><td><code>use serde::{Serialize, Deserialize};</code></td><td>the crate name is the namespace; a curly list.</td></tr><tr><td><code>#[derive(Serialize, Deserialize)]</code></td><td>writes the conversion code for you, using compile-time reflection over the fields. On User alone it fails: LoginRole must be serialisable too. Every type inside must support it, all the way down. 'Written a ton of code on your behalf'; you can write it by hand later.</td></tr></table><div class="scene"><h3>The register&#x27;s two pages of code</h3><p>get_users is copied into <code>get_default_users()</code> (the starting list, so no hand-written JSON file). The new get_users looks for the file first:</p><div class="lbl">WRITTEN (ws/authentication/src/lib.rs)</div><div class="code">/// 1.12 The register&#x27;s first page, used when no users.json exists yet.
+pub fn get_default_users() -&gt; HashMap&lt;String, User&gt; {
+    let mut users = HashMap::new();
+    users.insert(&quot;admin&quot;.to_string(), User::new(&quot;admin&quot;, &quot;password&quot;, LoginRole::Admin));
+    users.insert(&quot;bob&quot;.to_string(), User::new(&quot;bob&quot;, &quot;password&quot;, LoginRole::User));
+    users
+}
+
+/// 1.12 Open the register: read users.json, or write the first page if there is none.
+pub fn get_users() -&gt; HashMap&lt;String, User&gt; {
+    let users_path = Path::new(&quot;users.json&quot;);
+    if users_path.exists() {
+        let users_json = std::fs::read_to_string(users_path).unwrap();
+        let users: HashMap&lt;String, User&gt; = serde_json::from_str(&amp;users_json).unwrap();
+        users
+    } else {
+        let users = get_default_users();
+        let users_json = serde_json::to_string(&amp;users).unwrap();
+        std::fs::write(users_path, users_json).unwrap();
+        users
+    }
+}</div><p><code>Path::new</code> is a constructor; <code>.exists()</code> is true or false. <code>serde_json::to_string(&amp;value)</code> borrows the value and works for anything Serialize (binary formats may give bytes instead of a String; <code>to_string_pretty</code> formats nicely; he keeps machine JSON). Serialising can fail: unwrap = crash for now, proper error handling later. <code>std::fs::write(path, contents)</code> (fs = file system) can fail too. Return the list already in memory instead of reading it back. <code>read_to_string</code> opens a file and reads it all into a String (streaming is more efficient, not now). The type <code>HashMap&lt;String, User&gt;</code> is spelled out so serde knows what to build, and can fail if the data does not match. (Returning from_str directly would also do.)</p></div><div class="scene"><h3>The first morning with paper</h3><p>No users.json yet: the guard writes the first page and lets admin in.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">users.json there before? False
+Enter your username:
+&gt; admin
+Enter your password:
+&gt; password
+Hello admin - Admin
+users.json there after?  True</div><div class="lbl">THE PAGE ON DISK (real file, laid out)</div><div class="out">(users.json: 240 characters on one line)
+&quot;admin&quot;: { username: &quot;admin&quot;, role: Admin,
+         password: &quot;5E884898DA28047151D0E56F...&quot; }
+&quot;bob&quot;: { username: &quot;bob&quot;, role: User,
+         password: &quot;5E884898DA28047151D0E56F...&quot; }</div><p>One line to serialise, one to write. In the video the file appears in the login folder (he auto-formats it to look pretty; serde reads pretty JSON as happily as ugly). On the second run the file is not recreated and admin/password still works. The round trip: struct, JSON, disk, JSON, struct, strongly typed all the way back. 'Absurdly easy' (a dad joke: serde, absurd). The passwords here are already fingerprints: that is chapter 14. In the video, at this point, they are still plain text; he edits Bob's password in the file to password2 (typed passsword, with 3 s, by mistake) and logs in with it.</p></div><div class="mentor"><b>On the PLC panel:</b> serde is recipe save and load: the recipe structure is written to a file and read back into the same STRUCT, and the read fails if the file does not fit the structure.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 14</div><h1>Fingerprints, not secret words</h1><div class="video">video 2.1.14 · 1.13 Hashing Passwords (11:09)</div><p class="story">A thief who reads the paper register can read every secret word on it. &#x27;So we stop writing the words,&#x27; said the Old Mechanic. &#x27;We write a fingerprint of each word. At the gate we take the visitor&#x27;s fingerprint and compare the two. The word itself is kept nowhere.&#x27;</p></div><p>The passwords sat in plain text in users.json: anyone who reads the file sees them ('all password, except the misspelled one, probably the strongest'). Normal practice: store a <b>hash</b> (as HashMap hashes its keys). A hash is one-way: text in, maths applied, a fixed length out. Its quality = how hard it is to find two inputs with the same hash. A bad hash is easy to reverse: with the old Unix crypt logins of the 90s, web pages told you how to recover passwords from a stolen password file.</p><svg viewBox="0 0 700 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="30" width="140" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="80.0" y="65.25" font-size="15" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">password</text><line x1="152" y1="60" x2="245" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="198" y="50" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">SHA-256</text><rect x="248" y="20" width="280" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="388.0" y="55.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">5E884898DA280471...</text><text x="388.0" y="73.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">64 hex characters, always</text><line x1="530" y1="60" x2="600" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><line x1="552" y1="42" x2="588" y2="78" stroke="#000" stroke-width="4"/><line x1="552" y1="78" x2="588" y2="42" stroke="#000" stroke-width="4"/><text x="640" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">no way</text><text x="640" y="75" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">back</text></svg><p>Hash functions keep improving, so the standard library gives the framework plus fast hashes that are not cryptographically secure (for HashMap); better ones come as crates. Today SHA-2 is a good choice. The plan: hash the stored passwords; hash what is typed at the keyboard; compare the two hashes; the real password is stored nowhere.</p><table class="t"><tr><th>Choosing the crate</th><th></th></tr><tr><td><code>cargo search &lt;keyword&gt;</code></td><td>another way to find crates (sha2 has many implementations).</td></tr><tr><td>version strings</td><td>need not be exact: 1.0.180 is very specific; <code>sha2 = &quot;0&quot;</code> = any 0.x (will not jump to 1.0, but 0.10 to 0.11 is fine): flexible, Cargo decides. Sometimes wanted, sometimes not.</td></tr><tr><td>checking code before use</td><td>a policy question: 'protecting your nuclear missiles is quite different from protecting your blog'.</td></tr></table><div class="scene"><h3>The fingerprint machine</h3><p>Normally you read the sha2 docs; he 'read them on your behalf':</p><div class="lbl">WRITTEN (ws/authentication/src/lib.rs)</div><div class="code">/// 1.13 The fingerprint of a password: SHA-256, written as hex.
+pub fn hash_password(password: &amp;str) -&gt; String {
+    use sha2::Digest;
+    let mut hasher = sha2::Sha256::new();
+    hasher.update(password);
+    format!(&quot;{:X}&quot;, hasher.finalize())
+}</div><p>&str in: handing a pointer is faster than copying the string. String out: what the card stores, and easier to return than a pointer to text. <code>use</code> need not be at the top of the file: inside one function or block is often cleaner. Digest = the technical name: the whole string is digested into a hash. A <b>hasher</b> is a state machine: data keeps being fed in, the hash keeps being rotated; a good hash changes a lot when one character changes, so changes are easy to see. Sha256 is chosen; the crate supports all the major SHA types. <code>{:X}</code> in format! = the hexadecimal form of a number (format! has many such options). No semicolon: the String is returned.</p></div><div class="scene"><h3>When the crate moved on</h3><p>With <code>sha2 = &quot;0&quot;</code> or plain <code>cargo add sha2</code>, today's Cargo picks sha2 0.11, and the same line no longer builds:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0277]: the trait bound `Array&lt;u8, UInt&lt;UInt&lt;UInt&lt;UInt&lt;..., ...&gt;, ...&gt;, ...&gt;, ...&gt;&gt;: UpperHex` is not satisfied
+  --&gt; authentication/src/lib.rs:25:21
+   |
+25 |     format!(&quot;{:X}&quot;, hasher.finalize())
+   |              ----   ^^^^^^^^^^^^^^^^^ the trait `UpperHex` is not implemented for `Array&lt;u8, UInt&lt;UInt&lt;UInt&lt;UInt&lt;UInt&lt;..., ...&gt;, ...&gt;, ...&gt;, ...&gt;, ...&gt;&gt;`
+   |              |
+   |              required by this formatting parameter
+   |
+   = help: the following other types implement trait `UpperHex`:</div><p><b>The road today:</b> sha2 0.11 hands back a new array type that has no hex printing. Exactly the '0.10 to 0.11 is fine' case from the table above, going wrong. The gate in this book pins <code>sha2 = &quot;0.10&quot;</code>, the version of the video; then the line builds. (Another fix: print each byte, <code>format!(&quot;{b:02X}&quot;)</code>, and join them.)</p></div><p>In <code>User::new</code> the card stores <code>hash_password(password)</code> instead of the plain word. Delete the old users.json and run login: login now fails, but the new users.json holds big unguessable hashes: 'good luck reversing that'.</p><div class="scene"><h3>The old register meets the fingerprint guard</h3><p>A users.json still written in plain words (chapter 13's register), read by today's guard:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Enter your username:
+&gt; admin
+Enter your password:
+&gt; password
+Incorrect username or password
+Enter your username:
+&gt; admin
+Enter your password:
+&gt; password
+Incorrect username or password
+Enter your username:
+&gt; admin
+Enter your password:
+&gt; password
+Incorrect username or password
+Too many failed logins</div><p>The guard hashes 'password' and compares it with the plain word on the card: they never match. Delete the old file and the guard writes a fresh page of fingerprints (chapter 13, first morning).</p></div><p>In login, one line: <code>let password = hash_password(password);</code> (shadowing again): now hashes are compared, and admin/password works: 'a somewhat secure login system', the plain password stored nowhere. It shows how easily crates add features and how a good type system makes extensions easy. The two fingerprint tests of chapter 7's test run check exactly this: the same word gives the same fingerprint, and a card never holds the plain word.</p><p>Real programs also add a <b>salt</b>: an extra applied before hashing. Salting is 'an art form', worth a class of its own (whole books): it must be repeatable and nearly unguessable. Even putting 'bob' in front of every password stops <b>rainbow tables</b> (precomputed lists of hash to password) unless the attacker knows the trick. (Real systems use a random salt per user, stored next to the hash.)</p><div class="mentor"><b>On the PLC panel:</b> The PLC never stores the HMI password either: it stores a hash, and the login dialog compares hashes. A salt is why two operators with the same password still have different entries.</div><div class="chap"><div class="num">Foundations, Day One · Chapter 15</div><h1>The register office&#x27;s control desk</h1><div class="video">video 2.1.15 · 1.14 Start a CLI App (41:04)</div><p class="story">The gate worked, but every change to the register still needed Arun with a text editor. The foreman wanted a desk in the office: a clerk types an order, the desk changes the register, and a plate on the desk says which orders it understands.</p></div><p>The capstone of day one: an application using everything so far. A command-line <b>login manager</b> built with the <b>clap</b> crate, which parses command-line parameters and builds a help system ('a good example of a crate that makes life easier'). It is the basic <b>CRUD</b> pattern (create, read, update, delete) on the command line; the same logic could later sit behind a web app or a service (the next days).</p><svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="210" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="39.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">$ login_manager add fred pw</text><line x1="115" y1="62" x2="115" y2="88" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="10" y="90" width="210" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="110.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">clap: Args::parse()</text><text x="115.0" y="127.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">words -&gt; Commands enum</text><line x1="222" y1="115" x2="270" y2="115" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="272" y="80" width="160" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="352.0" y="110.4" font-size="14" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">match</text><text x="352.0" y="129.4" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">cli.command</text><line x1="434" y1="100" x2="488" y2="30" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="434" y1="108" x2="488" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="434" y1="120" x2="488" y2="130" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="434" y1="132" x2="488" y2="180" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="490" y="10" width="200" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="590.0" y="34.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">list_users()</text><rect x="490" y="60" width="200" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="590.0" y="84.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">add_user(..)</text><rect x="490" y="110" width="200" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="590.0" y="134.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">delete_user(..)</text><rect x="490" y="160" width="200" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="590.0" y="184.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">change_password(..)</text><rect x="140" y="190" width="300" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="290.0" y="210.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">get_users() -&gt; change -&gt; save_users()</text><text x="290.0" y="227.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the register: read, edit, write back</text><line x1="488" y1="205" x2="442" y2="215" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><table class="t"><tr><th>Building the desk</th><th>What and why</th></tr><tr><td><code>cargo new login_manager</code></td><td>added to the workspace off camera; depends on authentication by path, like login.</td></tr><tr><td><code>cargo add clap -F derive</code></td><td>derive = helper macros, simpler code. clap's default features: colour, error context, automatic help, usage suggestions.</td></tr><tr><td>the boilerplate</td><td>'pretty much cut and pasted from the clap instructions' (docs.rs explains Parser and Subcommand well; normally read them first).</td></tr><tr><td><code>#[derive(Parser)] struct Args</code></td><td>holds an <i>optional</i> command; <code>#[command(author, version, about, long_about = None)]</code>. Procedural macros ('compile-time macro magic') write the parsing code. Subcommands can nest further.</td></tr><tr><td><code>/// List all users</code></td><td>Rust has a built-in documentation system (like Go's): /// doc comments. clap goes further: through the derive macros it reads those comments and uses them as the help text of each command and argument.</td></tr><tr><td><code>let cli = Args::parse();</code></td><td>clap walks every argument and handles a quoted string with spaces as one; 'the de facto standard'.</td></tr><tr><td><code>match cli.command</code></td><td>Some(Commands::List) does the work; None prints 'Run with --help to see instructions' (todo!() would also do; println does not stop the program).</td></tr></table><div class="scene"><h3>The desk, whole (1): the order plate</h3><p>The full program at the end of the video. First the orders it understands:</p><div class="lbl">WRITTEN (ws/login_manager/src/main.rs, lines 1-38)</div><div class="code">// The register office&#x27;s control desk: list, add, delete, change-password.
+use authentication::{get_users, save_users, LoginRole, User};
+use clap::{Parser, Subcommand};
+
+#[derive(Parser)]
+#[command(author, version, about, long_about = None)]
+struct Args {
+    #[command(subcommand)]
+    command: Option&lt;Commands&gt;,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    /// List all users
+    List,
+    /// Add a user
+    Add {
+        /// The user&#x27;s login name
+        username: String,
+        /// The user&#x27;s password (plaintext)
+        password: String,
+        /// Optional - mark as an admin
+        #[arg(long)]
+        admin: Option&lt;bool&gt;,
+    },
+    /// Delete a user
+    Delete {
+        /// The user to delete
+        username: String,
+    },
+    /// Change a user&#x27;s password
+    ChangePassword {
+        /// The user to change
+        username: String,
+        /// The new password
+        new_password: String,
+    },
+}</div></div><div class="scene"><h3>The desk, whole (2): the clerks and the switchboard</h3><p>Then one function per order, and main sends each order to its clerk:</p><div class="lbl">WRITTEN (ws/login_manager/src/main.rs, lines 40-90)</div><div class="code">fn list_users() {
+    println!(&quot;{:&lt;20}{:&lt;20}&quot;, &quot;Username&quot;, &quot;Role&quot;);
+    println!(&quot;{:-&lt;40}&quot;, &quot;&quot;);
+    let users = get_users();
+    users.iter().for_each(|(_, user)| {
+        println!(&quot;{:&lt;20}{:&lt;20?}&quot;, user.username, user.role);
+    });
+}
+
+fn add_user(username: String, password: String, admin: bool) {
+    let mut users = get_users();
+    let role = if admin { LoginRole::Admin } else { LoginRole::User };
+    let user = User::new(&amp;username, &amp;password, role);
+    users.insert(username, user);
+    save_users(users);
+}
+
+fn delete_user(username: String) {
+    let mut users = get_users();
+    if users.contains_key(&amp;username) {
+        users.remove(&amp;username);
+        save_users(users);
+    } else {
+        println!(&quot;{username} does not exist&quot;);
+    }
+}
+
+fn change_password(username: String, password: String) {
+    let mut users = get_users();
+    if let Some(user) = users.get_mut(&amp;username) {
+        user.password = authentication::hash_password(&amp;password);
+        save_users(users);
+    } else {
+        println!(&quot;{username} does not exist&quot;);
+    }
+}
+
+fn main() {
+    let cli = Args::parse();
+    match cli.command {
+        Some(Commands::List) =&gt; list_users(),
+        Some(Commands::Add { username, password, admin }) =&gt; {
+            add_user(username, password, admin.unwrap_or(false))
+        }
+        Some(Commands::Delete { username }) =&gt; delete_user(username),
+        Some(Commands::ChangePassword { username, new_password }) =&gt; {
+            change_password(username, new_password)
+        }
+        None =&gt; println!(&quot;Run with --help to see instructions&quot;),
+    }
+}</div></div><div class="scene"><h3>No order given</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ login_manager
+Run with --help to see instructions</div></div><div class="scene"><h3>The plate clap writes from the /// comments</h3><p>In the video: <code>cargo run -- --help</code>. The <code>--</code> ends cargo's own parameters; the rest goes to your program (the same for cargo test etc.). It is the same as running the program with --help. The first build pulls more dependencies: clap links OS-specific parts; serde and sha2 pile up.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ login_manager --help
+Usage: login_manager.exe [COMMAND]
+
+Commands:
+  list             List all users
+  add              Add a user
+  delete           Delete a user
+  change-password  Change a user&#x27;s password
+  help             Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version</div><p>The command list, the automatic help, -h / --help. Each subcommand gets its own help too: 'quite impressive in so little code'.</p></div><h2>Read: list</h2><p>A separate function <code>fn list_users()</code>: separate functions are smaller test targets. <code>{:&lt;20}</code> = left-align and pad to 20 characters ('left pad without loading something from npm'). With <code>?</code> in it, <code>{:&lt;20?}</code> uses Debug to print the role without writing Display for it. <code>{:-&lt;40}</code> with an empty string = fill with - forty times: no counting dashes. Rust's format documentation is full of such options. get_users must be pub in the library; rust-analyzer adds the use line.</p><p><code>users.iter().for_each(|(_, user)| ...)</code>: iterating a HashMap gives (key, value) tuples; <code>_</code> deliberately ignores the key (it repeats the username; an unnamed unused variable would warn). into_iter would do the same here (the list is dropped right away). for_each is another way to write a for loop: sometimes faster with an iterator, and considered more idiomatic ('Rustacean').</p><div class="scene"><h3>The register, read at the desk</h3><p>Roles shown, never passwords:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ login_manager list
+Username            Role                
+----------------------------------------
+admin               Admin
+bob                 User</div></div><p><code>pub fn save_users(users: HashMap&lt;String, User&gt;)</code> joins the library ('save the users, save the world'): the same path, serde_json::to_string, std::fs::write. Real code would return a Result (saving may fail); later.</p><h2>Create: add</h2><p>The Add variant is <b>struct-like</b>: named fields, not a tuple, and variants need not look like each other. <code>admin: Option&lt;bool&gt;</code> may be left out; <code>#[arg(long)]</code> makes it a long flag, --admin. At once the program stops compiling: the match is no longer exhaustive. Good: you cannot forget the new command. The arm <code>Some(Commands::Add { username, password, admin }) =&gt; add_user(username, password, admin.unwrap_or(false))</code> (rust-analyzer fills in the fields). <code>unwrap_or(false)</code> = unwrap with a default: not an admin.</p><div class="scene"><h3>The plate for add</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ login_manager add --help
+Add a user
+
+Usage: login_manager.exe add [OPTIONS] &lt;USERNAME&gt; &lt;PASSWORD&gt;
+
+Arguments:
+  &lt;USERNAME&gt;  The user&#x27;s login name
+  &lt;PASSWORD&gt;  The user&#x27;s password (plaintext)
+
+Options:
+      --admin &lt;ADMIN&gt;  Optional - mark as an admin [possible values: true, false]
+  -h, --help           Print help</div></div><div class="scene"><h3>Three clerks at the desk</h3><p>add_user: get the register (mutable), pick the role with <code>if admin { .. } else { .. }</code>, print a card with User::new, insert key and value, save.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ login_manager add fred password
+
+$ login_manager add fred2 password --admin
+error: a value is required for &#x27;--admin &lt;ADMIN&gt;&#x27; but none was supplied
+  [possible values: true, false]
+
+For more information, try &#x27;--help&#x27;.
+
+$ login_manager add fred2 password --admin true
+
+$ login_manager list
+Username            Role                
+----------------------------------------
+fred2               Admin
+admin               Admin
+bob                 User
+fred                User</div><p>fred appears as User; fred2 is Admin. The bare --admin was refused: the flag needs a value, so <code>--admin true</code>. (In the video it failed first with 'unexpected argument'.) 'In a few minutes, a command-line app with list and add.' Notice the order of the list: it changed between runs. The key cabinet keeps no order; a HashMap gives its keys in whatever order its hooks happen to be in.</p></div><h2>Delete: delete</h2><p>The arm <code>Some(Commands::Delete { username }) =&gt; delete_user(username)</code>. The most likely failure: the user is not in the list, so <code>contains_key</code> (just 'is it there?'; if let ... else would also work, but we remove, not edit). <code>remove</code> is the opposite of insert, by key (a Vec removes by index). Save only when something changed. Why not one global users list shared by everything? Possible: tomorrow's topic.</p><div class="scene"><h3>Taking cards out</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ login_manager delete fred2
+
+$ login_manager delete nobody
+nobody does not exist
+
+$ login_manager list
+Username            Role                
+----------------------------------------
+admin               Admin
+bob                 User
+fred                User</div><p>delete fred2 prints nothing (you might want a message), but fred2 is gone from the file.</p></div><h2>Update: change-password</h2><p>Changing a password is usually handled apart from changing everything else about a user (changing the username is left as homework: 'you have everything you need'). The variant <code>ChangePassword { username, new_password }</code> becomes the command change-password: clap derives the name from the variant (a Unix person would demand passwd; Herbert prefers readable). No 'type it twice' (you know how). <code>if let</code> = a match with one condition. <code>get_mut</code> instead of get: change the card in place in the cabinet instead of taking it out and hanging it back. Most Rust collections offer get and get_mut; the usual borrow rule applies (changing several records at once is a pain: the borrow checker, later). 'Simple code is more likely to work.' hash_password must be pub.</p><div class="scene"><h3>bob gets a new secret word</h3><p>'parsword': like password, but all badly.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ login_manager change-password bob parsword
+
+bob before: 5E884898DA28047151D0E56F8DC62927...
+bob after:  F8655771118E2BE14065D6202F877658...</div><p>Bob's fingerprint now differs from all the 'password' fingerprints.</p></div><div class="scene"><h3>And the gate agrees</h3><p>The guard reads the same register the desk just changed:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Enter your username:
+&gt; bob
+Enter your password:
+&gt; password
+Incorrect username or password
+Enter your username:
+&gt; bob
+Enter your password:
+&gt; parsword
+Hello bob - User</div></div><div class="scene"><h3>A clerk with a typo</h3><p>Not in the video: clap's usage suggestions (a default feature) at work.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ login_manager lst
+error: unrecognized subcommand &#x27;lst&#x27;
+
+  tip: a similar subcommand exists: &#x27;list&#x27;
+
+Usage: login_manager.exe [COMMAND]
+
+For more information, try &#x27;--help&#x27;.
+
+$ login_manager add carl
+error: the following required arguments were not provided:
+  &lt;PASSWORD&gt;
+
+Usage: login_manager.exe add &lt;USERNAME&gt; &lt;PASSWORD&gt;
+
+For more information, try &#x27;--help&#x27;.</div></div><p>The wrap-up of the day: from hello world to a useful command-line app that reads a JSON user list into strong types, lists, adds, deletes, updates, saves back, with instructions it writes itself. Used: arrays, vectors, enums, HashMaps, serde, hashing, clap. Next session (day 2): system threads, using every CPU core, sharing data between threads, why Rust often makes you think multi-threaded even in one thread, and how its safety guarantees save you from data corruption, crashes and security problems.</p><div class="mentor"><b>On the PLC panel:</b> login_manager is the user-management page of the HMI, as a command line: list the users, add one with a level, delete one, reset a password. The --help plate is the operator manual the machine prints for itself.</div><div class="chap"><div class="num">Evening</div><h1>The gate, end to end</h1><p class="story">At closing time the foreman tried it himself. The clerk added a new mechanic at the desk; the mechanic walked to the gate, spoke his name and his word into the tube, and the lamp lit. Nobody opened a text editor. 'Good,' said the foreman. 'Tomorrow, many visitors at once.'</p></div><svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="150" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="85.0" y="45.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">clerk</text><text x="85.0" y="63.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">add fred pw</text><line x1="162" y1="50" x2="238" y2="50" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="200" y="40" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">desk</text><rect x="240" y="20" width="200" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="340.0" y="45.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">users.json</text><text x="340.0" y="63.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">fred: fingerprint, User</text><line x1="340" y1="82" x2="340" y2="118" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="240" y="120" width="200" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="340.0" y="145.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">gate guard</text><text x="340.0" y="163.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">hash(pw) == card?</text><line x1="162" y1="150" x2="238" y2="150" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="200" y="140" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">fred, pw</text><rect x="10" y="120" width="150" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="85.0" y="145.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">fred at</text><text x="85.0" y="163.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">the gate</text><line x1="442" y1="150" x2="520" y2="150" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="481" y="140" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">Granted(User)</text><rect x="560" y="120" width="24" height="60" fill="url(#hatch)" stroke="#000" stroke-width="2"/><line x1="572" y1="126" x2="600" y2="70" stroke="#000" stroke-width="7"/><g transform="translate(600,140) scale(0.6)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g></svg><table class="t"><tr><th>Your own machine (rcnc, stage S2)</th><th>Built from this book&#x27;s gate</th></tr><tr><td>operator login with roles Operator / Service / Admin</td><td>LoginRole with three variants; match on the role (ch 9)</td></tr><tr><td>users.json with hashed passwords</td><td>serde + sha2, get_users / save_users (ch 13, 14)</td></tr><tr><td>machine.json: limits, layer height</td><td>the same serde round trip, a different struct (ch 13)</td></tr><tr><td><code>rcnc home</code>, <code>rcnc jog x 10</code>, <code>rcnc run --layers 5</code></td><td>clap subcommands with fields and a --long flag (ch 15)</td></tr><tr><td>a machine library + a console program</td><td>the authentication store + login / login_manager (ch 7)</td></tr></table><div class="wisdom">A register, a guard and a desk: three small programs that share one store. Most real software is that shape.</div><div class="chap"><div class="num">Notes from the road</div><h1>Where today's road differs from the video</h1></div><table class="t"><tr><th>In the video</th><th>On this PC (Rust 1.96), checked by a real run</th><th>Chapter</th></tr><tr><td>rustup 1.25 screenshot</td><td>rustup 1.29, rustc / cargo 1.96, clippy 0.1.96</td><td>2</td></tr><tr><td>cargo new writes edition 2021</td><td>cargo new writes edition 2024 (this book's gate uses 2021; nothing changes)</td><td>4</td></tr><tr><td>cargo new in a workspace warns, you add the member by hand</td><td>cargo adds the member to [workspace] members itself</td><td>5</td></tr><tr><td><code>sha2 = &quot;0&quot;</code> resolves to 0.10 and <code>format!(&quot;{:X}&quot;, ..)</code> builds</td><td>cargo add sha2 gives 0.11; that line fails with E0277; pin <code>&quot;0.10&quot;</code></td><td>14</td></tr><tr><td>add fred2 password --admin: 'unexpected argument'</td><td>today's clap: 'a value is required for --admin'</td><td>15</td></tr></table><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>rustup</td><td>installs, updates and pins Rust versions; adds targets and components</td><td>2</td></tr><tr><td>clippy</td><td>the linter: compiles fine, but here is the idiomatic way</td><td>3</td></tr><tr><td>rust-analyzer</td><td>the editor's engine: types, errors, completion as you type</td><td>3</td></tr><tr><td>workspace</td><td>several packages sharing one target folder</td><td>4</td></tr><tr><td>edition</td><td>the syntax generation of a package (2021, 2024)</td><td>4</td></tr><tr><td>macro (!)</td><td>extended syntax that writes code, e.g. println!, vec!, format!</td><td>4</td></tr><tr><td>let / mut</td><td>a sealed box / a box you may change</td><td>5</td></tr><tr><td>shadowing</td><td>a new box with an old name</td><td>5</td></tr><tr><td>scope</td><td>a block { }; what is made inside dies at its end</td><td>5</td></tr><tr><td>unit type ()</td><td>the value of 'nothing at all'</td><td>5</td></tr><tr><td>tail expression</td><td>the last line without ; is the result</td><td>5</td></tr><tr><td>move</td><td>ownership goes with the value; the old name is dead</td><td>5</td></tr><tr><td>clone</td><td>a full deep copy</td><td>5</td></tr><tr><td>borrow & / &mut</td><td>lend to read / lend to change; many readers or one writer</td><td>5</td></tr><tr><td>dereference *</td><td>reach through a borrow to the value</td><td>5</td></tr><tr><td>buffer</td><td>the String that read_line fills</td><td>6</td></tr><tr><td>String / &str</td><td>text you own and edit / a view of text somewhere</td><td>6</td></tr><tr><td>trim</td><td>cut whitespace and the Enter off both ends</td><td>6</td></tr><tr><td>unwrap / expect</td><td>take the Ok value or stop the program (with a message)</td><td>6</td></tr><tr><td>crate / module</td><td>a library or program / a named part inside it</td><td>7</td></tr><tr><td>pub</td><td>visible from outside the module</td><td>7</td></tr><tr><td>#[cfg(test)] / #[test]</td><td>compile only for cargo test / this function is a test</td><td>7</td></tr><tr><td>usize</td><td>an unsigned number the size of a pointer on this platform</td><td>7</td></tr><tr><td>path dependency</td><td>a crate used from a folder: path = "../authentication"</td><td>7</td></tr><tr><td>loop / break</td><td>repeat forever / leave the loop</td><td>8</td></tr><tr><td>enum (sum type)</td><td>a value that is exactly one of several variants</td><td>9</td></tr><tr><td>tuple variant</td><td>a variant carrying values: Granted(LoginRole)</td><td>9</td></tr></table><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>derive</td><td>let the compiler write PartialEq, Debug, Clone, Serialize...</td><td>9</td></tr><tr><td>match</td><td>pattern matching, every case covered</td><td>9</td></tr><tr><td>Option: Some / None</td><td>a value, or none at all; no null</td><td>9</td></tr><tr><td>if let</td><td>a match with one arm</td><td>9</td></tr><tr><td>struct / impl</td><td>a record / the functions attached to it</td><td>10</td></tr><tr><td>constructor new / Self</td><td>a convention: an associated function that builds the type</td><td>10</td></tr><tr><td>array [T; N]</td><td>fixed length, known when compiled</td><td>10</td></tr><tr><td>iterator / closure / predicate</td><td>walk items / an inline function |x| ... / a yes-no test</td><td>10</td></tr><tr><td>Vec / vec!</td><td>a growable array on the heap / its starting-list macro</td><td>11</td></tr><tr><td>capacity / length</td><td>room reserved / items stored</td><td>11</td></tr><tr><td>iter / into_iter</td><td>lend each item / hand each item over (the Vec is used up)</td><td>11</td></tr><tr><td>filter / map / collect / retain</td><td>keep some / change each / build a collection / remove in place</td><td>11</td></tr><tr><td>HashMap / key / value</td><td>a cabinet indexed by key</td><td>12</td></tr><tr><td>get / get_mut / insert / remove / entry</td><td>the cabinet's moves</td><td>12, 15</td></tr><tr><td>serialise / deserialise</td><td>structure to storable format and back</td><td>13</td></tr><tr><td>feature (-F)</td><td>a flag choosing which parts of a crate are compiled in</td><td>13</td></tr><tr><td>hash / SHA-256 / hex {:X}</td><td>a one-way fingerprint / the algorithm / how it is printed</td><td>14</td></tr><tr><td>salt / rainbow table</td><td>an extra before hashing / a precomputed hash-to-password list</td><td>14</td></tr><tr><td>CRUD</td><td>create, read, update, delete</td><td>15</td></tr><tr><td>clap Parser / Subcommand</td><td>derive macros that turn command-line words into your struct and enum</td><td>15</td></tr><tr><td>/// doc comment</td><td>documentation; clap uses it as the help text</td><td>15</td></tr><tr><td>struct-like variant</td><td>a variant with named fields: Add { username, password, admin }</td><td>15</td></tr><tr><td>unwrap_or</td><td>unwrap with a default</td><td>15</td></tr><tr><td>for_each</td><td>a for loop written as an iterator call</td><td>15</td></tr></table></body></html>

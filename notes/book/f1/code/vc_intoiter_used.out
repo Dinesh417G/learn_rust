@@ -1,0 +1,11 @@
+error[E0382]: borrow of moved value: `users`
+   --> vc_intoiter_used.rs:6:31
+    |
+  3 |     let users = vec![String::from("admin"), String::from("bob")];
+    |         ----- move occurs because `users` has type `Vec<String>`, which does not implement the `Copy` trait
+  4 |     let shouted: Vec<String> = users.into_iter().map(|u| u.to_uppercase()).collect();
+    |                                      ----------- `users` moved due to this method call
+  5 |     println!("{:?}", shouted);
+  6 |     println!("{} users left", users.len());
+    |                               ^^^^^ value borrowed here after move
+    |

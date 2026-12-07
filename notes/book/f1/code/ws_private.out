@@ -1,0 +1,9 @@
+error[E0603]: function `greet_user` is private
+ --> private.rs:9:36
+  |
+9 |     println!("{}", authentication::greet_user("Herbert"));
+  |                                    ^^^^^^^^^^ private function
+  |
+note: the function `greet_user` is defined here
+ --> private.rs:3:5
+  |

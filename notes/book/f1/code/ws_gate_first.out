@@ -1,0 +1,7 @@
+users.json there before? False
+Enter your username:
+> admin
+Enter your password:
+> password
+Hello admin - Admin
+users.json there after?  True

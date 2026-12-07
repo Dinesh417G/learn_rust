@@ -1,0 +1,2 @@
+$ cargo run -p authentication
+error: a bin target must be available for `cargo run`

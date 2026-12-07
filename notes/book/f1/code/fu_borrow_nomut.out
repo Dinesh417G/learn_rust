@@ -1,0 +1,8 @@
+error[E0308]: mismatched types
+ --> fu_borrow_nomut.rs:8:22
+  |
+8 |     greet_borrow_mut(&name);
+  |     ---------------- ^^^^^ types differ in mutability
+  |     |
+  |     arguments to this function are incorrect
+  |

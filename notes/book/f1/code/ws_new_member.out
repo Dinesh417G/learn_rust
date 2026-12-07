@@ -1,0 +1,8 @@
+$ cargo new variables
+    Creating binary (application) `variables` package
+      Adding `variables` as member of workspace at `ws`
+
+ws/Cargo.toml afterwards:
+[workspace]
+members = ["authentication", "login", "login_manager", "variables"]
+resolver = "2"

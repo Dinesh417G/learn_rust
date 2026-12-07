@@ -1,0 +1,4 @@
+admin   granted: Admin
+Bob     granted: User
+admin   denied
+herbert no such user: offer a new account

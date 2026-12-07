@@ -1,0 +1,6 @@
+error[E0507]: cannot move out of `user.role` which is behind a shared reference
+  --> st_user_noclone.rs:42:46
+   |
+42 |             return Some(LoginAction::Granted(user.role));
+   |                                              ^^^^^^^^^ move occurs because `user.role` has type `LoginRole`, which does not implement the `Copy` trait
+   |

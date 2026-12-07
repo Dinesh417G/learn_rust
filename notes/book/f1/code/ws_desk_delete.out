@@ -1,0 +1,11 @@
+$ login_manager delete fred2
+
+$ login_manager delete nobody
+nobody does not exist
+
+$ login_manager list
+Username            Role                
+----------------------------------------
+admin               Admin
+bob                 User
+fred                User

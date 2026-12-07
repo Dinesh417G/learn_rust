@@ -1,0 +1,6 @@
+error[E0283]: type annotations needed
+    --> vc_collect_noty.rs:4:9
+     |
+   4 |     let long = users.iter().filter(|u| u.len() > 3).collect();
+     |         ^^^^                                        ------- type must be known at this point
+     |

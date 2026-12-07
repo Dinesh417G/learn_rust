@@ -1,0 +1,12 @@
+$ login_manager add --help
+Add a user
+
+Usage: login_manager.exe add [OPTIONS] <USERNAME> <PASSWORD>
+
+Arguments:
+  <USERNAME>  The user's login name
+  <PASSWORD>  The user's password (plaintext)
+
+Options:
+      --admin <ADMIN>  Optional - mark as an admin [possible values: true, false]
+  -h, --help           Print help

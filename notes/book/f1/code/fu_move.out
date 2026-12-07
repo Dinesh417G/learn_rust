@@ -1,0 +1,10 @@
+error[E0382]: use of moved value: `name`
+ --> fu_move.rs:9:11
+  |
+7 |     let name = "Hello".to_string();
+  |         ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait
+8 |     greet(name);
+  |           ---- value moved here
+9 |     greet(name);
+  |           ^^^^ value used here after move
+  |

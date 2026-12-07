@@ -1,6 +1,7 @@
 # Retold videos: index (read this to continue)
 
 **Printed book 0 (2026-12-07):** `notes/book/m234/modules234_story.pdf`, Modules 2, 3, 4 (concept videos only, no exercises), vehicles + PLC panel notes, 47 pages (build: `python tools/book_run.py notes/book/m234/code`, then `python notes/book/m234/book.py`).
+**Foundations day one (2026-12-07):** `notes/book/f1/foundations1_story.pdf`, Foundations Module 1 (2.1.1-2.1.15) as the gate-register story, 57 pages; side story `notes/book/f1/review_story.pdf` (2.1.16 review + 2.1.17 quiz); every detail for discussion in `notes/book/f1/notes.md` (build: `python tools/book_run.py notes/book/f1/code`, `python notes/book/f1/code/ws_run.py`, `python notes/book/f1/book.py`).
 **Printed book (2026-12-07):** `notes/book/m5/module5_story.pdf`, the whole module as one story with vehicle pictures (build: `python tools/book_run.py notes/book/m5/code`, then `python notes/book/m5/book.py`).
 
 Student's rule (2026-12-07, skill §15): the Ardan narrator feels alien, so the teacher records

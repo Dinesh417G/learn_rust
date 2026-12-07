@@ -1,0 +1,10 @@
+Enter your username:
+> bob
+Enter your password:
+> password
+Incorrect username or password
+Enter your username:
+> bob
+Enter your password:
+> parsword
+Hello bob - User

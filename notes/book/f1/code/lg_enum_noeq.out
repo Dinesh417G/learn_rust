@@ -1,0 +1,9 @@
+error[E0369]: binary operation `==` cannot be applied to type `LoginAction`
+  --> lg_enum_noeq.rs:20:5
+   |
+20 |     assert_eq!(login("admin", "password"), LoginAction::Admin);
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     LoginAction
+   |     LoginAction
+   |

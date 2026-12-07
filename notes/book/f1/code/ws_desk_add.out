@@ -1,0 +1,17 @@
+$ login_manager add fred password
+
+$ login_manager add fred2 password --admin
+error: a value is required for '--admin <ADMIN>' but none was supplied
+  [possible values: true, false]
+
+For more information, try '--help'.
+
+$ login_manager add fred2 password --admin true
+
+$ login_manager list
+Username            Role                
+----------------------------------------
+fred2               Admin
+admin               Admin
+bob                 User
+fred                User

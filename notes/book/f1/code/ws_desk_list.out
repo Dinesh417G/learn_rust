@@ -1,0 +1,5 @@
+$ login_manager list
+Username            Role                
+----------------------------------------
+admin               Admin
+bob                 User

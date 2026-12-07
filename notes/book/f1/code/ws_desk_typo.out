@@ -1,0 +1,16 @@
+$ login_manager lst
+error: unrecognized subcommand 'lst'
+
+  tip: a similar subcommand exists: 'list'
+
+Usage: login_manager.exe [COMMAND]
+
+For more information, try '--help'.
+
+$ login_manager add carl
+error: the following required arguments were not provided:
+  <PASSWORD>
+
+Usage: login_manager.exe add <USERNAME> <PASSWORD>
+
+For more information, try '--help'.

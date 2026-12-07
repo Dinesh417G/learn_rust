@@ -1,0 +1,13 @@
+warning: unneeded `return` statement
+ --> needless.rs:3:5
+  |
+3 |     return n * 2;
+  |     ^^^^^^^^^^^^
+  |
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_return
+  = note: `#[warn(clippy::needless_return)]` on by default
+help: remove `return`
+  |
+3 -     return n * 2;
+3 +     n * 2
+  |

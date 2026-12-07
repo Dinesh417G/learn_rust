@@ -1,0 +1,9 @@
+error[E0277]: the trait bound `Array<u8, UInt<UInt<UInt<UInt<..., ...>, ...>, ...>, ...>>: UpperHex` is not satisfied
+  --> authentication/src/lib.rs:25:21
+   |
+25 |     format!("{:X}", hasher.finalize())
+   |              ----   ^^^^^^^^^^^^^^^^^ the trait `UpperHex` is not implemented for `Array<u8, UInt<UInt<UInt<UInt<UInt<..., ...>, ...>, ...>, ...>, ...>>`
+   |              |
+   |              required by this formatting parameter
+   |
+   = help: the following other types implement trait `UpperHex`:

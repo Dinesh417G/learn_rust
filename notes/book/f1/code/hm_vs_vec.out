@@ -1,0 +1,3 @@
+insert 200000: Vec    15130 us   HashMap    64497 us
+find last: Vec looked at 200000 names, 1319 us -> true
+get  last: HashMap hashed once, 0 us -> true

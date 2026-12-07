@@ -1,0 +1,8 @@
+error[E0384]: cannot assign twice to immutable variable `n`
+ --> fu_mut.rs:4:5
+  |
+3 |     let n = 5;
+  |         - first assignment to `n`
+4 |     n += 1;
+  |     ^^^^^^ cannot assign twice to immutable variable
+  |

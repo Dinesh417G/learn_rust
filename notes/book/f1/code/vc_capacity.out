@@ -1,0 +1,8 @@
+new:       len  0  capacity  0
+push #1   len  1  capacity  4
+push #5   len  5  capacity  8
+push #9   len  9  capacity 16
+push #17  len 17  capacity 32
+push #33  len 33  capacity 64
+shrink:    len 33  capacity 33
+with_capacity(33): len 0  capacity 33

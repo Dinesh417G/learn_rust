@@ -1,0 +1,5 @@
+running 3 tests
+test tests::test_greet_user ... ok
+test tests::new_user_is_lowercase_and_hashed ... ok
+test tests::same_word_same_fingerprint ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in N.NNs

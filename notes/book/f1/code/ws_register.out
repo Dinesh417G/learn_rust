@@ -1,0 +1,5 @@
+(users.json: 240 characters on one line)
+"admin": { username: "admin", role: Admin,
+         password: "5E884898DA28047151D0E56F..." }
+"bob": { username: "bob", role: User,
+         password: "5E884898DA28047151D0E56F..." }
