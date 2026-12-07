@@ -121,3 +121,4 @@ graph LR
 | 12-05 | Catch, size 1, P02 (planted `max: 4000.0` on a 400 W laser, run shows `laser at 500 W`: "Line 10. What did I do?") | turned aside | "bye" 1 min later; answer visible in line 2 comment (400 W); next contact: 2nd ask, new wording |
 | 12-05 | Pocket, for hold till 22:00 ("Rated 400 W: what number belongs in line 10's `max`?") + ▶ 1.5.5 link | silence | 2nd contact; held all 12-06, broken return (WICKET 132/7); 12-07 teacher typed 400.0, P02 layer 3 |
 | 12-07 | Gap, size 2, P02 twist (line 18 `laser.power = ___;`, beam still 200 W after `refused 500`; answer in line 2 comment) | pending | student opened with "whats my current score and my target" |
+| 12-07 | (student asked) traits concept restart, own words: "traits are rules like every vechile should have a horn,break ... traits are default wiring" | answered with their own idea | P02 Gap parked; concept Predict "Bus wires only its horn: what does its brake print?" pending |

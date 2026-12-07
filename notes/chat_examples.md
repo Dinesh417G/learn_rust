@@ -243,3 +243,23 @@ Rust already known: JOB plate Z from 0 down to -200, refuse both ends. Teacher's
 run (scratchpad zchk, a guard on `max` only): `z at -250` / `10 refused, wall 0` /
 `z at -250` / `z at -0.04` (the -250 order goes through: that is the twist, not shown).
 Open: "Bring up the plate: write Z's line under line 18, top wall 0.0, parked at 0.0."
+
+2026-12-07 10:20 (PC). Student came back to traits in their own words: "i think i have
+stuck here at traits okay lets start from there basedd on my understand traits are rules
+like every vechile should have a horn,break or every vechile has a switch its struct and
+traits are default wiring explain me".
+Sorted their sentence: trait = the rule book (horn, brake must exist) · struct = the
+vehicle itself with its own parts (name) · impl = each vehicle's workshop wiring ·
+"default wiring" is real Rust: a trait method with a body, fitted to every vehicle that
+does not wire its own.
+Code: `exercises/vehicle_rules/src/main.rs` (Car wires only horn, Truck wires horn + brake).
+Real run:
+```
+Swift: beep
+brake: stop
+Tata: HOOONK
+Tata: air brake hiss
+```
+Open (Predict in the example's world, size 1): "A Bus joins and wires only its horn: what
+does its brake print?" (answer: `brake: stop`.) Corner kept for later: default wiring cannot
+read `self.name` (the rule book does not know the vehicle has a name).
