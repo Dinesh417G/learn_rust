@@ -325,3 +325,17 @@ Diagram given (same code as bin/bay.rs, outputs from the real runs above):
 ```
 Open (Gap, size 1): "Bike's box shows ???: what goes there so the gate opens?" (answer: ring ring,
 i.e. `impl Horn for Bike { fn get_sound(&self) -> &str { "ring ring" } }`)
+
+2026-12-07 10:33 (PC). Student: "why trait rule is required". Bike Gap unanswered (2nd ask
+of the Bike step; never a 3rd: new angle next).
+PLC picture: the analog input card reads any transmitter brand because every one keeps the
+4-20 mA rule (trait = 4-20 mA rule, card = generic bay, brands = structs).
+Real run (scratchpad no_rule.rs, `fn horn_test<T>(v: T)` with no `: Horn`):
+```
+error[E0599]: no method named `get_sound` found for type parameter `T` in the current scope
+6 |     println!("bay hears: {}", v.get_sound());
+  |                                 ^^^^^^^^^ method not found in `T`
+```
+Point: without the rule the bay cannot know a T has a horn, so Rust will not build it.
+Open (PLC world, size 1): "A 0-10 V sensor is wired into the 4-20 mA card: what does the card do?"
+(answer: cannot read it / refuses = Bike's E0277.)

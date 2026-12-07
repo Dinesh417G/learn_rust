@@ -124,3 +124,4 @@ graph LR
 | 12-07 | (student asked) traits concept restart, own words: "traits are rules like every vechile should have a horn,break ... traits are default wiring" | answered with their own idea | P02 Gap parked; concept Predict "Bus wires only its horn: what does its brake print?" pending |
 | 12-07 | Gap (Truck `get_sound` body) | answered with their own idea | student watched 1.5.3 and sent 2 slides with own questions (why trait vs plain impl; generic fn); Your move "Wire Bike so the bay lets it in" pending |
 | 12-07 | Your move ("Wire Bike so the bay lets it in") | turned aside | "can you expanin me in diagram cant understand the words": words too heavy; diagram given, Gap on Bike's ??? box |
+| 12-07 | Gap ("Bike's box shows ???") | turned aside | own question "why trait rule is required"; answered with 4-20 mA card + E0599; Bike step retired (asked twice) |
