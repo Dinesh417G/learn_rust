@@ -1,0 +1,15 @@
+run 1:
+  Hello from the main thread
+run 2:
+  Hello from the main thread
+run 3:
+  Hello from the main thread
+run 4:
+  Hello from the main thread
+  Hello from thread!
+run 5:
+  Hello from the main thread
+  Hello from thread!
+run 6:
+  Hello from the main thread
+  Hello from thread!

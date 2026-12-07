@@ -1,0 +1,4 @@
+thread '<unnamed>' panicked at sh_recover.rs:8:5:
+The poisoner strikes!
+Mutex was poisoned, recovering data...
+Recovered data: 4

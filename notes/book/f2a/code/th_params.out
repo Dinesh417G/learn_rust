@@ -1,0 +1,21 @@
+run 1:
+  Hello from the main thread
+  Hello from thread 0
+  Hello from thread 1
+  Hello from thread 2
+  Hello from thread 3
+  Hello from thread 4
+run 2:
+  Hello from the main thread
+  Hello from thread 0
+  Hello from thread 1
+  Hello from thread 2
+  Hello from thread 4
+  Hello from thread 3
+run 3:
+  Hello from the main thread
+  Hello from thread 0
+  Hello from thread 4
+  Hello from thread 2
+  Hello from thread 1
+  Hello from thread 3

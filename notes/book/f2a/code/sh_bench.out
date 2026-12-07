@@ -1,0 +1,8 @@
+--- debug:
+atomic  0.034 s
+mutex   0.133 s
+atomic = 1100000, mutex = 1100000
+--- release:
+atomic  0.034 s
+mutex   0.035 s
+atomic = 1100000, mutex = 1100000

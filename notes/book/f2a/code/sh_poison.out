@@ -1,0 +1,6 @@
+Trying to return from the thread:
+
+thread '<unnamed>' panicked at sh_poison.rs:8:5:
+The poisoner strikes!
+Err(Any { .. })
+Err(PoisonError { .. })

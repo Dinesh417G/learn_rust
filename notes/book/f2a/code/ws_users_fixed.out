@@ -1,0 +1,13 @@
+$ cargo run -p users --bin fixed
+[ 0.0 s] Enter a name to add to the user list (or q to quit):
+[ 0.0 s] Current users (in a thread)
+[ 0.0 s] ["Alice", "Bob"]
+[ 1.0 s] (typed Herbert)
+[ 1.0 s] Enter a name to add to the user list (or q to quit):
+[ 3.0 s] Current users (in a thread)
+[ 3.0 s] ["Alice", "Bob", "Herbert"]
+[ 4.5 s] (typed Fred)
+[ 4.5 s] Enter a name to add to the user list (or q to quit):
+[ 6.0 s] Current users (in a thread)
+[ 6.0 s] ["Alice", "Bob", "Herbert", "Fred"]
+[ 8.0 s] (typed q)

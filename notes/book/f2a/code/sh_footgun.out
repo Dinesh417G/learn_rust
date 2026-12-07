@@ -1,0 +1,6 @@
+error: creating a shared reference to mutable static
+  --> sh_footgun.rs:19:20
+   |
+19 |         println!("{COUNTER}");
+   |                    ^^^^^^^ shared reference to mutable static
+   |

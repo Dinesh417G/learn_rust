@@ -1,0 +1,8 @@
+error[E0373]: closure may outlive the current function, but it borrows `i`, which is owned by the current function
+ --> th_nomove.rs:8:48
+  |
+8 |         let thread_handle = std::thread::spawn(|| hello_thread(&i)); // no move
+  |                                                ^^               - `i` is borrowed here
+  |                                                |
+  |                                                may outlive borrowed value `i`
+  |

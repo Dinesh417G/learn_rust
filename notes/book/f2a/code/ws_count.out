@@ -1,0 +1,6 @@
+$ cargo run -p dash --bin count
+100 threads spawned after 0.007 s
+asked at  0.9 s, answer at 13.6 s: 100 of 100 threads have counted
+asked at 14.3 s, answer at 21.2 s: 100 of 100 threads have counted
+asked at 21.9 s, answer at 30.4 s: 100 of 100 threads have counted
+asked at 30.9 s, answer at 40.7 s: 100 of 100 threads have counted

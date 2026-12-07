@@ -1,0 +1,8 @@
+Enter a thread number to unpark, or q to quit
+Enter a thread number to unpark, or q to quit
+Thread 3 is unparked, briefly
+Enter a thread number to unpark, or q to quit
+Thread 7 is unparked, briefly
+Enter a thread number to unpark, or q to quit
+Enter a thread number to unpark, or q to quit
+(typed: 3, 7, blah, 42, q)

@@ -1,0 +1,9 @@
+warning: unused variable: `lock`
+ --> sh_deadlock.rs:6:9
+  |
+6 |     let lock = my_shared.lock().unwrap();
+  |         ^^^^ help: if this is intentional, prefix it with an underscore: `_lock`
+  |
+--- runs anyway:
+first lock taken
+(still running after 3 s: stopped from outside)

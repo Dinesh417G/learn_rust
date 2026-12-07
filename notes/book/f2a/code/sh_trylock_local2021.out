@@ -1,0 +1,12 @@
+--- edition 2021:
+error[E0597]: `my_shared` does not live long enough
+  --> sh_trylock_local.rs:8:24
+   |
+ 4 |     let my_shared = Mutex::new(0);
+   |         --------- binding `my_shared` declared here
+...
+ 8 |     if let Ok(_lock) = my_shared.try_lock() {
+   |                        ^^^^^^^^^-----------
+   |                        |
+   |                        borrowed value does not live long enough
+   |                        a temporary with access to the borrow is created here ...
