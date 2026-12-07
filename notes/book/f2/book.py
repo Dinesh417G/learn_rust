@@ -94,7 +94,7 @@ b.road("What came before tonight (lessons 2.0 to 2.15, from the wrap-up of 2.20)
     "a workload divided into chunks across several threads",
     "sharing data safely: atomics, Mutex, read-write locks; poisoning and deadlocks",
     "channels between threads; sending functions to worker threads",
-    "Those lessons are not in this story; tonight builds on them.",
+    "Those lessons are told in The Day Shift (notes/book/f2a); tonight builds on them.",
 ])
 
 # ============================================================================== CH 1  2.16

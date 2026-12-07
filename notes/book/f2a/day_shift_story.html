@@ -1,0 +1,664 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Day Shift - Foundations 2.0-2.15</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.scene { break-inside: avoid; } h2 { break-after: avoid; font-family: Arial, sans-serif; font-size: 15pt; margin: 4mm 0 2mm 0; }</style><div class="cover"><h1>The Day Shift</h1><h2>The Rustpur workshop by day: hiring mechanics, sharing the tools, and passing the work along (Ultimate Rust Foundations, Module 2, lessons 2.0 to 2.15)</h2><svg viewBox="0 0 700 240" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="8" width="200" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="38.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">FOREMAN</text><text x="350.0" y="57.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the main thread</text><circle cx="90" cy="120" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="79" y="131" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="90" y="172" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">mechanic 0</text><circle cx="200" cy="120" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="189" y="131" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="200" y="172" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">mechanic 1</text><circle cx="500" cy="120" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="489" y="131" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="500" y="172" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">mechanic 2</text><circle cx="610" cy="120" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="599" y="131" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="610" y="172" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">mechanic 3</text><line x1="300" y1="80" x2="110" y2="112" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="330" y1="80" x2="210" y2="112" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="400" y1="80" x2="492" y2="112" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="430" y1="80" x2="600" y2="112" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="300" y="110" width="100" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="135.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">PARTS</text><text x="350.0" y="152.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">CAGE</text><g transform="translate(350,190) scale(0.8)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g><line x1="0" y1="205" x2="700" y2="205" stroke="#000" stroke-width="3"/><text x="350" y="232" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">black body = working · white body = waiting</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the shift</div><h1>How to read this story</h1><p class="story">Morning in Rustpur. Arun had learnt the gate register on his first day. Today the Old Mechanic took him into the big workshop, where many hands work at once. 'One mechanic is easy,' he said. 'Ten mechanics are fast, if nobody grabs the same spanner, nobody waits for ever at the parts cage, and everybody knows when the job is finished.' This story is the first sixteen lessons of the threads module, told as that day shift. The Night Shift, the next book, continues after it.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>the workshop</td><td>the process (the running program)</td><td>the PLC runtime</td></tr><tr><td>a mechanic</td><td>a system thread</td><td>a task</td></tr><tr><td>the foreman</td><td>the main thread</td><td>the main task</td></tr><tr><td>the yard manager who says who works now</td><td>the operating system's scheduler</td><td>the task scheduler</td></tr><tr><td>the work-order slip</td><td><code>JoinHandle</code></td><td>a task handle / status</td></tr><tr><td>waiting at the door for the slip</td><td><code>join()</code></td><td>waiting for a 'done' bit</td></tr><tr><td>the job card given away</td><td><code>move ||</code> closure</td><td>parameters copied into the task</td></tr><tr><td>the tally board</td><td>a shared counter</td><td>a global variable written by two tasks</td></tr><tr><td>the mechanical clicker</td><td>an atomic (<code>AtomicI32</code>)</td><td>an atomic operation</td></tr><tr><td>the parts cage with one key</td><td><code>Mutex</code></td><td>a semaphore around shared data</td></tr><tr><td>the notice board</td><td><code>RwLock</code>: many readers or one writer</td><td>read-mostly data with a write lock</td></tr><tr><td>the sealed cage after an accident</td><td>a poisoned mutex</td><td>data marked invalid after a fault</td></tr><tr><td>the sorting rack with many doors</td><td><code>DashMap</code> (shards)</td><td>data split into separate locked blocks</td></tr><tr><td>the rest room</td><td>a parked thread</td><td>a task waiting on an event</td></tr><tr><td>the pneumatic tube</td><td>an mpsc channel</td><td>a message queue between tasks</td></tr><tr><td>the sealed instruction box</td><td><code>Box&lt;dyn FnOnce() + Send&gt;</code></td><td>a job sent to a worker task</td></tr></table><div class="chap"><div class="num">The Day Shift · Chapter 1</div><h1>The day&#x27;s plan</h1><div class="video">video 2.2.1 · 2.0 Introduction (4:26)</div><p class="story">The Old Mechanic pinned a list to the wall. &#x27;Yesterday you learnt to work alone. Today you work with a crew. The town inspector has a rule: no two hands on the same part at the same time. He checks the plans before a single bolt turns.&#x27;</p></div><p>Yesterday's module: hello world, data structures, enums, iterators, HashMaps, serde, and a command-line app with clap. Enough to be productive. Today: system threads. Rust's promise is <b>fearless concurrency</b>: a whole family of bugs that plague other languages (data races) becomes a compiler error, found before the program runs. The price: you must prove to Rust that shared data is protected. Once it compiles, you know it will not race. You still have to think about the logic.</p><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="200" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="110.0" y="60.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">THE PLANS</text><text x="110.0" y="79.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">two hands on</text><text x="110.0" y="98.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">one part?</text><line x1="212" y1="75" x2="290" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="295" y="20" width="170" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="380.0" y="60.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">THE INSPECTOR</text><text x="380.0" y="79.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">(the compiler)</text><text x="380.0" y="98.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">checks first</text><line x1="467" y1="50" x2="540" y2="40" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="503.5" y="39.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">safe</text><line x1="467" y1="100" x2="540" y2="110" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="503.5" y="99.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">race</text><path d="M546,40 L555.3333333333334,49.8 L574,28.799999999999997" fill="none" stroke="#000" stroke-width="4"/><text x="585" y="45" font-size="14" text-anchor="start" font-weight="normal" fill="#000">builds</text><line x1="542" y1="92" x2="578" y2="128" stroke="#000" stroke-width="4"/><line x1="542" y1="128" x2="578" y2="92" stroke="#000" stroke-width="4"/><text x="585" y="115" font-size="14" text-anchor="start" font-weight="normal" fill="#000">compile error</text></svg><table class="t"><tr><th>Today&#x27;s list (the module)</th><th>Chapter</th></tr><tr><td>what a system thread is, and when to use one</td><td>2</td></tr><tr><td>make a thread; give it parameters; get data back</td><td>3, 4, 5</td></tr><tr><td>divide a big job across threads</td><td>6</td></tr><tr><td>tune a thread: name, stack size</td><td>7</td></tr><tr><td>scoped threads: share local data, simpler ownership</td><td>8</td></tr><tr><td>share data: atomics, Mutex, read-write locks</td><td>9, 10, 11</td></tr><tr><td>the warnings: deadlocks, panics, poisoning</td><td>12</td></tr><tr><td>structures that lock for you</td><td>13</td></tr><tr><td>parking a thread until it is needed</td><td>14</td></tr><tr><td>channels: data (and ownership) travel together</td><td>15</td></tr><tr><td>sending functions to worker threads</td><td>16</td></tr><tr><td>then work queues, CPU affinity, priority, Rayon</td><td>The Night Shift</td></tr></table><p>Multitasking in Rust is split in two: system threads (this module) and async/await (the next module). Priority, he warns, matters less than it used to: modern schedulers give every thread a turn.</p><div class="chap"><div class="num">The Day Shift · Chapter 2</div><h1>The workshop and its mechanics</h1><div class="video">video 2.2.2 · 2.1 System Threads: Overview (6:01)</div><p class="story">&#x27;A mechanic,&#x27; said the Old Mechanic, &#x27;has his own toolbox. The parts shelf belongs to the whole workshop. And the yard manager decides who works now. You don&#x27;t tell a mechanic to step aside. The manager does it for you.&#x27;</p></div><svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="5" y="5" width="690" height="240" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350" y="30" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">THE WORKSHOP = the process</text><circle cx="90" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="79" y="71" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><rect x="55" y="120" width="70" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="144.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">toolbox</text><text x="90" y="180" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">own stack</text><circle cx="230" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="219" y="71" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><rect x="195" y="120" width="70" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="230.0" y="144.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">toolbox</text><text x="230" y="180" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">own stack</text><circle cx="370" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="359" y="71" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><rect x="335" y="120" width="70" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="370.0" y="144.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">toolbox</text><text x="370" y="180" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">own stack</text><rect x="460" y="50" width="220" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="570.0" y="90.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">PARTS SHELF</text><text x="570.0" y="109.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the heap</text><text x="570.0" y="128.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">shared by all</text><rect x="40" y="195" width="420" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="250.0" y="219.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">YARD MANAGER = the OS scheduler: who works now</text></svg><table class="t"><tr><th>Fact</th><th>What it means</th></tr><tr><td>a full operating-system object</td><td>it runs at the same time as the others; with one CPU it just fakes it well</td></tr><tr><td>lives inside its process</td><td>shares the process memory: own stack each, the heap shared (the place to share data)</td></tr><tr><td>preemptive scheduling</td><td>the OS decides when it runs; your code never says 'I can yield here'</td></tr><tr><td>a switch is heavy</td><td>every register, the instruction pointer and the stack pointer are saved and reloaded</td></tr><tr><td>creating one costs</td><td>about 9,000 ns on Intel/AMD (Skylake), about 20,000 ns on ARM, plus waiting to be scheduled</td></tr><tr><td>order is not yours</td><td>on Linux the Completely Fair Scheduler decides when it is your turn</td></tr><tr><td>a limit</td><td>/proc/sys/kernel/threads-max: 63,700 on his Linux; about 8,000 on his Windows</td></tr></table><div class="scene"><h3>When a crew helps, and when it does not</h3><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="170" y="20" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">100 cars to wash: split them</text><rect x="30" y="35" width="22" height="14" fill="#fff" stroke="#000" stroke-width="2"/><rect x="58" y="35" width="22" height="14" fill="#fff" stroke="#000" stroke-width="2"/><rect x="86" y="35" width="22" height="14" fill="#fff" stroke="#000" stroke-width="2"/><rect x="114" y="35" width="22" height="14" fill="#fff" stroke="#000" stroke-width="2"/><rect x="142" y="35" width="22" height="14" fill="#fff" stroke="#000" stroke-width="2"/><rect x="170" y="35" width="22" height="14" fill="#fff" stroke="#000" stroke-width="2"/><rect x="198" y="35" width="22" height="14" fill="#fff" stroke="#000" stroke-width="2"/><rect x="226" y="35" width="22" height="14" fill="#fff" stroke="#000" stroke-width="2"/><rect x="254" y="35" width="22" height="14" fill="#fff" stroke="#000" stroke-width="2"/><rect x="282" y="35" width="22" height="14" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="60" cy="70" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="49" y="81" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><circle cx="140" cy="70" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="129" y="81" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><circle cx="220" cy="70" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="209" y="81" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><circle cx="300" cy="70" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="289" y="81" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><path d="M156,140 L165.33333333333334,149.8 L184,128.8" fill="none" stroke="#000" stroke-width="4"/><text x="530" y="20" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">a relay: each leg needs the last</text><rect x="400" y="35" width="70" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="435.0" y="54.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">leg 1</text><line x1="470" y1="50" x2="492" y2="50" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="495" y="35" width="70" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="530.0" y="54.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">leg 2</text><line x1="565" y1="50" x2="587" y2="50" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="590" y="35" width="70" height="30" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="625.0" y="54.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">leg 3</text><circle cx="435" cy="80" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="424" y="91" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><circle cx="530" cy="80" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="519" y="91" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="625" cy="80" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="614" y="91" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><line x1="512" y1="122" x2="548" y2="158" stroke="#000" stroke-width="4"/><line x1="512" y1="158" x2="548" y2="122" stroke="#000" stroke-width="4"/></svg><p>Threads shine on <b>embarrassingly parallel</b> work: the same operation on many independent items. If each item needs the one before, the threads wait for each other and you run in a straight line anyway.</p></div><table class="t"><tr><th>Threads are good for</th><th>Threads are poor for</th></tr><tr><td>heavy number crunching: with fewer busy threads than cores you nearly own the CPU</td><td>thousands of network clients, one thread each: the OS wastes its time switching (that is async's job)</td></tr><tr><td>background work while the program stays responsive</td><td>a tiny job: creating the thread costs more than the work</td></tr></table><div class="mentor"><b>The Old Mechanic:</b> Creating threads is slow but not terribly slow. Often it is worth making them up front and reusing them: a thread pool. Only spawn a thread when the work pays for it.</div><div class="mentor"><b>On the PLC panel:</b> A CODESYS task is planned at download time and runs on a fixed cycle. A thread is hired while the program runs, and the operating system, not a fixed cycle, decides when it works.</div><div class="chap"><div class="num">The Day Shift · Chapter 3</div><h1>Hiring the first mechanic</h1><div class="video">video 2.2.3 · 2.2 Create Your First Thread (5:12)</div><p class="story">The foreman called a new mechanic in, handed him a task and got a slip back. &#x27;Keep that slip,&#x27; said the Old Mechanic. &#x27;When you leave for the day, the workshop closes. Anyone still working is sent home, finished or not. Unless you wait at the door for his slip.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><circle cx="60" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="49" y="41" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="60" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">foreman</text><line x1="90" y1="55" x2="230" y2="55" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="160" y="45" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">spawn(hello_thread)</text><circle cx="270" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="259" y="41" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="270" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">new mechanic</text><line x1="240" y1="100" x2="110" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="175" y="120" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">JoinHandle (the slip)</text><rect x="400" y="25" width="280" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="540.0" y="56.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">join(): wait at the door</text><text x="540.0" y="74.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">until he is done,</text><text x="540.0" y="92.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">then carry on</text></svg><p>Every program already has one thread, the <b>main thread</b>: it starts and ends the program, and when it ends, everything ends. <code>std::thread::spawn</code> makes a new thread and runs the function you give it. No brackets after the name: you hand over the function itself, not its result. spawn returns a <code>JoinHandle</code>, your grip on the thread. <code>join()</code> waits for the thread to finish and returns a Result (joining can fail, for example when the thread panicked), unwrapped here.</p><div class="scene"><h3>The first hire</h3><div class="lbl">WRITTEN (th_first.rs)</div><div class="code">fn hello_thread() {
+    println!(&quot;Hello from thread!&quot;);
+}
+
+fn main() {
+    println!(&quot;Hello from the main thread&quot;);
+
+    let thread_handle = std::thread::spawn(hello_thread);
+    thread_handle.join().unwrap();
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Hello from the main thread
+Hello from thread!</div></div><div class="scene"><h3>The forgotten slip: six runs of the same program</h3><p>The join is commented out:</p><div class="lbl">WRITTEN (th_nojoin.rs)</div><div class="code">fn main() {
+    println!(&quot;Hello from the main thread&quot;);
+
+    let _thread_handle = std::thread::spawn(hello_thread);
+    // _thread_handle.join().unwrap();   &lt;- forgotten
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">run 1:
+  Hello from the main thread
+run 2:
+  Hello from the main thread
+run 3:
+  Hello from the main thread
+run 4:
+  Hello from the main thread
+  Hello from thread!
+run 5:
+  Hello from the main thread
+  Hello from thread!
+run 6:
+  Hello from the main thread
+  Hello from thread!</div><p>Sometimes the mechanic got his turn before the foreman left, sometimes not. You never control how threads are timed against each other, the main thread included. Think of a thread as an independent program: data goes in, it works, data comes out. Always join, or use a scope that waits (chapter 8).</p></div><div class="chap"><div class="num">The Day Shift · Chapter 4</div><h1>Job cards</h1><div class="video">video 2.2.4 · 2.3 Spawning Threads with Parameters and Closures (6:05)</div><p class="story">Five mechanics, five job cards, each with a number. &#x27;Give the card away,&#x27; said the Old Mechanic. &#x27;Do not lend it. A lent card can vanish while he is still working on it.&#x27;</p></div><p>spawn wants a function with no parameters, so the call is wrapped in a <b>closure</b>, an inline function: <code>move || hello_thread(i)</code>. The closure runs in the new thread and calls the function with the number. The handles go into a Vec; the compiler finds its type from the first push. <code>0..5</code> is 0 to 4 (the end is left out); <code>0..=5</code> would include 5.</p><svg viewBox="0 0 700 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="170" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="95.0" y="60.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">for i in 0..5</text><text x="95.0" y="79.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">job card i</text><line x1="182" y1="65" x2="300" y2="65" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="240" y="55" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">move: given away</text><circle cx="330" cy="35" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="319" y="46" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="330" y="87" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">thread 0</text><circle cx="405" cy="35" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="394" y="46" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="405" y="87" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">thread 1</text><circle cx="480" cy="35" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="469" y="46" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="480" y="87" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">thread 2</text><circle cx="555" cy="35" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="544" y="46" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="555" y="87" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">thread 3</text><circle cx="630" cy="35" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="619" y="46" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="630" y="87" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">thread 4</text></svg><div class="scene"><h3>Five mechanics, three runs</h3><div class="lbl">WRITTEN (th_params.rs)</div><div class="code">fn hello_thread(n: u32) {
+    println!(&quot;Hello from thread {n}&quot;);
+}
+
+fn main() {
+    println!(&quot;Hello from the main thread&quot;);
+
+    let mut thread_handles = Vec::new();
+    for i in 0..5 {
+        let thread_handle = std::thread::spawn(move || hello_thread(i));
+        thread_handles.push(thread_handle);
+    }
+
+    thread_handles.into_iter().for_each(|h| h.join().unwrap());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">run 1:
+  Hello from the main thread
+  Hello from thread 0
+  Hello from thread 1
+  Hello from thread 2
+  Hello from thread 3
+  Hello from thread 4
+run 2:
+  Hello from the main thread
+  Hello from thread 0
+  Hello from thread 1
+  Hello from thread 2
+  Hello from thread 4
+  Hello from thread 3
+run 3:
+  Hello from the main thread
+  Hello from thread 0
+  Hello from thread 4
+  Hello from thread 2
+  Hello from thread 1
+  Hello from thread 3</div><p>Same program, three different orders: the operating system decides. <code>into_iter()</code> walks the Vec and uses each handle up (plain <code>iter()</code> would only borrow); <code>for_each</code> runs the join on every one.</p></div><div class="scene"><h3>A lent card: the inspector says no</h3><p>Without <code>move</code>, lending the number by reference:</p><div class="lbl">WRITTEN (th_nomove.rs)</div><div class="code">    for i in 0..5 {
+        let thread_handle = std::thread::spawn(|| hello_thread(&amp;i)); // no move
+        thread_handles.push(thread_handle);
+    }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0373]: closure may outlive the current function, but it borrows `i`, which is owned by the current function
+ --&gt; th_nomove.rs:8:48
+  |
+8 |         let thread_handle = std::thread::spawn(|| hello_thread(&amp;i)); // no move
+  |                                                ^^               - `i` is borrowed here
+  |                                                |
+  |                                                may outlive borrowed value `i`
+  |</div><p>The loop's <code>i</code> is gone when the loop moves on, but the thread may still be running. <code>move</code> hands the value over. A <code>u32</code> is a Copy type, so the move is really a copy: no clone, no ownership worries.</p></div><div class="mentor"><b>On the PLC panel:</b> Like starting a task with its parameters copied into its own instance: the task never reads the caller&#x27;s variables while they change.</div><div class="chap"><div class="num">The Day Shift · Chapter 5</div><h1>The slip comes back with a number</h1><div class="video">video 2.2.5 · 2.4 Returning Data from Threads (5:16)</div><p class="story">This time each mechanic measured something and wrote the answer on his slip. The foreman read the slips as they came back.</p></div><p>A thread function returns like any function: the last expression is the answer. The closure needs no return type: it takes it from <code>do_math</code>. The handles Vec is inferred as <code>Vec&lt;JoinHandle&lt;u32&gt;&gt;</code>, and <code>join()</code> hands back what the thread returned (inside a Result). You almost never write these types yourself.</p><div class="scene"><h3>Ten mechanics, ten answers</h3><div class="lbl">WRITTEN (th_return.rs)</div><div class="code">fn do_math(i: u32) -&gt; u32 {
+    let mut n = i + 1;
+    for _ in 0..10 {
+        n *= 2;
+    }
+    n
+}
+
+fn main() {
+    println!(&quot;Hello from the main thread&quot;);
+
+    let mut thread_handles = Vec::new();
+    for i in 0..10 {
+        let thread_handle = std::thread::spawn(move || do_math(i));
+        thread_handles.push(thread_handle);
+    }
+
+    thread_handles.into_iter().for_each(|h| {
+        let result = h.join().unwrap();
+        println!(&quot;{result}&quot;);
+    });
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Hello from the main thread
+1024
+2048
+3072
+4096
+5120
+6144
+7168
+8192
+9216
+10240</div><p>They came back in order this time. Don't count on it. <code>for _ in 0..10</code>: the underscore ignores the counter and silences the warning. Make a thread, wait for it, send data in, pull results out: the fundamentals are done.</p></div><div class="chap"><div class="num">The Day Shift · Chapter 6</div><h1>Counting five thousand bolts</h1><div class="video">video 2.2.6 · 2.5 Dividing Workloads (9:35)</div><p class="story">A crate of five thousand numbered bolts arrived. &#x27;Split it into piles,&#x27; said the foreman, &#x27;one pile per mechanic, everyone adds up his own pile, and I add the totals.&#x27; Arun counted the piles afterwards and laughed.</p></div><p>The most useful pattern: a big set of data, the same operation on every item. Split it into <b>chunks</b>, one thread per chunk, combine at the end. <code>(0..5000).collect()</code> makes the numbers 0 to 4,999. A <code>const N_THREADS: usize = 8;</code> is a tuning value you change at compile time (constants always need a type). Chunks are slices, views into the one Vec; <code>to_owned()</code> gives each thread its own copy to take along.</p><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="30" width="160" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="65.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">5,000 bolts</text><text x="90.0" y="84.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Vec&lt;u32&gt;</text><line x1="172" y1="70" x2="240" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="206.0" y="64.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">chunks</text><rect x="245" y="20" width="38" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="264.0" y="48.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">sum</text><rect x="290" y="50" width="38" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="309.0" y="78.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">sum</text><rect x="335" y="20" width="38" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="354.0" y="48.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">sum</text><rect x="380" y="50" width="38" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="399.0" y="78.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">sum</text><rect x="425" y="20" width="38" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="444.0" y="48.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">sum</text><rect x="470" y="50" width="38" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="489.0" y="78.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">sum</text><rect x="515" y="20" width="38" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="534.0" y="48.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">sum</text><rect x="560" y="50" width="38" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="579.0" y="78.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">sum</text><line x1="610" y1="70" x2="640" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="645" y="45" width="50" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="670.0" y="77.0" font-size="20" text-anchor="middle" font-weight="normal" fill="#000">+</text></svg><div class="scene"><h3>The video&#x27;s program</h3><div class="lbl">WRITTEN (th_divide.rs)</div><div class="code">fn main() {
+    const N_THREADS: usize = 8;
+
+    let to_add: Vec&lt;u32&gt; = (0..5000).collect();
+    let mut thread_handles = Vec::new();
+    let chunks = to_add.chunks(N_THREADS);
+
+    for chunk in chunks {
+        let my_chunk = chunk.to_owned();
+        thread_handles.push(std::thread::spawn(move || my_chunk.iter().sum::&lt;u32&gt;()));
+    }
+
+    let mut sum = 0;
+    for handle in thread_handles {
+        sum += handle.join().unwrap()
+    }
+    println!(&quot;Sum is {sum}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Sum is 12497500</div><p>The join handles are how the partial sums leave the threads. <code>sum::&lt;u32&gt;()</code> says which number type the thread returns.</p></div><div class="scene"><h3>Arun counts the piles</h3><p>He says 'divide the vector into eight chunks'. Counting them on a real run:</p><div class="lbl">WRITTEN (th_chunks.rs)</div><div class="code">    // what the video typed
+    let chunks = to_add.chunks(N_THREADS);
+    println!(&quot;chunks({N_THREADS})   -&gt; {} chunks -&gt; {} threads&quot;, chunks.len(), chunks.len());
+
+    // what it meant: 8 chunks
+    let size = to_add.len().div_ceil(N_THREADS);
+    let chunks = to_add.chunks(size);
+    println!(&quot;chunks({size}) -&gt; {} chunks -&gt; {} threads&quot;, chunks.len(), chunks.len());</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">chunks(8)   -&gt; 625 chunks -&gt; 625 threads
+chunks(625) -&gt; 8 chunks -&gt; 8 threads</div><p><code>chunks(n)</code> makes chunks of n <b>items</b>, not n chunks. The video's program hires 625 mechanics with 8 bolts each. The total is the same, so the mistake hides. For 8 piles: <code>chunks(len.div_ceil(8))</code>. <code>chunks_exact</code> exists when every chunk must be the same size.</p></div><div class="mentor"><b>The Old Mechanic:</b> Dividing a job, a thread in the background, a pool that runs any task: &#x27;the big three&#x27; uses of threads. Remember this one.</div><div class="chap"><div class="num">The Day Shift · Chapter 7</div><h1>Name badges and toolbox size</h1><div class="video">video 2.2.7 · 2.6 The ThreadBuilder Pattern (8:08)</div><p class="story">The foreman pinned a badge on the new mechanic: &#x27;Named Thread&#x27;. &#x27;When something breaks,&#x27; said the Old Mechanic, &#x27;the report says whose bench it was.&#x27; Then he looked at the toolbox. &#x27;And he only needs a small one.&#x27;</p></div><p><code>thread::Builder::new()</code> is the builder pattern: start with new, chain settings until the thread is described, then spawn. The options are few: <code>name</code>, <code>stack_size</code>, <code>spawn</code>, <code>spawn_scoped</code>. Inside a thread, <code>thread::current()</code> tells you about yourself: an id, a name (an Option: a thread may have none), and unpark (chapter 14).</p><div class="scene"><h3>The badge</h3><div class="lbl">WRITTEN (th_builder.rs)</div><div class="code">use std::thread;
+
+fn my_thread() {
+    println!(&quot;Hello from a thread named {}&quot;, thread::current().name().unwrap());
+}
+
+fn main() {
+    thread::Builder::new()
+        .name(&quot;Named Thread&quot;.to_string())
+        .stack_size(std::mem::size_of::&lt;usize&gt;() * 4)
+        .spawn(my_thread)
+        .unwrap()
+        .join()
+        .unwrap();
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Hello from a thread named Named Thread</div><p><code>size_of::&lt;usize&gt;()</code> gives a type's size in bytes; <code>::&lt;T&gt;</code> is the <b>turbofish</b> (turbo.fish exists to help you remember it). Builder's spawn returns a Result; plain spawn panics instead.</p></div><table class="t"><tr><th>Setting</th><th>Why</th></tr><tr><td>name</td><td>shows in the debugger and in logs: the error happened in 'performance collector', not in thread 7. Users never see it.</td></tr><tr><td>stack_size</td><td>the default is 2 MB per thread (Linux). Smaller stacks spawn a little faster and use less memory when you run many: embedded boards, small cloud machines ('reduce your Amazon bill'). Too small and the program crashes: raise it again.</td></tr></table><p>He asks for four usize, 32 bytes. The program above still runs: the operating system rounds a tiny request up to its own minimum stack.</p><div class="mentor"><b>On the PLC panel:</b> Like a task&#x27;s name and its stack size in the task configuration: the name for the diagnosis, the stack sized to what the task really needs.</div><div class="chap"><div class="num">The Day Shift · Chapter 8</div><h1>The fenced yard</h1><div class="video">video 2.2.8 · 2.7 Scoped Threads for Easy Local Data Sharing (10:07)</div><p class="story">Behind the workshop was a fenced yard with one gate. &#x27;Inside the fence,&#x27; said the Old Mechanic, &#x27;nobody leaves until every job is done. So they may borrow from the shelf: the shelf is still here when they finish.&#x27;</p></div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="520" height="150" rx="8" fill="#fff" stroke="#000" stroke-width="3" stroke-dasharray="7,5"/><text x="270" y="32" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">thread::scope(|s| { ... })</text><rect x="30" y="50" width="150" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="105.0" y="81.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">SHELF</text><text x="105.0" y="99.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">to_add</text><text x="105.0" y="117.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">(borrowed)</text><circle cx="240" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="229" y="71" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><circle cx="320" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="309" y="71" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><circle cx="400" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="389" y="71" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><line x1="220" y1="95" x2="182" y2="95" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="320" y="145" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">s.spawn: chunk = &amp;[u32], no copy</text><line x1="532" y1="85" x2="600" y2="85" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="566" y="70" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">all done</text><rect x="605" y="60" width="85" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="647.5" y="89.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">sum</text></svg><p>Scoped threads came into the standard library in Rust 1.63 (2022), inspired by Rayon. A scope makes a group of threads and guarantees they have all finished when it ends: no join needed to make sure, and the threads may borrow local data, because Rust can prove the data outlives them. No <code>to_owned</code>, no clone. The flip side: a thread in a scope cannot run forever.</p><div class="scene"><h3>Chapter 6 again, inside the fence</h3><div class="lbl">WRITTEN (th_scoped.rs)</div><div class="code">use std::thread;
+
+fn main() {
+    const N_THREADS: usize = 8;
+
+    let to_add: Vec&lt;u32&gt; = (0..5000).collect();
+    let chunks = to_add.chunks(N_THREADS);
+
+    let sum = thread::scope(|s| {
+        let mut thread_handles = Vec::new();
+
+        for chunk in chunks {
+            let thread_handle = s.spawn(move || chunk.iter().sum::&lt;u32&gt;());
+            thread_handles.push(thread_handle);
+        }
+
+        thread_handles
+            .into_iter()
+            .map(|handle| handle.join().unwrap())
+            .sum::&lt;u32&gt;()
+    });
+    println!(&quot;Sum: {sum}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Sum: 12497500</div><p><code>s.spawn</code> spawns into the scope; plain <code>thread::spawn</code> would be a normal thread again. The handles Vec lives inside the scope, because the threads do not exist outside it. The last expression has no semicolon, so its value falls out of the scope into <code>let sum</code>. Same answer, no copies, easy to move into a function. (It still makes 625 chunks: the same <code>chunks(8)</code>.)</p></div><div class="chap"><div class="num">The Day Shift · Chapter 9</div><h1>The tally board</h1><div class="video">video 2.2.9 · 2.8 Sharing Data with Atomics (18:12)</div><p class="story">On the wall hung a tally board. A thousand mechanics each had to add one, eleven hundred times. Two of them read 41 at the same moment, both wrote 42, and one tick was lost. &#x27;That,&#x27; said the Old Mechanic, &#x27;is a data race. Rustpur&#x27;s inspector will not even let you build it.&#x27;</p></div><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="260" y="10" width="180" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="40.6" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">TALLY: 41</text><circle cx="120" cy="20" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="109" y="31" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="120" y="72" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">A</text><circle cx="580" cy="20" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="569" y="31" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="580" y="72" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">B</text><line x1="150" y1="35" x2="255" y2="35" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="200" y="25" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">1. read 41</text><line x1="550" y1="35" x2="445" y2="35" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="500" y="25" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">1. read 41</text><text x="120" y="100" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">2. 41 + 1 = 42</text><text x="580" y="100" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">2. 41 + 1 = 42</text><line x1="150" y1="120" x2="300" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="215" y="125" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">3. write 42</text><line x1="550" y1="120" x2="400" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="485" y="125" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">3. write 42</text><text x="350" y="150" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">two additions, one result: 42, not 43</text></svg><p>Adding one is three steps: read, add, write. Without synchronization the steps of different threads interleave and additions are lost. C and C++ give no protection; Go finds some races with a flag (Uber found thousands in its code, and more that Go could not detect); Rust finds them at compile time. The video's project is called <b>footgun</b>: a <code>static mut</code> counter changed inside <code>unsafe</code> blocks. 'When it says use unsafe, it really means: rethink what you are doing.'</p><div class="scene"><h3>The footgun on today&#x27;s Rust</h3><div class="lbl">WRITTEN (sh_footgun.rs)</div><div class="code">static mut COUNTER: i32 = 0;
+
+fn main() {
+    let mut handles = Vec::new();
+    for _ in 0..1000 {
+        let handle = std::thread::spawn(|| {
+            for _ in 0..1_100 {
+                unsafe {
+                    COUNTER += 1;
+                }
+            }
+        });
+        handles.push(handle);
+    }
+
+    handles.into_iter().for_each(|h| h.join().unwrap());
+
+    unsafe {
+        println!(&quot;{COUNTER}&quot;);
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error: creating a shared reference to mutable static
+  --&gt; sh_footgun.rs:19:20
+   |
+19 |         println!(&quot;{COUNTER}&quot;);
+   |                    ^^^^^^^ shared reference to mutable static
+   |</div><p>Rust 2024, the default edition today, refuses even the print: reading a <code>static mut</code> takes a reference to it, now a hard error. The video was made on the 2021 edition.</p></div><div class="scene"><h3>The same program on the 2021 edition</h3><p>Built as the video built it, three debug runs and two release runs:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- edition 2021, debug:
+warning: creating a shared reference to mutable static
+  --&gt; sh_footgun.rs:19:20
+   |
+19 |         println!(&quot;{COUNTER}&quot;);
+   |                    ^^^^^^^ shared reference to mutable static
+   |
+--- runs anyway:
+run 1:
+  1099113
+run 2:
+  1099569
+run 3:
+  1098033
+--- edition 2021, release:
+run 1:
+  1100000
+run 2:
+  1100000</div><p>It should be 1,000 × 1,100 = 1,100,000. Debug loses about a thousand ticks, a different number every run. Release prints the right number here, and that is the trap: <b>release mode can hide the bug</b>, because the loop is over before the threads collide.</p></div><p>The fix: an <b>atomic</b>, from <code>std::sync::atomic</code>. Atomic as in indivisible: no other thread can change the number in the middle of the operation. The CPU does it in one uninterruptible instruction.</p><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="15" width="200" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="45.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">CLICKER</text><text x="350.0" y="64.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">fetch_add(1)</text><text x="350.0" y="83.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">one click, never split</text><circle cx="120" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="109" y="41" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="120" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">A</text><circle cx="580" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="569" y="41" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="580" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">B</text><line x1="150" y1="55" x2="245" y2="55" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="550" y1="55" x2="455" y2="55" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><div class="scene"><h3>The clicker</h3><div class="lbl">WRITTEN (sh_atomic.rs)</div><div class="code">use std::sync::atomic::{AtomicI32, Ordering};
+
+static COUNTER: AtomicI32 = AtomicI32::new(0);
+
+fn main() {
+    let mut handles = Vec::new();
+    for _ in 0..1000 {
+        let handle = std::thread::spawn(|| {
+            for _ in 0..1_100 {
+                COUNTER.fetch_add(1, Ordering::Relaxed);
+            }
+        });
+        handles.push(handle);
+    }
+
+    handles.into_iter().for_each(|h| h.join().unwrap());
+
+    println!(&quot;{}&quot;, COUNTER.load(Ordering::Relaxed));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- debug:
+run 1:
+  1100000
+run 2:
+  1100000
+--- release:
+1100000</div><p>No <code>mut</code> on the static: <b>interior mutability</b> (the type changes itself inside; the outside stays the same), versus exterior mutability (<code>mut</code>). <code>+=</code> no longer compiles; you call <code>fetch_add</code> (it also returns the old value) and read with <code>load</code>. No unsafe left.</p></div><table class="t"><tr><th>Ordering</th><th>Meaning</th></tr><tr><td><code>Relaxed</code></td><td>a hint to the CPU: no need to keep the additions in arrival order. Thread order is not yours anyway: fine here, 'nine times out of ten good enough'.</td></tr><tr><td><code>SeqCst</code></td><td>sequentially consistent: every thread sees the operations in one order.</td></tr><tr><td>the rest</td><td>'one of the few places where the documentation is your friend'; book: Mara Bos, Rust Atomics and Locks.</td></tr></table><p>Atomics exist for every primitive integer (8, 16, 32, 64 bits, usize) and for pointers. Only for numbers: anything bigger needs the next chapter.</p><div class="chap"><div class="num">The Day Shift · Chapter 10</div><h1>The parts cage</h1><div class="video">video 2.2.10 · 2.9 Sharing Data with Mutexes (9:48)</div><p class="story">The expensive parts lived in a cage with one key. &#x27;Take the key, take your part, give the key back,&#x27; said the Old Mechanic. &#x27;And be quick. Ten men waiting at a cage is a traffic jam.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="20" width="200" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="60.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">PARTS CAGE</text><text x="350.0" y="79.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Mutex&lt;Vec&lt;u32&gt;&gt;</text><text x="350.0" y="98.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">one key</text><g transform="translate(350,135) scale(0.8)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g><circle cx="130" cy="40" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="119" y="51" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="130" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">inside</text><circle cx="560" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="549" y="41" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="610" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="599" y="41" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="660" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="649" y="41" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="610" y="120" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">waiting at the light</text><line x1="160" y1="70" x2="245" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><p>A mutex is like a traffic light: green, you take the data and do what you want; red, you wait your turn. <code>Mutex&lt;Vec&lt;u32&gt;&gt;</code> wraps the type it protects, the way a Vec wraps its items. <code>lock()</code> waits for green and gives a guard that acts like the Vec itself. When the guard goes out of scope, the light turns green for the next one: you never have to remember to unlock (that is the Drop trait, Module 4).</p><div class="scene"><h3>Ten mechanics, one cage</h3><div class="lbl">WRITTEN (sh_mutex.rs)</div><div class="code">use std::sync::Mutex;
+
+static NUMBERS: Mutex&lt;Vec&lt;u32&gt;&gt; = Mutex::new(Vec::new());
+
+fn main() {
+    let mut handles = Vec::new();
+    for _ in 0..10 {
+        let handle = std::thread::spawn(|| {
+            let mut lock = NUMBERS.lock().unwrap();
+            lock.push(1);
+        });
+        handles.push(handle);
+    }
+
+    handles.into_iter().for_each(|h| h.join().unwrap());
+
+    let lock = NUMBERS.lock().unwrap();
+    println!(&quot;{:#?}&quot;, lock);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">[
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+]</div><p>The main thread must lock too: every access to a mutex goes through the lock. <code>{:#?}</code> is the pretty debug print.</p></div><div class="mentor"><b>On the PLC panel:</b> Two tasks writing one global on a multicore controller have exactly this problem. The cure is the same too: a semaphore around the data, held for as few lines as possible.</div><div class="scene"><h3>Clicker against cage</h3><p>The same 1,000 threads × 1,100 additions, once with an atomic and once with a mutex, on this PC:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- debug:
+atomic  0.034 s
+mutex   0.133 s
+atomic = 1100000, mutex = 1100000
+--- release:
+atomic  0.034 s
+mutex   0.035 s
+atomic = 1100000, mutex = 1100000</div><p>In debug mode the mutex is about four times slower here: every addition makes the others wait, and the program becomes more serial (in the video it took almost a second). In release the gap almost disappears on this PC. His rule stands: if an atomic will do, use it; lock as briefly as you can; sometimes a plain loop without threads is faster. 'Use a mutex when you need it.'</p></div><div class="chap"><div class="num">The Day Shift · Chapter 11</div><h1>The notice board</h1><div class="video">video 2.2.11 · 2.10 Read/Write Locks (14:39)</div><p class="story">In the office hung the list of who may drive the crane. Everybody read it all day; the clerk changed it twice a week. &#x27;Readers never disturb each other,&#x27; said the Old Mechanic. &#x27;Only the clerk with his pen must wait until nobody is reading.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="20" width="200" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="70.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">NOTICE BOARD</text><text x="350.0" y="89.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">RwLock&lt;Vec&lt;String&gt;&gt;</text><circle cx="70" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="59" y="41" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="70" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">read</text><circle cx="130" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="119" y="41" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="130" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">read</text><circle cx="190" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="179" y="41" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="190" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">read</text><line x1="210" y1="70" x2="245" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="130" y="125" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">many readers at once</text><circle cx="600" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="589" y="41" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="600" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">write</text><line x1="580" y1="70" x2="455" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="517" y="60" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">waits for no readers</text><text x="600" y="125" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">one writer, alone</text></svg><p>A read-write lock is a traffic light where you ask for a <b>read</b> lock or a <b>write</b> lock. Any number of readers at once, no waiting: very fast. A write lock waits until all readers are gone and is then exclusive, like a mutex. For 'build the data, read it a lot, change it sometimes', the RwLock is your saviour.</p><p>The second idea: <b>lazy initialization</b>. A global must exist before it is used. Constant things (an empty Vec) are prepared by the compiler. Anything else is built at first use. The video uses the crate <code>once_cell</code> and its <code>Lazy</code> ('on its way into the standard library'; the old <code>lazy_static!</code> macro is deprecated).</p><div class="scene"><h3>The list of users</h3><div class="lbl">WRITTEN (ws/users/src/main.rs)</div><div class="code">use once_cell::sync::Lazy;
+use std::sync::RwLock;
+
+static USERS: Lazy&lt;RwLock&lt;Vec&lt;String&gt;&gt;&gt; = Lazy::new(|| RwLock::new(build_users()));
+
+fn build_users() -&gt; Vec&lt;String&gt; {
+    vec![&quot;Alice&quot;.to_string(), &quot;Bob&quot;.to_string()]
+}
+
+// Read a line of input
+pub fn read_line() -&gt; String {
+    let mut input = String::new();
+    std::io::stdin()
+        .read_line(&amp;mut input)
+        .expect(&quot;Failed to read line&quot;);
+    input.trim().to_string()
+}
+
+fn main() {
+    std::thread::spawn(|| {
+        loop {
+            println!(&quot;Current users (in a thread)&quot;);
+            let users = USERS.read().unwrap();
+            println!(&quot;{users:?}&quot;);
+            std::thread::sleep(std::time::Duration::from_secs(3));
+        }
+    });
+
+    loop {
+        println!(&quot;Enter a name to add to the user list (or q to quit):&quot;);
+        let input = read_line();
+        if input == &quot;q&quot; {
+            break;
+        }
+        let mut lock = USERS.write().unwrap();
+        lock.push(input);
+    }
+}</div><p><code>Lazy::new</code> takes a function, like spawn: it runs on the first access, inside the RwLock's new, so there is no early race. The background thread is never joined: it loops for ever and dies when main ends.</p></div><div class="scene"><h3>Typing names, with a stopwatch</h3><p>The runner typed Herbert, Fred and q with pauses and wrote down the second each line arrived:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p users
+[ 0.0 s] Enter a name to add to the user list (or q to quit):
+[ 0.0 s] Current users (in a thread)
+[ 0.0 s] [&quot;Alice&quot;, &quot;Bob&quot;]
+[ 1.0 s] (typed Herbert)
+[ 3.0 s] Current users (in a thread)
+[ 3.0 s] Enter a name to add to the user list (or q to quit):
+[ 3.0 s] [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Herbert&quot;]
+[ 4.5 s] (typed Fred)
+[ 6.0 s] Current users (in a thread)
+[ 6.0 s] [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Herbert&quot;, &quot;Fred&quot;]
+[ 6.0 s] Enter a name to add to the user list (or q to quit):
+[ 8.0 s] (typed q)</div><p>Herbert was typed at 1.0 s, but the prompt came back only at 3.0 s. The reader keeps <code>users</code>, its read guard, to the end of the loop body, so it holds the lock through its 3-second nap. The clerk waits at the board while the reader sleeps in front of it.</p></div><div class="scene"><h3>The reader steps away before his nap</h3><p>The print in its own block, so the guard ends before the sleep:</p><div class="lbl">WRITTEN (ws/users/src/bin/fixed.rs, the thread)</div><div class="code">    std::thread::spawn(|| {
+        loop {
+            println!(&quot;Current users (in a thread)&quot;);
+            {
+                let users = USERS.read().unwrap();
+                println!(&quot;{users:?}&quot;);
+            } // the read lock opens here, before the nap
+            std::thread::sleep(std::time::Duration::from_secs(3));
+        }
+    });</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p users --bin fixed
+[ 0.0 s] Enter a name to add to the user list (or q to quit):
+[ 0.0 s] Current users (in a thread)
+[ 0.0 s] [&quot;Alice&quot;, &quot;Bob&quot;]
+[ 1.0 s] (typed Herbert)
+[ 1.0 s] Enter a name to add to the user list (or q to quit):
+[ 3.0 s] Current users (in a thread)
+[ 3.0 s] [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Herbert&quot;]
+[ 4.5 s] (typed Fred)
+[ 4.5 s] Enter a name to add to the user list (or q to quit):
+[ 6.0 s] Current users (in a thread)
+[ 6.0 s] [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Herbert&quot;, &quot;Fred&quot;]
+[ 8.0 s] (typed q)</div><p>Now the prompt is back at once (1.0 s, 4.5 s). Chapter 12's rule, used here: hold a lock as briefly as you can.</p></div><div class="scene"><h3>The road today: no crate needed</h3><p>Rust 1.80 (2024) put <code>LazyLock</code> into the standard library:</p><div class="lbl">WRITTEN (sh_users_lazylock.rs)</div><div class="code">use std::sync::{LazyLock, RwLock};
+
+// Today&#x27;s std, no crate: LazyLock (Rust 1.80) instead of once_cell::sync::Lazy
+static USERS: LazyLock&lt;RwLock&lt;Vec&lt;String&gt;&gt;&gt; = LazyLock::new(|| RwLock::new(build_users()));
+
+fn build_users() -&gt; Vec&lt;String&gt; {
+    vec![&quot;Alice&quot;.to_string(), &quot;Bob&quot;.to_string()]
+}
+
+fn main() {
+    USERS.write().unwrap().push(&quot;Herbert&quot;.to_string());
+    println!(&quot;{:?}&quot;, USERS.read().unwrap());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">[&quot;Alice&quot;, &quot;Bob&quot;, &quot;Herbert&quot;]</div></div><div class="chap"><div class="num">The Day Shift · Chapter 12</div><h1>Locked out, sealed in</h1><div class="video">video 2.2.12 · 2.11 Deadlocks, Panics and Poisoning (18:28)</div><p class="story">Arun locked the parts cage, put the key in his pocket, and then stood at the cage door waiting for the key. He was still standing there at lunch. &#x27;Rustpur&#x27;s inspector stops races,&#x27; said the Old Mechanic. &#x27;He does not stop a man from waiting for himself.&#x27;</p></div><svg viewBox="0 0 700 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="260" y="15" width="180" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="50.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">CAGE</text><text x="350.0" y="69.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">locked by</text><text x="350.0" y="88.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Arun</text><circle cx="120" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="109" y="41" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="120" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">Arun, again</text><line x1="150" y1="65" x2="255" y2="65" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="202.5" y="59.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">lock() ... waits</text><g transform="translate(560,65) scale(1.0)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/><text x="30" y="42" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">the key: in Arun&#x27;s pocket</text></g></svg><div class="scene"><h3>A deadlock</h3><p>Lock the same mutex twice in one thread:</p><div class="lbl">WRITTEN (sh_deadlock.rs)</div><div class="code">use std::sync::Mutex;
+
+fn main() {
+    let my_shared = Mutex::new(0);
+
+    let lock = my_shared.lock().unwrap();
+    println!(&quot;first lock taken&quot;);
+    let lock = my_shared.lock().unwrap();
+    println!(&quot;second lock taken&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">warning: unused variable: `lock`
+ --&gt; sh_deadlock.rs:6:9
+  |
+6 |     let lock = my_shared.lock().unwrap();
+  |         ^^^^ help: if this is intentional, prefix it with an underscore: `_lock`
+  |
+--- runs anyway:
+first lock taken
+(still running after 3 s: stopped from outside)</div><p>'If I came back in a week it would still be running.' The compiler warns about the unused name, never about the deadlock. Rust protects you from data races, not from freezing your own program.</p></div><table class="t"><tr><th>Way out</th><th>How</th><th>In the story</th></tr><tr><td>a scope</td><td><code>{ let lock = ...; }</code>: the lock opens when the block ends</td><td>leave the cage, then come back</td></tr><tr><td>try_lock</td><td>ask 'can it be my turn now?': Ok(guard) or Err, never waits</td><td>look through the window first</td></tr><tr><td><code>std::mem::drop(lock)</code></td><td>open it now, as if it left scope; the name is gone</td><td>hand the key back at once</td></tr></table><div class="scene"><h3>Looking through the window</h3><p>The video tried <code>try_lock</code> on a local mutex:</p><div class="lbl">WRITTEN (sh_trylock_local.rs)</div><div class="code">use std::sync::Mutex;
+
+fn main() {
+    let my_shared = Mutex::new(0);
+
+    let _lock = my_shared.lock().unwrap();
+
+    if let Ok(_lock) = my_shared.try_lock() {
+        println!(&quot;Got the lock&quot;);
+    } else {
+        println!(&quot;No lock&quot;)
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">No lock</div><p>On Rust 2024 it builds and says No lock: the cage is still held by <code>_lock</code>. The video hit an error here, and the 2021 edition still does:</p></div><div class="scene"><h3>The same file on the 2021 edition</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- edition 2021:
+error[E0597]: `my_shared` does not live long enough
+  --&gt; sh_trylock_local.rs:8:24
+   |
+ 4 |     let my_shared = Mutex::new(0);
+   |         --------- binding `my_shared` declared here
+...
+ 8 |     if let Ok(_lock) = my_shared.try_lock() {
+   |                        ^^^^^^^^^-----------
+   |                        |
+   |                        borrowed value does not live long enough
+   |                        a temporary with access to the borrow is created here ...</div><p>He made the mutex a <code>static</code> to get past it. The 2024 edition shortened how long the temporaries of an <code>if let</code> and of a block's last expression live, so the local version works today.</p></div><div class="scene"><h3>Hand the key back first</h3><div class="lbl">WRITTEN (sh_drop.rs)</div><div class="code">fn main() {
+    let lock = MY_SHARED.lock().unwrap();
+    std::mem::drop(lock);
+
+    if let Ok(_lock) = MY_SHARED.try_lock() {
+        println!(&quot;Got the lock&quot;);
+    } else {
+        println!(&quot;No lock&quot;);
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Got the lock</div><p>Without the drop (the same file with <code>let _lock</code>, sh_trylock.rs) it prints: No lock. A common case: you hold a read lock and need a write lock; drop the read lock first.</p></div><p>Now the accident. A thread that holds a lock <b>panics</b>. Usually only that thread ends, not the program (good for servers: fail the task, not the server). But the data in the cage may be half-changed, so Rust <b>poisons</b> the mutex: every later lock returns an error. 'Bad data is always worse than no data.'</p><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="10" width="200" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="45.25" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">CAGE</text><text x="350.0" y="65.25" font-size="15" text-anchor="middle" font-weight="normal" fill="#000">SEALED</text><text x="350.0" y="85.25" font-size="15" text-anchor="middle" font-weight="normal" fill="#000">poisoned</text><line x1="413" y1="13" x2="437" y2="37" stroke="#000" stroke-width="4"/><line x1="413" y1="37" x2="437" y2="13" stroke="#000" stroke-width="4"/><circle cx="120" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="109" y="41" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="120" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">fainted inside</text><line x1="460" y1="60" x2="560" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="510.0" y="54.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">lock() = Err</text><text x="620" y="64" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">PoisonError</text></svg><div class="mentor"><b>On the PLC panel:</b> A poisoned mutex is a data block whose &#x27;valid&#x27; bit was cleared because the task writing it faulted half way. The values are still there; whether to trust them is the engineer&#x27;s decision.</div><div class="scene"><h3>The poisoner</h3><div class="lbl">WRITTEN (sh_poison.rs)</div><div class="code">use std::sync::Mutex;
+
+static MY_SHARED: Mutex&lt;u32&gt; = Mutex::new(3);
+
+fn poisoner() {
+    let mut lock = MY_SHARED.lock().unwrap();
+    *lock += 1;
+    panic!(&quot;The poisoner strikes!&quot;);
+}
+
+fn main() {
+    let handle = std::thread::spawn(poisoner);
+    println!(&quot;Trying to return from the thread:&quot;);
+    println!(&quot;{:?}&quot;, handle.join());
+
+    let lock = MY_SHARED.lock();
+    println!(&quot;{lock:?}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Trying to return from the thread:
+
+thread &#x27;&lt;unnamed&gt;&#x27; panicked at sh_poison.rs:8:5:
+The poisoner strikes!
+Err(Any { .. })
+Err(PoisonError { .. })</div><p>The join says the thread crashed (<code>Err(Any { .. })</code>); the lock says the cage is poisoned. Annoying when the thread only read, but Rust cannot know that. The <code>parking_lot</code> crate has locks without poisoning.</p></div><div class="scene"><h3>Getting the parts out anyway</h3><div class="lbl">WRITTEN (sh_recover.rs, main)</div><div class="code">fn main() {
+    let handle = std::thread::spawn(poisoner);
+    let _ = handle.join();
+
+    let recovered_data = MY_SHARED.lock().unwrap_or_else(|poisoned| {
+        println!(&quot;Mutex was poisoned, recovering data...&quot;);
+        poisoned.into_inner()
+    });
+    println!(&quot;Recovered data: {recovered_data}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">thread &#x27;&lt;unnamed&gt;&#x27; panicked at sh_recover.rs:8:5:
+The poisoner strikes!
+Mutex was poisoned, recovering data...
+Recovered data: 4</div><p><code>unwrap_or_else</code> runs the closure when the lock fails; <code>into_inner()</code> hands over the data you can no longer fully trust: 3 + 1 = 4, the poisoner's change is there. Save what matters, then fix the program.</p></div><div class="mentor"><b>The Old Mechanic:</b> Lock, do the work (or copy the data out), unlock, as fast as you can. Never lock twice in the same scope. The compiler will not warn you.</div><div class="chap"><div class="num">The Day Shift · Chapter 13</div><h1>The sorting rack</h1><div class="video">video 2.2.13 · 2.12 Sharing Data with Lock-Free Structures (7:23)</div><p class="story">Instead of one cage, the stores had a rack with many small doors, one per bin. &#x27;Two mechanics only meet if they want the same bin,&#x27; said the Old Mechanic. &#x27;And nobody has to think about keys: the rack does it.&#x27;</p></div><p><code>Lazy&lt;RwLock&lt;Vec&lt;...&gt;&gt;&gt;</code>: long type names. Interior mutability turns it round: a structure with the lock inside and plain methods outside. <code>DashMap</code> (and DashSet) from crates.io: a map you use like a HashMap from many threads, no visible locking, 'mature and very fast'. Also: the <code>crossbeam</code> crate.</p><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="170" y="10" width="360" height="120" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350" y="32" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">DashMap: shards, each with its own lock</text><rect x="185" y="45" width="75" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="222.5" y="84.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">shard 0</text><rect x="270" y="45" width="75" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="307.5" y="84.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">shard 1</text><rect x="355" y="45" width="75" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="392.5" y="84.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">shard 2</text><rect x="440" y="45" width="75" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="477.5" y="84.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">shard 3</text><circle cx="80" cy="40" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="69" y="51" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="80" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">thread 7</text><line x1="105" y1="70" x2="182" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><circle cx="620" cy="40" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="609" y="51" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="620" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">thread 42</text><line x1="595" y1="70" x2="518" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><div class="scene"><h3>A hundred mechanics counting their own visits</h3><div class="lbl">WRITTEN (ws/dash/src/main.rs)</div><div class="code">use dashmap::DashMap;
+use once_cell::sync::Lazy;
+
+static SHARED_MAP: Lazy&lt;DashMap&lt;u32, u32&gt;&gt; = Lazy::new(DashMap::new);
+
+fn main() {
+    for n in 0..100 {
+        std::thread::spawn(move || {
+            loop {
+                if let Some(mut v) = SHARED_MAP.get_mut(&amp;n) {
+                    *v += 1;
+                } else {
+                    SHARED_MAP.insert(n, n);
+                }
+            }
+        });
+    }
+
+    std::thread::sleep(std::time::Duration::from_secs(2));
+    println!(&quot;{SHARED_MAP:?}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p dash
+Lazy { cell: OnceCell({0: 3334061, 11: 3034200, 24: 2365353, 14: 3477635, 35: 1334072, 47: 216502, 19: 2440179, 26: 2034710, 1: 3763018, 48: 232999, 13: 4306531, 3: 2719494, 7: 1567729, 6: 4825271, 41: 918744, 25: 2426985, 5: 2036291, 36: 1607943, 8: 4084167,  ...
+(one line of 654 characters, 51 entries)</div><p><code>get_mut</code> gives mutable access to one entry with no lock in sight; if the key is not there yet, <code>insert</code>. Printed after 2 s, while the threads keep adding (the printout is cut here). Printing the static shows its wrapper: <code>Lazy { cell: OnceCell(...) }</code>. DashMap is version 6 today; the video used 5.</p></div><div class="scene"><h3>Arun asks the rack how many bins are in use</h3><p>A teacher's check: the same 100 threads, and the main thread asks <code>len()</code> four times:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p dash --bin count
+100 threads spawned after 0.007 s
+asked at  0.9 s, answer at 13.6 s: 100 of 100 threads have counted
+asked at 14.3 s, answer at 21.2 s: 100 of 100 threads have counted
+asked at 21.9 s, answer at 30.4 s: 100 of 100 threads have counted
+asked at 30.9 s, answer at 40.7 s: 100 of 100 threads have counted</div><p>Each answer took 7 to 13 seconds. DashMap is not lock-free inside: every shard has its own read-write lock, and 100 threads that never rest keep the doors busy. On this PC's 12 cores that is chapter 2's warning: far more busy threads than cores. The right tool for many threads touching different keys; not a free lunch.</p></div><div class="chap"><div class="num">The Day Shift · Chapter 14</div><h1>The rest room</h1><div class="video">video 2.2.14 · 2.13 Parking Threads (7:13)</div><p class="story">Ten mechanics sat in the rest room, asleep on the bench. The yard manager did not even look at them. When there was work, the foreman tapped one on the shoulder; he got up, did one round, and lay down again.</p></div><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="470" height="120" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="245" y="124" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">REST ROOM: parked threads</text><circle cx="45" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="34" y="63" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="45" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">0</text><circle cx="92" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="81" y="63" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="92" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">1</text><circle cx="139" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="128" y="63" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="139" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">2</text><circle cx="186" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="175" y="63" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="186" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">3</text><circle cx="233" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="222" y="63" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="233" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">4</text><circle cx="280" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="269" y="63" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="280" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">5</text><circle cx="327" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="316" y="63" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="327" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">6</text><circle cx="374" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="363" y="63" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="374" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">7</text><circle cx="421" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="410" y="63" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="421" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">8</text><circle cx="468" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="457" y="63" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="468" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">9</text><circle cx="600" cy="52" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="589" y="63" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="600" y="104" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">foreman</text><line x1="585" y1="36" x2="192" y2="30" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="400" y="24" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">unpark(3)</text></svg><p>A thread can only park <b>itself</b> (<code>thread::park()</code>); anyone holding its handle can wake it (<code>handle.thread().unpark()</code>). Inside it is a condition variable: the OS ignores the thread until the signal. <code>park_timeout</code> wakes by itself after a time, but unlike sleep it can be woken early. A thread parked and forgotten is gone: joining it may hang for ever.</p><div class="scene"><h3>Wake the one you name</h3><div class="lbl">WRITTEN (pk_park.rs)</div><div class="code">fn parkable_thread(n: u32) {
+    loop {
+        std::thread::park();
+        println!(&quot;Thread {n} is unparked, briefly&quot;);
+    }
+}
+
+fn main() {
+    let mut threads = Vec::new();
+    for n in 0..10 {
+        let thread = std::thread::spawn(move || parkable_thread(n));
+        threads.push(thread);
+    }
+
+    loop {
+        println!(&quot;Enter a thread number to unpark, or q to quit&quot;);
+        let input = read_line();
+        if input == &quot;q&quot; {
+            break;
+        }
+        if let Ok(number) = input.parse::&lt;usize&gt;() {
+            if number &lt; 10 {
+                threads[number].thread().unpark();
+            }
+        }
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Enter a thread number to unpark, or q to quit
+Enter a thread number to unpark, or q to quit
+Thread 3 is unparked, briefly
+Enter a thread number to unpark, or q to quit
+Thread 7 is unparked, briefly
+Enter a thread number to unpark, or q to quit
+Enter a thread number to unpark, or q to quit
+(typed: 3, 7, blah, 42, q)</div><p>First use of <code>parse::&lt;usize&gt;()</code> in the course: it returns a Result, a number or not. usize because a Vec is indexed by usize. 3 and 7 woke; blah is not a number and 42 is out of range, so nothing happened. Threads made up front, asleep until there is work: the beginning of a thread pool.</p></div><div class="mentor"><b>On the PLC panel:</b> An event task: configured, idle, and started only when its trigger arrives. Parking is that, built by hand.</div><div class="chap"><div class="num">The Day Shift · Chapter 15</div><h1>The pneumatic tube</h1><div class="video">video 2.2.15 · 2.14 Sending Data Between Threads with Channels (8:34)</div><p class="story">From the office a pneumatic tube ran to one mechanic&#x27;s bench. Anyone in the office could post a slip into it; only the bench at the end could take slips out. &#x27;When the slip goes into the tube,&#x27; said the Old Mechanic, &#x27;it is not yours any more. It belongs to the man at the end.&#x27;</p></div><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><circle cx="50" cy="20" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="39" y="31" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="50" y="72" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">tx</text><circle cx="50" cy="85" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="39" y="96" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="50" y="137" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">tx.clone()</text><line x1="80" y1="50" x2="150" y2="70" stroke="#000" stroke-width="2"/><line x1="80" y1="105" x2="150" y2="75" stroke="#000" stroke-width="2"/><rect x="150" y="55" width="420" height="30" rx="15" fill="#fff" stroke="#000" stroke-width="3"/><text x="360" y="75" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">mpsc channel: SayHello, SayHello, ..., Quit</text><line x1="572" y1="70" x2="600" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><circle cx="640" cy="40" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="629" y="51" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="640" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">rx: one bench</text></svg><p>Rust's standard channel is <b>mpsc</b>: multi-producer, single-consumer. Many senders, one receiver (more: the <code>crossbeam</code> crate). Unlike Go, a channel is strongly typed: one type per channel; an enum carries several kinds of message. No explicit close: when nothing refers to the channel any more, it is gone (drop, like a mutex guard).</p><div class="scene"><h3>Ten hellos and a quit</h3><div class="lbl">WRITTEN (ch_channel.rs)</div><div class="code">use std::sync::mpsc;
+
+enum Command {
+    SayHello,
+    Quit,
+}
+
+fn main() {
+    let (tx, rx) = mpsc::channel::&lt;Command&gt;();
+
+    let handle = std::thread::spawn(move || {
+        while let Ok(command) = rx.recv() {
+            match command {
+                Command::SayHello =&gt; println!(&quot;Hello&quot;),
+                Command::Quit =&gt; {
+                    println!(&quot;Quitting now&quot;);
+                    break;
+                }
+            }
+        }
+    });
+
+    for _ in 0..10 {
+        tx.send(Command::SayHello).unwrap();
+    }
+    println!(&quot;Sending quit&quot;);
+    tx.send(Command::Quit).unwrap();
+    handle.join().unwrap();
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Sending quit
+Hello
+Hello
+Hello
+Hello
+Hello
+Hello
+Hello
+Hello
+Hello
+Hello
+Quitting now</div><p><code>mpsc::channel::&lt;Command&gt;()</code> gives the pair (tx, rx) as a tuple ('I always have to look up which comes first'). <code>recv()</code> gives Ok(message), or Err when the channel is gone; <code>while let</code> keeps going while the pattern matches. A waiting recv parks the thread: almost no CPU. The main thread's 'Sending quit' came first: it was faster than the worker.</p></div><div class="scene"><h3>A second bench at the end of the tube?</h3><div class="lbl">WRITTEN (ch_rxclone.rs)</div><div class="code">fn main() {
+    let (tx, rx) = mpsc::channel::&lt;u32&gt;();
+    let tx2 = tx.clone(); // many senders: fine
+    let rx2 = rx.clone(); // a second receiver?
+    tx2.send(1).unwrap();
+    println!(&quot;{:?} {:?}&quot;, rx.recv(), rx2.recv());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0599]: no method named `clone` found for struct `std::sync::mpsc::Receiver&lt;T&gt;` in the current scope
+ --&gt; ch_rxclone.rs:6:18
+  |
+6 |     let rx2 = rx.clone(); // a second receiver?
+  |                  ^^^^^ method not found in `std::sync::mpsc::Receiver&lt;u32&gt;`</div><p>Senders clone; the receiver does not: one end, one bench.</p></div><p>Moving data into a channel moves ownership along. A pipeline passes ownership from stage to stage and the memory model never gets in the way. References are possible, but 'a good way to tie yourself in knots'. The same data down several channels: <code>Arc</code> (Module 4).</p><div class="mentor"><b>On the PLC panel:</b> A message queue between two tasks: the producer posts, the consumer takes in order, and nobody shares a variable.</div><div class="chap"><div class="num">The Day Shift · Chapter 16</div><h1>The sealed instruction box</h1><div class="video">video 2.2.16 · 2.15 Sending Functions to Worker Threads (13:57)</div><p class="story">The office stopped sending slips that said what to do. It sent sealed boxes instead, each with the instructions inside. The mechanic did not need to know any job in advance: open the box, do what it says, wait for the next.</p></div><svg viewBox="0 0 700 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="30" width="150" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="85.0" y="60.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">job: closure,</text><text x="85.0" y="78.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">fn, or loop</text><line x1="162" y1="65" x2="230" y2="65" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="196.0" y="59.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">Box::new</text><rect x="235" y="30" width="150" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="310.0" y="60.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">sealed box</text><text x="310.0" y="78.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">Job</text><line x1="387" y1="65" x2="470" y2="65" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="428.5" y="59.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">tube</text><circle cx="520" cy="35" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="509" y="46" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="520" y="87" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">worker: job()</text></svg><p>The building block of thread pools (Rayon, crossbeam, and next module's async). A <b>type alias</b> names the long type once: <code>type Job = Box&lt;dyn FnOnce() + Send + &#x27;static&gt;;</code></p><table class="t"><tr><th>Piece</th><th>Meaning</th></tr><tr><td><code>Box</code></td><td>a smart pointer: never null, points at the heap, frees what it holds when it goes out of scope</td></tr><tr><td><code>FnOnce()</code></td><td>a function you run once and do not keep</td></tr><tr><td><code>Send</code></td><td>safe to hand to another thread (most types are)</td></tr><tr><td><code>&#x27;static</code></td><td>holds nothing that can go away: 'static should really be named immortal'</td></tr></table><div class="scene"><h3>Four ways to make a job</h3><div class="lbl">WRITTEN (ch_jobs.rs)</div><div class="code">use std::sync::mpsc;
+
+type Job = Box&lt;dyn FnOnce() + Send + &#x27;static&gt;;
+
+fn hi_there() {
+    println!(&quot;Hi there!&quot;);
+}
+
+fn main() {
+    let (tx, rx) = mpsc::channel::&lt;Job&gt;();
+    let handle = std::thread::spawn(move || {
+        while let Ok(job) = rx.recv() {
+            job();
+        }
+    });
+
+    let job1 = || println!(&quot;Hello from the thread!&quot;);
+    let job2 = || {
+        for i in 0..10 {
+            println!(&quot;{i}&quot;);
+        }
+    };
+
+    tx.send(Box::new(job1)).unwrap();
+    tx.send(Box::new(job2)).unwrap();
+    tx.send(Box::new(hi_there)).unwrap();
+    tx.send(Box::new(|| println!(&quot;I&#x27;m in the box!&quot;))).unwrap();
+    handle.join().unwrap();
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Hello from the thread!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Hi there!
+I&#x27;m in the box!
+(still running after 3 s: stopped from outside)</div><p>A closure in a variable, a closure with a loop, a plain function, a closure written straight into the box ('a song from the 80s'). All four ran. Then the worker waited for more jobs: <code>tx</code> still exists, so the tube is open and <code>join</code> waits for ever ('which it will never be'). The fix from chapter 15:</p></div><div class="scene"><h3>Close the tube</h3><div class="lbl">WRITTEN (ch_jobs_drop.rs, the end)</div><div class="code">    tx.send(Box::new(|| println!(&quot;I&#x27;m in the box!&quot;))).unwrap();
+    drop(tx); // nothing refers to the channel any more
+    handle.join().unwrap();
+    println!(&quot;worker finished&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Hello from the thread!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Hi there!
+I&#x27;m in the box!
+worker finished</div></div><div class="scene"><h3>Back to orders: Run or Quit</h3><div class="lbl">WRITTEN (ch_commands.rs)</div><div class="code">use std::sync::mpsc;
+
+type Job = Box&lt;dyn FnOnce() + Send + &#x27;static&gt;;
+
+enum Command {
+    Run(Job),
+    Quit,
+}
+
+fn hi_there() {
+    println!(&quot;Hi there!&quot;);
+}
+
+fn main() {
+    let (tx, rx) = mpsc::channel::&lt;Command&gt;();
+    let handle = std::thread::spawn(move || {
+        while let Ok(command) = rx.recv() {
+            match command {
+                Command::Run(job) =&gt; job(),
+                Command::Quit =&gt; break,
+            }
+        }
+    });
+
+    let job1 = || println!(&quot;Hello from the thread!&quot;);
+    tx.send(Command::Run(Box::new(job1))).unwrap();
+    tx.send(Command::Run(Box::new(hi_there))).unwrap();
+    tx.send(Command::Run(Box::new(|| println!(&quot;I&#x27;m in the box!&quot;)))).unwrap();
+    tx.send(Command::Quit).unwrap();
+    handle.join().unwrap();
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Hello from the thread!
+Hi there!
+I&#x27;m in the box!</div><p>An enum variant can carry the box: <code>Command::Run(Job)</code>. Now the worker can run jobs and also be told to stop. About thirty lines: a primitive job queue. A real one queues jobs for the next free thread, keeps the backlog from growing for ever, and decides what happens to the results. Send and Sync are still checked: 'no high-wire act without the safety net'.</p></div><div class="chap"><div class="num">Notes from the road</div><h1>Where today's road differs from the video</h1></div><table class="t"><tr><th>In the video</th><th>Today (Rust 1.96, this PC)</th><th>Ch</th></tr><tr><td><code>chunks(N_THREADS)</code>: 'eight chunks'</td><td>625 chunks of 8, so 625 threads; <code>chunks(len.div_ceil(8))</code> gives 8</td><td>6, 8</td></tr><tr><td>the footgun compiles with warnings</td><td>edition 2024: reading a <code>static mut</code> is a compile error</td><td>9</td></tr><tr><td>release mode can hide bugs</td><td>seen here: release printed 1,100,000 twice, debug never did</td><td>9</td></tr><tr><td>once_cell's Lazy</td><td><code>std::sync::LazyLock</code> in the standard library since 1.80</td><td>11</td></tr><tr><td>the users list is 'very efficient'</td><td>the reader holds its read lock through its 3 s nap: each write waits up to 3 s</td><td>11</td></tr><tr><td>try_lock on a local: 'does not live long enough'</td><td>edition 2024 compiles it; edition 2021 still gives E0597</td><td>12</td></tr><tr><td>DashMap 5, 'lock-free'</td><td>DashMap 6; inside, sharded read-write locks: len() waited 7-13 s under 100 busy threads</td><td>13</td></tr><tr><td>the job worker 'will never' finish</td><td>true: it hangs until <code>tx</code> is dropped</td><td>16</td></tr></table><div class="chap"><div class="num">Dusk</div><h1>Handing over to the night</h1><p class="story">At dusk the foreman gathered the crew. They had hired, waited, shared the cage and the board, slept in the rest room and passed boxes down the tube. 'Tonight,' he said, 'we put it together: a job board, a crew that wakes when the bell rings, fixed bays and urgency tags, and an agency that does all of it for us.' That is The Night Shift. Arun looked at the printer in the corner. 'My machine's servo loop,' he said, 'is a mechanic who must never wait at a cage.'</p></div><table class="t"><tr><th>rcnc, stage S5 (the servo thread)</th><th>From today</th></tr><tr><td>a 1 ms cycle thread moves the axes</td><td>spawn, join, the builder's name (ch 3, 7)</td></tr><tr><td>pins as atomics (how HAL pins behave)</td><td>the clicker: AtomicI32, load, fetch_add (ch 9)</td></tr><tr><td>shared status; 'no locks in the realtime loop'</td><td>the cage and the notice board, and what waiting costs (ch 10-12)</td></tr><tr><td>a command queue into the motion thread</td><td>the tube and the sealed box (ch 15, 16)</td></tr></table><div class="wisdom">Many hands are fast only when no two hands hold the same part, and nobody waits for himself.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>fearless concurrency</td><td>data races become compile errors</td><td>1</td></tr><tr><td>system thread</td><td>an operating-system thread inside your process</td><td>2</td></tr><tr><td>stack / heap</td><td>each thread's own memory / memory shared by all threads</td><td>2</td></tr><tr><td>preemptive scheduling</td><td>the OS decides when each thread runs</td><td>2</td></tr><tr><td>embarrassingly parallel</td><td>the same work on many independent items</td><td>2</td></tr><tr><td>main thread</td><td>the thread that starts and ends the program</td><td>3</td></tr><tr><td>spawn / JoinHandle / join</td><td>start a thread / your grip on it / wait for it and get its result</td><td>3</td></tr><tr><td>closure / move</td><td>an inline function / hand the captured values over to it</td><td>4</td></tr><tr><td>chunks / chunks_exact</td><td>slices of n items / all exactly n</td><td>6</td></tr><tr><td>to_owned</td><td>make an owned copy from a borrowed slice</td><td>6</td></tr><tr><td>const</td><td>a fixed value; always needs a type</td><td>6</td></tr><tr><td>thread::Builder</td><td>name, stack size, then spawn</td><td>7</td></tr><tr><td>thread::current</td><td>who am I: id, name</td><td>7</td></tr><tr><td>turbofish ::&lt;T&gt;</td><td>tell a function which type to use</td><td>7</td></tr><tr><td>thread::scope / s.spawn</td><td>threads that all finish before the scope ends, and may borrow</td><td>8</td></tr><tr><td>static / static mut</td><td>one global value / a global you may change (needs unsafe)</td><td>9</td></tr><tr><td>data race</td><td>unsynchronized threads losing each other's writes</td><td>9</td></tr><tr><td>unsafe</td><td>'rethink what you are doing'</td><td>9</td></tr><tr><td>atomic / fetch_add / load</td><td>an indivisible number / add and return the old value / read</td><td>9</td></tr><tr><td>Ordering::Relaxed / SeqCst</td><td>no ordering promise / one order for all threads</td><td>9</td></tr></table><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>interior mutability</td><td>changing what is inside without mut on the outside</td><td>9</td></tr><tr><td>Mutex / lock / guard</td><td>one at a time / wait for your turn / the unlocked access that relocks on drop</td><td>10</td></tr><tr><td>contention</td><td>threads waiting for the same lock</td><td>10</td></tr><tr><td>RwLock / read / write</td><td>many readers or one writer</td><td>11</td></tr><tr><td>lazy initialization</td><td>build a global on first use (Lazy, LazyLock)</td><td>11</td></tr><tr><td>Duration / sleep</td><td>a span of time / pause this thread</td><td>11</td></tr><tr><td>deadlock</td><td>waiting for a lock that will never open</td><td>12</td></tr><tr><td>try_lock</td><td>take the lock only if it is free now</td><td>12</td></tr><tr><td>std::mem::drop</td><td>end a value now; a guard unlocks</td><td>12</td></tr><tr><td>panic / poisoning</td><td>a thread crashes / its mutex is marked untrustworthy</td><td>12</td></tr><tr><td>unwrap_or_else / into_inner</td><td>handle the error with a closure / take the poisoned data</td><td>12</td></tr><tr><td>DashMap / shard</td><td>a concurrent map / one separately locked part of it</td><td>13</td></tr><tr><td>park / unpark / park_timeout</td><td>sleep until woken / wake it / with a time limit</td><td>14</td></tr><tr><td>parse::&lt;usize&gt;</td><td>text to a number, as a Result</td><td>14</td></tr><tr><td>mpsc / channel / tx / rx</td><td>many senders one receiver / the pipe / the send end / the receive end</td><td>15</td></tr><tr><td>while let</td><td>loop while the pattern matches</td><td>15</td></tr><tr><td>type alias</td><td>type Job = Box&lt;dyn FnOnce() + Send + &#x27;static&gt;</td><td>16</td></tr><tr><td>Box / dyn FnOnce / Send / 'static</td><td>heap pointer / any run-once function / may cross threads / lives for ever</td><td>16</td></tr></table></body></html>
