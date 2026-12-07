@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Segoe UI,Arial,sans-serif}</style></head><body>
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+ <marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+</defs>
+<style>.h{font-size:30px;font-weight:700}.t{font-size:22px;fill:#222}.s{font-size:18px;fill:#555}.c{font-family:Consolas,monospace;font-size:19px;fill:#111}.v{font-size:22px;font-weight:700;fill:#1565c0}</style>
+
+<text x="40" y="48" class="h" fill="#c62828">WITHOUT trait</text>
+<text x="640" y="48" class="h" fill="#2e7d32">WITH trait</text>
+<line x1="600" y1="20" x2="600" y2="710" stroke="#ddd" stroke-width="2"/>
+
+<!-- LEFT: one bay per vehicle -->
+<g>
+ <rect x="40" y="80"  width="120" height="56" rx="10" fill="#e3f0ff" stroke="#1565c0" stroke-width="3"/><text x="100" y="116" text-anchor="middle" class="v">Car</text>
+ <rect x="40" y="160" width="120" height="56" rx="10" fill="#e3f0ff" stroke="#1565c0" stroke-width="3"/><text x="100" y="196" text-anchor="middle" class="v">Truck</text>
+ <rect x="40" y="240" width="120" height="56" rx="10" fill="#e3f0ff" stroke="#1565c0" stroke-width="3"/><text x="100" y="276" text-anchor="middle" class="v">Bike</text>
+ <rect x="40" y="320" width="120" height="56" rx="10" fill="#fff" stroke="#1565c0" stroke-width="3" stroke-dasharray="8 6"/><text x="100" y="356" text-anchor="middle" class="v">Bus (new)</text>
+
+ <line x1="160" y1="108" x2="228" y2="108" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+ <line x1="160" y1="188" x2="228" y2="188" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+ <line x1="160" y1="268" x2="228" y2="268" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+ <line x1="160" y1="348" x2="228" y2="348" stroke="#c62828" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#r)"/>
+
+ <rect x="232" y="80"  width="180" height="56" rx="10" fill="#e6f6ea" stroke="#2e7d32" stroke-width="3"/><text x="322" y="114" text-anchor="middle" class="c">fn bay_car</text>
+ <rect x="232" y="160" width="180" height="56" rx="10" fill="#e6f6ea" stroke="#2e7d32" stroke-width="3"/><text x="322" y="194" text-anchor="middle" class="c">fn bay_truck</text>
+ <rect x="232" y="240" width="180" height="56" rx="10" fill="#e6f6ea" stroke="#2e7d32" stroke-width="3"/><text x="322" y="274" text-anchor="middle" class="c">fn bay_bike</text>
+ <rect x="232" y="320" width="180" height="56" rx="10" fill="#fdecea" stroke="#c62828" stroke-width="3" stroke-dasharray="8 6"/><text x="322" y="354" text-anchor="middle" class="c" fill="#c62828">build bay_bus</text>
+
+ <text x="430" y="114" class="c">beep</text>
+ <text x="430" y="194" class="c">HOOONK</text>
+ <text x="430" y="274" class="c">ring ring</text>
+ <text x="430" y="354" class="c" fill="#c62828">+ new bay</text>
+
+ <rect x="40" y="410" width="520" height="96" rx="12" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+ <text x="60" y="446" class="t">3 vehicles = <tspan font-weight="700">3 bays</tspan></text>
+ <text x="60" y="482" class="t">new vehicle = <tspan font-weight="700">build a new bay</tspan></text>
+</g>
+
+<!-- RIGHT: one bay for all -->
+<g>
+ <rect x="640" y="80"  width="120" height="56" rx="10" fill="#e3f0ff" stroke="#1565c0" stroke-width="3"/><text x="700" y="116" text-anchor="middle" class="v">Car</text>
+ <rect x="640" y="160" width="120" height="56" rx="10" fill="#e3f0ff" stroke="#1565c0" stroke-width="3"/><text x="700" y="196" text-anchor="middle" class="v">Truck</text>
+ <rect x="640" y="240" width="120" height="56" rx="10" fill="#e3f0ff" stroke="#1565c0" stroke-width="3"/><text x="700" y="276" text-anchor="middle" class="v">Bike</text>
+ <rect x="640" y="320" width="120" height="56" rx="10" fill="#fff" stroke="#1565c0" stroke-width="3" stroke-dasharray="8 6"/><text x="700" y="356" text-anchor="middle" class="v">Bus (new)</text>
+
+ <line x1="760" y1="108" x2="868" y2="200" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+ <line x1="760" y1="188" x2="868" y2="218" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+ <line x1="760" y1="268" x2="868" y2="238" stroke="#444" stroke-width="2.5" marker-end="url(#a)"/>
+ <line x1="760" y1="348" x2="868" y2="258" stroke="#2e7d32" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a)"/>
+ <text x="772" y="378" class="s" fill="#2e7d32">+1 wiring line</text>
+
+ <rect x="872" y="160" width="290" height="120" rx="12" fill="#e6f6ea" stroke="#2e7d32" stroke-width="3"/>
+ <text x="1017" y="196" text-anchor="middle" class="t" font-weight="700">ONE bay</text>
+ <text x="1017" y="228" text-anchor="middle" class="c">horn_test&lt;T: Horn&gt;</text>
+ <text x="1017" y="260" text-anchor="middle" class="s">never changes</text>
+
+ <rect x="640" y="410" width="520" height="96" rx="12" fill="#e6f6ea" stroke="#2e7d32" stroke-width="2"/>
+ <text x="660" y="446" class="t">3 vehicles = <tspan font-weight="700">1 bay</tspan></text>
+ <text x="660" y="482" class="t">new vehicle = <tspan font-weight="700">1 wiring line</tspan>, bay untouched</text>
+</g>
+
+<!-- PLC row -->
+<text x="40" y="566" class="t" font-weight="700">On your panel</text>
+<rect x="40" y="586" width="520" height="110" rx="12" fill="#fff3d6" stroke="#e0a000" stroke-width="2"/>
+<text x="60" y="624" class="t">every brand speaks its own signal</text>
+<text x="60" y="656" class="t">→ a different input card for each brand</text>
+<text x="60" y="684" class="s">new brand = buy + wire a new card</text>
+<rect x="640" y="586" width="520" height="110" rx="12" fill="#fff3d6" stroke="#e0a000" stroke-width="2"/>
+<text x="660" y="624" class="t">every brand keeps 4-20 mA (the rule)</text>
+<text x="660" y="656" class="t">→ one AI card reads them all</text>
+<text x="660" y="684" class="s">new brand = plug it in, card unchanged</text>
+
+<text x="600" y="750" text-anchor="middle" class="s">Both sides print the same: beep / HOOONK / ring ring. The difference is how much you build.</text>
+</svg></body></html>

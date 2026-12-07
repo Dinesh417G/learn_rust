@@ -359,3 +359,14 @@ bay hears: ring ring
 ```
 Open (Your move, size 3, new vehicle): "A Bus joins the depot: wire its horn, sound PAAP."
 (answer: `impl Horn for Bus { fn get_sound(&self) -> &str { "PAAP" } }` + `struct Bus;`)
+
+2026-12-07 10:42 (PC). Student: "understood why actual the trait is needed,if i didn't use
+what will happen if i use it what will happen". Bus Your move unanswered (1st ask).
+WITHOUT trait, real run (scratchpad three_bays.rs: plain impls + bay_car / bay_truck /
+bay_bike): `bay hears: beep` / `bay hears: HOOONK` / `bay hears: ring ring`. It works, but
+one bay per vehicle; a new vehicle needs a new bay.
+WITH trait (bin/bay.rs): same three lines from one `horn_test<T: Horn>`; a new vehicle = one
+wiring line, bay untouched. PLC: a different input card per brand vs one 4-20 mA card.
+Picture: `notes/img/trait_with_without.png` (sent + opened on screen).
+Open (Gap, size 2, 2nd ask of Bus): `impl Horn for Bus { fn get_sound(&self) -> &str { ___ } }`,
+sound PAAP (answer `"PAAP"`).
