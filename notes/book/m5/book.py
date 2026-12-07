@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parents[2] / "tools"))
 from bookkit import (Book, arrow, bike, box, bus, car, cross, diamond, gate, key, lines, plane,  # noqa: E402
                      svg, text, tick, truck, waves)
 
-b = Book("The Road to Rustpur - Book 1", HERE / "code")
+b = Book("The Road to Rustpur - Module 5", HERE / "code")
 C = "<code>"
 _C = "</code>"
 
@@ -26,7 +26,7 @@ def k(s):  # inline code
 
 # ============================================================================== COVER
 b.cover("The Road to Rustpur",
-        "A Rust story told with vehicles. Book 1: The Meat of Rust (Module 5)",
+        "A Rust story told with vehicles. Module 5: The Meat of Rust",
         svg(700, 250,
             '<line x1="0" y1="200" x2="700" y2="200" stroke="#000" stroke-width="3"/>',
             '<line x1="0" y1="232" x2="700" y2="232" stroke="#000" stroke-width="3"/>',

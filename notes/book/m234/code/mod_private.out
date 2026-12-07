@@ -1,0 +1,6 @@
+error[E0603]: function `start` is private
+ --> mod_private.rs:7:28
+  |
+7 |     println!("{}", engine::start());
+  |                            ^^^^^ private function
+  |

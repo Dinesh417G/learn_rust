@@ -1,0 +1,5 @@
+error: missing type for `const` item
+ --> v_const_notype.rs:1:20
+  |
+1 | const MAX_SPEED_KMH = 120;
+  |                    ^ help: provide a type for the constant: `: i32`

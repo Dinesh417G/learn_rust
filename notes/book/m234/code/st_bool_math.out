@@ -1,0 +1,7 @@
+error[E0369]: cannot add `{integer}` to `bool`
+ --> st_bool_math.rs:3:28
+  |
+3 |     println!("{}", running + 1);
+  |                    ------- ^ - {integer}
+  |                    |
+  |                    bool

@@ -1,0 +1,11 @@
+error[E0381]: used binding `enigma` is possibly-uninitialized
+ --> ms_maybe.rs:6:16
+  |
+2 |     let enigma: i32;
+  |         ------ binding declared here but left uninitialized
+3 |     if true {
+  |        ---- if this `if` condition is `false`, `enigma` is not initialized
+4 |         enigma = 42;
+5 |     }
+  |      - an `else` arm might be missing here, initializing `enigma`
+6 |     println!("{enigma}");

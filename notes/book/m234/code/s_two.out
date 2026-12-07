@@ -1,0 +1,4 @@
+plate TN02, owner Arun Kumar, model Swift
+&str   = 16 bytes (pointer + length)
+String = 24 bytes (pointer + length + capacity)
+owner: length 10, capacity 10

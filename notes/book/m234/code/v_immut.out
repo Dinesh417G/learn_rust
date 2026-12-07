@@ -1,0 +1,8 @@
+error[E0384]: cannot assign twice to immutable variable `bunnies`
+ --> v_immut.rs:3:5
+  |
+2 |     let bunnies = 16;
+  |         ------- first assignment to `bunnies`
+3 |     bunnies = 2;
+  |     ^^^^^^^^^^^ cannot assign twice to immutable variable
+  |

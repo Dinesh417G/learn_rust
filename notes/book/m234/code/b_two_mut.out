@@ -1,0 +1,9 @@
+error[E0499]: cannot borrow `car` as mutable more than once at a time
+ --> b_two_mut.rs:5:13
+  |
+4 |     let a = &mut car;
+  |             -------- first mutable borrow occurs here
+5 |     let b = &mut car;
+  |             ^^^^^^^^ second mutable borrow occurs here
+6 |     a.push_str(" red");
+  |     - first borrow later used here

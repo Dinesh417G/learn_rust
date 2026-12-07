@@ -1,0 +1,3 @@
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.XXs
+     Running `target/debug/hello.exe`
+Hello, world!

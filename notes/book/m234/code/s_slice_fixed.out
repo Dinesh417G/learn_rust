@@ -1,0 +1,5 @@
+error[E0599]: no method named `push_str` found for reference `&str` in the current scope
+ --> s_slice_fixed.rs:4:11
+  |
+4 |     plate.push_str("-AB");
+  |           ^^^^^^^^ method not found in `&str`

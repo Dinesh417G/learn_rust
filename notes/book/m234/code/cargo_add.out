@@ -1,0 +1,21 @@
+Adding rand v0.10.3 to dependencies
+             Features:
+             + alloc
+             + std
+             + std_rng
+             + sys_rng
+             + thread_rng
+             - chacha
+             - log
+             - serde
+             - simd_support
+             - unbiased
+     Locking 8 packages to latest Rust 1.96.0 compatible versions
+      Adding cfg-if v1.0.5
+      Adding chacha20 v0.10.2
+      Adding cpufeatures v0.3.1
+      Adding getrandom v0.4.3
+      Adding libc v0.2.189
+      Adding r-efi v6.0.0
+      Adding rand v0.10.3
+      Adding rand_core v0.10.1

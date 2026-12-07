@@ -1,0 +1,5 @@
+error[E0599]: no method named `push` found for array `[u8; 3]` in the current scope
+ --> ct_array_grow.rs:3:12
+  |
+3 |     speeds.push(100);
+  |            ^^^^ method not found in `[u8; 3]`

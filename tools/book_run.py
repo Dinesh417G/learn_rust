@@ -34,7 +34,9 @@ def trim_compiler(text: str, name: str) -> list[str]:
                 taking = False
                 continue
             if len(out) < KEEP + 4:
-                out.append(l.replace(str(pathlib.Path(name).parent) + "\\", "").replace("\\", "/"))
+                if "-->" in l:   # path line only: code lines keep their backslashes
+                    l = l.replace(str(pathlib.Path(name).parent) + "\\", "").replace("\\", "/")
+                out.append(l)
     return out
 
 
@@ -44,10 +46,10 @@ def main(folder: str) -> None:
     for src in sorted(d.glob("*.rs")):
         exe = tmp / (src.stem + ".exe")
         c = subprocess.run(["rustc", "--edition", "2021", "-A", "dead_code", "-o", str(exe), src.name],
-                           cwd=d, capture_output=True, text=True)
+                           cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace")
         out = trim_compiler(c.stderr, src.name)
         if c.returncode == 0:
-            r = subprocess.run([str(exe)], cwd=d, capture_output=True, text=True, timeout=20)
+            r = subprocess.run([str(exe)], cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
             if out:
                 out.append("--- runs anyway:")
             out += r.stdout.rstrip("\n").splitlines()

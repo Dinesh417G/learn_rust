@@ -1,0 +1,4 @@
+Compiling hello v0.1.0 (~/hello)
+    Finished `release` profile [optimized] target(s) in 0.XXs
+     Running `target/release/hello.exe`
+Hello, world!

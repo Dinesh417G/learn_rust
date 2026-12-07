@@ -1,0 +1,800 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Road to Rustpur - Modules 2, 3, 4</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><div class="cover"><h1>The Road to Rustpur</h1><h2>Book 0: The First Miles. Modules 2, 3 and 4: tools, boxes, roads and the registration book</h2><svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><line x1="0" y1="200" x2="700" y2="200" stroke="#000" stroke-width="3"/><line x1="0" y1="232" x2="700" y2="232" stroke="#000" stroke-width="3"/><line x1="10" y1="216" x2="40" y2="216" stroke="#000" stroke-width="3"/><line x1="70" y1="216" x2="100" y2="216" stroke="#000" stroke-width="3"/><line x1="130" y1="216" x2="160" y2="216" stroke="#000" stroke-width="3"/><line x1="190" y1="216" x2="220" y2="216" stroke="#000" stroke-width="3"/><line x1="250" y1="216" x2="280" y2="216" stroke="#000" stroke-width="3"/><line x1="310" y1="216" x2="340" y2="216" stroke="#000" stroke-width="3"/><line x1="370" y1="216" x2="400" y2="216" stroke="#000" stroke-width="3"/><line x1="430" y1="216" x2="460" y2="216" stroke="#000" stroke-width="3"/><line x1="490" y1="216" x2="520" y2="216" stroke="#000" stroke-width="3"/><line x1="550" y1="216" x2="580" y2="216" stroke="#000" stroke-width="3"/><line x1="610" y1="216" x2="640" y2="216" stroke="#000" stroke-width="3"/><line x1="670" y1="216" x2="700" y2="216" stroke="#000" stroke-width="3"/><rect x="20" y="60" width="150" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="95.0" y="100.25" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">THE VILLAGE</text><text x="95.0" y="120.25" font-size="15" text-anchor="middle" font-weight="normal" fill="#000">WORKSHOP</text><text x="95.0" y="140.25" font-size="15" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="95.0" y="160.25" font-size="15" text-anchor="middle" font-weight="normal" fill="#000">cargo</text><path d="M20,60 L95,20 L170,60" fill="#fff" stroke="#000" stroke-width="2.5"/><g transform="translate(250,125) scale(0.9)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><g transform="translate(440,150) scale(1.2)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/><text x="30" y="42" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">the key</text></g><rect x="560" y="60" width="125" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="622.5" y="101.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">RUSTPUR</text><text x="622.5" y="120.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="622.5" y="139.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">(Book 1:</text><text x="622.5" y="158.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Module 5)</text></svg><p class="small">Every program in this book was really run. Every dashed box is what the machine really printed.</p></div><div class="chap"><div class="num">Before the road</div><h1>How to read this book</h1></div><table class="t"><tr><th>You see</th><th>It means</th></tr><tr><td>A solid grey box</td><td>Code that was written (a real file in notes/book/m234/code).</td></tr><tr><td>TYPED IN THE TERMINAL</td><td>A command typed in the black window (cmd / PowerShell).</td></tr><tr><td>A dashed box</td><td>What the machine printed when that code ran. Never typed by hand.</td></tr><tr><td>The Gatekeeper</td><td>The Rust compiler. It reads every plan before anything is built, and refuses mistakes. It always says why, with a number like E0382.</td></tr><tr><td>The Old Mechanic</td><td>Your teacher on the road. He says what the Ardan video says, in workshop words.</td></tr><tr><td>On the PLC panel</td><td>The same idea in the words of your own trade: tags, POUs, CODESYS.</td></tr></table><p>This book comes <b>before</b> the Module 5 book. It follows the eleven concept videos of Modules 2 and 3 and the two videos of Module 4, in order. Exercise videos are left out. Nothing else in the videos is left out.</p><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="220" height="280" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="120" y="35" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">PART ONE  (Module 2)</text><text x="120" y="62" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">1 The Toolbox: Cargo</text><text x="120" y="92" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">2 Boxes: Variables</text><text x="120" y="122" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">3 Rooms: Scope</text><text x="120" y="152" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">4 Pre-drive check</text><text x="120" y="182" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">5 Switches: Functions</text><text x="120" y="212" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">6 Garage layout:</text><text x="120" y="242" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">   Modules</text><rect x="240" y="10" width="220" height="280" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350" y="35" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">PART TWO  (Module 3)</text><text x="350" y="62" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">7 Parts catalogue:</text><text x="350" y="92" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">   scalar types</text><text x="350" y="122" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">8 Boxes of parts:</text><text x="350" y="152" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">   compound types</text><text x="350" y="182" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">9 Road signs: control flow</text><text x="350" y="212" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">10 Number plate: Strings</text><text x="350" y="242" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">11 Paint: string literals</text><rect x="470" y="10" width="220" height="280" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="580" y="35" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">PART THREE  (Module 4)</text><text x="580" y="62" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">12 The registration book:</text><text x="580" y="92" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">    Ownership</text><text x="580" y="122" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="580" y="152" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">13 Lending the car:</text><text x="580" y="182" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">    References</text><text x="580" y="212" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">    and Borrowing</text><line x1="230" y1="150" x2="240" y2="150" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="460" y1="150" x2="470" y2="150" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><p class="story"><b>Prologue.</b> Arun was a driver who dreamed of a machine that drives itself. The Old Mechanic told him: "Before Rustpur there is a long road. First you learn the workshop: the tools, the boxes, the signs, and the one law that keeps every car safe, the registration book. Walk the first miles with me." Arun picked up his toolbox and followed.</p><div class="chap"><div class="num">Part One, The Workshop (Module 2) · Chapter 1</div><h1>The Toolbox</h1><div class="video">video 1.2.1 Cargo</div><p class="story">On the first morning the Old Mechanic opened one big red toolbox. &#x27;This box is called Cargo. It fetches parts, builds the car, tests it and writes its manual. You will open it every day.&#x27;</p></div><div class="scene"><h3>One box, many jobs</h3><p>Cargo was already installed by rustup. It is the general-purpose tool of Rust, and plugins can extend it.</p><svg viewBox="0 0 700 175" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="15" width="200" height="145" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="82.3" font-size="18" text-anchor="middle" font-weight="bold" fill="#000">CARGO</text><text x="350.0" y="105.3" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">the toolbox</text><rect x="10" y="15" width="210" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="39.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">package manager</text><text x="115" y="70" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">search, install, manage parts</text><rect x="10" y="100" width="210" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="124.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">build system</text><text x="115" y="155" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">no more make files</text><rect x="480" y="15" width="210" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="39.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">test runner</text><text x="585" y="70" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">runs the checks</text><rect x="480" y="100" width="210" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="124.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">documentation</text><text x="585" y="155" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">writes the manual</text><line x1="250" y1="50" x2="222" y2="35" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="250" y1="120" x2="222" y2="120" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="450" y1="50" x2="478" y2="35" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="450" y1="120" x2="478" y2="120" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg></div><div class="mentor"><b>The Old Mechanic:</b> Like npm, pip, bundler and make together. A package manager for a systems language: finally. Systems programmers can have nice things too.</div><div class="mentor"><b>On the PLC panel:</b> Cargo is the CODESYS project plus its Library Manager plus the Build button, in one tool.</div><div class="scene"><h3>cargo new: a new car frame</h3><p>One command makes a package (a project) with a folder, a git repository and a .gitignore file (if git is installed), a config file and a src folder with main.rs.</p><div class="lbl">TYPED IN THE TERMINAL</div><div class="code">cargo new hello</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Creating binary (application) `hello` package
+note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html</div><p>What it made:</p></div><div class="scene"><h3></h3><div class="lbl">FILES IN hello/ (real listing)</div><div class="out">.gitignore
+Cargo.toml
+src
+src/main.rs</div><p>Config files use the TOML format. Rust source files end in .rs.</p></div><div class="scene"><h3>Cargo.toml: the nameplate</h3><p>Cargo.toml is the authoritative source of information about the package. <b>name</b> is the real name of the package: the folder name and the git repository name do not matter.</p><div class="lbl">Cargo.toml (as cargo wrote it, real file)</div><div class="out">[package]
+name = &quot;hello&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2024&quot;
+
+[dependencies]</div></div><svg viewBox="0 0 700 165" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="350" y="25" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">version = MAJOR . MINOR . PATCH   (semantic versioning, semver.org)</text><rect x="60" y="45" width="160" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="140.0" y="69.8" font-size="18" text-anchor="middle" font-weight="bold" fill="#000">0</text><text x="140.0" y="92.8" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">MAJOR</text><rect x="270" y="45" width="160" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="69.8" font-size="18" text-anchor="middle" font-weight="bold" fill="#000">1</text><text x="350.0" y="92.8" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">MINOR</text><rect x="480" y="45" width="160" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="560.0" y="69.8" font-size="18" text-anchor="middle" font-weight="bold" fill="#000">0</text><text x="560.0" y="92.8" font-size="18" text-anchor="middle" font-weight="normal" fill="#000">PATCH</text><text x="140" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">breaking change:</text><text x="140" y="141" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the old plug no longer fits</text><text x="350" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">new feature added:</text><text x="350" y="141" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">old plugs still fit</text><text x="560" y="125" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">bug fixed:</text><text x="560" y="141" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">nothing else changes</text></svg><p>Below 1.0 there are extra rules (semver.org). An old <b>authors</b> line used to sit between version and edition; since Rust 1.53 it is ignored and Cargo no longer writes it.</p><p><b>edition</b>: a new Rust edition comes every three years and may bring small breaking changes. The video says 2021; the cargo on this PC wrote <code>2024</code>, the newer one. Editions mix freely: a 2021 package and a 2024 package work together. The setting only changes your own package. <b>[dependencies]</b>: the parts you add from outside appear here.</p><div class="mentor"><b>On the PLC panel:</b> Cargo.toml is the Project Information page and the device nameplate. MAJOR.MINOR.PATCH reads like a firmware version: a MAJOR jump means the old configuration may not load.</div><div class="scene"><h3>main.rs: hello world is already there</h3><div class="lbl">src/main.rs (as cargo wrote it)</div><div class="out">fn main() {
+    println!(&quot;Hello, world!&quot;);
+}</div></div><div class="scene"><h3>cargo run: build, then drive</h3><p>One command builds and runs. It works from any folder inside the package.</p><div class="lbl">TYPED IN THE TERMINAL</div><div class="code">cargo run</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Compiling hello v0.1.0 (~/hello)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.XXs
+     Running `target/debug/hello.exe`
+Hello, world!</div><p>(build times are shown as 0.XXs)</p></div><div class="scene"><h3>Run it again</h3><p>Nothing changed in the code, so Cargo does not build again. It just drives.</p><div class="lbl">TYPED IN THE TERMINAL</div><div class="code">cargo run</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.XXs
+     Running `target/debug/hello.exe`
+Hello, world!</div></div><div class="scene"><h3>The target folder</h3><p>Everything Cargo builds goes into <b>target/</b>. Version control should ignore it, and the .gitignore that Cargo made already says so. The program itself can also be started directly from target/debug.</p><div class="lbl">.gitignore (as cargo wrote it)</div><div class="out">/target</div></div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="15" width="310" height="140" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="175.0" y="61.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">DEBUG  (default)</text><text x="175.0" y="80.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">target/debug/</text><text x="175.0" y="99.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">no optimisation, debug symbols</text><text x="175.0" y="118.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">builds for checking</text><rect x="370" y="15" width="310" height="140" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="525.0" y="61.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">RELEASE  (--release or -r)</text><text x="525.0" y="80.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">target/release/</text><text x="525.0" y="99.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">optimised, no debug symbols</text><text x="525.0" y="118.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">runs much faster, smaller file</text><line x1="330" y1="85" x2="368" y2="85" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><div class="scene"><h3>cargo run --release: the production build</h3><p>Release used to always build slower. Today it depends on the platform and the settings: if build time matters, measure it, do not assume. A debugger (LLDB) works with debug builds, but most Rust programmers rarely need one, so the course does not teach it.</p><div class="lbl">TYPED IN THE TERMINAL</div><div class="code">cargo run --release</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Compiling hello v0.1.0 (~/hello)
+    Finished `release` profile [optimized] target(s) in 0.XXs
+     Running `target/release/hello.exe`
+Hello, world!</div></div><div class="mentor"><b>On the PLC panel:</b> Debug = online with the PC attached, breakpoints possible. Release = the boot application that runs the machine on its own.</div><div class="scene"><h3>cargo clean and cargo build</h3><p>cargo clean empties target/ (forces a fresh build, frees disk space). cargo build builds without running: for a library, or when you only want to check that it builds.</p><div class="lbl">TYPED IN THE TERMINAL</div><div class="code">cargo clean</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Removed 38 files, 5.5MiB total</div></div><div class="scene"><h3></h3><div class="lbl">TYPED IN THE TERMINAL</div><div class="code">cargo build</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.XXs</div></div><div class="scene"><h3>cargo add: fetch a part from outside</h3><p>cargo add finds the newest version of a package (here rand, the random number generator), writes it into Cargo.toml and lists its features: + switched on by default, - switched off.</p><div class="lbl">TYPED IN THE TERMINAL</div><div class="code">cargo add rand</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Adding rand v0.10.3 to dependencies
+             Features:
+             + alloc
+             + std
+             + std_rng
+             + sys_rng
+             + thread_rng
+             - chacha
+             - log
+             - serde
+             - simd_support
+             - unbiased
+     Locking 8 packages to latest Rust 1.96.0 compatible versions
+      Adding cfg-if v1.0.5
+      Adding chacha20 v0.10.2
+      Adding cpufeatures v0.3.1
+      Adding getrandom v0.4.3
+      Adding libc v0.2.189
+      Adding r-efi v6.0.0
+      Adding rand v0.10.3
+      Adding rand_core v0.10.1</div></div><div class="scene"><h3></h3><div class="lbl">Cargo.toml now ends with (real file)</div><div class="out">[dependencies]
+rand = &quot;0.10.3&quot;</div><p>You can type this line by hand too. To remove a dependency, delete its line.</p></div><div class="wisdom">You can know a whole language and still be stuck if you cannot build and run it. Learn the toolbox first.</div><div class="chap"><div class="num">Part One, The Workshop (Module 2) · Chapter 2</div><h1>Boxes on the Dashboard</h1><div class="video">video 1.2.2 Variables</div><p class="story">The Old Mechanic drew boxes on the dashboard. &#x27;Every number the car needs lives in a labelled box. Most boxes are sealed once filled. A few may change. And a few are cast into the metal itself.&#x27;</p></div><p>Rust uses braces { } for blocks and ends statements with a semicolon. Its syntax is deliberately unoriginal: it copies C and Python where it can, so it feels familiar.</p><div class="scene"><h3>let: fill a box</h3><p><code>let</code> declares a variable. Rust is strongly typed, but when the Gatekeeper can work the type out, you may leave it off (no 'auto' needed). Written out: a colon after the name, then the type. <code>i32</code> = a signed 32-bit whole number. A let can also <b>destructure</b>: a pattern on the left (here a tuple) unpacks the value on the right and fills several boxes at once.</p><div class="lbl">WRITTEN (v_let.rs)</div><div class="code">fn main() {
+    let bunnies = 2;               // type worked out: i32
+    let carrots: i32 = 4;          // type written: colon, then the type
+    let (cars, trucks) = (8, 50);  // a tuple pattern fills two boxes at once
+    println!(&quot;{bunnies} {carrots} {cars} {trucks}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">2 4 8 50</div></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="350" y="22" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">Why are boxes sealed (immutable) by default?</text><rect x="20" y="40" width="200" height="95" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="74.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">SAFETY</text><text x="120.0" y="92.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">a value that never changes</text><text x="120.0" y="110.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">cannot cause many bugs</text><rect x="250" y="40" width="200" height="95" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="74.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">CONCURRENCY</text><text x="350.0" y="92.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">many threads may read it</text><text x="350.0" y="110.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">with no locks</text><rect x="480" y="40" width="200" height="95" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="580.0" y="74.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">SPEED</text><text x="580.0" y="92.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">the compiler optimises</text><text x="580.0" y="110.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">what it knows is fixed</text></svg><div class="scene"><h3>Change a sealed box: the Gatekeeper&#x27;s first letter</h3><p>Most languages let every box change. Rust does not, unless you ask.</p><div class="lbl">WRITTEN (v_immut.rs)</div><div class="code">fn main() {
+    let bunnies = 16;
+    bunnies = 2;
+    println!(&quot;{bunnies}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0384]: cannot assign twice to immutable variable `bunnies`
+ --&gt; v_immut.rs:3:5
+  |
+2 |     let bunnies = 16;
+  |         ------- first assignment to `bunnies`
+3 |     bunnies = 2;
+  |     ^^^^^^^^^^^ cannot assign twice to immutable variable
+  |</div><p>Read it in four parts: the summary (cannot assign twice), the place (file, line 3, column 5), the explanation drawn on your own code (line 2 sealed it, line 3 tries again), and the suggestion (make it mutable, in the help line). For the full story the video asks you to run this:</p></div><div class="scene"><h3></h3><div class="lbl">TYPED IN THE TERMINAL</div><div class="code">rustc --explain E0384</div><div class="lbl">THE MACHINE SAYS (real run, first 14 lines)</div><div class="out">An immutable variable was reassigned.
+
+Erroneous code example:
+
+```
+fn main() {
+    let x = 3;
+    x = 5; // error, reassignment of immutable variable
+}
+```
+
+By default, variables in Rust are immutable. To fix this error, add the keyword
+`mut` after the keyword `let` when declaring the variable. For example:</div><p>rustc is the real compiler; Cargo calls it for you.</p></div><div class="scene"><h3>mut: a box that may change</h3><p><code>let mut bunnies = 32;</code></p><div class="lbl">WRITTEN (v_mut.rs)</div><div class="code">fn main() {
+    let mut bunnies = 32;   // mut: this box may change
+    println!(&quot;before {bunnies}&quot;);
+    bunnies = 2;
+    println!(&quot;after {bunnies}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">before 32
+after 2</div></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="155" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="87.5" y="55.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">let x</text><text x="87.5" y="73.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">sealed after filling</text><rect x="185" y="20" width="155" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="262.5" y="55.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">let mut x</text><text x="262.5" y="73.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">may change</text><rect x="360" y="20" width="330" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="525.0" y="46.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">const X: u32 = 120;</text><text x="525.0" y="64.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">cast into the metal: even more sealed</text><text x="525.0" y="82.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">known when the car is built</text></svg><div class="scene"><h3>const: four differences</h3><p>1 <code>const</code> instead of <code>let</code>. 2 Name in SCREAMING_SNAKE_CASE. 3 The type must be written. 4 The value must be known at compile time (a literal, or one of the growing list of const standard functions). Why bother? A const can sit outside every function and be used anywhere, and it is pasted in (inlined) where it is used, so it is very fast.</p><div class="lbl">WRITTEN (v_const.rs)</div><div class="code">// const: outside any function, usable everywhere. SCREAMING_SNAKE_CASE, type required,
+// value known at compile time, pasted in (inlined) wherever it is used.
+const MAX_SPEED_KMH: u32 = 120;
+const WARP_FACTOR: f64 = 9.9;
+
+fn main() {
+    println!(&quot;limit {MAX_SPEED_KMH} km/h, warp {WARP_FACTOR}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">limit 120 km/h, warp 9.9</div></div><div class="scene"><h3>Forget the type of a const</h3><div class="lbl">WRITTEN (v_const_notype.rs)</div><div class="code">const MAX_SPEED_KMH = 120;
+fn main() {
+    println!(&quot;{MAX_SPEED_KMH}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error: missing type for `const` item
+ --&gt; v_const_notype.rs:1:20
+  |
+1 | const MAX_SPEED_KMH = 120;
+  |                    ^ help: provide a type for the constant: `: i32`</div></div><div class="mentor"><b>On the PLC panel:</b> let = a tag written once at start-up and then read-only, like a read-only HMI tag. let mut = a read/write tag. const = VAR_GLOBAL CONSTANT: compiled into the program.</div><div class="chap"><div class="num">Part One, The Workshop (Module 2) · Chapter 3</div><h1>The Rooms of the Car</h1><div class="video">video 1.2.3 Scope</div><p class="story">&#x27;A box lives in a room,&#x27; said the Old Mechanic. &#x27;It is born where you make it and dies at the end of its room. From a small room inside you can still see the boxes of the big room around it.&#x27;</p></div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="680" height="150" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="80" y="32" font-size="14" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">main { }</text><rect x="30" y="45" width="130" height="45" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="95.0" y="72.75" font-size="15" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">x = 5</text><rect x="220" y="40" width="300" height="105" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="300" y="60" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">inner block { }</text><rect x="240" y="75" width="120" height="45" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="300.0" y="102.75" font-size="15" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">y = 99</text><line x1="160" y1="67" x2="238" y2="90" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="95" y="112" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">x visible inside</text><text x="450" y="100" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">y dies here</text><line x1="450" y1="108" x2="515" y2="140" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="560" y="75" width="110" height="45" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="615.0" y="102.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">print y?</text><line x1="597" y1="117" x2="633" y2="153" stroke="#000" stroke-width="4"/><line x1="597" y1="153" x2="633" y2="117" stroke="#000" stroke-width="4"/></svg><div class="scene"><h3>A block is a room</h3><p>A block = statements inside { }, function bodies too. Scope starts where the variable is made and ends at the end of the block. There is no garbage collector: a value is dropped (thrown away) immediately at the end of its scope.</p><div class="lbl">WRITTEN (sc_block.rs)</div><div class="code">fn main() {
+    let x = 5;                  // x lives from here to the end of main
+    {
+        let y = 99;             // y lives only inside this inner block
+        println!(&quot;{x}, {y}&quot;);   // x is visible in nested blocks
+    }                           // y is dropped HERE, at once
+    println!(&quot;{x}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">5, 99
+5</div></div><div class="scene"><h3>Use y after its room has closed</h3><p>The Gatekeeper finds it before the car is built. Two fixes: move the print up into y's room, or move y down into the print's room.</p><div class="lbl">WRITTEN (sc_gone.rs)</div><div class="code">fn main() {
+    let x = 5;
+    {
+        let y = 99;
+        println!(&quot;{x}, {y}&quot;);
+    }
+    println!(&quot;{x}, {y}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0425]: cannot find value `y` in this scope
+ --&gt; sc_gone.rs:7:21
+  |
+7 |     println!(&quot;{x}, {y}&quot;);
+  |                     ^
+  |</div></div><div class="scene"><h3>Shadowing: a new box with the same label</h3><p>Variables are always local to their scope. A new x in the inner block hides the outer x; they are two different boxes that overlap. When the inner block ends, the outer x is visible again. You can also shadow in the same scope: to change mutability (mut speed becomes sealed speed), or even the type (the text "3" becomes the number 3). People use this in data pipelines that throw away the in-between form; in the video the text "more cowbell" becomes a picture of the meme.</p><div class="lbl">WRITTEN (sc_shadow.rs)</div><div class="code">fn main() {
+    let x = 5;
+    {
+        let x = 99;             // a NEW x hides the outer one in this block
+        println!(&quot;inner x {x}&quot;);
+    }                           // inner x dropped; outer x visible again
+    println!(&quot;outer x {x}&quot;);
+
+    let mut speed = 40;
+    speed += 10;
+    let speed = speed;          // same scope: same name, now immutable
+    println!(&quot;speed {speed}&quot;);
+
+    let gear = &quot;3&quot;;             // text...
+    let gear: u32 = gear.parse().unwrap(); // ...shadowed as a number
+    println!(&quot;gear + 1 = {}&quot;, gear + 1);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">inner x 99
+outer x 5
+speed 50
+gear + 1 = 4</div></div><div class="mentor"><b>On the PLC panel:</b> Scope = a local VAR of a function block: it exists only while that POU runs. Shadowing = a local tag with the same name as a global one hides the global inside that POU.</div><div class="chap"><div class="num">Part One, The Workshop (Module 2) · Chapter 4</div><h1>The Pre-drive Check</h1><div class="video">video 1.2.4 Memory Safety</div><p class="story">&#x27;The car will not start until every gauge reads a real value,&#x27; said the Old Mechanic. &#x27;An empty gauge is not zero. It is a lie waiting to happen.&#x27;</p></div><div class="scene"><h3>Use a box before filling it</h3><p>Rust guarantees memory safety at compile time. Part of that: a variable must be initialised before it is used.</p><div class="lbl">WRITTEN (ms_uninit.rs)</div><div class="code">fn main() {
+    let enigma: i32;
+    println!(&quot;{enigma}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0381]: used binding `enigma` isn&#x27;t initialized
+ --&gt; ms_uninit.rs:3:16
+  |
+2 |     let enigma: i32;
+  |         ------ binding declared here but left uninitialized
+3 |     println!(&quot;{enigma}&quot;);
+  |                ^^^^^^ `enigma` used here but it isn&#x27;t initialized
+  |</div></div><div class="scene"><h3>Fill it only if...</h3><p>The Gatekeeper does not work out conditions while checking, not even a plain true. Conditions are decided when the car runs, so it cannot promise the box is filled.</p><div class="lbl">WRITTEN (ms_maybe.rs)</div><div class="code">fn main() {
+    let enigma: i32;
+    if true {
+        enigma = 42;
+    }
+    println!(&quot;{enigma}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0381]: used binding `enigma` is possibly-uninitialized
+ --&gt; ms_maybe.rs:6:16
+  |
+2 |     let enigma: i32;
+  |         ------ binding declared here but left uninitialized
+3 |     if true {
+  |        ---- if this `if` condition is `false`, `enigma` is not initialized
+4 |         enigma = 42;
+5 |     }
+  |      - an `else` arm might be missing here, initializing `enigma`
+6 |     println!(&quot;{enigma}&quot;);</div></div><div class="scene"><h3>Filled on every road: allowed</h3><p>Whenever the Gatekeeper can prove something is safe, it lets you do it.</p><div class="lbl">WRITTEN (ms_sure.rs)</div><div class="code">fn main() {
+    let enigma: i32;
+    if true {
+        enigma = 42;
+    } else {
+        enigma = 7;
+    }
+    println!(&quot;{enigma}&quot;);       // every road sets it first: allowed
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">42</div></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="15" width="300" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="170.0" y="37.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">C language</text><text x="170.0" y="55.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">declared, not filled, printed</text><text x="170.0" y="73.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">= undefined behaviour</text><text x="170.0" y="91.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">(the author got 1)</text><line x1="327" y1="42" x2="363" y2="78" stroke="#000" stroke-width="4"/><line x1="327" y1="78" x2="363" y2="42" stroke="#000" stroke-width="4"/><rect x="380" y="15" width="300" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="530.0" y="37.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">Rust</text><text x="530.0" y="55.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">declared, not filled, printed</text><text x="530.0" y="73.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">= refused before the build</text><text x="530.0" y="91.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">E0381</text><path d="M646,30 L655.3333333333334,39.8 L674,18.799999999999997" fill="none" stroke="#000" stroke-width="4"/></svg><div class="mentor"><b>The Old Mechanic:</b> In C the compiler may do anything at all with that code: whatever bits were lying in memory come out. Leave C to its craziness.</div><div class="mentor"><b>On the PLC panel:</b> Like a compile check that refuses an output that is read before any rung writes it, instead of letting the PLC start with a random value.</div><div class="chap"><div class="num">Part One, The Workshop (Module 2) · Chapter 5</div><h1>Switches on the Dashboard</h1><div class="video">video 1.2.6 Functions</div><p class="story">&#x27;Every switch does one job,&#x27; said the Old Mechanic, pressing the window switch. &#x27;You give it something, it may give something back. That is a function.&#x27;</p></div><svg viewBox="0 0 700 165" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="350" y="25" font-size="15" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">fn fuel_needed(km: u32, km_per_litre: u32) -&gt; u32 { ... }</text><rect x="10" y="45" width="120" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="70.0" y="75.25" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">fn</text><text x="70" y="115" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">keyword, said &#x27;fun&#x27;</text><rect x="145" y="45" width="160" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="225.0" y="75.25" font-size="15" text-anchor="middle" font-weight="normal" fill="#000">fuel_needed</text><text x="225" y="115" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">snake_case name</text><rect x="320" y="45" width="200" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="420.0" y="75.25" font-size="15" text-anchor="middle" font-weight="normal" fill="#000">km: u32, ...</text><text x="420" y="115" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">name: type, comma between</text><rect x="535" y="45" width="70" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="570.0" y="74.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">-&gt; u32</text><text x="570" y="115" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">returns</text><rect x="615" y="45" width="75" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="652.5" y="75.25" font-size="15" text-anchor="middle" font-weight="normal" fill="#000">{ }</text><text x="652" y="115" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">body</text><text x="350" y="150" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">main may stay at the top: a function can be written below the code that calls it</text></svg><div class="scene"><h3>return, or the tail expression</h3><p><code>return</code> works as everywhere. Shorter: leave the semicolon off the last expression of a block and it becomes the value of the block (any block, not only a function). That is a <b>tail expression</b>, the preferred way in idiomatic Rust. Both functions below give the same answer.</p><div class="lbl">WRITTEN (f_fn.rs)</div><div class="code">fn main() {
+    // main can stay on top: functions may be written below the code that calls them.
+    let litres = fuel_needed(120, 8);
+    println!(&quot;need {litres} l&quot;);
+    println!(&quot;need {} l&quot;, fuel_needed_return(120, 8));
+}
+
+// fn, snake_case name, parameters `name: type`, return type after -&gt;
+fn fuel_needed(km: u32, km_per_litre: u32) -&gt; u32 {
+    km / km_per_litre           // tail expression: no semicolon = handed back
+}
+
+fn fuel_needed_return(km: u32, km_per_litre: u32) -&gt; u32 {
+    return km / km_per_litre;   // the same, the long way
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">need 15 l
+need 15 l</div></div><div class="scene"><h3>Call it: every argument, in order</h3><p>There are no named arguments at the call site, no variable number of arguments, and no different types for the same argument.</p><div class="lbl">WRITTEN (f_args.rs)</div><div class="code">fn fuel_needed(km: u32, km_per_litre: u32) -&gt; u32 {
+    km / km_per_litre
+}
+fn main() {
+    println!(&quot;{}&quot;, fuel_needed(120));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0061]: this function takes 2 arguments but 1 argument was supplied
+ --&gt; f_args.rs:5:20
+  |
+5 |     println!(&quot;{}&quot;, fuel_needed(120));
+  |                    ^^^^^^^^^^^----- argument #2 of type `u32` is missing
+  |</div></div><div class="scene"><h3>Macros: name ends with !</h3><p>A macro call looks like a function call, but its name always ends with <code>!</code>. Macros such as <code>println!</code> may take any number of arguments of any type. The course uses a few; writing macros is not taught.</p><div class="lbl">WRITTEN (f_macro.rs)</div><div class="code">fn main() {
+    // A function takes a fixed list of arguments. A macro (name ends with !) can take any number.
+    println!(&quot;one&quot;);
+    println!(&quot;{} and {}&quot;, &quot;two&quot;, &quot;three&quot;);
+    println!(&quot;{} {} {} {}&quot;, 1, 2.5, true, &#x27;x&#x27;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">one
+two and three
+1 2.5 true x</div></div><div class="mentor"><b>On the PLC panel:</b> A function = a FUNCTION POU: VAR_INPUT are the parameters, the function&#x27;s own name holds the result. The tail expression is the last line that sets that result.</div><div class="chap"><div class="num">Part One, The Workshop (Module 2) · Chapter 6</div><h1>The Garage Layout</h1><div class="video">video 1.2.8 Module System</div><p class="story">The Old Mechanic showed Arun a garage with a front desk and back rooms. &#x27;The front desk drives cars: that is main.rs, the program. The back rooms keep the parts: that is lib.rs, the library. Every room is locked unless you put up a pub sign.&#x27;</p></div><svg viewBox="0 0 700 230" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="210" height="210" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="115" y="35" font-size="15" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">src/main.rs</text><text x="115" y="60" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">the BINARY</text><text x="115" y="77" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">(the program you run)</text><text x="115" y="94" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="115" y="111" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">use garage::engine;</text><text x="115" y="128" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">engine::start()</text><rect x="250" y="10" width="440" height="210" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="470" y="35" font-size="15" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">src/lib.rs  = root of the LIBRARY</text><rect x="265" y="50" width="130" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="330.0" y="80.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">pub mod engine</text><text x="330.0" y="98.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">{ inline }</text><rect x="410" y="50" width="130" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="475.0" y="80.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">pub mod brakes;</text><text x="475.0" y="98.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">-&gt; brakes.rs</text><rect x="555" y="50" width="125" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="617.5" y="80.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">pub mod lights;</text><text x="617.5" y="98.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">-&gt; lights.rs</text><rect x="555" y="140" width="125" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="617.5" y="170.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">lights/</text><text x="617.5" y="188.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">indicator.rs</text><line x1="617" y1="120" x2="617" y2="138" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="265" y="140" width="275" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="402.5" y="162.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">path:  garage :: lights :: indicator</text><text x="402.5" y="179.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">super = parent room</text><text x="402.5" y="196.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">crate = the root, from anywhere</text><line x1="220" y1="100" x2="263" y2="85" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="241.5" y="86.5" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">uses</text></svg><div class="scene"><h3>lib.rs: the library root</h3><p>main.rs is special: it becomes the binary. lib.rs is special: it is the root of the library. The absolute path to an item = the package name (from Cargo.toml), the scope operator ::, then the item. Everything in a library is private by default, even to the binary of the same package.</p><div class="lbl">WRITTEN (mod_private.rs)</div><div class="code">mod engine {
+    fn start() -&gt; String {          // no pub: private to the module
+        &quot;engine started&quot;.to_string()
+    }
+}
+fn main() {
+    println!(&quot;{}&quot;, engine::start());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0603]: function `start` is private
+ --&gt; mod_private.rs:7:28
+  |
+7 |     println!(&quot;{}&quot;, engine::start());
+  |                            ^^^^^ private function
+  |</div><p>Put <code>pub</code> in front of it and it works.</p></div><div class="scene"><h3>The whole garage, working</h3><p><code>use</code> brings an item from a path into a scope; at the top of a file it serves the whole file. Module 1 is written inline: <code>pub mod engine { }</code>; pub lets the outside see it. Inside a module you are in a new scope: reach out with <code>super</code> (the parent module) or <code>crate</code> (the root of this library, from anywhere inside it). Modules 2 and 3 live in their own files.</p><div class="lbl">WRITTEN (garage/src/lib.rs)</div><div class="code">// lib.rs: the root of the garage LIBRARY. Items are private unless marked pub.
+pub fn welcome() -&gt; String {
+    &quot;welcome to the garage&quot;.to_string()
+}
+
+pub mod engine {                    // module 1: written inline, in a block
+    use super::welcome;             // super = the parent module (here: the root)
+
+    pub fn start() -&gt; String {
+        format!(&quot;{}: engine started&quot;, welcome())
+    }
+    pub fn check() -&gt; String {
+        crate::engine::start()      // crate = the root of this library, from anywhere inside it
+    }
+}
+
+pub mod brakes;                     // module 2: a semicolon, so Rust looks for src/brakes.rs
+pub mod lights;                     // module 3: src/lights.rs; its submodules live in src/lights/</div><div class="lbl">FILES (real listing)</div><div class="out">garage/
+  Cargo.toml
+  src/brakes.rs
+  src/lib.rs
+  src/lights.rs
+  src/lights/indicator.rs
+  src/main.rs</div></div><p>For a top-level module, <code>pub mod brakes;</code> (semicolon, no block) makes Rust look for <b>src/brakes.rs</b>. A submodule of lights goes in a folder named after its parent: <b>src/lights/indicator.rs</b>. The old way was a file named mod.rs inside the folder (src/lights/mod.rs); it still works if lights.rs is missing, but the author does not recommend it: too many files called mod.rs.</p><div class="scene"><h3>Using it from main.rs</h3><p>Outside the library the path starts with the package name. Most items are brought in by their full path. For functions the custom is different: bring the <b>module</b> in and call through it (<code>engine::start()</code>). Why? In the words of the Rust book's authors, it is just the convention that emerged. The standard library is always there: <code>std</code>, read aloud as 'standard', so <code>std::collections::HashMap</code> is 'standard collections hash map'. A package from crates.io (rand) is used exactly like your own library, starting with its name.</p><div class="lbl">WRITTEN (garage/src/main.rs)</div><div class="code">// main.rs: the garage PROGRAM (binary). It uses the library like any other package.
+use garage::brakes;
+use garage::engine;                 // for functions: bring the MODULE in, call through it
+use garage::lights::{self, indicator};
+use std::collections::HashMap;      // std = the standard library (say &quot;standard&quot;)
+
+fn main() {
+    println!(&quot;{}&quot;, garage::welcome());          // absolute path: package name :: item
+    println!(&quot;{}&quot;, engine::start());
+    println!(&quot;{}&quot;, engine::check());
+    println!(&quot;{}&quot;, brakes::test());
+    println!(&quot;{}&quot;, lights::on());
+    println!(&quot;{}&quot;, indicator::blink());
+
+    let mut bays: HashMap&lt;&amp;str, u32&gt; = HashMap::new();
+    bays.insert(&quot;TN01&quot;, 1);
+    println!(&quot;bays {:?}&quot;, bays);
+
+    let dice: u8 = rand::random();              // from the rand package (crates.io)
+    println!(&quot;random byte from rand: {dice}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">welcome to the garage
+welcome to the garage: engine started
+welcome to the garage: engine started
+brakes ok
+headlights on
+indicator blinking
+bays {&quot;TN01&quot;: 1}
+random byte from rand: 33</div></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="15" width="210" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="46.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">std</text><text x="115.0" y="64.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">always in the box</text><text x="115.0" y="82.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">search: rust std vector</text><rect x="245" y="15" width="210" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="46.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">crates.io</text><text x="350.0" y="64.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">the parts market</text><text x="350.0" y="82.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">crate = package (here)</text><rect x="480" y="15" width="210" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="46.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">cargo add rand</text><text x="585.0" y="64.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">writes Cargo.toml</text><text x="585.0" y="82.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">then: use rand::...</text><line x1="455" y1="60" x2="478" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><div class="mentor"><b>The Old Mechanic:</b> To find any standard item, search the web for &#x27;rust std&#x27; plus the thing: the first result is nearly always its page. &#x27;Crate&#x27; has a second, technical meaning, taught in Ultimate Rust 2; here crate = package.</div><div class="mentor"><b>On the PLC panel:</b> Modules = the folders of the CODESYS device tree, with namespaces. pub = what a library exposes; everything else is internal. crates.io = the library repository; cargo add = adding a library in the Library Manager.</div><div class="chap"><div class="num">Part Two, The Parts (Module 3) · Chapter 7</div><h1>The Parts Catalogue</h1><div class="video">video 1.3.1 Scalar Types</div><p class="story">In the parts store every bin holds one kind of part, and every bin has a size written on it. &#x27;Five kinds of single parts,&#x27; said the Old Mechanic: &#x27;nothing, whole numbers, decimals, yes/no, and one letter.&#x27;</p></div><svg viewBox="0 0 700 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="15" width="125" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="72.5" y="50.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">unit  ()</text><text x="72.5" y="68.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">nothing</text><rect x="148" y="15" width="125" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="210.5" y="50.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">integers</text><text x="210.5" y="68.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">u8 ... i128</text><rect x="286" y="15" width="125" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="348.5" y="50.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">floats</text><text x="348.5" y="68.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">f32 f64</text><rect x="424" y="15" width="125" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="486.5" y="50.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">bool</text><text x="486.5" y="68.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">true / false</text><rect x="562" y="15" width="125" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="624.5" y="50.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">char</text><text x="624.5" y="68.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">one Unicode</text></svg><div class="scene"><h3>The unit type: an empty bin</h3><p><code>()</code> is both the type and its only value. Zero bits. A function that returns nothing really returns (). The Gatekeeper tracks it; at run time nothing happens. Put it where a type or value is required but you have nothing to put.</p><div class="lbl">WRITTEN (st_unit.rs)</div><div class="code">fn honk() {                       // returns nothing = returns the unit type ()
+    println!(&quot;honk&quot;);
+}
+fn main() {
+    let nothing: () = honk();     // () is both the type and its only value
+    println!(&quot;{:?}&quot;, nothing);
+    println!(&quot;size of () = {} bytes&quot;, std::mem::size_of::&lt;()&gt;());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">honk
+()
+size of () = 0 bytes</div></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="350" y="20" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">Whole numbers: u = unsigned (0 and up), i = signed (+ and -), then the number of bits</text><rect x="20" y="35" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="70.0" y="59.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">u8</text><rect x="132" y="35" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="182.0" y="59.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">u16</text><rect x="244" y="35" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="294.0" y="59.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">u32</text><rect x="356" y="35" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="406.0" y="59.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">u64</text><rect x="468" y="35" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="518.0" y="59.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">u128</text><rect x="580" y="35" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="630.0" y="59.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">usize</text><rect x="20" y="90" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="70.0" y="114.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">i8</text><rect x="132" y="90" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="182.0" y="114.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">i16</text><rect x="244" y="90" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="294.0" y="114.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">i32</text><rect x="356" y="90" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="406.0" y="114.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">i64</text><rect x="468" y="90" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="518.0" y="114.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">i128</text><rect x="580" y="90" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="630.0" y="114.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">isize</text><text x="350" y="147" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">usize / isize = as wide as an address on this machine</text></svg><div class="scene"><h3>Integer sizes and literals</h3><p>The bit count is the same on every platform, except usize and isize: they are as wide as the platform's pointer (address). usize can hold every memory address and is the type for indexing arrays and vectors. The largest isize is the upper limit of an object's size; you will rarely use isize. With no type written, a whole number is i32: usually the fastest, even on 64-bit machines. Not every type works everywhere: a 16-bit microcontroller may support only the small ones. Literals: decimal, hex 0x, octal 0o, binary 0b, and b'A' for one ASCII byte (u8, also just called a byte). Underscores inside or at the end are ignored.</p><div class="lbl">WRITTEN (st_ints.rs)</div><div class="code">use std::mem::size_of;
+fn main() {
+    println!(&quot;u8 {} byte, u16 {}, u32 {}, u64 {}, u128 {}&quot;, size_of::&lt;u8&gt;(), size_of::&lt;u16&gt;(),
+             size_of::&lt;u32&gt;(), size_of::&lt;u64&gt;(), size_of::&lt;u128&gt;());
+    println!(&quot;usize on this PC: {} bytes (the size of an address)&quot;, size_of::&lt;usize&gt;());
+    println!(&quot;u8 runs {}..={}, i8 runs {}..={}&quot;, u8::MIN, u8::MAX, i8::MIN, i8::MAX);
+
+    let plain = 7;                       // no type written: i32
+    let dec = 98_222;                    // underscores are ignored
+    let hex = 0xff;
+    let oct = 0o77;
+    let bin = 0b1111_0000;
+    let byte = b&#x27;A&#x27;;                     // one u8 from an ASCII character
+    println!(&quot;{plain} {dec} {hex} {oct} {bin} {byte}&quot;);
+    let odd = 1_0_0_0__;                 // legal, just ugly
+    println!(&quot;{odd}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">u8 1 byte, u16 2, u32 4, u64 8, u128 16
+usize on this PC: 8 bytes (the size of an address)
+u8 runs 0..=255, i8 runs -128..=127
+7 98222 255 63 240 65
+1000</div></div><div class="scene"><h3>Floats: f32 and f64</h3><p>f64 is the default (more precision) but can be slow on machines smaller than 64 bits. They follow IEEE 754. A suffix sets the type of a literal (3.0_f32, 5_u8): handy for a generic function that takes many number types. The author likes the underscore before the suffix.</p><div class="lbl">WRITTEN (st_floats.rs)</div><div class="code">fn main() {
+    let a = 1.5;            // f64 by default
+    let b: f32 = 0.1;       // 32 bits
+    let c = 3.0_f32;        // or a suffix on the literal
+    let d = 5_u8;           // suffixes work on integers too
+    println!(&quot;{a} {b} {c} {d}&quot;);
+    println!(&quot;f32 0.1 + 0.2 = {}&quot;, 0.1_f32 + 0.2_f32);
+    println!(&quot;f64 0.1 + 0.2 = {}&quot;, 0.1_f64 + 0.2_f64);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">1.5 0.1 3 5
+f32 0.1 + 0.2 = 0.3
+f64 0.1 + 0.2 = 0.30000000000000004</div></div><div class="scene"><h3>A float needs a digit before the dot</h3><div class="lbl">WRITTEN (st_float_dot.rs)</div><div class="code">fn main() {
+    let x = .1;
+    println!(&quot;{x}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error: float literals must have an integer part
+ --&gt; st_float_dot.rs:2:13
+  |
+2 |     let x = .1;
+  |             ^^
+  |</div></div><div class="scene"><h3>bool: true or false</h3><p>All lowercase. A bool is not a number: arithmetic works only after a cast.</p><div class="lbl">WRITTEN (st_bool.rs)</div><div class="code">fn main() {
+    let running: bool = true;
+    let stopped = false;
+    println!(&quot;{running} {stopped}&quot;);
+    println!(&quot;cast: {}&quot;, running as u8 + 1);   // only after a cast to a number
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">true false
+cast: 2</div></div><div class="scene"><h3>Do maths on a bool</h3><div class="lbl">WRITTEN (st_bool_math.rs)</div><div class="code">fn main() {
+    let running = true;
+    println!(&quot;{}&quot;, running + 1);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0369]: cannot add `{integer}` to `bool`
+ --&gt; st_bool_math.rs:3:28
+  |
+3 |     println!(&quot;{}&quot;, running + 1);
+  |                    ------- ^ - {integer}
+  |                    |
+  |                    bool</div></div><div class="scene"><h3>char: one Unicode scalar value</h3><p>Spelled char, written in single quotes. It may be a letter of any alphabet, an ideograph, a diacritic, an emoji, or an invisible control character. Always 4 bytes, so an array of chars is a UTF-32 (UCS-4) string. Useful when you work with single characters (a terminal arcade game). But strings are UTF-8 and do not use chars inside; source files are UTF-8 too. Most text you meet is a UTF-8 string.</p><div class="lbl">WRITTEN (st_char.rs)</div><div class="code">fn main() {
+    let letter = &#x27;A&#x27;;
+    let tamil = &#x27;த&#x27;;
+    let euro = &#x27;€&#x27;;
+    println!(&quot;{letter} {tamil} {euro}&quot;);
+    println!(&quot;a char is always {} bytes&quot;, std::mem::size_of::&lt;char&gt;());
+    println!(&quot;the same letter inside a String: {} bytes&quot;, &quot;த&quot;.len());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">A த €
+a char is always 4 bytes
+the same letter inside a String: 3 bytes</div></div><div class="mentor"><b>On the PLC panel:</b> u8 = USINT/BYTE, i16 = INT, i32 = DINT, i64 = LINT, u16 = UINT/WORD, u32 = UDINT/DWORD, f32 = REAL, f64 = LREAL, bool = BOOL, () = a function with no return value (VOID). usize = the pointer size of the CPU.</div><div class="chap"><div class="num">Part Two, The Parts (Module 3) · Chapter 8</div><h1>Boxes of Parts</h1><div class="video">video 1.3.2 Compound Types</div><p class="story">&#x27;Single parts are not enough,&#x27; said the Old Mechanic. &#x27;A service kit holds different parts together. A tyre rack holds parts that are all the same.&#x27;</p></div><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="330" height="120" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="175" y="32" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">TUPLE = the service kit</text><rect x="25" y="50" width="95" height="55" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="72.5" y="73.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">u8: 1</text><text x="72.5" y="91.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">.0</text><rect x="130" y="50" width="95" height="55" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="177.5" y="73.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">f64: 3.3</text><text x="177.5" y="91.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">.1</text><rect x="235" y="50" width="95" height="55" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="282.5" y="73.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">i32: 999</text><text x="282.5" y="91.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">.2</text><text x="175" y="122" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">different types, no names, dot + position</text><rect x="360" y="10" width="330" height="120" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="525" y="32" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">ARRAY = the tyre rack</text><rect x="375" y="50" width="95" height="55" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="422.5" y="73.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">40</text><text x="422.5" y="91.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">[0]</text><rect x="480" y="50" width="95" height="55" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="527.5" y="73.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">60</text><text x="527.5" y="91.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">[1]</text><rect x="585" y="50" width="95" height="55" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="632.5" y="73.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">80</text><text x="632.5" y="91.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">[2]</text><text x="525" y="122" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">one type, fixed count: [u8; 3]</text></svg><div class="scene"><h3>Tuples</h3><p>Round brackets, values separated by commas; the type is written the same way with types. Two ways in: dot syntax with the position from 0 (dots, not square brackets, because the members may be of different types), or a pattern that unpacks all of them at once.</p><div class="lbl">WRITTEN (ct_tuple.rs)</div><div class="code">fn main() {
+    // A tuple: values of DIFFERENT types, side by side, no names.
+    let info: (u8, f64, i32) = (1, 3.3, 999);
+    let plate_speed = (&quot;TN01&quot;, 80);
+    println!(&quot;first {}, second {}&quot;, info.0, info.1);   // dot + position, from 0
+    let (plate, speed) = plate_speed;                  // or unpack all at once
+    println!(&quot;{plate} at {speed} km/h&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">first 1, second 3.3
+TN01 at 80 km/h</div></div><div class="scene"><h3>A baker&#x27;s dozen: 13 members</h3><p>Arity = how many members. Full support goes up to 12. A tuple of 13 still exists, but with limited functionality: here it cannot even be printed.</p><div class="lbl">WRITTEN (ct_tuple13.rs)</div><div class="code">fn main() {
+    let twelve = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
+    println!(&quot;{:?}&quot;, twelve);
+    let thirteen = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13);
+    println!(&quot;{:?}&quot;, thirteen);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0277]: `({integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer})` doesn&#x27;t implement `Debug`
+ --&gt; ct_tuple13.rs:5:22
+  |
+5 |     println!(&quot;{:?}&quot;, thirteen);
+  |               ----   ^^^^^^^^ `({integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer})` cannot be formatted using `{:?}` because it doesn&#x27;t implement `Debug`
+  |               |
+  |               required by this formatting parameter
+  |</div></div><div class="scene"><h3>Arrays</h3><p>Square brackets with commas, or [value; how many]. The type always uses the semicolon form: [type; count]. Index with square brackets.</p><div class="lbl">WRITTEN (ct_array.rs)</div><div class="code">fn main() {
+    // An array: values of the SAME type, a fixed number of them.
+    let bays = [1, 2, 3];                 // written out
+    let zeros = [0; 5];                   // value; how many
+    let speeds: [u8; 3] = [40, 60, 80];   // type: [type; how many]
+    println!(&quot;{:?} {:?} {:?}&quot;, bays, zeros, speeds);
+    println!(&quot;bay 0 holds {}&quot;, speeds[0]);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">[1, 2, 3] [0, 0, 0, 0, 0] [40, 60, 80]
+bay 0 holds 40</div></div><div class="scene"><h3>Make the rack longer</h3><p>Arrays are fixed size: the size is fixed when the car is built. That is why many people use vectors, which can grow at run time (taught in the Collections video, Module 5).</p><div class="lbl">WRITTEN (ct_array_grow.rs)</div><div class="code">fn main() {
+    let mut speeds: [u8; 3] = [40, 60, 80];
+    speeds.push(100);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0599]: no method named `push` found for array `[u8; 3]` in the current scope
+ --&gt; ct_array_grow.rs:3:12
+  |
+3 |     speeds.push(100);
+  |            ^^^^ method not found in `[u8; 3]`</div></div><div class="mentor"><b>On the PLC panel:</b> Tuple = a small STRUCT without field names. Array = ARRAY[0..2] OF USINT: its size is fixed when you compile, exactly like in a PLC.</div><div class="chap"><div class="num">Part Two, The Parts (Module 3) · Chapter 9</div><h1>The Road Signs</h1><div class="video">video 1.3.4 Control Flow</div><p class="story">At the junction stood signs: IF the road is wet, slow down. KEEP GOING round the track until the race is over. FOR every car in the line, wash it. &#x27;The signs decide where the car goes,&#x27; said the Old Mechanic.</p></div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><path d="M130,25.0 L240.0,85 L130,145.0 L20.0,85 Z" fill="#fff" stroke="#000" stroke-width="2"/><text x="130" y="90.25" font-size="15" text-anchor="middle" font-weight="normal" fill="#000">speed &gt; 80 ?</text><line x1="240" y1="85" x2="330" y2="85" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="285.0" y="79.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">true</text><rect x="335" y="60" width="150" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="410.0" y="89.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">&quot;slow down&quot;</text><line x1="130" y1="145" x2="130" y2="160" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="160" y="165" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">false</text><rect x="500" y="110" width="190" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="595.0" y="139.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">&quot;carry on&quot;</text><path d="M130,160 L495,160" fill="none" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="590" y="50" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the whole if gives</text><text x="590" y="68" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">ONE value</text></svg><div class="scene"><h3>if, else if, else</h3><p>No round brackets: everything between if and { is the condition. It must be a real bool: Rust does not convert types for you, so there is no 'truthy' or 'falsy'. Chains use else if. <b>if is an expression</b>: it gives a value. Four notes: no semicolons after the values in the branches (tail expressions); return cannot be used for this (it only works for function blocks); every branch gives the same type; and a semicolon after the closing brace when the value is used. Braces are never optional. Since if gives a value, Rust has no C ternary (a ? b : c); nested ifs stay readable.</p><div class="lbl">WRITTEN (cf_if.rs)</div><div class="code">fn main() {
+    let speed = 95;
+    // no ( ) around the condition; the condition must be a real bool
+    if speed &gt; 100 {
+        println!(&quot;too fast&quot;);
+    } else if speed &gt; 80 {
+        println!(&quot;fast&quot;);
+    } else {
+        println!(&quot;fine&quot;);
+    }
+    // if is an EXPRESSION: it gives a value. No ; inside, one ; after the }
+    let message = if speed &gt; 80 { &quot;slow down&quot; } else { &quot;carry on&quot; };
+    println!(&quot;{message}&quot;);
+    // instead of C&#x27;s  x ? a : b  , and still readable when nested:
+    let lane = if speed &gt; 100 { &quot;stop&quot; } else if speed &gt; 80 { &quot;left lane&quot; } else { &quot;any lane&quot; };
+    println!(&quot;{lane}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">fast
+slow down
+left lane</div></div><div class="scene"><h3>A number is not a yes/no</h3><div class="lbl">WRITTEN (cf_truthy.rs)</div><div class="code">fn main() {
+    let fuel = 5;
+    if fuel {
+        println!(&quot;has fuel&quot;);
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0308]: mismatched types
+ --&gt; cf_truthy.rs:3:8
+  |
+3 |     if fuel {
+  |        ^^^^ expected `bool`, found integer</div></div><div class="scene"><h3>Two branches, two types</h3><div class="lbl">WRITTEN (cf_types.rs)</div><div class="code">fn main() {
+    let speed = 95;
+    let message = if speed &gt; 80 { &quot;slow down&quot; } else { 0 };
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0308]: `if` and `else` have incompatible types
+ --&gt; cf_types.rs:3:56
+  |
+3 |     let message = if speed &gt; 80 { &quot;slow down&quot; } else { 0 };
+  |                                   -----------          ^ expected `&amp;str`, found integer
+  |                                   |
+  |                                   expected because of this</div></div><div class="mentor"><b>The Old Mechanic:</b> In C, a second line added under an if without braces runs every time, whatever the indentation says. Rust&#x27;s compulsory braces make that bug impossible.</div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="160" height="150" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="62.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">loop</text><text x="90.0" y="80.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="90.0" y="98.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">round and round</text><text x="90.0" y="116.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">until break</text><rect x="185" y="10" width="160" height="150" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="265.0" y="53.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">&#x27;bob: loop</text><text x="265.0" y="71.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="265.0" y="89.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">a label: break &#x27;bob</text><text x="265.0" y="107.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">leaves the outer</text><text x="265.0" y="125.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">loop at once</text><rect x="360" y="10" width="160" height="150" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="440.0" y="53.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">while cond</text><text x="440.0" y="71.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="440.0" y="89.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">checks at the top,</text><text x="440.0" y="107.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">stops when the</text><text x="440.0" y="125.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">condition is false</text><rect x="535" y="10" width="155" height="150" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="612.5" y="53.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">do-while</text><text x="612.5" y="71.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="612.5" y="89.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">loop { ...</text><text x="612.5" y="107.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">if done { break } }</text><text x="612.5" y="125.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">check at the bottom</text></svg><div class="scene"><h3>loop, labels, continue, while, do-while</h3><p>An unconditional loop lets the compiler optimise more; it still ends with break. To leave a nested loop, label the outer one: an apostrophe and a name ('bob), then break 'bob. continue skips to the next round of the innermost loop, or of a labelled one. while ends when its condition is exactly false (no conversion); it is a loop with a negated break at the top. Rust has no do-while: put the check at the bottom of a loop.</p><div class="lbl">WRITTEN (cf_loop.rs)</div><div class="code">fn main() {
+    let mut laps = 0;
+    loop {                               // unconditional: runs until break
+        laps += 1;
+        if laps == 3 { break; }
+    }
+    println!(&quot;laps {laps}&quot;);
+
+    &#x27;bob: loop {                         // a label: apostrophe + name
+        loop {
+            println!(&quot;inner&quot;);
+            break &#x27;bob;                  // breaks out of the OUTER loop
+        }
+    }
+    println!(&quot;out of both&quot;);
+
+    for row in 0..3 {
+        if row == 1 { continue; }        // skip to the next round
+        println!(&quot;row {row}&quot;);
+    }
+
+    let mut fuel = 3;
+    while fuel &gt; 0 {                     // stops when the condition is false
+        println!(&quot;fuel {fuel}&quot;);
+        fuel -= 1;
+    }
+
+    loop {                               // &quot;do while&quot;: the check at the bottom
+        println!(&quot;runs at least once&quot;);
+        if fuel == 0 { break; }
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">laps 3
+inner
+out of both
+row 0
+row 2
+fuel 3
+fuel 2
+fuel 1
+runs at least once</div></div><div class="scene"><h3>for: walk along anything you can step through</h3><p>for walks over any iterable value. Compound and collection types have several methods that give an iterator; the iterator decides which items come and in what order (more in Ultimate Rust 2). The for can take a pattern to unpack each item, like let, and those boxes live only inside the loop. Ranges: <code>0..50</code> counts 0 to 49 (end left out), <code>0..=50</code> counts 0 to 50 (end included).</p><div class="lbl">WRITTEN (cf_for.rs)</div><div class="code">fn main() {
+    let bays = [&quot;TN01&quot;, &quot;TN02&quot;, &quot;TN03&quot;];
+    for plate in bays.iter() {                       // any iterable thing
+        println!(&quot;{plate}&quot;);
+    }
+    for (bay, plate) in bays.iter().enumerate() {    // a pattern unpacks each item
+        println!(&quot;bay {bay}: {plate}&quot;);
+    }
+    let end_out: Vec&lt;i32&gt; = (0..4).collect();        // start in, end OUT
+    let end_in: Vec&lt;i32&gt; = (0..=4).collect();       // ..= : end in too
+    println!(&quot;0..4 = {:?}   0..=4 = {:?}&quot;, end_out, end_in);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">TN01
+TN02
+TN03
+bay 0: TN01
+bay 1: TN02
+bay 2: TN03
+0..4 = [0, 1, 2, 3]   0..=4 = [0, 1, 2, 3, 4]</div></div><div class="mentor"><b>On the PLC panel:</b> if = IF / ELSIF / ELSE. while = WHILE. do-while = REPEAT ... UNTIL. break = EXIT, continue = CONTINUE. FOR i := 0 TO 4 includes the 4, like 0..=4.</div><div class="chap"><div class="num">Part Two, The Parts (Module 3) · Chapter 10</div><h1>Writing on the Number Plate</h1><div class="video">video 1.3.6 Strings</div><p class="story">&#x27;Here be dragons,&#x27; said the Old Mechanic, pointing at a number plate. &#x27;Writing looks simple. It is not. The world has more than 6,900 living languages, and emoji on top.&#x27;</p></div><svg viewBox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="350" y="20" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">At least eight string types in std. Two matter:</text><rect x="10" y="35" width="320" height="145" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="170" y="58" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">&amp;str  borrowed string slice</text><rect x="25" y="72" width="90" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="70.0" y="96.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">pointer</text><rect x="120" y="72" width="90" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="165.0" y="96.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">length</text><text x="170" y="135" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">read-only: cannot be changed</text><text x="170" y="152" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">&quot;TN02&quot; in quotes is one</text><rect x="370" y="35" width="320" height="145" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="530" y="58" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">String  (capital S)</text><rect x="385" y="72" width="90" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="430.0" y="96.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">pointer</text><rect x="480" y="72" width="90" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="525.0" y="96.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">length</text><rect x="575" y="72" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="625.0" y="96.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">capacity</text><text x="530" y="135" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">owned: can grow and change</text><text x="530" y="152" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">capacity may be more than used</text><line x1="330" y1="92" x2="368" y2="92" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><div class="scene"><h3>&amp;str and String</h3><p>A string literal is always a borrowed string slice (<code>&amp;str</code>). People often call it 'a string', which is confusing next to String. Make a String with <code>.to_string()</code> or <code>String::from(..)</code>. Both are always valid UTF-8 (by definition, by the Gatekeeper, and by run-time checks).</p><div class="lbl">WRITTEN (s_two.rs)</div><div class="code">// Two string types. &quot;TN02&quot; is a borrowed string slice (&amp;str): read-only.
+// String is the owned one you can change.
+use std::mem::size_of;
+
+fn main() {
+    let plate: &amp;str = &quot;TN02&quot;;                 // string literal = &amp;str
+    let mut owner = String::from(&quot;Arun&quot;);     // String from a &amp;str
+    let model = &quot;Swift&quot;.to_string();          // or .to_string()
+
+    owner.push_str(&quot; Kumar&quot;);                 // a String can grow
+    println!(&quot;plate {plate}, owner {owner}, model {model}&quot;);
+
+    // What sits on the stack for each:
+    println!(&quot;&amp;str   = {} bytes (pointer + length)&quot;, size_of::&lt;&amp;str&gt;());
+    println!(&quot;String = {} bytes (pointer + length + capacity)&quot;, size_of::&lt;String&gt;());
+    println!(&quot;owner: length {}, capacity {}&quot;, owner.len(), owner.capacity());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">plate TN02, owner Arun Kumar, model Swift
+&amp;str   = 16 bytes (pointer + length)
+String = 24 bytes (pointer + length + capacity)
+owner: length 10, capacity 10</div></div><div class="scene"><h3>Change a &amp;str</h3><div class="lbl">WRITTEN (s_slice_fixed.rs)</div><div class="code">// A &amp;str cannot be changed.
+fn main() {
+    let plate = &quot;TN02&quot;;
+    plate.push_str(&quot;-AB&quot;);
+    println!(&quot;{plate}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0599]: no method named `push_str` found for reference `&amp;str` in the current scope
+ --&gt; s_slice_fixed.rs:4:11
+  |
+4 |     plate.push_str(&quot;-AB&quot;);
+  |           ^^^^^^^^ method not found in `&amp;str`</div></div><div class="scene"><h3>Ask for letter number 0</h3><p>Strings cannot be indexed by character position. Why not? Because English is not the only language.</p><div class="lbl">WRITTEN (s_index.rs)</div><div class="code">// No indexing a string by position.
+fn main() {
+    let plate = String::from(&quot;TN02&quot;);
+    let first = plate[0];
+    println!(&quot;{first}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0277]: the type `str` cannot be indexed by `{integer}`
+   --&gt; s_index.rs:4:23
+    |
+  4 |     let first = plate[0];
+    |                       ^ string indices are ranges of `usize`
+    |</div></div><svg viewBox="0 0 700 230" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="350" y="20" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">Chennai in Tamil: the video uses the Thai word &#x27;sawasdee&#x27;; the story is the same</text><rect x="10" y="35" width="680" height="45" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="25" y="63" font-size="14" text-anchor="start" font-weight="bold" fill="#000">BYTES  18</text><rect x="150" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="179" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="208" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="237" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="266" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="295" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="324" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="353" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="382" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="411" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="440" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="469" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="498" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="527" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="556" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="585" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="614" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="643" y="43" width="26" height="29" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="10" y="90" width="680" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="25" y="120" font-size="14" text-anchor="start" font-weight="bold" fill="#000">CHARS  6</text><rect x="150" y="97" width="84" height="36" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="237" y="97" width="84" height="36" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="324" y="97" width="84" height="36" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="411" y="97" width="84" height="36" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="498" y="97" width="84" height="36" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="585" y="97" width="84" height="36" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="10" y="150" width="680" height="55" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="25" y="182" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GRAPHEMES 3</text><rect x="150" y="157" width="170" height="42" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="324" y="157" width="170" height="42" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><rect x="498" y="157" width="170" height="42" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350" y="222" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">1 to 4 bytes per Unicode scalar (here 3 each)</text></svg><p>A <b>grapheme</b> is what a reader calls one letter. Graphemes are made of a varying number of Unicode scalars (the char type), because diacritics (vowel signs, dots) combine with the letter before them. Scalars are made of a varying number of bytes. Rust promises that indexing a standard collection is always constant time (instant). Bytes can be indexed fast but are not what people want; graphemes are what people want but can only be found by walking through the bytes slowly. So: no [ ] on strings.</p><div class="scene"><h3>Three ways in, and nth</h3><p>1 <code>.bytes()</code> (or .as_bytes()): the UTF-8 bytes, fixed size, indexable; fine for plain English, the ASCII part. 2 <code>.chars()</code>: an iterator over the Unicode scalars as 4-byte chars. 3 a package like unicode-segmentation, for graphemes. If you can index, it is fast and constant time; if you iterate, each step reads a varying number of bytes. Iterators have <code>.nth(n)</code> to use instead of indexing.</p><div class="lbl">WRITTEN (s_bytes.rs)</div><div class="code">// Three ways in: bytes, chars (scalars), and nth instead of [ ].
+fn main() {
+    let plate = &quot;TN02&quot;;
+    let b = plate.as_bytes();                 // the raw UTF-8 bytes: indexable
+    println!(&quot;bytes {:?}&quot;, b);
+    println!(&quot;b[0] = {} = &#x27;{}&#x27;&quot;, b[0], b[0] as char);
+
+    let town = &quot;சென்னை&quot;;                       // Chennai, in Tamil
+    println!(&quot;{town}: {} bytes, {} chars&quot;, town.len(), town.chars().count());
+    for c in town.chars() {
+        print!(&quot;[{c}] &quot;);
+    }
+    println!();
+    println!(&quot;nth(1) = {:?}&quot;, town.chars().nth(1));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">bytes [84, 78, 48, 50]
+b[0] = 84 = &#x27;T&#x27;
+சென்னை: 18 bytes, 6 chars
+[ச] [ெ] [ன] [்] [ன] [ை] 
+nth(1) = Some(&#x27;ெ&#x27;)</div></div><div class="scene"><h3>Graphemes, with the unicode-segmentation package</h3><p>A small Cargo package (code/letters) with one dependency, cargo add unicode-segmentation.</p><div class="lbl">WRITTEN (letters/src/main.rs)</div><div class="code">// Graphemes: what a reader calls one letter. Needs the unicode-segmentation crate.
+use unicode_segmentation::UnicodeSegmentation;
+
+fn main() {
+    let town = &quot;சென்னை&quot;; // Chennai
+    println!(&quot;bytes     {}&quot;, town.len());
+    println!(&quot;chars     {}&quot;, town.chars().count());
+    let letters: Vec&lt;&amp;str&gt; = town.graphemes(true).collect();
+    print!(&quot;graphemes {} -&gt;&quot;, letters.len());
+    for g in &amp;letters {
+        print!(&quot; [{g}]&quot;);
+    }
+    println!();
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">bytes     18
+chars     6
+graphemes 3 -&gt; [செ] [ன்] [னை]</div></div><div class="mentor"><b>The Old Mechanic:</b> Most of the time you sidestep all this with one of the many ready-made string methods.</div><div class="mentor"><b>On the PLC panel:</b> &amp;str = a STRING constant you can only read. String = a STRING[80] variable: length used now, capacity 80 reserved. In a PLC STRING one character is one byte; in Rust a letter may take 1 to 4 bytes.</div><div class="chap"><div class="num">Part Two, The Parts (Module 3) · Chapter 11</div><h1>Paint on the Sign</h1><div class="video">video 1.3.7 String Literals</div><p class="story">The sign painter had tricks: a mark for a new line, a mark for quotes, and a special brush that paints exactly what you draw, backslashes and all.</p></div><div class="scene"><h3>Escape sequences: start with \</h3><p>Rust Analyzer colours them in the editor. <code>\n</code> new line (the most common), <code>\&quot;</code> a quote, <code>\\</code> one backslash, <code>\u{1F33B}</code> a Unicode code point in hex (1F33B = sunflower).</p><div class="lbl">WRITTEN (sl_escape.rs)</div><div class="code">// Escape sequences start with a backslash.
+fn main() {
+    println!(&quot;line one\nline two&quot;);                 // \n = new line
+    println!(&quot;Arun said \&quot;brake!\&quot;&quot;);                // \&quot; = a quote inside
+    println!(&quot;folder C:\\garage\\cars&quot;);             // \\ = one backslash
+    println!(&quot;car: \u{1F697}  sunflower: \u{1F33B}&quot;); // \u{..} = a Unicode code point
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">line one
+line two
+Arun said &quot;brake!&quot;
+folder C:\garage\cars
+car: 🚗  sunflower: 🌻</div></div><div class="scene"><h3>Strings span lines</h3><p>1 Press Enter inside the string: the new line and the indentation spaces go into the value. 2 End the line with \ : the new line and the spaces at the start of the next line are removed (it went a little too far: no new lines left). 3 \n followed by \ : a clean new line, and the code stays indented. The best of both.</p><div class="lbl">WRITTEN (sl_multi.rs)</div><div class="code">// A string can span lines. Three ways to write the same shopping list.
+fn main() {
+    let raw_lines = &quot;spares:
+        tyre
+        horn&quot;;
+    println!(&quot;1) {raw_lines}&quot;);
+
+    let joined = &quot;spares: \
+        tyre \
+        horn&quot;;
+    println!(&quot;2) {joined}&quot;);
+
+    let clean = &quot;spares:\n\
+        tyre\n\
+        horn&quot;;
+    println!(&quot;3) {clean}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">1) spares:
+        tyre
+        horn
+2) spares: tyre horn
+3) spares:
+tyre
+horn</div></div><div class="scene"><h3>Raw strings: r&quot;...&quot;</h3><p>An r before the first quote: escape sequences are not read. So a quote cannot be escaped inside; instead add any balanced number of # outside the quotes. More # lets one raw string hold another. Most often a raw string is a regular expression pattern or a Windows path.</p><div class="lbl">WRITTEN (sl_raw.rs)</div><div class="code">// Raw strings: r&quot;...&quot; does not read escape sequences.
+fn main() {
+    println!(r&quot;C:\garage\new&quot;);                       // backslashes stay as typed
+    println!(r#&quot;sign says &quot;No horn&quot;&quot;#);               // # lets a quote sit inside
+    println!(r###&quot;a raw string looks like r#&quot;...&quot;#&quot;###); // more # to wrap one with #
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">C:\garage\new
+sign says &quot;No horn&quot;
+a raw string looks like r#&quot;...&quot;#</div></div><div class="wisdom">Systems programmers can have nice things too.</div><div class="chap"><div class="num">Part Three, The Law of the Road (Module 4) · Chapter 12</div><h1>The Registration Book</h1><div class="video">video 1.4.1 Ownership</div><p class="story">At the town gate the Old Mechanic opened a thick book. &#x27;Every car in this land is written in here, with exactly one owner. This book is why Rust is safe. In 2016 I looked at every systems language for a month: C, C++, or the young Rust. I picked Rust because of this book.&#x27;</p></div><svg viewBox="0 0 700 180" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="350" y="22" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">THE THREE RULES</text><rect x="10" y="35" width="220" height="135" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="71.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">1  Every value</text><text x="120.0" y="89.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">has an owner</text><text x="120.0" y="107.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="120.0" y="125.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">no car without</text><text x="120.0" y="143.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">a name in the book</text><rect x="240" y="35" width="220" height="135" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="71.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">2  Only ONE owner</text><text x="350.0" y="89.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="350.0" y="107.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">others may borrow</text><text x="350.0" y="125.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">(next chapter),</text><text x="350.0" y="143.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">never co-own</text><rect x="470" y="35" width="220" height="135" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="580.0" y="71.05" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">3  Owner leaves the</text><text x="580.0" y="89.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">scope: value dropped</text><text x="580.0" y="107.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="580.0" y="125.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">at once; no garbage</text><text x="580.0" y="143.05" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">collector</text></svg><div class="mentor"><b>The Old Mechanic:</b> Ownership makes Rust&#x27;s safety promises possible, and it is why the compiler messages are so detailed (and so needed).</div><div class="scene"><h3>let s2 = s1: a handover, not a copy</h3><p>Only one owner, so the value moves from s1 to s2. Using s1 afterwards is refused.</p><div class="lbl">WRITTEN (o_move.rs)</div><div class="code">// One owner. `let s2 = s1;` hands the car over: a move, not a copy.
+fn main() {
+    let s1 = String::from(&quot;TN02 Swift&quot;);
+    let s2 = s1;
+    println!(&quot;{s2}&quot;);
+    println!(&quot;{s1}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0382]: borrow of moved value: `s1`
+ --&gt; o_move.rs:6:16
+  |
+3 |     let s1 = String::from(&quot;TN02 Swift&quot;);
+  |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait
+4 |     let s2 = s1;
+  |              -- value moved here
+5 |     println!(&quot;{s2}&quot;);
+6 |     println!(&quot;{s1}&quot;);
+  |                ^^ value borrowed here after move
+  |</div></div><svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="170" y="20" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">STACK = the dashboard slots</text><text x="170" y="38" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">fixed size, in order, last in first out, fast</text><text x="530" y="20" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">HEAP = the big parking yard</text><text x="530" y="38" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">any size, anywhere, slower to reach</text><rect x="20" y="50" width="300" height="85" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="45" y="70" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">s1</text><rect x="60" y="80" width="80" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="100.0" y="104.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">ptr</text><rect x="150" y="80" width="70" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="185.0" y="104.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">len 3</text><rect x="230" y="80" width="80" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="270.0" y="104.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">cap 3</text><rect x="20" y="150" width="300" height="85" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="45" y="170" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">s2</text><rect x="60" y="180" width="80" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="100.0" y="204.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">ptr</text><rect x="150" y="180" width="70" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="185.0" y="204.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">len 3</text><rect x="230" y="180" width="80" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="270.0" y="204.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">cap 3</text><rect x="420" y="110" width="220" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="530.0" y="146.3" font-size="18" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">a  b  c</text><line x1="320" y1="92" x2="418" y2="128" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><line x1="351" y1="94" x2="379" y2="122" stroke="#000" stroke-width="4"/><line x1="351" y1="122" x2="379" y2="94" stroke="#000" stroke-width="4"/><line x1="320" y1="192" x2="418" y2="158" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="530" y="95" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">s1: invalidated</text><text x="530" y="192" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">s2: the one owner</text></svg><p>What happens: s1 puts three things on the stack (pointer, length 3, capacity 3); the pointer points at new bytes on the heap. All of it together is the value of s1. On the move, the pointer, length and capacity are copied onto the stack as s2. If it stopped there, two owners would point at the same bytes: no memory safety. So Rust invalidates s1 at once. s1 still sits on the stack, untouched, but the Gatekeeper treats it as uninitialised. More than a shallow copy: a <b>move</b>.</p><div class="scene"><h3>A moved-from mut box can be filled again</h3><p>If s1 is mutable you may give it a new value and use it again. If it is immutable it is just garbage now.</p><div class="lbl">WRITTEN (o_reinit.rs)</div><div class="code">// A moved-from variable is &quot;uninitialized&quot;. If it is mut, give it a new value.
+fn main() {
+    let mut s1 = String::from(&quot;old Swift&quot;);
+    let s2 = s1;
+    s1 = String::from(&quot;new Swift&quot;);
+    println!(&quot;s1 = {s1}, s2 = {s2}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">s1 = new Swift, s2 = old Swift</div></div><div class="scene"><h3>clone: build a second car</h3><p>To copy instead of move, call .clone(). It copies the stack part and also the heap bytes, and points s2 at the new bytes. Other languages call this a deep copy. Both cases keep the three rules.</p><div class="lbl">WRITTEN (o_clone.rs)</div><div class="code">// clone: build a second car, heap bytes and all. Now both have one.
+fn main() {
+    let s1 = String::from(&quot;TN02 Swift&quot;);
+    let s2 = s1.clone();
+    println!(&quot;s1 = {s1}&quot;);
+    println!(&quot;s2 = {s2}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">s1 = TN02 Swift
+s2 = TN02 Swift</div></div><div class="scene"><h3>copy: only for stack-only values</h3><p>Rust says <b>copy</b> when only stack data is copied (numbers, bool, char). When heap data and pointer updates are involved, it says <b>clone</b>.</p><div class="lbl">WRITTEN (o_copy.rs)</div><div class="code">// Stack-only values (numbers, bool, char) are copied, not moved.
+fn main() {
+    let km1 = 120;
+    let km2 = km1;
+    println!(&quot;km1 = {km1}, km2 = {km2}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">km1 = 120, km2 = 120</div></div><div class="scene"><h3>Rule 3 in action: dropped at once</h3><p>Dropping a value: its destructor runs (if it has one), the heap part is freed and the stack part is popped. Immediately. No leaks, no dangling pointers. (The Drop code below is taught later in the bundle; it only prints the moment of the drop.)</p><div class="lbl">WRITTEN (o_drop.rs)</div><div class="code">// Rule 3: when the owner goes out of scope, the value is dropped at once.
+// (Drop is taught later in the bundle; here it only prints when it happens.)
+struct Car {
+    plate: &amp;&#x27;static str,
+}
+
+impl Drop for Car {
+    fn drop(&amp;mut self) {
+        println!(&quot;  {} scrapped&quot;, self.plate);
+    }
+}
+
+fn main() {
+    let a = Car { plate: &quot;TN01&quot; };
+    {
+        let b = Car { plate: &quot;TN02&quot; };
+        println!(&quot;inner block ends, owner of {} leaves&quot;, b.plate);
+    }
+    println!(&quot;main ends, owner of {} leaves&quot;, a.plate);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">inner block ends, owner of TN02 leaves
+  TN02 scrapped
+main ends, owner of TN01 leaves
+  TN01 scrapped</div></div><div class="scene"><h3>Give it to a function: also a move</h3><p>Passing s1 to do_stuff moves it into the function's local variable s. s1 cannot be used afterwards.</p><div class="lbl">WRITTEN (o_fn_move.rs)</div><div class="code">// Passing a String to a function moves it into the function.
+fn do_stuff(s: String) {
+    println!(&quot;workshop got {s}&quot;);
+}
+
+fn main() {
+    let s1 = String::from(&quot;TN02 Swift&quot;);
+    do_stuff(s1);
+    println!(&quot;{s1}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0382]: borrow of moved value: `s1`
+ --&gt; o_fn_move.rs:9:16
+  |
+7 |     let s1 = String::from(&quot;TN02 Swift&quot;);
+  |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait
+8 |     do_stuff(s1);
+  |              -- value moved here
+9 |     println!(&quot;{s1}&quot;);
+  |                ^^ value borrowed here after move
+  |</div></div><div class="scene"><h3>Move it back</h3><p>One way out: make s1 mutable, give do_stuff a return type, and hand s back to re-fill s1. Usually not the pattern you want: handing ownership to a function normally means the function consumes the value. For most other cases use references (next chapter) and skip these gymnastics.</p><div class="lbl">WRITTEN (o_fn_back.rs)</div><div class="code">// One way out: the function hands it back. Works, but clumsy.
+fn do_stuff(s: String) -&gt; String {
+    println!(&quot;workshop got {s}&quot;);
+    s
+}
+
+fn main() {
+    let mut s1 = String::from(&quot;TN02 Swift&quot;);
+    s1 = do_stuff(s1);
+    println!(&quot;back home: {s1}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">workshop got TN02 Swift
+back home: TN02 Swift</div></div><div class="mentor"><b>On the PLC panel:</b> One coil, one writer. Two rungs writing the same coil fight each other; the Gatekeeper forbids it before download. A move = handing the write rights to another POU: the old one may no longer write. clone = copying a whole recipe DB into a second DB.</div><div class="chap"><div class="num">Part Three, The Law of the Road (Module 4) · Chapter 13</div><h1>Lending the Car</h1><div class="video">video 1.4.2 References and Borrowing</div><p class="story">Arun&#x27;s neighbour needed his car for an hour. &#x27;Do not sell it to him,&#x27; laughed the Old Mechanic. &#x27;Lend him the key. The book still says Arun. When the hour is over, the key comes back.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(20,40) scale(0.9)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/><text x="70.0" y="82" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">owner: s1</text></g><line x1="230" y1="75" x2="330" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="280.0" y="69.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">&amp;s1  (lend a key)</text><g transform="translate(380,75) scale(1.3)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g><line x1="430" y1="75" x2="520" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="525" y="40" width="165" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="607.5" y="62.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">do_stuff(s: &amp;String)</text><text x="607.5" y="79.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">borrows, looks</text><text x="607.5" y="96.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">key back at the }</text></svg><div class="scene"><h3>&amp; = a reference: lend, don&#x27;t hand over</h3><p>The & before a type means 'a reference to'. When do_stuff is called with &s1, s1 keeps ownership; do_stuff borrows. The reference, not the value, is moved into the function, and at the end of the function the reference is dropped: the borrowing ends. s1 can be used as normal afterwards.</p><div class="lbl">WRITTEN (b_ref.rs)</div><div class="code">// Lend, don&#x27;t hand over. `&amp;String` = a reference: the function borrows.
+fn do_stuff(s: &amp;String) {
+    println!(&quot;workshop looks at {s}&quot;);
+}
+
+fn main() {
+    let s1 = String::from(&quot;TN02 Swift&quot;);
+    do_stuff(&amp;s1);
+    println!(&quot;still mine: {s1}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">workshop looks at TN02 Swift
+still mine: TN02 Swift</div></div><div class="scene"><h3>Lifetimes: a reference is never left pointing at nothing</h3><p>Under the hood a reference is a pointer, but in Rust you almost never talk about pointers: the language makes and destroys them and keeps them valid through <b>lifetimes</b>. The rule: references must always be valid. No reference may outlive the data it points at, and nothing ever points to null.</p><div class="lbl">WRITTEN (b_dangle.rs)</div><div class="code">// A reference may never outlive the value it points at (lifetimes).
+fn main() {
+    let r;
+    {
+        let car = String::from(&quot;TN02&quot;);
+        r = &amp;car;
+    }
+    println!(&quot;{r}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0597]: `car` does not live long enough
+ --&gt; b_dangle.rs:6:13
+  |
+5 |         let car = String::from(&quot;TN02&quot;);
+  |             --- binding `car` declared here
+6 |         r = &amp;car;
+  |             ^^^^ borrowed value does not live long enough
+7 |     }
+  |     - `car` dropped here while still borrowed
+8 |     println!(&quot;{r}&quot;);
+  |                - borrow later used here</div></div><div class="scene"><h3>A reference is read-only by default</h3><p>Even when the variable itself is mut, a plain & does not allow changes.</p><div class="lbl">WRITTEN (b_immut.rs)</div><div class="code">// A plain &amp; is read-only, even when the variable itself is mut.
+fn do_stuff(s: &amp;String) {
+    s.insert_str(0, &quot;Washed &quot;);
+}
+
+fn main() {
+    let mut s1 = String::from(&quot;TN02 Swift&quot;);
+    do_stuff(&amp;s1);
+    println!(&quot;{s1}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0596]: cannot borrow `*s` as mutable, as it is behind a `&amp;` reference
+ --&gt; b_immut.rs:3:5
+  |
+3 |     s.insert_str(0, &quot;Washed &quot;);
+  |     ^ `s` is a `&amp;` reference, so it cannot be borrowed as mutable
+  |</div></div><div class="scene"><h3>&amp;mut: lend with permission to change</h3><p>A mutable reference to a mutable value can change it. The syntax: <code>&amp;mut</code>, a space, then the variable or type. No * was needed before insert_str: the dot operator dereferences automatically, through a reference, or even a reference to a reference.</p><div class="lbl">WRITTEN (b_mut.rs)</div><div class="code">// &amp;mut = a lend with permission to change. Both sides say mut.
+fn do_stuff(s: &amp;mut String) {
+    s.insert_str(0, &quot;Washed &quot;);      // the dot reaches through the reference
+}
+
+fn main() {
+    let mut s1 = String::from(&quot;TN02 Swift&quot;);
+    do_stuff(&amp;mut s1);
+    println!(&quot;{s1}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Washed TN02 Swift</div></div><div class="scene"><h3>* : go from the key to the car</h3><p>Dereferencing by hand: an asterisk right before the reference, as in C. It has low precedence, so with a method or field after it you need brackets: <code>(*s).insert_str(..)</code>. Only the dot dereferences automatically; every other operator needs the *.</p><div class="lbl">WRITTEN (b_deref.rs)</div><div class="code">// * goes from the reference down to the value. Only the dot does it for you.
+fn add_km(km: &amp;mut i32) {
+    *km += 50;                       // without * : compiler error
+}
+
+fn wash(s: &amp;mut String) {
+    (*s).insert_str(0, &quot;Washed &quot;);   // same as s.insert_str(..)
+}
+
+fn main() {
+    let mut odo = 1200;
+    let mut car = String::from(&quot;TN02&quot;);
+    add_km(&amp;mut odo);
+    wash(&amp;mut car);
+    println!(&quot;{car} has {odo} km&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">Washed TN02 has 1250 km</div></div><div class="scene"><h3>Forget the * on a number</h3><div class="lbl">WRITTEN (b_deref_missing.rs)</div><div class="code">fn add_km(km: &amp;mut i32) {
+    km += 50;
+}
+
+fn main() {
+    let mut odo = 1200;
+    add_km(&amp;mut odo);
+    println!(&quot;{odo}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0368]: binary assignment operation `+=` cannot be applied to type `&amp;mut i32`
+ --&gt; b_deref_missing.rs:2:5
+  |
+2 |     km += 50;
+  |     --^^^^^^
+  |     |
+  |     cannot use `+=` on type `&amp;mut i32`
+  |</div></div><table class="t"><tr><th>You have</th><th>You write</th><th>You get</th></tr><tr><td>a variable x</td><td><code>&amp;x</code></td><td>an immutable reference to its value</td></tr><tr><td>a variable x</td><td><code>&amp;mut x</code></td><td>a mutable reference to its value</td></tr><tr><td>a type T</td><td><code>&amp;T</code></td><td>the type of an immutable reference</td></tr><tr><td>a type T</td><td><code>&amp;mut T</code></td><td>the type of a mutable reference</td></tr><tr><td>x: &mut T</td><td><code>*x</code></td><td>mutable access to the value</td></tr><tr><td>x: &T</td><td><code>*x</code></td><td>immutable (read-only) access to the value</td></tr></table><svg viewBox="0 0 700 175" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="350" y="22" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">AT ANY GIVEN TIME:  exactly ONE &amp;mut   OR   any number of &amp;</text><rect x="20" y="40" width="300" height="125" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="170" y="62" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">many readers: SHARED</text><g transform="translate(110,75) scale(0.7)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><g transform="translate(60,145) scale(0.8)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g><g transform="translate(150,145) scale(0.8)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g><g transform="translate(240,145) scale(0.8)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g><path d="M286,60 L295.3333333333333,69.8 L314,48.8" fill="none" stroke="#000" stroke-width="4"/><rect x="380" y="40" width="300" height="125" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="530" y="62" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">one changer: EXCLUSIVE</text><g transform="translate(470,75) scale(0.7)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><g transform="translate(530,145) scale(0.8)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/><text x="30" y="42" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">&amp;mut</text></g><path d="M646,60 L655.3333333333334,69.8 L674,48.8" fill="none" stroke="#000" stroke-width="4"/></svg><div class="scene"><h3>Many read-only keys: fine</h3><div class="lbl">WRITTEN (b_shared.rs)</div><div class="code">// Many read-only lends at the same time: fine.
+fn main() {
+    let car = String::from(&quot;TN02 Swift&quot;);
+    let a = &amp;car;
+    let b = &amp;car;
+    let c = &amp;car;
+    println!(&quot;{a} | {b} | {c}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">TN02 Swift | TN02 Swift | TN02 Swift</div></div><div class="scene"><h3>Two keys that may change it: refused</h3><div class="lbl">WRITTEN (b_two_mut.rs)</div><div class="code">// Two people with permission to change at the same time: refused.
+fn main() {
+    let mut car = String::from(&quot;TN02&quot;);
+    let a = &amp;mut car;
+    let b = &amp;mut car;
+    a.push_str(&quot; red&quot;);
+    b.push_str(&quot; blue&quot;);
+    println!(&quot;{car}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0499]: cannot borrow `car` as mutable more than once at a time
+ --&gt; b_two_mut.rs:5:13
+  |
+4 |     let a = &amp;mut car;
+  |             -------- first mutable borrow occurs here
+5 |     let b = &amp;mut car;
+  |             ^^^^^^^^ second mutable borrow occurs here
+6 |     a.push_str(&quot; red&quot;);
+  |     - first borrow later used here</div></div><div class="scene"><h3>A reader and a changer at once: refused</h3><div class="lbl">WRITTEN (b_mix.rs)</div><div class="code">// A reader and a changer at the same time: refused too.
+fn main() {
+    let mut car = String::from(&quot;TN02&quot;);
+    let reader = &amp;car;
+    let changer = &amp;mut car;
+    changer.push_str(&quot; red&quot;);
+    println!(&quot;{reader}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">error[E0502]: cannot borrow `car` as mutable because it is also borrowed as immutable
+ --&gt; b_mix.rs:5:19
+  |
+4 |     let reader = &amp;car;
+  |                  ---- immutable borrow occurs here
+5 |     let changer = &amp;mut car;
+  |                   ^^^^^^^^ mutable borrow occurs here
+6 |     changer.push_str(&quot; red&quot;);
+7 |     println!(&quot;{reader}&quot;);
+  |                ------ immutable borrow later used here</div></div><p>The rule holds across all threads. Several threads changing the same value at once, without a lock, is unsafe; many threads only reading is fine. That is why & is also called a <b>shared</b> reference and &mut an <b>exclusive</b> reference.</p><div class="mentor"><b>The Old Mechanic:</b> All these rules are enforced by the compiler: errors, lots of errors. At first you hate it. Then you notice there are no mysterious crashes (segfaults) any more, the messages are helpful, and if it compiles, it works. That is an amazing feeling.</div><div class="mentor"><b>On the PLC panel:</b> &amp; = a read-only HMI tag: any number of screens may display it. &amp;mut = write access: only one writer at a time, and while it writes, nobody reads half a value.</div><div class="chap"><div class="num">Appendix</div><h1>The Word Garage</h1></div><table class="t"><tr><th>Word</th><th>In the workshop</th></tr><tr><td>package / crate</td><td>One project with a Cargo.toml. crates.io = the market of packages.</td></tr><tr><td>binary / library</td><td>binary = a program you run (main.rs). library = parts for other programs (lib.rs).</td></tr><tr><td>compile, compile time</td><td>The Gatekeeper turns code into a program. Compile time = while building, before any run.</td></tr><tr><td>run time</td><td>While the program runs.</td></tr><tr><td>debug symbols, optimise</td><td>Notes kept for a debugger / making the code faster and smaller (release).</td></tr><tr><td>semver, edition</td><td>MAJOR.MINOR.PATCH version / the Rust language edition, every 3 years.</td></tr><tr><td>dependency</td><td>A package your package uses (rand).</td></tr><tr><td>variable, immutable, mutable</td><td>A labelled box / sealed / may change (mut).</td></tr><tr><td>constant (const)</td><td>A value fixed at compile time, pasted in where used (inlined).</td></tr><tr><td>type, annotation, inferred</td><td>The shape of a value / writing it after a colon / worked out by the Gatekeeper.</td></tr><tr><td>destructure, pattern</td><td>Unpack a value into several boxes: let (a, b) = (1, 2);</td></tr><tr><td>scope, block</td><td>Where a box exists / statements inside { }.</td></tr><tr><td>drop, garbage collector</td><td>Throw a value away / a cleaner some languages run later; Rust has none.</td></tr><tr><td>shadowing</td><td>A new box with the same name hides the old one.</td></tr><tr><td>undefined behaviour</td><td>Code whose result nobody promises (C reading an unfilled box).</td></tr><tr><td>function, parameter, argument</td><td>A switch / what it accepts (name: type) / what you give when calling.</td></tr><tr><td>return type, tail expression</td><td>-> type / the last expression without ; is the value of the block.</td></tr><tr><td>expression, statement</td><td>Gives a value (if, blocks) / does something, gives nothing.</td></tr><tr><td>macro</td><td>A call whose name ends with ! (println!). Takes any number of arguments.</td></tr><tr><td>module, path, use, pub</td><td>A room of the library / garage::lights::indicator / bring into scope / public.</td></tr><tr><td>super, crate (in a path)</td><td>The parent module / the root of this library.</td></tr><tr><td>std</td><td>The standard library, always available. Say 'standard'.</td></tr><tr><td>scalar / compound</td><td>One single value / several values in one (tuple, array).</td></tr><tr><td>unit ()</td><td>The empty type and value: nothing, zero bits.</td></tr><tr><td>signed / unsigned</td><td>i: can be negative / u: 0 and up.</td></tr><tr><td>pointer, address</td><td>A number that says where in memory something is (the parking slot number).</td></tr><tr><td>float, IEEE 754</td><td>A number with a fractional part / the standard for how floats are stored.</td></tr><tr><td>Unicode, UTF-8, scalar, grapheme</td><td>All the world's characters / a way to store them in 1-4 bytes / one char / one letter as people see it.</td></tr><tr><td>tuple, arity</td><td>A kit of different types / how many members.</td></tr><tr><td>array, vector</td><td>A fixed row of one type / a row that can grow (Module 5).</td></tr><tr><td>iterator, range</td><td>Hands out items one by one / 0..4 (end out), 0..=4 (end in).</td></tr><tr><td>label</td><td>A name on a loop ('bob) for break and continue.</td></tr><tr><td>stack, heap</td><td>Dashboard slots (fixed, in order, fast) / the parking yard (any size, slower).</td></tr><tr><td>move, clone, copy</td><td>Hand over / build a second one, heap too (deep copy) / stack-only duplicate.</td></tr><tr><td>destructor</td><td>Code that runs when a value is dropped (Drop).</td></tr><tr><td>reference, borrow</td><td>&x, a lent key / using a value through a reference.</td></tr><tr><td>dereference *</td><td>From the key to the car.</td></tr><tr><td>lifetime</td><td>How long a reference is valid; never longer than its data.</td></tr><tr><td>null, segfault</td><td>'Points at nothing' (Rust has none) / a crash from touching wrong memory.</td></tr><tr><td>thread, lock</td><td>A second worker running at the same time / what keeps two writers apart.</td></tr></table><div class="chap"><div class="num">Epilogue</div><h1>The Map of the First Miles</h1></div><svg viewBox="0 0 700 430" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="680" height="95" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350" y="32" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">THE WORKSHOP (Module 2)</text><text x="350" y="55" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">cargo new / run / --release / build / clean / add  ·  let, mut, const</text><text x="350" y="77" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">scope + shadowing  ·  fill before use  ·  fn, -&gt; , tail expression, macros!  ·  mod, pub, use, super, crate</text><line x1="350" y1="105" x2="350" y2="130" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="10" y="130" width="680" height="115" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350" y="152" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">THE PARTS (Module 3)</text><text x="350" y="175" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">() · u8..u128 i8..i128 usize isize (default i32) · f32 f64 (default f64) · bool · char (4 bytes)</text><text x="350" y="197" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">tuple (.0, max 12) · array [T; n] fixed  ·  if = expression · loop / &#x27;label / while / for, 0..n, 0..=n</text><text x="350" y="219" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">&amp;str (ptr+len) vs String (ptr+len+cap) · UTF-8: bytes / chars / graphemes · \n  \  r#&quot;..&quot;#</text><line x1="350" y1="245" x2="350" y2="270" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="10" y="270" width="680" height="150" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350" y="292" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">THE LAW OF THE ROAD (Module 4)</text><text x="350" y="318" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">1 every value has an owner  ·  2 only one  ·  3 owner leaves: dropped at once</text><text x="350" y="340" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">move (s1 dead) · clone (deep copy) · copy (stack only)</text><text x="350" y="362" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">&amp; = shared key, many at once  ·  &amp;mut = exclusive key, one at a time</text><text x="350" y="384" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">a reference never outlives its value · dot auto-derefs, * by hand</text><text x="350" y="412" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">next: Book 1, Module 5, the Meat of Rust</text></svg><div class="wisdom">If it compiles, it works. The Gatekeeper is not your enemy; it is the friend who checks the brakes.</div></body></html>

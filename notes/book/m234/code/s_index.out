@@ -1,0 +1,6 @@
+error[E0277]: the type `str` cannot be indexed by `{integer}`
+   --> s_index.rs:4:23
+    |
+  4 |     let first = plate[0];
+    |                       ^ string indices are ranges of `usize`
+    |

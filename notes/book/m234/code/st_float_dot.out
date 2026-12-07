@@ -1,0 +1,6 @@
+error: float literals must have an integer part
+ --> st_float_dot.rs:2:13
+  |
+2 |     let x = .1;
+  |             ^^
+  |

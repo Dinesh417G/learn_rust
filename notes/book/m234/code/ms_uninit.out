@@ -1,0 +1,8 @@
+error[E0381]: used binding `enigma` isn't initialized
+ --> ms_uninit.rs:3:16
+  |
+2 |     let enigma: i32;
+  |         ------ binding declared here but left uninitialized
+3 |     println!("{enigma}");
+  |                ^^^^^^ `enigma` used here but it isn't initialized
+  |

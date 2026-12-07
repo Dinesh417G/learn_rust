@@ -1,0 +1,8 @@
+error[E0277]: `({integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer})` doesn't implement `Debug`
+ --> ct_tuple13.rs:5:22
+  |
+5 |     println!("{:?}", thirteen);
+  |               ----   ^^^^^^^^ `({integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer}, {integer})` cannot be formatted using `{:?}` because it doesn't implement `Debug`
+  |               |
+  |               required by this formatting parameter
+  |

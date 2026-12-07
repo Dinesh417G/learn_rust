@@ -1,0 +1,6 @@
+error[E0596]: cannot borrow `*s` as mutable, as it is behind a `&` reference
+ --> b_immut.rs:3:5
+  |
+3 |     s.insert_str(0, "Washed ");
+  |     ^ `s` is a `&` reference, so it cannot be borrowed as mutable
+  |

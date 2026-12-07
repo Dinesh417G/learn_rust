@@ -1,0 +1,5 @@
+u8 1 byte, u16 2, u32 4, u64 8, u128 16
+usize on this PC: 8 bytes (the size of an address)
+u8 runs 0..=255, i8 runs -128..=127
+7 98222 255 63 240 65
+1000

@@ -1,0 +1,10 @@
+error[E0382]: borrow of moved value: `s1`
+ --> o_fn_move.rs:9:16
+  |
+7 |     let s1 = String::from("TN02 Swift");
+  |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait
+8 |     do_stuff(s1);
+  |              -- value moved here
+9 |     println!("{s1}");
+  |                ^^ value borrowed here after move
+  |

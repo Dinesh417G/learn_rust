@@ -96,12 +96,14 @@ class Book:
 
     def scene(self, title: str, text: str = "", svg: str = "", code: str | None = None,
               out: str | None = None, keep: tuple[int, int] | None = None, after: str = "",
-              out_label: str = "THE MACHINE SAYS (real run)"):
+              out_label: str = "THE MACHINE SAYS (real run)", cmd: str = ""):
         s = [f'<div class="scene"><h3>{E(title)}</h3>']
         if text:
             s.append(f"<p>{text}</p>")
         if svg:
             s.append(svg)
+        if cmd:
+            s.append(f'<div class="lbl">TYPED IN THE TERMINAL</div><div class="code">{E(cmd)}</div>')
         if code:
             s.append(f'<div class="lbl">WRITTEN ({E(code)}.rs)</div><div class="code">{E(self.code_text(code, keep))}</div>')
         if out:

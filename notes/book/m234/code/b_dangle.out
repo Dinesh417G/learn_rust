@@ -1,0 +1,11 @@
+error[E0597]: `car` does not live long enough
+ --> b_dangle.rs:6:13
+  |
+5 |         let car = String::from("TN02");
+  |             --- binding `car` declared here
+6 |         r = &car;
+  |             ^^^^ borrowed value does not live long enough
+7 |     }
+  |     - `car` dropped here while still borrowed
+8 |     println!("{r}");
+  |                - borrow later used here

@@ -1,0 +1,7 @@
+garage/
+  Cargo.toml
+  src/brakes.rs
+  src/lib.rs
+  src/lights.rs
+  src/lights/indicator.rs
+  src/main.rs

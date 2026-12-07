@@ -1,0 +1,6 @@
+error[E0425]: cannot find value `y` in this scope
+ --> sc_gone.rs:7:21
+  |
+7 |     println!("{x}, {y}");
+  |                     ^
+  |

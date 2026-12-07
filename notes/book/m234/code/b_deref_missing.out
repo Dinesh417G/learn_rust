@@ -1,0 +1,8 @@
+error[E0368]: binary assignment operation `+=` cannot be applied to type `&mut i32`
+ --> b_deref_missing.rs:2:5
+  |
+2 |     km += 50;
+  |     --^^^^^^
+  |     |
+  |     cannot use `+=` on type `&mut i32`
+  |
