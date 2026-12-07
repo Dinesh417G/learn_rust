@@ -391,3 +391,9 @@ picture `notes/img/exercise_i_video_map.png`, bin video_1_5_4: `The small car is
 `4 is orange` / `5 is purple`) and ▶ 1.5.5 Collections (`notes/lessons/1.5.5_collections.md`,
 picture `notes/img/collections_video_map.png`, bin video_1_5_5, index panic real).
 Traits closing still open: "Fit your Horn rule to `bool` so `horn_test(true)` says CLICK."
+
+2026-12-07 11:25 (PC). Student: "Okay do the next one". 1.5.3 ticked (+6, board 138/7, items
+36/301). Picture `notes/img/exercise_i_video_map.png` sent + opened. Tiles 1a-2 use what the
+student already has (rule, wiring, rule on a number); the new job is the challenge.
+Open (Gap, size 2): `fn fortune<T: Paint>(item: T) { println!("The color I see in your future is {}", ___); }`
+(answer `item.color()`; real run with it: in bin video_1_5_4 once the student fills it).

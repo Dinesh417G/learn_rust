@@ -9,8 +9,10 @@
   "runs_quiz": 1,
   "runs_page": 1,
   "innings": 3,
-  "ticked": [],
-  "last_score": 132,
+  "ticked": [
+    "1.5.3"
+  ],
+  "last_score": 138,
   "wickets": [
     {
       "date": "2026-11-30",
