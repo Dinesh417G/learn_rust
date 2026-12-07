@@ -7,7 +7,7 @@ struct Laser {
 }
 
 fn main() {
-    let mut laser = Laser { name: "laser".to_string(), max: 4000.0, power: 0.0 };
+    let mut laser = Laser { name: "laser".to_string(), max: 400.0, power: 0.0 };
 
     // Operator orders in watts, one after the other.
     for order in [200.0, 500.0, 0.0] {

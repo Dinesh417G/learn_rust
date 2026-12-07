@@ -119,4 +119,5 @@ graph LR
 | 12-04 | Broken, size 1, P01 line 14 `floor` -> E0425 ("Line 14: what number goes where `floor` stands?") | turned aside | 1 min later "i will come by 10pm today" (hold 1/3 till 22:00) |
 | 12-04 | Pocket, for hold till 22:00 ("The plate floor is 200 mm below the top: what number stands in for `floor`?") + ▶ 1.5.5 link | silence | broken return 22:00 (WICKET 132/5); 12-05 teacher typed -200.0, P01 done |
 | 12-05 | Catch, size 1, P02 (planted `max: 4000.0` on a 400 W laser, run shows `laser at 500 W`: "Line 10. What did I do?") | turned aside | "bye" 1 min later; answer visible in line 2 comment (400 W); next contact: 2nd ask, new wording |
-| 12-05 | Pocket, for hold till 22:00 ("Rated 400 W: what number belongs in line 10's `max`?") + ▶ 1.5.5 link | pending | 2nd contact of the line 10 Catch |
+| 12-05 | Pocket, for hold till 22:00 ("Rated 400 W: what number belongs in line 10's `max`?") + ▶ 1.5.5 link | silence | 2nd contact; held all 12-06, broken return (WICKET 132/7); 12-07 teacher typed 400.0, P02 layer 3 |
+| 12-07 | Gap, size 2, P02 twist (line 18 `laser.power = ___;`, beam still 200 W after `refused 500`; answer in line 2 comment) | pending | student opened with "whats my current score and my target" |

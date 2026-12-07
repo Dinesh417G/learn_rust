@@ -7,8 +7,8 @@ log: `notes/archive/PROGRESS-minidb.md`.
 
 **Target (changed 2026-11-15):** `rcnc/`, a small machine controller in Rust for a laser
 metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the videos.
-**Now:** S1 · Parts (skill §14, student's rule 2026-11-29): 10-min separate projects in `parts/`, combined into `rcnc` at the boss. P01 z_plate done (prints `z at -200`, layer 2). P02 laser open. Part list: ROADMAP "Parts". `rcnc` itself rests till the combine step (ends `layer 4 z at -0.16`)
-**Hook:** 2026-12-06 07:14 hold 1/3 till 22:00; 07:47 and 18:22 bare "Start my Rust lesson" kept on hold (not a return). 2026-12-05 16:37 hold 1/3 till 22:00 ("i will come by 10pm"), coach paused till 21:57. At 22:00 (or their own "back"): `python tools/score.py back --chat` first. Pocket: "Rated 400 W: what number belongs in line 10's `max`?" Earlier: 16:36 "bye" 1 min after the open (session end, not a hold); Catch on line 10 got no answer (1st contact). 16:35 open. Floor typed by the teacher (3rd contact), P01 marked layer 2. P02 laser frame typed with a planted Catch: line 10 `max: 4000.0` on a 400 W laser, run prints `laser at 500 W`. JOB: laser takes 0 to 400 W, refuses more. DONE WHEN: p02 prints `refused 500`. Closing: "Line 10. What did I do?" (answer 400.0). Next in P02 after the fix: one twist (an order over the wall, or off). Over 19 at 0 runs: on a hold offer ▶ 1.5.5 Collections (3:15, 4 runs). Silent twice on line 10 -> teacher types 400.0. Last forms: Pocket, Catch.
+**Now:** S1 · Parts (skill §14, student's rule 2026-11-29): 10-min separate projects in `parts/`, combined into `rcnc` at the boss. P01 z_plate done (prints `z at -200`, layer 2). P02 laser done (prints `refused 500`, layer 3), twist open. Part list: ROADMAP "Parts". `rcnc` itself rests till the combine step (ends `layer 4 z at -0.16`)
+**Hook:** 2026-12-07 10:06 open ("okay i will learn whats my current score and my target"): board shown. Line 10 Catch silent twice -> teacher typed `max: 400.0`, run prints `refused 500` (P02 DONE WHEN, layer 3). TWIST open, Gap size 2: after the refusal the beam keeps burning (`refused 500` then `laser at 200 W`). Closing: line 18 `laser.power = ___;` (answer 0.0, visible in line 2 comment `Off = 0 W`). DONE WHEN: `refused 500` then `laser at 0 W`. After it: P03 status_panel needs ▶ 1.5.3 Traits (`score.py next`). Over 21 at 0 runs: on a hold offer the shortest unwatched video. Last forms: Catch, Gap.
 **Deadline:** Ardan access ends **2026-12-28**. Videos first; a boss may finish later.
 **Innings (student's rules, v2 2026-11-16):** chasing 2572 runs (1 run = 1 video minute; PDF / quiz 1), 1 over = 1 day ending 03:00, over 1 = 2026-11-17, last 2026-12-27. Rules in skill §11. State `notes/innings.json`, board `python tools/score.py --chat`. The weekly table in the skill only says which stage closes when.
 
@@ -16,7 +16,7 @@ metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the v
 |---|---|
 | Chapters | 35 / 301 items · runs 132 / 2572 (5 %) |
 | Pace needed | RRR 116.2 runs a day (2440 off 21 overs; 1 run = 1 video min) |
-| Layers printed | 2 (build height 0.08 mm; 1 layer = 0.04 mm) |
+| Layers printed | 3 (build height 0.12 mm; 1 layer = 0.04 mm) |
 | Bosses beaten | 0 / 9 |
 | Streak | 1 day |
 | Innings | innings 3 · 3 wkts · below par 1/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
@@ -130,3 +130,4 @@ bacon, cargo-watch, protoc 36, Docker, VS Code.
 - 2026-11-30 (PC, Monday 08:16) Open: P01 Catch, max-only guard lets z to -250. Student: "redraw thw innings i will come by afternoon will study"; dialog picked "Fresh innings today" and 14:00. Innings 2 redrawn at 132/3, innings 3 at 132/0 (`score.py redraw`, rule in skill §11). Hold 1/3 till 14:00.
 - 2026-12-02 (PC): hold 06:30 till 18:00 (replaced at 17:43), hold 2/3 till 22:00; 19:27 bare start kept on hold; 22:20 "will come by tommorow 10" = broken return, WICKET 132/3. P01 Predict pocketed three times, no answer. 0 runs in over 16.
 - 2026-12-05 (PC, 16:35) Broken return 12-04 = WICKET 132/5. Floor step at 3rd contact: teacher typed -200.0, P01 prints `z at -200`: layer 2 (0.08 mm). P02 laser frame with planted Catch (`max: 4000.0`).
+- 2026-12-07 (PC, 10:06) Broken return 12-06 = WICKET 132/7. Line 10 Catch silent twice: teacher typed `max: 400.0`, P02 prints `refused 500`: layer 3 (0.12 mm). Twist open: beam stays at 200 W after a refusal.
