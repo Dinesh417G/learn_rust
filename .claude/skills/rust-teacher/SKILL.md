@@ -330,3 +330,23 @@ day: "Can't sit long". Where this section and §12 or §13 differ, this section 
   modules, one part per 10-minute block, until the boss line prints.
 - **List**: `notes/ROADMAP.md` section "Parts". One part per block; a session may run
   several blocks; stopping on time is allowed and is not a hold.
+
+## 15. Video reframe (student's rule, 2026-12-07)
+In the student's words: "i cant able to watch the vedio and understand it feel alienated
+likely he teaches in differen prespective ... play trait vedio from sart to finish get the
+teaching he ahve done and the picture reframe it in way that i can learn like the car
+example". Pictures beat words: the same day "can you expanin me in diagram cant understand
+the words", then "image please".
+- **Per video**: the teacher plays it in Chrome on the PC and records it:
+  `D:/project_explore/.venv/Scripts/python.exe tools/lesson_capture.py record ardan/capture/<id> <s>`
+  (start it, then press play; Chrome must be the front window: the Wistia player pauses by
+  itself now and then, so check the frames and record the rest from where it stopped), then
+  `transcribe` and `slides`. Raw transcript and frames stay in gitignored `ardan/capture/`:
+  paid material, public repo.
+- **Retell** every point of the video, in its order, in the vehicle world: `notes/lessons/<id>_<name>.md`
+  (own words, a table: video / vehicle / real result), one picture of the whole video
+  (`notes/img/`, Edge headless, opened on the screen and sent), code with real runs and the
+  corners as real compiler errors.
+- **Teach** the picture one tile per message, the known tiles skipped. The student's "done"
+  ticks the video (the retold lesson counts as the watch); they also mark it complete in Ardan.
+- Each reply stays one picture or one tile, one question at the end.

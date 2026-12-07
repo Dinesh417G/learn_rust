@@ -370,3 +370,16 @@ wiring line, bay untouched. PLC: a different input card per brand vs one 4-20 mA
 Picture: `notes/img/trait_with_without.png` (sent + opened on screen).
 Open (Gap, size 2, 2nd ask of Bus): `impl Horn for Bus { fn get_sound(&self) -> &str { ___ } }`,
 sound PAAP (answer `"PAAP"`).
+
+2026-12-07 10:45-11:05 (PC). Student: "i cant able to watch the vedio and understand it feel
+alienated likely he teaches in differen prespective i have project called project_explore in
+that start it use calude model play trait vedio from sart to finish get the teaching he ahve
+done and the picture reframe it in way that i can learn like the car example lets start do
+trait first". Teacher played ▶ 1.5.3 in Chrome, recorded it (`tools/lesson_capture.py`,
+project_explore's venv: WASAPI loopback + faster-whisper), retold all 8 points as vehicles:
+`notes/lessons/1.5.3_traits.md`, picture `notes/img/traits_video_map.png` (sent, opened on
+screen), code `exercises/vehicle_rules/src/bin/video_1_5_3.rs` (real run in the lesson file),
+corners real: E0382 (Car not Copy), E0277 (`Pickup: Drive`), field in a trait refused.
+Bus Gap retired (asked twice).
+Open (Your move, size 3, tile 3): "Fit your Horn rule to `bool` so `horn_test(true)` says CLICK."
+(answer: `impl Horn for bool { fn get_sound(&self) -> &str { "CLICK" } }`)

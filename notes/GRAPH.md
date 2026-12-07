@@ -127,3 +127,4 @@ graph LR
 | 12-07 | Gap ("Bike's box shows ???") | turned aside | own question "why trait rule is required"; answered with 4-20 mA card + E0599; Bike step retired (asked twice) |
 | 12-07 | Predict, PLC world ("0-10 V sensor into the 4-20 mA card: what does the card do?"), asked twice (text + picture) | turned aside | "image please", then "show me": teacher showed the answer + Bike wired; Your move Bus pending |
 | 12-07 | Your move ("A Bus joins the depot: wire its horn, sound PAAP") | turned aside | own question: with vs without trait; pictures work better than words (asked for image twice today) |
+| 12-07 | Gap (Bus `get_sound` body, 2nd ask) | turned aside | "i cant able to watch the vedio and understand it feel alienated": asked for the whole video retold as vehicles; retired |

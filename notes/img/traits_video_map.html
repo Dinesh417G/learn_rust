@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:Segoe UI,Arial,sans-serif}</style></head><body>
+<svg width="1200" height="1370" xmlns="http://www.w3.org/2000/svg">
+<style>.h{font-size:30px;font-weight:700;fill:#222}.tt{font-size:21px;font-weight:700;fill:#fff}.v{font-size:16px;fill:#666;font-style:italic}.c{font-family:Consolas,monospace;font-size:17px;fill:#e8e8e8}.r{font-family:Consolas,monospace;font-size:16px;font-weight:700}.k{font-size:15px;font-weight:700;fill:#2e7d32}</style>
+<text x="20" y="44" class="h">Video 1.5.3 Traits, on one page, as vehicles</text>
+<text x="20" y="74" font-size="18" fill="#555">Green tick = you already know it. Code and results are real runs (exercises/vehicle_rules, bin video_1_5_3).</text>
+<rect x="20" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#e0a000" stroke-width="3"/>
+<rect x="20" y="90" width="570" height="44" rx="12" fill="#e0a000"/><rect x="20" y="120" width="570" height="14" fill="#e0a000"/>
+<text x="36" y="120" class="tt">1  TRAIT = RULE BOOK</text>
+<text x="574" y="120" text-anchor="end" class="tt">&#10004; known</text>
+<text x="36" y="162" class="v">Video: RedFox must have get_noise()</text>
+<rect x="34" y="176" width="542" height="116" rx="8" fill="#272822"/>
+<text x="48" y="202" class="c" xml:space="preserve">trait Horn {</text>
+<text x="48" y="226" class="c" xml:space="preserve">    fn get_sound(&amp;self) -&gt; &amp;str;</text>
+<text x="48" y="250" class="c" xml:space="preserve">}</text>
+<text x="48" y="274" class="c" xml:space="preserve">impl Horn for Car { ... "beep" }</text>
+<text x="36" y="368" class="r" fill="#222">A rule says WHAT. The impl wires HOW.</text>
+<rect x="610" y="90" width="570" height="300" rx="12" fill="#fafafa" stroke="#2e7d32" stroke-width="3"/>
+<rect x="610" y="90" width="570" height="44" rx="12" fill="#2e7d32"/><rect x="610" y="120" width="570" height="14" fill="#2e7d32"/>
+<text x="626" y="120" class="tt">2  GENERIC FN = ONE TEST BAY</text>
+<text x="1164" y="120" text-anchor="end" class="tt">&#10004; known</text>
+<text x="626" y="162" class="v">Video: print_noise&lt;T: Noisy&gt;(item: T)</text>
+<rect x="624" y="176" width="542" height="116" rx="8" fill="#272822"/>
+<text x="638" y="202" class="c" xml:space="preserve">fn horn_test&lt;T: Horn&gt;(v: T) {</text>
+<text x="638" y="226" class="c" xml:space="preserve">    println!("bay hears: {}",</text>
+<text x="638" y="250" class="c" xml:space="preserve">             v.get_sound());</text>
+<text x="638" y="274" class="c" xml:space="preserve">}</text>
+<text x="626" y="368" class="r" fill="#222">Any vehicle with the Horn rule fits.</text>
+<rect x="20" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="440" class="tt">3  YOUR RULE ON ANY TYPE</text>
+<text x="36" y="482" class="v">Video: impl Noisy for u8  -&gt;  "BYTE!"</text>
+<rect x="34" y="496" width="542" height="116" rx="8" fill="#272822"/>
+<text x="48" y="522" class="c" xml:space="preserve">impl Horn for u8 {</text>
+<text x="48" y="546" class="c" xml:space="preserve">    fn get_sound(&amp;self) -&gt; &amp;str { "BYTE!" }</text>
+<text x="48" y="570" class="c" xml:space="preserve">}</text>
+<text x="48" y="594" class="c" xml:space="preserve">horn_test(5_u8);  // 5_u8 = 5 as a u8</text>
+<text x="36" y="688" class="r" fill="#2e7d32">bay hears: BYTE!   (rule or vehicle must be yours)</text>
+<rect x="610" y="410" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="410" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="440" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="440" class="tt">4  COPY = PHOTOCOPY, ELSE HAND-OVER</text>
+<text x="626" y="482" class="v">Video: small stack types are copied, not moved</text>
+<rect x="624" y="496" width="542" height="116" rx="8" fill="#272822"/>
+<text x="638" y="522" class="c" xml:space="preserve">horn_test(swift);</text>
+<text x="638" y="546" class="c" xml:space="preserve">horn_test(swift);   // 2nd time: swift is gone</text>
+<text x="638" y="570" class="c" xml:space="preserve">#[derive(Clone, Copy)]   // opt in: now both run</text>
+<text x="638" y="594" class="c" xml:space="preserve">struct Car { fuel: u32 }</text>
+<text x="626" y="688" class="r" fill="#c62828">without Copy: E0382 use of moved value: `swift`</text>
+<rect x="20" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="20" y="730" width="570" height="44" rx="12" fill="#1565c0"/><rect x="20" y="760" width="570" height="14" fill="#1565c0"/>
+<text x="36" y="760" class="tt">5  PICK RULES PER VEHICLE</text>
+<text x="36" y="802" class="v">Video: goose, pegasus, horse pick Fly / Ride / Explode</text>
+<rect x="34" y="816" width="542" height="116" rx="8" fill="#272822"/>
+<text x="48" y="842" class="c" xml:space="preserve">impl Drive for Pickup {}   impl Tow for Pickup {}</text>
+<text x="48" y="866" class="c" xml:space="preserve"></text>
+<text x="48" y="890" class="c" xml:space="preserve">impl Drive for Tipper {}   impl Tow for Tipper {}</text>
+<text x="48" y="914" class="c" xml:space="preserve">impl Tip for Tipper { ... }</text>
+<text x="36" y="1008" class="r" fill="#222">Pickup = Drive + Tow.   Tipper = Drive + Tow + Tip.</text>
+<rect x="610" y="730" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="730" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="760" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="760" class="tt">6  RULE NEEDS RULE (supertrait)</text>
+<text x="626" y="802" class="v">Video: Movement -&gt; Run -&gt; Ride / Fly</text>
+<rect x="624" y="816" width="542" height="92" rx="8" fill="#272822"/>
+<text x="638" y="842" class="c" xml:space="preserve">trait Drive { ... }</text>
+<text x="638" y="866" class="c" xml:space="preserve">trait Tow: Drive { ... }</text>
+<text x="638" y="890" class="c" xml:space="preserve">// no Tow licence without the Drive licence</text>
+<text x="626" y="1008" class="r" fill="#c62828">Tow without Drive: E0277 `Pickup: Drive` is not satisfied</text>
+<rect x="20" y="1050" width="570" height="300" rx="12" fill="#fafafa" stroke="#e0a000" stroke-width="3"/>
+<rect x="20" y="1050" width="570" height="44" rx="12" fill="#e0a000"/><rect x="20" y="1080" width="570" height="14" fill="#e0a000"/>
+<text x="36" y="1080" class="tt">7  DEFAULT WIRING</text>
+<text x="574" y="1080" text-anchor="end" class="tt">&#10004; known</text>
+<text x="36" y="1122" class="v">Video: trait Run { fn run(&amp;self) { "I'm running!" } }</text>
+<rect x="34" y="1136" width="542" height="116" rx="8" fill="#272822"/>
+<text x="48" y="1162" class="c" xml:space="preserve">trait Tow: Drive {</text>
+<text x="48" y="1186" class="c" xml:space="preserve">    fn tow(&amp;self) { println!("towing"); }</text>
+<text x="48" y="1210" class="c" xml:space="preserve">}</text>
+<text x="48" y="1234" class="c" xml:space="preserve">impl Tow for Pickup {}   // gets "towing"</text>
+<text x="36" y="1328" class="r" fill="#2e7d32">Own wiring beats the default: tipper: hydraulic tip</text>
+<rect x="610" y="1050" width="570" height="300" rx="12" fill="#fafafa" stroke="#1565c0" stroke-width="3"/>
+<rect x="610" y="1050" width="570" height="44" rx="12" fill="#1565c0"/><rect x="610" y="1080" width="570" height="14" fill="#1565c0"/>
+<text x="626" y="1080" class="tt">8  NO PARTS IN THE RULE BOOK</text>
+<text x="626" y="1122" class="v">Video: traits cannot hold fields; use get / set methods</text>
+<rect x="624" y="1136" width="542" height="92" rx="8" fill="#272822"/>
+<text x="638" y="1162" class="c" xml:space="preserve">trait Tank { fuel: u32 }        // refused</text>
+<text x="638" y="1186" class="c" xml:space="preserve">trait Tank { fn fuel(&amp;self) -&gt; u32; } // a button</text>
+<text x="638" y="1210" class="c" xml:space="preserve">struct Car { fuel: u32 }        // the tank lives here</text>
+<text x="626" y="1328" class="r" fill="#c62828">error: expected one of `!` or `::`, found `:`</text>
+</svg></body></html>
