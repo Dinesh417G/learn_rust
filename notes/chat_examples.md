@@ -263,3 +263,18 @@ Tata: air brake hiss
 Open (Predict in the example's world, size 1): "A Bus joins and wires only its horn: what
 does its brake print?" (answer: `brake: stop`.) Corner kept for later: default wiring cannot
 read `self.name` (the rule book does not know the vehicle has a name).
+
+2026-12-07 10:16 (PC). Student, watching ▶ 1.5.3 Traits: "wait i will watch trait vedio
+and come back", sent the video slide (RedFox { enemy: bool, life: u32 }, trait Noisy
+{ fn get_noise(&self) -> &str; }, impl Noisy for RedFox { "Meow?" }) and asked "explain me
+with the vechile example". Bus Predict left unanswered.
+Line for line: RedFox -> Car, enemy/life -> running/fuel, Noisy -> Horn, get_noise ->
+get_sound, "Meow?" -> "beep". New piece: `-> &str` = the button gives a word back; main
+prints it. Code: `exercises/vehicle_rules/src/bin/horn.rs`
+(`cargo run --manifest-path exercises/vehicle_rules/Cargo.toml --bin horn`). Real run:
+```
+swift: beep
+running true, fuel 40 l
+```
+Open (Gap, size 2): `impl Horn for Truck { fn get_sound(&self) -> &str { ___ } }` so Tata
+says HOOONK (answer `"HOOONK"`).
