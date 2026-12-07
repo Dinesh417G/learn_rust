@@ -32,22 +32,22 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-07 17:48:33 +05:30 (trigger: PreCompact)
-- Branch: main    HEAD: 74ff217
-- Budget band: **normal** - 5h at 13% -> normal.
-- 5h used: 13%    7-day used: 56%
+- Refreshed: 2026-12-07 20:22:59 +05:30 (trigger: PreCompact)
+- Branch: main    HEAD: 4fd4435
+- Budget band: **unknown** - No 5-hour rate_limits reading yet (the statusline has not seen an API response this session, or this is not a Pro/Max OAuth login). Treat as normal, but re-check after the first completed task.
+- 5h used: %    7-day used: 61%
 
 ### Working tree
 ```
-?? notes/book/f1/code/
+(clean)
 ```
 
 ### Last 5 commits
 ```
+4fd4435 progress: bye, Foundations story books state and next steps
+2821b81 book: the night shift (Foundations 2.16-2.20, threads to Rayon)
+5d0209f notes: Foundations 2.16-2.20 (thread pool, affinity, priority, Rayon)
+c6e1ea8 book: Foundations module 1 story (the gate register)
 74ff217 plan: Foundations module 1 story book
-0dbd0d1 notes: Foundations 2.1.15 CLI app (from the clean retake)
-c06e032 book: Foundations module 1 review side story (review PDF + quiz)
-75de6b1 notes: Foundations module 1 discussion notes (2.1.1-2.1.14) and review notes
-ed6677c progress: Foundations module 1 captured (2.1.1-2.1.15)
 ```
 <!-- AUTO:END -->
