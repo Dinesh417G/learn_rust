@@ -339,3 +339,10 @@ error[E0599]: no method named `get_sound` found for type parameter `T` in the cu
 Point: without the rule the bay cannot know a T has a horn, so Rust will not build it.
 Open (PLC world, size 1): "A 0-10 V sensor is wired into the 4-20 mA card: what does the card do?"
 (answer: cannot read it / refuses = Bike's E0277.)
+
+2026-12-07 10:35 (PC). Student: "image please". Picture: `notes/img/traits_diagram.png`
+(source `notes/img/traits_diagram.html`, Edge headless). Left: trait Horn rule book ->
+Car/Truck wired, Bike not wired -> test bay `horn_test<T: Horn>` -> beep, HOOONK, STOP E0277;
+red strip: bay `<T>` with no rule = E0599. Right: 4-20 mA rule -> Siemens / E+H / 0-10 V
+sensor -> AI card -> value, value, ?.
+Open unchanged: "A 0-10 V sensor is wired into the 4-20 mA card: what does the card do?"
