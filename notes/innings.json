@@ -66,10 +66,13 @@
     "2026-12-06"
   ],
   "holds": {
-    "date": "2026-12-06",
+    "date": "2026-12-08",
     "count": 1
   },
-  "hold_open": null,
+  "hold_open": {
+    "at": "2026-12-08T17:23+05:30",
+    "until": "2026-12-08T22:00+05:30"
+  },
   "below_par": 2,
   "green_run": 0,
   "rain_days": [],
