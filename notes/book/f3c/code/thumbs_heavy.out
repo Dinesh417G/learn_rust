@@ -1,0 +1,8 @@
+(upload big_plate.jpg, 6827536 bytes)
+> POST /upload
+  no answer: ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+(the server prints:)
+
+thread 'tokio-rt-worker' (24408) panicked at thumbs\src\main.rs:64:40:
+called `Result::unwrap()` on an `Err` value: MultipartError { source: failed to read stream }

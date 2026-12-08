@@ -1,0 +1,5 @@
+$ dir /b   (after the programs ran)
+.env
+Cargo.toml
+build.rs
+hello_db.db

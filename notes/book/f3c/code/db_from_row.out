@@ -1,0 +1,2 @@
+$ cargo run -p database --bin from_row
+[Message { id: 1, message: "Hello World!" }, Message { id: 2, message: "Hello Galaxy!" }, Message { id: 3, message: "Hello Universe!" }]

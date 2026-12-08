@@ -1,0 +1,2 @@
+$ cargo run -p database --bin bind_wrong
+rows changed: 0

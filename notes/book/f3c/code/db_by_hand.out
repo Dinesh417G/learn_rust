@@ -1,0 +1,4 @@
+$ cargo run -p database --bin by_hand
+1: Hello World!
+2: Hello Galaxy!
+3: Hello Universe!

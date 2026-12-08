@@ -32,22 +32,23 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-07 22:10:14 +05:30 (trigger: SessionEnd)
-- Branch: main    HEAD: 2a71f64
-- Budget band: **normal** - 5h at 27% -> normal.
-- 5h used: 27%    7-day used: 64%
+- Refreshed: 2026-12-09 04:01:30 +05:30 (trigger: PreCompact)
+- Branch: main    HEAD: a52c108
+- Budget band: **limited** - 5h at 16% -> normal. 7-day at 81% is over 70%, so dropped one band tighter to limited.
+- 5h used: 16%    7-day used: 81%
 
 ### Working tree
 ```
-(clean)
+M .claude/session/HANDOFF.md
+?? notes/book/f3c/
 ```
 
 ### Last 5 commits
 ```
-2a71f64 progress: bye, books folder and Module 2 done
-0e88576 books: all story-book PDFs in one folder
-5c4d1d3 book: night shift with real affinity and priority runs
-b531d35 book: the day shift (Foundations 2.0-2.15, threads)
-6db6226 notes: Foundations 2.0-2.15 (threads to sending functions)
+a52c108 book: real work in the yard (Foundations 3.6-3.12, errors to pinning)
+7eef1b7 book: the service yard (Foundations 3.0-3.5, async and Tokio)
+735725d notes: Foundations 3.0-3.5 (async, Tokio, blocking, tests) with real runs
+51833bf plan: Module 3 async in three story books
+4b87c9f hold till 22:00
 ```
 <!-- AUTO:END -->

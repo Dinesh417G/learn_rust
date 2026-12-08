@@ -1,0 +1,25 @@
+(2_thumb.jpg deleted, server stopped)
+$ dir images
+1.jpg
+1_thumb.jpg
+2.jpg
+3.jpg
+3_thumb.jpg
+4.jpg
+4_thumb.jpg
+
+$ cargo run -p thumbs   (the server prints:)
+listening on http://127.0.0.1:3000
+
+$ dir images
+1.jpg
+1_thumb.jpg
+2.jpg
+2_thumb.jpg
+3.jpg
+3_thumb.jpg
+4.jpg
+4_thumb.jpg
+
+> GET /thumb/2
+  200  content-type: image/jpeg  (3014 bytes)

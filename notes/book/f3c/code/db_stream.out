@@ -1,0 +1,4 @@
+$ cargo run -p database --bin stream
+Message { id: 1, message: "Hello World!" }
+Message { id: 2, message: "Hello Galaxy!" }
+Message { id: 3, message: "Hello Universe!" }

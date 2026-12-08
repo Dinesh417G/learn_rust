@@ -1,0 +1,8 @@
+$ sqlx database create
+$ dir /b
+.env
+Cargo.toml
+build.rs
+hello_db.db
+$ sqlx migrate add initial
+Creating migrations\20261208222209_initial.sql

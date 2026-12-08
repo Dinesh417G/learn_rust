@@ -1,0 +1,20 @@
+$ cargo run -p tracing_demo --bin spans
+2026-12-08T22:22:08.024047Z  INFO hello_world: enter
+hello, world!
+2026-12-08T22:22:08.024103Z  INFO hello_world: exit
+2026-12-08T22:22:08.024110Z  INFO hello_world: enter
+2026-12-08T22:22:08.024117Z  INFO hello_world: exit
+2026-12-08T22:22:08.024124Z  INFO hello_world: close time.busy=91.7µs time.idle=28.2µs
+2026-12-08T22:22:08.024145Z  INFO sleepy_hello: enter
+2026-12-08T22:22:08.024165Z  INFO sleepy_hello: exit
+2026-12-08T22:22:09.024785Z  INFO sleepy_hello: enter
+hello after a nap
+2026-12-08T22:22:09.024839Z  INFO sleepy_hello: exit
+2026-12-08T22:22:09.024847Z  INFO sleepy_hello: enter
+2026-12-08T22:22:09.024853Z  INFO sleepy_hello: exit
+2026-12-08T22:22:09.024863Z  INFO sleepy_hello: close time.busy=90.4µs time.idle=1.00s
+2026-12-08T22:22:09.024900Z  INFO doubler: enter n=4 number=4
+2026-12-08T22:22:09.024908Z  INFO doubler: exit n=4 number=4
+2026-12-08T22:22:09.024914Z  INFO doubler: enter n=4 number=4
+2026-12-08T22:22:09.024920Z  INFO doubler: exit n=4 number=4
+2026-12-08T22:22:09.024926Z  INFO doubler: close time.busy=12.6µs time.idle=14.3µs n=4 number=4

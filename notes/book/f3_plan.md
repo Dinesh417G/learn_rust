@@ -9,7 +9,7 @@ capture each video at 1.75x (`tools/lesson_capture.py`, raw in gitignored `ardan
 |---|---|---|---|---|---|
 | 7 | `notes/book/f3a` | 3.0-3.5 intro, async/await, Tokio, futures, blocking, testing | 2.3.1-2.3.6 | 66 min | ~38 min |
 | 8 | `notes/book/f3b` | 3.6-3.12 errors, file I/O, network I/O, channels, shared state, select, pinning | 2.3.7-2.3.13 | 127 min | ~73 min |
-| 9 | `notes/book/f3c` | 3.13-3.16 tracing, databases, Axum, thumbnail server; Review PDF + Quiz side page | 2.3.14-2.3.19 | 148 min | ~85 min |
+| 9 | `notes/book/f3c` | 3.13-3.16 tracing, databases, Axum, thumbnail server; Review PDF + Quiz side page (DONE 2026-12-09, books/9_foundations_3_front_office.pdf, 36 p) | 2.3.14-2.3.19 | 148 min | ~85 min |
 
 Story picture (vehicle world): the service yard. One mechanic, many vehicles. `.await` = park the
 vehicle while parts come, work on the next one. Tokio = the yard foreman who hands out jobs.

@@ -1,0 +1,3 @@
+$ sqlx database create
+$ dir images.db*
+images.db

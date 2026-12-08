@@ -1,0 +1,9 @@
+$ cargo run -p thumbs --bin count_server   (empty table)
+> GET /
+  200  content-type: text/plain; charset=utf-8  (24 bytes)
+  0 images in the database
+
+$ cargo run -p thumbs --bin count_server   (after the uploads)
+> GET /
+  200  content-type: text/plain; charset=utf-8  (24 bytes)
+  4 images in the database

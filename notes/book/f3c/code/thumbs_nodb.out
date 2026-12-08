@@ -1,0 +1,5 @@
+$ cargo run -p thumbs   (before sqlx database create)
+Error: error returned from database: (code: 14) unable to open database file
+
+Caused by:
+    (code: 14) unable to open database file

@@ -1,0 +1,2 @@
+$ sqlx migrate add more_messages
+Creating migrations\20261208222211_more_messages.sql

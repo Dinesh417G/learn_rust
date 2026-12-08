@@ -1,0 +1,14 @@
+$ cargo run -p database   (first run: runs the new migration, updates message 4)
+Message { id: 1, message: "Hello World!" }
+Message { id: 2, message: "Hello Galaxy!" }
+Message { id: 3, message: "Hello Universe!" }
+Message { id: 4, message: "Updated Message" }
+Message { id: 5, message: "Yet Another Message" }
+Message { id: 6, message: "Messages Never End" }
+$ cargo run -p database   (second run: nothing new to migrate)
+Message { id: 1, message: "Hello World!" }
+Message { id: 2, message: "Hello Galaxy!" }
+Message { id: 3, message: "Hello Universe!" }
+Message { id: 4, message: "Updated Message" }
+Message { id: 5, message: "Yet Another Message" }
+Message { id: 6, message: "Messages Never End" }

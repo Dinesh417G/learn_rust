@@ -1,0 +1,6 @@
+$ cargo run -p database --bin traced   (RUST_LOG not set)
+6 messages
+$ RUST_LOG=debug cargo run -p database --bin traced
+<time> DEBUG sqlx::query: summary="PRAGMA foreign_keys = ON; …" db.statement="\n\nPRAGMA foreign_keys = ON; \n" rows_affected=0 rows_returned=0 elapsed=54.4µs elapsed_secs=5.44e-5
+<time> DEBUG sqlx::query: summary="SELECT id, message FROM …" db.statement="\n\nSELECT id, message FROM messages\n" rows_affected=0 rows_returned=6 elapsed=492.3µs elapsed_secs=0.0004923
+6 messages

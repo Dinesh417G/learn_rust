@@ -1,0 +1,4 @@
+$ cargo run -p tracing_demo --bin json
+{"timestamp":"2026-12-08T22:22:07.866606Z","level":"INFO","fields":{"message":"Starting up"},"target":"json"}
+{"timestamp":"2026-12-08T22:22:07.866705Z","level":"WARN","fields":{"message":"Are you sure this is a good idea?"},"target":"json"}
+{"timestamp":"2026-12-08T22:22:07.866716Z","level":"ERROR","fields":{"message":"Something went horribly wrong"},"target":"json"}

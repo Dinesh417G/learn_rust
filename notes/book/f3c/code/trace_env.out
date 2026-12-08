@@ -1,0 +1,10 @@
+$ cargo run -p tracing_demo --bin env_level   (RUST_LOG not set)
+2026-12-08T22:22:07.955871Z ERROR env_level: Something went horribly wrong
+$ RUST_LOG=warn cargo run -p tracing_demo --bin env_level
+2026-12-08T22:22:07.961613Z  WARN env_level: Are you sure this is a good idea?
+2026-12-08T22:22:07.961653Z ERROR env_level: Something went horribly wrong
+$ RUST_LOG=debug cargo run -p tracing_demo --bin env_level
+2026-12-08T22:22:07.966994Z DEBUG env_level: a flood of detail
+2026-12-08T22:22:07.967030Z  INFO env_level: Starting up
+2026-12-08T22:22:07.967037Z  WARN env_level: Are you sure this is a good idea?
+2026-12-08T22:22:07.967042Z ERROR env_level: Something went horribly wrong

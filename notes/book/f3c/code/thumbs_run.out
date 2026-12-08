@@ -1,0 +1,66 @@
+$ cargo run -p thumbs   (the server prints:)
+listening on http://127.0.0.1:3000
+
+(the browser's side, asked by this runner:)
+> GET /
+  200  content-type: text/html; charset=utf-8  (1335 bytes)
+  <!DOCTYPE html>
+  <html>
+  
+  <head>
+      <title>My Awesome Thumbnail Server</title>
+  </head>
+  
+  <body>
+      <h1>Welcome to ...
+> GET /images
+  200  content-type: application/json  (2 bytes)
+  []
+(upload red_truck.jpg, tags 'red truck', 58190 bytes of form)
+> POST /upload
+  200  content-type: text/html; charset=utf-8  (238 bytes)
+  <html>
+      <body>
+          Image Upload ...
+(upload yellow_bus.jpg, tags 'yellow bus', 58979 bytes of form)
+> POST /upload
+  200  content-type: text/html; charset=utf-8  (238 bytes)
+  <html>
+      <body>
+          Image Upload ...
+(upload blue_car.jpg, tags 'blue car', 7758 bytes of form)
+> POST /upload
+  200  content-type: text/html; charset=utf-8  (238 bytes)
+  <html>
+      <body>
+          Image Upload ...
+> GET /images
+  200  content-type: application/json  (85 bytes)
+  [{"id":1,"tags":"red truck"},{"id":2,"tags":"yellow bus"},{"id":3,"tags":"blue car"}]
+> POST /search
+  200  content-type: text/html; charset=utf-8  (446 bytes)
+  <!DOCTYPE html>
+  <html>
+  
+  <head>
+      <title>My Awesome Thumbnail Server</title>
+  </head>
+  
+  <body>
+      <h1>Welcome to the thumbnail server</h1>
+      <div id="thumbnails"><a href="/image/1"><img src='/thumb/1' /></a><br /></div>
+      <hr />
+      <form method="post" action="/search">
+          <input type="text" name="tags" value="" placeholder="Tags" /> <br />
+          <input type="submit" value="Search" />
+      </form>
+  
+  </body>
+  
+  </html>
+> GET /thumb/1
+  200  content-type: image/jpeg  (2810 bytes)
+  content-disposition: filename=images/1_thumb.jpg
+> GET /image/1
+  200  content-type: image/jpeg  (57980 bytes)
+  content-disposition: filename=images/1.jpg

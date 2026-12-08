@@ -1,0 +1,4 @@
+$ cargo run -p tracing_demo --bin configured
+2026-12-08T22:22:07.804960Z  INFO ThreadId(01) tracing_demo\src\bin\configured.rs:13: Starting up
+2026-12-08T22:22:07.805035Z  WARN ThreadId(01) tracing_demo\src\bin\configured.rs:14: Are you sure this is a good idea?
+2026-12-08T22:22:07.805046Z ERROR ThreadId(01) tracing_demo\src\bin\configured.rs:15: Something went horribly wrong

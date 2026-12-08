@@ -1,0 +1,4 @@
+$ cargo run -p tracing_demo
+2026-12-08T22:22:07.749045Z  INFO tracing_demo: Starting up
+2026-12-08T22:22:07.749104Z  WARN tracing_demo: Are you sure this is a good idea?
+2026-12-08T22:22:07.749115Z ERROR tracing_demo: Something went horribly wrong

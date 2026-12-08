@@ -1,0 +1,717 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Front Office - Foundations 3.13-3.16</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; } .scene { break-inside: avoid; } h2 { break-after: avoid; font-family: Arial, sans-serif; font-size: 15pt; margin: 4mm 0 2mm 0; }</style><div class="cover"><h1>The Front Office</h1><h2>A logbook, a records room, a counter for customers and a photo desk (Ultimate Rust Foundations, Module 3, lessons 3.13 to 3.16)</h2><svg viewBox="0 0 700 280" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="150" y="20" width="400" height="190" fill="#fff" stroke="#000" stroke-width="3"/><path d="M140,20 L350,-0 L560,20 Z" fill="#000"/><text x="350" y="44" font-size="16" text-anchor="middle" font-weight="bold" fill="#000">FRONT OFFICE</text><rect x="170" y="62" width="80" height="22" fill="#000"/><text x="210.0" y="78" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#fff">/</text><rect x="170" y="84" width="80" height="46" fill="#fff" stroke="#000" stroke-width="2"/><line x1="170" y1="114" x2="250" y2="114" stroke="#000" stroke-width="2"/><rect x="262" y="62" width="80" height="22" fill="#000"/><text x="302.0" y="78" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#fff">/json</text><rect x="262" y="84" width="80" height="46" fill="#fff" stroke="#000" stroke-width="2"/><line x1="262" y1="114" x2="342" y2="114" stroke="#000" stroke-width="2"/><rect x="354" y="62" width="80" height="22" fill="#000"/><text x="394.0" y="78" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#fff">/upload</text><rect x="354" y="84" width="80" height="46" fill="#fff" stroke="#000" stroke-width="2"/><line x1="354" y1="114" x2="434" y2="114" stroke="#000" stroke-width="2"/><rect x="446" y="62" width="90" height="22" fill="#000"/><text x="491.0" y="78" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#fff">/images</text><rect x="446" y="84" width="90" height="46" fill="#fff" stroke="#000" stroke-width="2"/><line x1="446" y1="114" x2="536" y2="114" stroke="#000" stroke-width="2"/><rect x="170" y="146" width="130" height="62" fill="#fff" stroke="#000" stroke-width="2"/><line x1="235.0" y1="146" x2="235.0" y2="208" stroke="#000" stroke-width="1"/><text x="178" y="168" font-size="11" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">INFO</text><text x="178" y="186" font-size="11" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">WARN</text><rect x="330" y="140" width="70" height="70" fill="#fff" stroke="#000" stroke-width="2.4"/><rect x="336" y="145" width="58" height="26" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="355.0" y="155" width="20" height="5" fill="#000"/><rect x="336" y="175" width="58" height="26" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="355.0" y="185" width="20" height="5" fill="#000"/><rect x="440" y="150" width="54" height="40" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="478.88" cy="162.0" r="4.0" fill="none" stroke="#000" stroke-width="1.5"/><path d="M443,187 L458.9,168.0 L472.4,187 Z" fill="#000"/><g transform="translate(20,160) scale(0.7)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><circle cx="610" cy="150" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="599" y="161" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="610" y="202" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">customer</text><text x="350" y="262" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the yard from Books 7 and 8 opens its door to customers</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the doors open</div><h1>How to read this story</h1><p class="story">The yard of Books 7 and 8 could do real work by now: it read thick manuals, answered the phone and raced jobs against the clock. But nobody outside knew it. 'Today we open a front office,' said the Old Mechanic. 'First a logbook, so we know what happened and how long it took. Then a records room that remembers everything after closing time. Then a counter where customers walk up and ask. And last a photo desk, where all three work together.' This story is lessons 3.13 to 3.16, the end of the async module.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>the logbook every bay writes into</td><td><code>tracing</code>: <code>info!</code>, <code>warn!</code>, <code>error!</code></td><td>the event and alarm log</td></tr><tr><td>the clerk who decides where the lines go</td><td>a subscriber (<code>tracing-subscriber</code>)</td><td>the logger task: screen, file or server</td></tr><tr><td>the dial on how much gets written</td><td><code>RUST_LOG</code> (feature env-filter)</td><td>the alarm class filter</td></tr><tr><td>the stopwatch card on a job</td><td>a span, <code>#[tracing::instrument]</code></td><td>cycle-time measurement of one block</td></tr><tr><td>the records room</td><td>a database (SQLite) through <code>sqlx</code></td><td>the batch / recipe records in SQL</td></tr><tr><td>the label on the door: where the cabinet is</td><td><code>.env</code> with <code>DATABASE_URL</code></td><td>the connection settings of the historian</td></tr><tr><td>numbered renovation orders</td><td>migrations</td><td>a versioned schema with every HMI update</td></tr><tr><td>the counter and its windows</td><td>Axum: a <code>Router</code> and routes</td><td>the web server in the controller</td></tr><tr><td>the clerk behind a window</td><td>a handler: an async fn</td><td>the code behind one web page</td></tr><tr><td>the photo desk and its back shed</td><td>the thumbnail server with <code>spawn_blocking</code></td><td>a slow job handed to a background task</td></tr></table><div class="chap"><div class="num">The Front Office · Chapter 1</div><h1>The logbook</h1><div class="video">video 2.3.14 · 3.13 Tokio Tracing (22:55)</div><p class="story">Every big yard keeps a logbook. &#x27;Start of day,&#x27; &#x27;are you sure about that lift?&#x27;, &#x27;the crane failed.&#x27; On a quiet day you write only the trouble; when something strange is going on, you write everything. &#x27;Two people make a logbook work,&#x27; said the Old Mechanic. &#x27;The bays that write, and the clerk who decides where it goes.&#x27;</p></div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(10,10) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(10,90) scale(0.5)"><rect x="0" y="0" width="175" height="54" rx="7" fill="#fff" stroke="#000" stroke-width="2.4"/><rect x="12" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="38" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="64" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="90" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="116" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="142" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="12" y="30" width="16" height="22" fill="none" stroke="#000" stroke-width="1.3"/><circle cx="36" cy="56" r="11" fill="#000"/><circle cx="36" cy="56" r="4.18" fill="#fff"/><circle cx="144" cy="56" r="11" fill="#000"/><circle cx="144" cy="56" r="4.18" fill="#fff"/></g><line x1="120" y1="40" x2="250" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="170" y="40" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">info!</text><line x1="110" y1="120" x2="250" y2="95" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="170" y="128" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">warn!  error!</text><rect x="255" y="55" width="150" height="56" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="330.0" y="78.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">THE CLERK</text><text x="330.0" y="96.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">the subscriber</text><line x1="407" y1="70" x2="505" y2="30" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="407" y1="83" x2="505" y2="85" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="407" y1="96" x2="505" y2="140" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="510" y="10" width="180" height="36" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="600.0" y="32.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the screen (fmt)</text><rect x="510" y="66" width="180" height="36" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="600.0" y="88.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">a JSON file (json)</text><rect x="510" y="122" width="180" height="36" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="600.0" y="144.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">OpenTelemetry server</text><text x="180" y="165" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the bays: libraries emit</text></svg><p>The <code>tracing</code> crate is the pen: libraries use it to write events. It does not care about the format. A running program also needs a subscriber, the clerk that receives the events and sends them somewhere. You can swap the clerk without touching the bays. Two or three years ago everybody used the <code>log</code> crate; now the ecosystem is moving to tracing: similar, more options, better architected. It works in sync and async code.</p><div class="scene"><h3>Two lines to open the logbook</h3><div class="lbl">WRITTEN (tracing_demo/src/main.rs)</div><div class="code">#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    // an application subscribes to the events; libraries only emit them
+    let subscriber = tracing_subscriber::FmtSubscriber::new();
+    // make it the default for the whole program
+    tracing::subscriber::set_global_default(subscriber)?;
+
+    tracing::info!(&quot;Starting up&quot;);
+    tracing::warn!(&quot;Are you sure this is a good idea?&quot;);
+    tracing::error!(&quot;Something went horribly wrong&quot;);
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p tracing_demo
+2026-12-08T22:22:07.749045Z  INFO tracing_demo: Starting up
+2026-12-08T22:22:07.749104Z  WARN tracing_demo: Are you sure this is a good idea?
+2026-12-08T22:22:07.749115Z ERROR tracing_demo: Something went horribly wrong</div><p>A time stamp in UTC (the Z), the level, the program's name, the message. <code>FmtSubscriber::new()</code> makes a clerk with the defaults; it does nothing until <code>set_global_default</code> puts it at the desk for the whole program. That can fail, so <code>?</code> and anyhow. On a terminal the level is coloured. The build pulls in many crates: colour support, channels and slab storage so logging does not allocate, cheap enough for everything to log.</p></div><div class="scene"><h3>Tell the clerk how to write</h3><div class="lbl">WRITTEN (tracing_demo/src/bin/configured.rs)</div><div class="code">    let subscriber = tracing_subscriber::fmt()
+        .compact() // a shorter line
+        .with_file(true) // which file sent it
+        .with_line_number(true) // which line
+        .with_thread_ids(true) // which thread
+        .with_target(false) // not the program&#x27;s name
+        .finish();
+    tracing::subscriber::set_global_default(subscriber)?;
+
+    tracing::info!(&quot;Starting up&quot;);
+    tracing::warn!(&quot;Are you sure this is a good idea?&quot;);
+    tracing::error!(&quot;Something went horribly wrong&quot;);</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p tracing_demo --bin configured
+2026-12-08T22:22:07.804960Z  INFO ThreadId(01) tracing_demo\src\bin\configured.rs:13: Starting up
+2026-12-08T22:22:07.805035Z  WARN ThreadId(01) tracing_demo\src\bin\configured.rs:14: Are you sure this is a good idea?
+2026-12-08T22:22:07.805046Z ERROR ThreadId(01) tracing_demo\src\bin\configured.rs:15: Something went horribly wrong</div><p>The thread id, and the file and line in a form VS Code opens with Ctrl+click. Handy while developing; maybe switch file and line off when you ship, or you describe your source code to the customer. Colour off when the log goes to a file: not every log system strips the colour codes.</p></div><div class="scene"><h3>A logbook a machine can read</h3><p>Add the feature <code>json</code> to tracing-subscriber and put <code>.json()</code> right after <code>fmt()</code>.</p><div class="lbl">WRITTEN (tracing_demo/src/bin/json.rs, line 4)</div><div class="code">    let subscriber = tracing_subscriber::fmt().json().finish();</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p tracing_demo --bin json
+{&quot;timestamp&quot;:&quot;2026-12-08T22:22:07.866606Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;Starting up&quot;},&quot;target&quot;:&quot;json&quot;}
+{&quot;timestamp&quot;:&quot;2026-12-08T22:22:07.866705Z&quot;,&quot;level&quot;:&quot;WARN&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;Are you sure this is a good idea?&quot;},&quot;target&quot;:&quot;json&quot;}
+{&quot;timestamp&quot;:&quot;2026-12-08T22:22:07.866716Z&quot;,&quot;level&quot;:&quot;ERROR&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;Something went horribly wrong&quot;},&quot;target&quot;:&quot;json&quot;}</div><p>Structured logging: one object per event, ready for a log server. crates.io has many more: log rotation, other formats, logging straight into a database.</p></div><div class="scene"><h3>The dial: RUST_LOG</h3><p>Feature <code>env-filter</code>: the level comes from an environment variable, so the service start-up decides how chatty the program is.</p><div class="lbl">WRITTEN (tracing_demo/src/bin/env_level.rs)</div><div class="code">    tracing_subscriber::fmt()
+        .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
+        .init();
+
+    tracing::debug!(&quot;a flood of detail&quot;);
+    tracing::info!(&quot;Starting up&quot;);
+    tracing::warn!(&quot;Are you sure this is a good idea?&quot;);
+    tracing::error!(&quot;Something went horribly wrong&quot;);</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p tracing_demo --bin env_level   (RUST_LOG not set)
+2026-12-08T22:22:07.955871Z ERROR env_level: Something went horribly wrong
+$ RUST_LOG=warn cargo run -p tracing_demo --bin env_level
+2026-12-08T22:22:07.961613Z  WARN env_level: Are you sure this is a good idea?
+2026-12-08T22:22:07.961653Z ERROR env_level: Something went horribly wrong
+$ RUST_LOG=debug cargo run -p tracing_demo --bin env_level
+2026-12-08T22:22:07.966994Z DEBUG env_level: a flood of detail
+2026-12-08T22:22:07.967030Z  INFO env_level: Starting up
+2026-12-08T22:22:07.967037Z  WARN env_level: Are you sure this is a good idea?
+2026-12-08T22:22:07.967042Z ERROR env_level: Something went horribly wrong</div><p>Not set means errors only, not everything. <code>RUST_LOG=warn</code> adds the warning; <code>RUST_LOG=debug</code> opens the flood. Production: warnings and errors. Developing: debug. Info: things like 'starting up'.</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="200" height="100" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="120" y="44" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">STOPWATCH CARD</text><text x="120" y="66" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">job: sleepy_hello</text><text x="120" y="86" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">busy  90 µs</text><text x="120" y="106" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">idle  1.00 s</text><line x1="225" y1="70" x2="300" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="305" y="20" width="170" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="390.0" y="46.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">busy = working</text><rect x="305" y="76" width="170" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="390.0" y="102.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">idle = waiting</text><circle cx="530" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="519" y="41" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="530" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">works</text><circle cx="620" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="609" y="41" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="620" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">waits</text><text x="350" y="145" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">a span stamps enter, exit and close on each job</text></svg><div class="scene"><h3>The stopwatch card: spans</h3><div class="lbl">WRITTEN (tracing_demo/src/bin/spans.rs)</div><div class="code">#[tracing::instrument]
+async fn hello_world() {
+    println!(&quot;hello, world!&quot;);
+}
+
+#[tracing::instrument]
+async fn sleepy_hello() {
+    tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    println!(&quot;hello after a nap&quot;);
+}
+
+#[tracing::instrument(name = &quot;doubler&quot;, fields(number = %n))]
+async fn double(n: u32) -&gt; u32 {
+    n * 2
+}
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    let subscriber = tracing_subscriber::fmt()
+        .compact()
+        .with_target(false)
+        .with_span_events(FmtSpan::ENTER | FmtSpan::EXIT | FmtSpan::CLOSE)
+        .finish();
+    tracing::subscriber::set_global_default(subscriber)?;
+
+    hello_world().await;
+    sleepy_hello().await;
+    double(4).await;</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p tracing_demo --bin spans
+2026-12-08T22:22:08.024047Z  INFO hello_world: enter
+hello, world!
+2026-12-08T22:22:08.024103Z  INFO hello_world: exit
+2026-12-08T22:22:08.024110Z  INFO hello_world: enter
+2026-12-08T22:22:08.024117Z  INFO hello_world: exit
+2026-12-08T22:22:08.024124Z  INFO hello_world: close time.busy=91.7µs time.idle=28.2µs
+2026-12-08T22:22:08.024145Z  INFO sleepy_hello: enter
+2026-12-08T22:22:08.024165Z  INFO sleepy_hello: exit
+2026-12-08T22:22:09.024785Z  INFO sleepy_hello: enter
+hello after a nap
+2026-12-08T22:22:09.024839Z  INFO sleepy_hello: exit
+2026-12-08T22:22:09.024847Z  INFO sleepy_hello: enter
+2026-12-08T22:22:09.024853Z  INFO sleepy_hello: exit
+2026-12-08T22:22:09.024863Z  INFO sleepy_hello: close time.busy=90.4µs time.idle=1.00s
+2026-12-08T22:22:09.024900Z  INFO doubler: enter n=4 number=4
+2026-12-08T22:22:09.024908Z  INFO doubler: exit n=4 number=4
+2026-12-08T22:22:09.024914Z  INFO doubler: enter n=4 number=4
+2026-12-08T22:22:09.024920Z  INFO doubler: exit n=4 number=4
+2026-12-08T22:22:09.024926Z  INFO doubler: close time.busy=12.6µs time.idle=14.3µs n=4 number=4</div><p><code>#[tracing::instrument]</code> wraps each call in a span. Spans are not printed unless you ask with <code>with_span_events</code> (the type <code>FmtSpan</code> lives in <code>tracing_subscriber::fmt::format</code>). ENTER and EXIT mark the moments; CLOSE comes when the span ends and carries the times. The one-second nap lands in idle, the work stays tiny in busy. An async span is entered and left once per poll: sleepy_hello shows three. <code>fields(number = %n)</code> adds your own data to every line.</p></div><p>His run showed <code>busy=517µs idle=274µs</code> in debug mode, where switching tasks costs more. Instrument a parent and its children: the parent shows how long it sat idle while the children ran. Idle too high? Instrument the functions it calls. Timing without a profiler or a separate benchmark (still write one when you improve an algorithm).</p><table class="t"><tr><th>Third option</th><th>What it gives</th></tr><tr><td>OpenTelemetry subscriber + a URL</td><td>every event goes into the company's telemetry system, next to the non-Rust apps</td></tr><tr><td>tokio-console</td><td>a live htop-like board of every async task: busy, scheduled, idle, poll counts, percentiles</td></tr></table><p>tokio-console needs <code>--cfg tokio_unstable</code> in the cargo config (global, everything recompiles), the <code>console-subscriber</code> crate in place of the normal clerk, and <code>cargo install tokio-console</code>. The program then listens on port 6669. His screenshot came from production traffic-shaping code at an internet provider: one task was busy 34 µs and scheduled 19 µs over weeks, half its polls finished in 94 µs, but P99 was 839 µs. The cause of the slow writes: a bad network cable. (No run here: console-subscriber is not in this PC's offline crate cache.)</p><div class="mentor"><b>The Old Mechanic:</b> Log normal activity at info, doubts at warn, failures at error, and set the level from the environment. Put spans on the parts you want timed. It is one of the best implemented parts of the Tokio stack: make it part of your workflow.</div><div class="mentor"><b>On the PLC panel:</b> The same as a PLC event log with severity classes and a filter, plus cycle-time measurement of one function block: time spent working against time spent waiting for a done bit.</div><div class="chap"><div class="num">The Front Office · Chapter 2</div><h1>The records room</h1><div class="video">video 2.3.15 · 3.14 Working with Databases (34:12)</div><p class="story">The logbook says what happened today. But when the yard closes, who remembers which car came in, and what was done to it? &#x27;A records room,&#x27; said the Old Mechanic, and unlocked a door at the back. &#x27;A cabinet, a label on the door that says where it is, and a rule: every change to the cabinet comes on a numbered order.&#x27;</p></div><svg viewBox="0 0 700 180" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="150" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="85.0" y="40.7" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">.env</text><text x="85.0" y="57.7" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">DATABASE_URL</text><text x="85" y="88" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the label on the door</text><line x1="162" y1="45" x2="250" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="205" y="48" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">where?</text><rect x="255" y="20" width="100" height="100" fill="#fff" stroke="#000" stroke-width="2.4"/><rect x="261" y="25" width="88" height="26" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="295.0" y="35" width="20" height="5" fill="#000"/><rect x="261" y="55" width="88" height="26" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="295.0" y="65" width="20" height="5" fill="#000"/><rect x="261" y="85" width="88" height="26" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="295.0" y="95" width="20" height="5" fill="#000"/><text x="305.0" y="136" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">hello_db.db</text><rect x="420" y="10" width="130" height="32" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="485.0" y="29.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">order 1: initial</text><rect x="420" y="50" width="130" height="32" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="485.0" y="69.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">order 2: more</text><rect x="420" y="90" width="130" height="32" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="485.0" y="109.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">order 3: ...</text><line x1="418" y1="26" x2="358" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="418" y1="66" x2="358" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="570" y="20" width="120" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="630.0" y="42.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">stamp list:</text><text x="630.0" y="58.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">1 done</text><text x="630.0" y="74.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">2 done</text><text x="630" y="110" font-size="10" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">(the migrations table)</text><text x="350" y="170" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">migrations: numbered orders, each carried out once</text></svg><p><code>sqlx</code> is 'very much the gold standard' for talking to a database directly. It is picky about features: a runtime (Tokio), and the database you use. SQLite here, so nobody installs a heavy database server. Fewer features, smaller program. <code>cargo install sqlx-cli</code> brings a command-line tool for creating databases and running migrations.</p><div class="scene"><h3>Label the door and build the cabinet</h3><div class="lbl">WRITTEN (database/.env)</div><div class="code">DATABASE_URL=&quot;sqlite:hello_db.db&quot;</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ sqlx database create
+$ dir /b
+.env
+Cargo.toml
+build.rs
+hello_db.db
+$ sqlx migrate add initial
+Creating migrations\20261208222209_initial.sql</div><p><code>sqlx database create</code> says nothing, but <code>hello_db.db</code> is there. <code>sqlx migrate add initial</code> makes a migrations folder with a time-stamped file (UTC). Writing the SQL is up to you:</p></div><div class="scene"><h3>Order 1</h3><div class="lbl">WRITTEN (migrations/20261208222209_initial.sql)</div><div class="code">-- Create a messages table
+CREATE TABLE IF NOT EXISTS messages
+(
+    id          INTEGER PRIMARY KEY NOT NULL,
+    message     TEXT                NOT NULL
+);
+
+--- Insert some test messages
+INSERT INTO messages (id, message) VALUES (1, &#x27;Hello World!&#x27;);
+INSERT INTO messages (id, message) VALUES (2, &#x27;Hello Galaxy!&#x27;);
+INSERT INTO messages (id, message) VALUES (3, &#x27;Hello Universe!&#x27;);</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ sqlx migrate run
+Applied 20261208222209/migrate initial (454.8µs)
+$ dir /b
+.env
+Cargo.toml
+build.rs
+hello_db.db</div><p>He likes ids that mean nothing (synthetic keys), so joins never depend on meaning. 'No database ever survives first contact with reality': more orders will come, and sqlx runs only the new ones. His run took 7 ms and left the SQLite shared-memory and write-ahead-log files beside the database; today's run leaves none, and the cabinet works anyway. With no URL at all, SQLite lives in memory for as long as the program runs.</p></div><div class="scene"><h3>Read the cards the hard way</h3><div class="lbl">WRITTEN (database/src/bin/by_hand.rs)</div><div class="code">async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    // read .env and turn it into environment variables
+    dotenvy::dotenv()?;
+    let db_url = std::env::var(&quot;DATABASE_URL&quot;)?;
+
+    // a connection pool: clone it and send it wherever the database is needed
+    let pool = sqlx::SqlitePool::connect(&amp;db_url).await?;
+
+    let messages = sqlx::query(&quot;SELECT id, message FROM messages&quot;)
+        .map(|row: sqlx::sqlite::SqliteRow| {
+            let id: i64 = row.get(0);
+            let message: String = row.get(1);
+            (id, message)
+        })
+        .fetch_all(&amp;pool)
+        .await?;
+
+    for (id, message) in messages {
+        println!(&quot;{id}: {message}&quot;);
+    }
+    Ok(())</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p database --bin by_hand
+1: Hello World!
+2: Hello Galaxy!
+3: Hello Universe!</div><p><code>dotenv()</code> turns the label into environment variables; a value set by the service start-up wins. The pool is like an Arc: clone it and hand it to whoever needs the cabinet. <code>query</code> does nothing yet; <code>map</code> turns each row into a tuple with <code>row.get(0)</code> (a SQLite integer is i64); <code>fetch_all</code> goes to the cabinet and fills a Vec. Naming the columns instead of * fixes their order. The first build compiles SQLite itself, 'a giant C program'.</p></div><div class="scene"><h3>A form whose boxes match the card: FromRow</h3><div class="lbl">WRITTEN (database/src/bin/from_row.rs)</div><div class="code">#[derive(Debug, FromRow)]
+#[allow(dead_code)]
+struct Message {
+    id: i64,         // field names must match the column names
+    message: String,
+}
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    dotenvy::dotenv()?;
+    let db_url = std::env::var(&quot;DATABASE_URL&quot;)?;
+    let pool = sqlx::SqlitePool::connect(&amp;db_url).await?;
+
+    let messages = sqlx::query_as::&lt;_, Message&gt;(&quot;SELECT id, message FROM messages&quot;)
+        .fetch_all(&amp;pool)
+        .await?;
+    println!(&quot;{messages:?}&quot;);</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p database --bin from_row
+[Message { id: 1, message: &quot;Hello World!&quot; }, Message { id: 2, message: &quot;Hello Galaxy!&quot; }, Message { id: 3, message: &quot;Hello Universe!&quot; }]</div><p>The field names must match the column names (rename with AS in a join). <code>query_as::&lt;_, Message&gt;</code>: the first type is almost always <code>_</code>. No map, no get: one line, strong types, fast. sqlx is not an ORM; for that use Diesel (with diesel-async) or SeaORM.</p></div><div class="scene"><h3>Card by card: a stream</h3><div class="lbl">WRITTEN (database/src/bin/stream.rs)</div><div class="code">    let mut message_stream =
+        sqlx::query_as::&lt;_, Message&gt;(&quot;SELECT id, message FROM messages&quot;).fetch(&amp;pool);
+    while let Some(message) = message_stream.try_next().await? {
+        println!(&quot;{message:?}&quot;);
+    }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p database --bin stream
+Message { id: 1, message: &quot;Hello World!&quot; }
+Message { id: 2, message: &quot;Hello Galaxy!&quot; }
+Message { id: 3, message: &quot;Hello Universe!&quot; }</div><p><code>fetch_all</code> carries the whole drawer to your desk: the database works, then every row is turned into a Message in a Vec, memory paid twice. <code>fetch</code> hands over one card at a time (its type is a pinned, boxed stream; sqlx does the pinning). <code>try_next</code> from the futures crate says what went wrong. <code>fetch_one</code> when you expect exactly one.</p></div><div class="scene"><h3>The program carries out its own orders</h3><p>A second order, <code>sqlx migrate add more_messages</code>:</p><div class="lbl">WRITTEN (migrations/20261208222211_more_messages.sql)</div><div class="code">INSERT INTO messages (id, message) VALUES (4, &#x27;Another Message&#x27;);
+INSERT INTO messages (id, message) VALUES (5, &#x27;Yet Another Message&#x27;);
+INSERT INTO messages (id, message) VALUES (6, &#x27;Messages Never End&#x27;);</div><div class="lbl">WRITTEN (database/src/main.rs)</div><div class="code">async fn update_message(id: i64, message: &amp;str, pool: &amp;sqlx::SqlitePool) -&gt; anyhow::Result&lt;()&gt; {
+    sqlx::query(&quot;UPDATE messages SET message = ? WHERE id = ?&quot;)
+        .bind(message) // first ?
+        .bind(id) // second ?
+        .execute(pool)
+        .await?;
+    Ok(())
+}
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    dotenvy::dotenv()?;
+    let db_url = std::env::var(&quot;DATABASE_URL&quot;)?;
+    let pool = sqlx::SqlitePool::connect(&amp;db_url).await?;
+
+    // run any migration this database has not seen yet (needs the pool)
+    sqlx::migrate!(&quot;./migrations&quot;).run(&amp;pool).await?;
+
+    update_message(4, &quot;Updated Message&quot;, &amp;pool).await?;
+
+    let mut message_stream =
+        sqlx::query_as::&lt;_, Message&gt;(&quot;SELECT id, message FROM messages&quot;).fetch(&amp;pool);
+    while let Some(message) = message_stream.try_next().await? {
+        println!(&quot;{message:?}&quot;);
+    }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p database   (first run: runs the new migration, updates message 4)
+Message { id: 1, message: &quot;Hello World!&quot; }
+Message { id: 2, message: &quot;Hello Galaxy!&quot; }
+Message { id: 3, message: &quot;Hello Universe!&quot; }
+Message { id: 4, message: &quot;Updated Message&quot; }
+Message { id: 5, message: &quot;Yet Another Message&quot; }
+Message { id: 6, message: &quot;Messages Never End&quot; }
+$ cargo run -p database   (second run: nothing new to migrate)
+Message { id: 1, message: &quot;Hello World!&quot; }
+Message { id: 2, message: &quot;Hello Galaxy!&quot; }
+Message { id: 3, message: &quot;Hello Universe!&quot; }
+Message { id: 4, message: &quot;Updated Message&quot; }
+Message { id: 5, message: &quot;Yet Another Message&quot; }
+Message { id: 6, message: &quot;Messages Never End&quot; }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ sqlx migrate info
+20261208222209/installed initial
+20261208222211/installed more messages</div><p><code>sqlx::migrate!</code> runs every order the cabinet has not seen, after the pool exists. Ship the program with its migrations folder and the database updates itself. <code>execute</code> sends any statement (INSERT, UPDATE, DELETE, a stored procedure) and answers only worked or failed.</p></div><p>The <code>?</code> marks are blanks filled by <code>.bind</code>, in order. A customer's words never become part of the order itself, so 'Bobby Drop Tables' (the xkcd kid) cannot rewrite it. The Old Mechanic's own blank order:</p><div class="scene"><h3>Blanks filled in the wrong order</h3><div class="lbl">WRITTEN (database/src/bin/bind_wrong.rs)</div><div class="code">async fn update_message(id: i64, message: &amp;str, pool: &amp;sqlx::SqlitePool) -&gt; anyhow::Result&lt;u64&gt; {
+    let result = sqlx::query(&quot;UPDATE messages SET message = ? WHERE id = ?&quot;)
+        .bind(id) // goes into the FIRST ? : message = 4
+        .bind(message) // goes into the SECOND ? : WHERE id = &#x27;Updated Message&#x27;
+        .execute(pool)
+        .await?;
+    Ok(result.rows_affected())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p database --bin bind_wrong
+rows changed: 0</div><p>His first run did exactly this: the id went into the message blank, the text into the id blank. No error at all: zero rows matched. Swapped back, row 4 says Updated Message.</p></div><div class="mentor"><b>The Old Mechanic:</b> Write WHERE id = ? first, then the middle. I once ran an UPDATE without a WHERE and spent twenty minutes restoring a backup after every article on a major news site turned into the word quilting. Don&#x27;t be me.</div><div class="scene"><h3>The records room in the logbook</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p database --bin traced   (RUST_LOG not set)
+6 messages
+$ RUST_LOG=debug cargo run -p database --bin traced
+&lt;time&gt; DEBUG sqlx::query: summary=&quot;PRAGMA foreign_keys = ON; …&quot; db.statement=&quot;\n\nPRAGMA foreign_keys = ON; \n&quot; rows_affected=0 rows_returned=0 elapsed=54.4µs elapsed_secs=5.44e-5
+&lt;time&gt; DEBUG sqlx::query: summary=&quot;SELECT id, message FROM …&quot; db.statement=&quot;\n\nSELECT id, message FROM messages\n&quot; rows_affected=0 rows_returned=6 elapsed=492.3µs elapsed_secs=0.0004923
+6 messages</div><p>At debug level sqlx logs every query with its time. He prefers instrumenting your own query functions: you choose what is logged, not the library.</p></div><div class="mentor"><b>The Old Mechanic:</b> Develop on the same kind of database you run in production. If you build for Postgres, test with Postgres. SQL that runs on one can fail badly on another, and you only find out when it bites.</div><div class="mentor"><b>On the PLC panel:</b> Like a batch historian: the HMI writes each batch record into SQL through a configured connection, and a schema version number decides which upgrade scripts still have to run.</div><div class="chap"><div class="num">The Front Office · Chapter 3</div><h1>The counter</h1><div class="video">video 2.3.16 · 3.15 Axum (18:55)</div><p class="story">Now the yard had a logbook and a records room. &#x27;All we need is a counter,&#x27; said the Old Mechanic. He hung signs over the windows: one for a plain answer, one for a printed page, one for a form a computer can read. &#x27;A customer walks up to a sign, and the clerk behind it answers.&#x27;</p></div><svg viewBox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><circle cx="40" cy="60" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="29" y="71" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="40" y="112" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">customer</text><line x1="60" y1="80" x2="140" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="100" y="70" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">GET /json</text><rect x="145" y="40" width="120" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="205.0" y="75.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">ROUTER</text><text x="205.0" y="92.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">reads the sign</text><line x1="267" y1="60" x2="340" y2="30" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="267" y1="80" x2="340" y2="90" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="267" y1="100" x2="340" y2="150" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="345" y="6" width="100" height="22" fill="#000"/><text x="395.0" y="22" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#fff">/text</text><rect x="345" y="28" width="100" height="46" fill="#fff" stroke="#000" stroke-width="2"/><line x1="345" y1="58" x2="445" y2="58" stroke="#000" stroke-width="2"/><rect x="345" y="72" width="100" height="22" fill="#000"/><text x="395.0" y="88" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#fff">/json</text><rect x="345" y="94" width="100" height="46" fill="#fff" stroke="#000" stroke-width="2"/><line x1="345" y1="124" x2="445" y2="124" stroke="#000" stroke-width="2"/><rect x="345" y="140" width="100" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="395.0" y="163.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">no sign: 404</text><line x1="447" y1="40" x2="520" y2="40" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="447" y1="106" x2="520" y2="106" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="525" y="20" width="165" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="607.5" y="44.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">Hello, world!</text><rect x="525" y="86" width="165" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="607.5" y="110.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">{&quot;message&quot;: ...}</text><text x="608" y="150" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the handler&#x27;s answer,</text><text x="608" y="165" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">in the right envelope</text></svg><p>Axum (A-X-U-M) comes from the Tokio team: near the top of the TechEmpower web benchmarks, built on tower and hyper (so it has dependency injection), small enough for a traffic-shaping box, big enough for tens of thousands of requests. <code>cargo add axum</code>: forms, JSON, Tokio and tower's logging are in by default; multipart forms, WebSockets and more are features.</p><div class="scene"><h3>The whole counter</h3><div class="lbl">WRITTEN (hello_web/src/main.rs)</div><div class="code">#[tokio::main]
+async fn main() {
+    let app = Router::new()
+        .route(&quot;/&quot;, get(say_hello_file))
+        .route(&quot;/text&quot;, get(say_hello_text))
+        .route(&quot;/html&quot;, get(say_hello_html))
+        .route(&quot;/included&quot;, get(say_hello_html_included))
+        .route(&quot;/json&quot;, get(say_hello_json))
+        .route(&quot;/post&quot;, post(say_hello_post));
+
+    let addr = SocketAddr::from(([127, 0, 0, 1], 3000));
+    let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
+    println!(&quot;listening on http://{addr}&quot;);
+    axum::serve(listener, app).await.unwrap();
+}
+
+async fn say_hello_text() -&gt; &amp;&#x27;static str {
+    &quot;Hello, world!&quot;
+}
+
+async fn say_hello_html() -&gt; Html&lt;&amp;&#x27;static str&gt; {
+    Html(&quot;&lt;h1&gt;Hello, world!&lt;/h1&gt;&quot;)
+}
+
+async fn say_hello_html_included() -&gt; Html&lt;&amp;&#x27;static str&gt; {
+    const HTML: &amp;str = include_str!(&quot;hello.html&quot;); // baked into the program when it compiles
+    Html(HTML)
+}
+
+async fn say_hello_file() -&gt; Html&lt;String&gt; {
+    let path = std::path::Path::new(&quot;src/hello.html&quot;); // read from disk on every request
+    let content = tokio::fs::read_to_string(path).await.unwrap();
+    Html(content)
+}
+
+#[derive(Serialize)]
+struct HelloJson {
+    message: String,
+}
+
+async fn say_hello_json() -&gt; axum::Json&lt;HelloJson&gt; {
+    axum::Json(HelloJson {
+        message: &quot;Hello, World!&quot;.to_string(),
+    })
+}
+
+async fn say_hello_post() -&gt; &amp;&#x27;static str {
+    &quot;Hello, POST!&quot;
+}</div><p>A router, built route by route; <code>get(...)</code> and <code>post(...)</code> name the verb. Each handler is an async fn; its return type decides the envelope: <code>&amp;&#x27;static str</code> is plain text, <code>Html(...)</code> tells the browser 'this is HTML', <code>axum::Json(...)</code> serialises anything with Serialize. <code>include_str!</code> bakes the file into the program at compile time; <code>tokio::fs::read_to_string</code> reads it from disk on every request (written as <code>std::path::Path</code> because Axum has its own, different Path). Templating engines and caches (Redis) exist; no clear winner yet.</p></div><div class="scene"><h3>Customers at the windows</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p hello_web   (the server prints:)
+listening on http://127.0.0.1:3000
+
+(the browser&#x27;s side, asked by this runner:)
+&gt; GET /text
+  200  content-type: text/plain; charset=utf-8  (13 bytes)
+  Hello, world!
+&gt; GET /html
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  &lt;h1&gt;Hello, world!&lt;/h1&gt;
+&gt; GET /included
+  200  content-type: text/html; charset=utf-8  (670 bytes)
+  &lt;html&gt;
+  
+  &lt;head&gt;
+      &lt;title&gt;Hello World&lt;/title&gt;
+  &lt;/head&gt;
+  
+  &lt;body&gt;
+      &lt;p&gt;Greetings, oh lovel ...
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (670 bytes)
+&gt; GET /json
+  200  content-type: application/json  (27 bytes)
+  {&quot;message&quot;:&quot;Hello, World!&quot;}
+&gt; POST /post
+  200  content-type: text/plain; charset=utf-8  (12 bytes)
+  Hello, POST!
+&gt; GET /nothing-here
+  404  content-type: None  (0 bytes)</div><p>Look at content-type: text/plain, text/html, application/json, chosen by the return type. A sign that does not exist gets 404. The POST came from a small page that uses fetch() to post and writes the answer into a paragraph: you do not post by hand.</p></div><div class="scene"><h3>The video&#x27;s way to open the counter</h3><p>The video was made with axum 0.6:</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin old_server
+error[E0433]: cannot find `Server` in `axum`
+ --&gt; old_server.rs:9:11
+  |
+9 |     axum::Server::bind(&amp;addr)
+  |           ^^^^^^ could not find `Server` in `axum`</div><p><code>axum::Server</code> is gone. Today you open a <code>tokio::net::TcpListener</code> yourself and hand it to <code>axum::serve(listener, app)</code>, as in the counter above.</p></div><div class="mentor"><b>The Old Mechanic:</b> Sixteen lines for a top-performing web server. Node.js and Go are about the same: a router, routes, start the server. Add parameters and a database and you have most of a CRUD service.</div><div class="mentor"><b>On the PLC panel:</b> The same as the web server inside a controller or gateway: each URL is mapped to a function that answers with a page or with JSON for the SCADA.</div><div class="chap"><div class="num">The Front Office · Chapter 4</div><h1>The photo desk</h1><div class="video">video 2.3.17 · 3.16 Let&#x27;s Build a Thumbnail Server (1:12:25), part 1</div><p class="story">On the first morning a customer came in with a photo of her truck. &#x27;Can you keep this, and find it again when I say red truck?&#x27; The Old Mechanic smiled. &#x27;That job uses everything: the logbook, the records room and the counter. We build it together, window by window.&#x27;</p></div><table class="t"><tr><th>Window</th><th>What the customer gets</th></tr><tr><td><code>GET /</code></td><td>the front page: every thumbnail, a search form, an upload form</td></tr><tr><td><code>GET /images</code></td><td>the register as JSON; the page's script draws from it</td></tr><tr><td><code>POST /upload</code></td><td>a photo and its tags come in, are stored, a thumbnail is made</td></tr><tr><td><code>GET /image/{id}</code>, <code>GET /thumb/{id}</code></td><td>the photo / its small copy</td></tr><tr><td><code>POST /search</code></td><td>only the photos whose tags contain the words</td></tr></table><p>One new crate: <code>image</code>, for loading, shrinking and saving pictures. The rest are old friends: tokio, serde, axum (with the feature <code>multipart</code> for browser uploads), anyhow, dotenv, futures, tokio-util, sqlx. The cabinet is made as in chapter 2: <code>.env</code> with <code>DATABASE_URL=&quot;sqlite:images.db&quot;</code>, <code>sqlx database create</code>, <code>sqlx migrate add initial</code>.</p><div class="scene"><h3>The register&#x27;s only table</h3><div class="lbl">WRITTEN (migrations/20261208223130_initial.sql)</div><div class="code">-- Create images table
+CREATE TABLE IF NOT EXISTS images
+(
+    id          INTEGER PRIMARY KEY NOT NULL,
+    tags        TEXT                NOT NULL
+);</div><p>Only the id and the tags. The photos themselves go into a folder: 'usually faster to use the file system for files'.</p></div><div class="scene"><h3>Forget to build the cabinet</h3><p>This book's first start, before <code>sqlx database create</code>:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p thumbs   (before sqlx database create)
+Error: error returned from database: (code: 14) unable to open database file
+
+Caused by:
+    (code: 14) unable to open database file</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ sqlx database create
+$ dir images.db*
+images.db</div><p>SQLite refuses to open a file that is not there. After <code>sqlx database create</code> the file exists and the server's own <code>migrate!</code> builds the table.</p></div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="30" width="80" height="70" fill="#fff" stroke="#000" stroke-width="2.4"/><rect x="26" y="35" width="68" height="26" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="50.0" y="45" width="20" height="5" fill="#000"/><rect x="26" y="65" width="68" height="26" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="50.0" y="75" width="20" height="5" fill="#000"/><text x="60.0" y="116" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">the pool</text><line x1="102" y1="60" x2="192" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="152" y="126" font-size="11" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">.layer(</text><text x="152" y="140" font-size="11" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">Extension(pool))</text><rect x="195" y="20" width="490" height="22" fill="#000"/><text x="440" y="36" font-size="12" text-anchor="middle" font-weight="normal" fill="#fff">THE KEY BOARD: every window may take the records-room key</text><rect x="205" y="60" width="80" height="22" fill="#000"/><text x="245.0" y="76" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#fff">/</text><rect x="205" y="82" width="80" height="46" fill="#fff" stroke="#000" stroke-width="2"/><line x1="205" y1="112" x2="285" y2="112" stroke="#000" stroke-width="2"/><rect x="300" y="60" width="90" height="22" fill="#000"/><text x="345.0" y="76" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#fff">/upload</text><rect x="300" y="82" width="90" height="46" fill="#fff" stroke="#000" stroke-width="2"/><line x1="300" y1="112" x2="390" y2="112" stroke="#000" stroke-width="2"/><rect x="405" y="60" width="90" height="22" fill="#000"/><text x="450.0" y="76" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#fff">/images</text><rect x="405" y="82" width="90" height="46" fill="#fff" stroke="#000" stroke-width="2"/><line x1="405" y1="112" x2="495" y2="112" stroke="#000" stroke-width="2"/><rect x="510" y="60" width="90" height="22" fill="#000"/><text x="555.0" y="76" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#fff">/search</text><rect x="510" y="82" width="90" height="46" fill="#fff" stroke="#000" stroke-width="2"/><line x1="510" y1="112" x2="600" y2="112" stroke="#000" stroke-width="2"/><text x="440" y="160" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">a handler asks for the key in its parameters: Extension(pool): Extension&lt;SqlitePool&gt;</text></svg><div class="scene"><h3>Hang the key: dependency injection</h3><div class="lbl">WRITTEN (thumbs/src/bin/count_server.rs)</div><div class="code">async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    dotenvy::dotenv()?;
+    let pool = sqlx::SqlitePool::connect(&amp;std::env::var(&quot;DATABASE_URL&quot;)?).await?;
+    sqlx::migrate!(&quot;./migrations&quot;).run(&amp;pool).await?;
+
+    let app = Router::new()
+        .route(&quot;/&quot;, get(test))
+        .layer(Extension(pool)); // every handler may now ask for the pool
+    let listener = tokio::net::TcpListener::bind(&quot;127.0.0.1:3000&quot;).await?;
+    axum::serve(listener, app).await?;
+    Ok(())
+}
+
+async fn test(Extension(pool): Extension&lt;sqlx::SqlitePool&gt;) -&gt; String {
+    let result = sqlx::query(&quot;SELECT COUNT(id) FROM images&quot;)
+        .fetch_one(&amp;pool)
+        .await
+        .unwrap();
+    let count = result.get::&lt;i64, _&gt;(0);
+    format!(&quot;{count} images in the database&quot;)
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p thumbs --bin count_server   (empty table)
+&gt; GET /
+  200  content-type: text/plain; charset=utf-8  (24 bytes)
+  0 images in the database
+
+$ cargo run -p thumbs --bin count_server   (after the uploads)
+&gt; GET /
+  200  content-type: text/plain; charset=utf-8  (24 bytes)
+  4 images in the database</div><p><code>.layer(Extension(pool))</code> puts the pool on the board; <code>Extension(pool): Extension&lt;SqlitePool&gt;</code> in a handler's parameters takes it, filled in by Axum on every call: 'almost magical'. How Axum accepts so many different signatures: 'really complicated generics' (Tim McNamara has a video on it). <code>get::&lt;i64, _&gt;(0)</code> names the type with a turbofish. 0 in the empty table, 4 after this book's uploads.</p></div><div class="scene"><h3>The first upload window: what arrives?</h3><div class="lbl">WRITTEN (thumbs/src/bin/upload_echo.rs, the handler)</div><div class="code">async fn uploader(mut multipart: Multipart) -&gt; String {
+    while let Some(field) = multipart.next_field().await.unwrap() {
+        let name = field.name().unwrap().to_string();
+        let data = field.bytes().await.unwrap();
+        println!(&quot;{name} is {} bytes&quot;, data.len());
+    }
+    &quot;Ok&quot;.to_string()
+}</div><div class="lbl">THE MACHINE SAYS (real run, part)</div><div class="out">(upload red_truck.jpg, 57980 bytes, to upload_echo)
+&gt; POST /upload
+  200  content-type: text/plain; charset=utf-8  (2 bytes)
+  Ok
+  (the server prints:)
+  tags is 9 bytes
+  image is 57980 bytes</div><p><code>Multipart</code> is an extractor, like Path (an id from the URL) and Form (a posted form). A multipart body is a stream of fields, each its own chunk, so the photo bytes are clearly separated from the tags. His logo: tags 0 bytes, image about 158 K.</p></div><svg viewBox="0 0 700 165" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><circle cx="30" cy="40" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="19" y="51" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="30" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">customer</text><rect x="60" y="20" width="50" height="36" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="96.0" cy="30.799999999999997" r="3.6" fill="none" stroke="#000" stroke-width="1.5"/><path d="M63,53 L77.5,36.2 L90.0,53 Z" fill="#000"/><line x1="115" y1="50" x2="200" y2="50" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="158" y="40" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">POST /upload</text><rect x="205" y="20" width="130" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="270.0" y="45.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">THE DESK</text><text x="270.0" y="62.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">uploader</text><line x1="337" y1="35" x2="420" y2="20" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="375" y="16" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">1</text><line x1="337" y1="50" x2="420" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="372" y="52" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">2</text><line x1="337" y1="70" x2="420" y2="125" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="372" y="104" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">3</text><rect x="425" y="2" width="265" height="38" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="557.5" y="24.85" font-size="11" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">register: INSERT ... RETURNING id = 1</text><rect x="425" y="52" width="265" height="38" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="557.5" y="74.85" font-size="11" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">drawer: images/1.jpg</text><rect x="425" y="106" width="265" height="38" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="557.5" y="128.85" font-size="11" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">answer: Image Uploaded!</text><text x="270" y="158" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the tags go to the register, the photo to the drawer</text></svg><div class="scene"><h3>The real desk</h3><div class="lbl">WRITTEN (thumbs/src/main.rs, the uploader and its helpers)</div><div class="code">async fn uploader(
+    Extension(pool): Extension&lt;sqlx::SqlitePool&gt;,
+    mut multipart: Multipart,
+) -&gt; Html&lt;String&gt; {
+    let mut tags = None;
+    let mut image = None;
+    while let Some(field) = multipart.next_field().await.unwrap() {
+        let name = field.name().unwrap().to_string();
+        let data = field.bytes().await.unwrap();
+
+        match name.as_str() {
+            &quot;tags&quot; =&gt; tags = Some(String::from_utf8(data.to_vec()).unwrap()),
+            &quot;image&quot; =&gt; image = Some(data.to_vec()),
+            _ =&gt; panic!(&quot;Unknown field: {name}&quot;),
+        }
+    }
+
+    if let (Some(tags), Some(image)) = (tags, image) {
+        let new_image_id = insert_image_into_database(&amp;pool, &amp;tags).await.unwrap();
+        save_image(new_image_id, &amp;image).await.unwrap();
+        spawn_blocking(move || {
+            make_thumbnail(new_image_id).unwrap();
+        });
+    } else {
+        panic!(&quot;Missing field&quot;);
+    }
+
+    let path = std::path::Path::new(&quot;src/redirect.html&quot;);
+    let content = tokio::fs::read_to_string(path).await.unwrap();
+    Html(content)
+}
+
+async fn insert_image_into_database(pool: &amp;Pool&lt;Sqlite&gt;, tags: &amp;str) -&gt; anyhow::Result&lt;i64&gt; {
+    let row = sqlx::query(&quot;INSERT INTO images (tags) VALUES (?) RETURNING id&quot;)
+        .bind(tags)
+        .fetch_one(pool)
+        .await?;
+
+    Ok(row.get(0))
+}
+
+async fn save_image(id: i64, bytes: &amp;[u8]) -&gt; anyhow::Result&lt;()&gt; {
+    // Check that the images folder exists and is a directory
+    // If it doesn&#x27;t, create it.
+    let base_path = std::path::Path::new(&quot;images&quot;);
+    if !base_path.exists() || !base_path.is_dir() {
+        tokio::fs::create_dir_all(base_path).await?;
+    }
+
+    // Use &quot;join&quot; to create a path to the image file. Join is platform aware,
+    // it will handle the differences between Windows and Linux.
+    let image_path = base_path.join(format!(&quot;{id}.jpg&quot;));
+    if image_path.exists() {
+        // The file exists. That shouldn&#x27;t happen.
+        anyhow::bail!(&quot;File already exists&quot;);
+    }
+
+    // Write the image to the file
+    tokio::fs::write(image_path, bytes).await?;
+    Ok(())
+}</div><p>Every field is matched by name; an unknown one panics. 'While developing, panicking is a great strategy: it means we missed something.' In production make it an error line in the log, not a program that self-destructs when someone uploads something odd. <code>if let (Some(tags), Some(image)) = (tags, image)</code> unpacks both at once. <code>RETURNING id</code> hands back the number SQLite chose. <code>join</code> knows the OS's slash. The name says .jpg whatever the photo is: the image crate reads the header, not the extension. Exists already? <code>bail!</code>: never lose data.</p></div><div class="scene"><h3>Put the key first</h3><p>He placed the pool after the form on purpose:</p><div class="lbl">WRITTEN (corners/src/bin/extractor_order.rs)</div><div class="code">async fn uploader(mut multipart: Multipart, Extension(pool): Extension&lt;sqlx::SqlitePool&gt;) -&gt; String {
+    let _ = (&amp;mut multipart, pool);
+    &quot;Ok&quot;.to_string()
+}</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin extractor_order
+error[E0277]: the trait bound `fn(Multipart, Extension&lt;Pool&lt;...&gt;&gt;) -&gt; ... {uploader}: Handler&lt;_, _&gt;` is not satisfied
+   --&gt; extractor_order.rs:10:60
+    |
+ 10 |     let _app: Router = Router::new().route(&quot;/upload&quot;, post(uploader));
+    |                                                       ---- ^^^^^^^^ the trait `Handler&lt;_, _&gt;` is not implemented for fn item `fn(Multipart, Extension&lt;Pool&lt;Sqlite&gt;&gt;) -&gt; ... {uploader}`
+    |                                                       |
+   ... (rest of the message cut)</div><p>'Axum greatly prefers your extensions first.' The multipart form reads the whole request body, so it must be the last parameter; otherwise the function is no handler at all. The note's <code>#[axum::debug_handler]</code> (feature macros) would explain it in plainer words.</p></div><div class="scene"><h3>Hand the photo back</h3><div class="lbl">WRITTEN (thumbs/src/main.rs, get_image)</div><div class="code">async fn get_image(Path(id): Path&lt;i64&gt;) -&gt; impl IntoResponse {
+    let filename = format!(&quot;images/{id}.jpg&quot;);
+    let attachment = format!(&quot;filename={filename}&quot;);
+    let file = tokio::fs::File::open(&amp;filename).await.unwrap();
+    axum::response::Response::builder()
+        .header(header::CONTENT_TYPE, header::HeaderValue::from_static(&quot;image/jpeg&quot;))
+        .header(header::CONTENT_DISPOSITION, header::HeaderValue::from_str(&amp;attachment).unwrap())
+        .body(Body::from_stream(ReaderStream::new(file)))
+        .unwrap()
+}</div><div class="lbl">THE MACHINE SAYS (real run, part)</div><div class="out">&gt; GET /thumb/1
+  200  content-type: image/jpeg  (2810 bytes)
+  content-disposition: filename=images/1_thumb.jpg
+&gt; GET /image/1
+  200  content-type: image/jpeg  (57980 bytes)
+  content-disposition: filename=images/1.jpg</div><p>Axum's <code>Path</code> extractor (this is why the file paths were written <code>std::path::Path</code>) hands the number from <code>/image/{id}</code> to the function; a word instead of a number gets an error. <code>ReaderStream</code> (tokio-util) turns the open file into a stream and Axum sends it chunk by chunk: a 90s modem gets 56 K at a time, fibre gets it at once, 'self-pacing'. The video's <code>StreamBody</code> is gone in axum 0.8: <code>Body::from_stream</code>.</p></div><div class="scene"><h3>The video&#x27;s route spelling today</h3><p><code>&quot;/image/:id&quot;</code> in axum 0.8:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p corners --bin old_route
+
+thread &#x27;main&#x27; (3240) panicked at corners\src\bin\old_route.rs:10:37:
+Path segments must not start with `:`. For capture groups, use `{capture}`. If you meant to literally match a segment starting with a colon, call `without_v07_checks` on the router.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)</div><p>It builds, then stops at start-up. Captures are written <code>{id}</code> now.</p></div><div class="mentor"><b>The Old Mechanic:</b> You&#x27;ve got the beginnings of your very own Google Photos: the desk writes the register, files the photo and streams it back.</div><div class="mentor"><b>On the PLC panel:</b> Like a recipe upload to a controller: the header goes into the recipe table, the data block into a file, and the HMI reads it back by number.</div><div class="chap"><div class="num">The Front Office · Chapter 5</div><h1>Passport photos in the back shed</h1><div class="video">video 2.3.17 · 3.16 Let&#x27;s Build a Thumbnail Server (1:12:25), part 2</div><p class="story">The front page should show small copies, passport photos, not the big prints. Shrinking a photo is heavy, slow work. &#x27;Not at the desk,&#x27; said the Old Mechanic. &#x27;The desk must keep serving. Send it to the back shed, the one from Book 7, where the slow crew works with their own hands.&#x27;</p></div><div class="scene"><h3>The shrinking job: plain, synchronous code</h3><div class="lbl">WRITTEN (thumbs/src/main.rs, make_thumbnail)</div><div class="code">fn make_thumbnail(id: i64) -&gt; anyhow::Result&lt;()&gt; {
+    let image_path = format!(&quot;images/{id}.jpg&quot;);
+    let thumbnail_path = format!(&quot;images/{id}_thumb.jpg&quot;);
+    let image_bytes: Vec&lt;u8&gt; = std::fs::read(image_path)?;
+    let image = if let Ok(format) = image::guess_format(&amp;image_bytes) {
+        image::load_from_memory_with_format(&amp;image_bytes, format)?
+    } else {
+        image::load_from_memory(&amp;image_bytes)?
+    };
+    let thumbnail = image.thumbnail(100, 100);
+    thumbnail.save(thumbnail_path)?;
+    Ok(())
+}</div><p>Deliberately not async: it stands for legacy code. Read the whole file (you need most of a picture before you can work on it), <code>guess_format</code> reads the header, <code>thumbnail(100, 100)</code>, <code>save</code> picks JPEG from the name.</p></div><div class="scene"><h3>How big did they come out?</h3><p>This book's test photos are colour bands, painted by its own <code>make_jpegs</code>:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p thumbs --bin make_jpegs
+samples/red_truck.jpg: 1600 x 1200, 57980 bytes
+samples/yellow_bus.jpg: 1200 x 1600, 58767 bytes
+samples/blue_car.jpg: 640 x 360, 7550 bytes
+samples/big_plate.jpg: 3000 x 2000, 6827536 bytes</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ dir images
+1.jpg
+1_thumb.jpg
+2.jpg
+2_thumb.jpg
+3.jpg
+3_thumb.jpg
+
+$ cargo run -p thumbs --bin dims images/*
+images/1.jpg: 1600 x 1200, 57980 bytes
+images/1_thumb.jpg: 100 x 75, 2810 bytes
+images/2.jpg: 1200 x 1600, 58767 bytes
+images/2_thumb.jpg: 75 x 100, 3014 bytes
+images/3.jpg: 640 x 360, 7550 bytes
+images/3_thumb.jpg: 100 x 56, 1587 bytes</div><p>The video: 'in the real world you'd look at the aspect ratio; we just make it 100 by 100'. Today's run: <code>thumbnail</code> already keeps the shape and fits the picture inside 100 x 100: 100 x 75, 75 x 100, 100 x 56.</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="30" width="150" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="95.0" y="55.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">THE DESK</text><text x="95.0" y="72.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">async, keeps serving</text><line x1="172" y1="60" x2="300" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="236" y="50" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">spawn_blocking</text><rect x="305" y="20" width="180" height="90" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M300,20 L395,0 L490,20 Z" fill="#000"/><text x="395" y="45" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">BACK SHED</text><text x="395" y="65" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">a real thread</text><text x="395" y="85" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">shrinks the photo</text><line x1="487" y1="60" x2="560" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="565" y="38" width="50" height="40" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="601.0" cy="50.0" r="4.0" fill="none" stroke="#000" stroke-width="1.5"/><path d="M568,75 L582.5,56.0 L595.0,75 Z" fill="#000"/><text x="590.0" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">1_thumb.jpg</text><text x="240" y="140" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">no .await in the uploader: the desk answers before the shed is done</text></svg><div class="scene"><h3>Shrink new photos at once, and catch up at opening time</h3><div class="lbl">WRITTEN (thumbs/src/main.rs, in the uploader)</div><div class="code">    if let (Some(tags), Some(image)) = (tags, image) {
+        let new_image_id = insert_image_into_database(&amp;pool, &amp;tags).await.unwrap();
+        save_image(new_image_id, &amp;image).await.unwrap();
+        spawn_blocking(move || {
+            make_thumbnail(new_image_id).unwrap();
+        });
+    } else {
+        panic!(&quot;Missing field&quot;);
+    }</div><div class="lbl">WRITTEN (thumbs/src/main.rs, fill_missing_thumbnails)</div><div class="code">async fn fill_missing_thumbnails(pool: &amp;Pool&lt;Sqlite&gt;) -&gt; anyhow::Result&lt;()&gt; {
+    let mut rows = sqlx::query(&quot;SELECT id FROM images&quot;).fetch(pool);
+
+    while let Some(row) = rows.try_next().await? {
+        let id = row.get::&lt;i64, _&gt;(0);
+        let thumbnail_path = format!(&quot;images/{id}_thumb.jpg&quot;);
+        if !std::path::Path::new(&amp;thumbnail_path).exists() {
+            spawn_blocking(move || make_thumbnail(id)).await??;
+        }
+    }
+
+    Ok(())
+}</div><p>In the uploader <code>spawn_blocking</code> is not awaited: 'not an error', the task runs in the background and the customer gets the answer at once. At start-up, before Axum opens, <code>fill_missing_thumbnails</code> streams every id and makes any thumbnail that is missing: 'never a bad idea to have a safety net'. Two <code>?</code>: one for 'the blocking task could not run', one for make_thumbnail's own error. Many uploads? A couple of dedicated threads fed by a channel would be cheaper.</p></div><div class="scene"><h3>The safety net works</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">(2_thumb.jpg deleted, server stopped)
+$ dir images
+1.jpg
+1_thumb.jpg
+2.jpg
+3.jpg
+3_thumb.jpg
+4.jpg
+4_thumb.jpg
+
+$ cargo run -p thumbs   (the server prints:)
+listening on http://127.0.0.1:3000
+
+$ dir images
+1.jpg
+1_thumb.jpg
+2.jpg
+2_thumb.jpg
+3.jpg
+3_thumb.jpg
+4.jpg
+4_thumb.jpg
+
+&gt; GET /thumb/2
+  200  content-type: image/jpeg  (3014 bytes)</div></div><div class="scene"><h3>Too quick for the shed</h3><p>This book asked for the thumbnail the moment the upload answered:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">(upload red_truck.jpg again, then ask for its thumbnail at once)
+&gt; POST /upload
+  200  content-type: text/html; charset=utf-8  (238 bytes)
+&gt; GET /thumb/4
+  no answer: RemoteDisconnected: Remote end closed connection without response
+
+(the server prints:)
+
+thread &#x27;tokio-rt-worker&#x27; (24408) panicked at thumbs\src\main.rs:132:55:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: &quot;The system cannot find the file specified.&quot; }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+(1.5 s later)
+&gt; GET /thumb/4
+  200  content-type: image/jpeg  (2810 bytes)</div><p>The desk had answered, the shed had not finished. <code>File::open</code> failed and <code>unwrap</code> panicked inside that one request: the customer got no answer at all. The page in the video avoids this by accident: the redirect waits a second before it reloads the thumbnails.</p></div><div class="scene"><h3>The register as JSON, the small copy, and search</h3><div class="lbl">WRITTEN (thumbs/src/main.rs, list_images and search_images)</div><div class="code">#[derive(Deserialize, Serialize, FromRow, Debug)]
+struct ImageRecord {
+    id: i64,
+    tags: String,
+}
+
+async fn list_images(Extension(pool): Extension&lt;sqlx::SqlitePool&gt;) -&gt; Json&lt;Vec&lt;ImageRecord&gt;&gt; {
+    sqlx::query_as::&lt;_, ImageRecord&gt;(&quot;SELECT id, tags FROM images ORDER BY id&quot;)
+        .fetch_all(&amp;pool)
+        .await
+        .unwrap()
+        .into()
+}
+
+#[derive(Deserialize)]
+struct Search {
+    tags: String,
+}
+
+async fn search_images(
+    Extension(pool): Extension&lt;sqlx::SqlitePool&gt;,
+    Form(form): Form&lt;Search&gt;,
+) -&gt; Html&lt;String&gt; {
+    let tag = format!(&quot;%{}%&quot;, form.tags);
+
+    let rows = sqlx::query_as::&lt;_, ImageRecord&gt;(
+        &quot;SELECT id, tags FROM images WHERE tags LIKE ? ORDER BY id&quot;,
+    )
+    .bind(tag)
+    .fetch_all(&amp;pool)
+    .await
+    .unwrap();
+
+    let mut results = String::new();
+    for row in rows {
+        results.push_str(&amp;format!(
+            &quot;&lt;a href=\&quot;/image/{}\&quot;&gt;&lt;img src=&#x27;/thumb/{}&#x27; /&gt;&lt;/a&gt;&lt;br /&gt;&quot;,
+            row.id, row.id
+        ));
+    }
+
+    let path = std::path::Path::new(&quot;src/search.html&quot;);
+    let mut content = tokio::fs::read_to_string(path).await.unwrap();
+    content = content.replace(&quot;{results}&quot;, &amp;results);
+
+    Html(content)
+}</div><p><code>query_as</code> into a struct that is FromRow and Serialize, then <code>.into()</code> a Json: 'let Axum figure out the rest'. Search takes the pool and a plain posted <code>Form</code> (not multipart); <code>%truck%</code> is the SQL wildcard, bound as a value; the links are pasted into search.html in place of <code>{results}</code>: 'our own mini templating engine'. The front page draws itself in the browser from /images; the search page is built on the server: both kinds seen. <code>/thumb/{id}</code> is a copy of get_image with the thumbnail's file name.</p></div><div class="scene"><h3>A whole day at the desk</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p thumbs   (the server prints:)
+listening on http://127.0.0.1:3000
+
+(the browser&#x27;s side, asked by this runner:)
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (1335 bytes)
+  &lt;!DOCTYPE html&gt;
+  &lt;html&gt;
+  
+  &lt;head&gt;
+      &lt;title&gt;My Awesome Thumbnail Server&lt;/title&gt;
+  &lt;/head&gt;
+  
+  &lt;body&gt;
+      &lt;h1&gt;Welcome to ...
+&gt; GET /images
+  200  content-type: application/json  (2 bytes)
+  []
+(upload red_truck.jpg, tags &#x27;red truck&#x27;, 58190 bytes of form)
+&gt; POST /upload
+  200  content-type: text/html; charset=utf-8  (238 bytes)
+  &lt;html&gt;
+      &lt;body&gt;
+          Image Upload ...
+(upload yellow_bus.jpg, tags &#x27;yellow bus&#x27;, 58979 bytes of form)
+&gt; POST /upload
+  200  content-type: text/html; charset=utf-8  (238 bytes)
+  &lt;html&gt;
+      &lt;body&gt;
+          Image Upload ...
+(upload blue_car.jpg, tags &#x27;blue car&#x27;, 7758 bytes of form)
+&gt; POST /upload
+  200  content-type: text/html; charset=utf-8  (238 bytes)
+  &lt;html&gt;
+      &lt;body&gt;
+          Image Upload ...
+&gt; GET /images
+  200  content-type: application/json  (85 bytes)
+  [{&quot;id&quot;:1,&quot;tags&quot;:&quot;red truck&quot;},{&quot;id&quot;:2,&quot;tags&quot;:&quot;yellow bus&quot;},{&quot;id&quot;:3,&quot;tags&quot;:&quot;blue car&quot;}]
+&gt; POST /search
+  200  content-type: text/html; charset=utf-8  (446 bytes)
+  &lt;!DOCTYPE html&gt;
+  &lt;html&gt;
+  
+  &lt;head&gt;
+      &lt;title&gt;My Awesome Thumbnail Server&lt;/title&gt;
+  &lt;/head&gt;
+  
+  &lt;body&gt;
+      &lt;h1&gt;Welcome to the thumbnail server&lt;/h1&gt;
+      &lt;div id=&quot;thumbnails&quot;&gt;&lt;a href=&quot;/image/1&quot;&gt;&lt;img src=&#x27;/thumb/1&#x27; /&gt;&lt;/a&gt;&lt;br /&gt;&lt;/div&gt;
+      &lt;hr /&gt;
+      &lt;form method=&quot;post&quot; action=&quot;/search&quot;&gt;
+          &lt;input type=&quot;text&quot; name=&quot;tags&quot; value=&quot;&quot; placeholder=&quot;Tags&quot; /&gt; &lt;br /&gt;
+          &lt;input type=&quot;submit&quot; value=&quot;Search&quot; /&gt;
+      &lt;/form&gt;
+  
+  &lt;/body&gt;
+  
+  &lt;/html&gt;
+&gt; GET /thumb/1
+  200  content-type: image/jpeg  (2810 bytes)
+  content-disposition: filename=images/1_thumb.jpg
+&gt; GET /image/1
+  200  content-type: image/jpeg  (57980 bytes)
+  content-disposition: filename=images/1.jpg</div><p>Three uploads, each answered with the redirect page ("Image Uploaded!", back to / after a second). Then the register, a search for truck that finds only photo 1, the thumbnail and the photo with their headers.</p></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="70" height="52" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="70.4" cy="35.6" r="5.2" fill="none" stroke="#000" stroke-width="1.5"/><path d="M23,69 L44.5,43.400000000000006 L62.0,69 Z" fill="#000"/><text x="55.0" y="86" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">1.jpg</text><line x1="95" y1="46" x2="150" y2="46" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="155" y="32" width="36" height="27" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="180.92" cy="40.1" r="2.7" fill="none" stroke="#000" stroke-width="1.5"/><path d="M158,56 L167.6,44.15 L176.6,56 Z" fill="#000"/><text x="173.0" y="73" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">1_thumb</text><rect x="260" y="14" width="48" height="64" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="294.56" cy="33.2" r="4.800000000000001" fill="none" stroke="#000" stroke-width="1.5"/><path d="M263,75 L276.8,42.8 L288.8,75 Z" fill="#000"/><text x="284.0" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">2.jpg</text><line x1="312" y1="46" x2="360" y2="46" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="365" y="32" width="27" height="36" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="384.44" cy="42.8" r="2.7" fill="none" stroke="#000" stroke-width="1.5"/><path d="M368,65 L374.45,48.2 L381.2,65 Z" fill="#000"/><text x="378.5" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">2_thumb</text><rect x="470" y="28" width="76" height="42" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="524.72" cy="40.6" r="4.2" fill="none" stroke="#000" stroke-width="1.5"/><path d="M473,67 L496.6,46.900000000000006 L515.6,67 Z" fill="#000"/><text x="508.0" y="84" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">3.jpg</text><line x1="550" y1="46" x2="600" y2="46" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="605" y="36" width="50" height="28" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="641.0" cy="44.4" r="2.8000000000000003" fill="none" stroke="#000" stroke-width="1.5"/><path d="M608,61 L622.5,48.6 L635.0,61 Z" fill="#000"/><text x="630.0" y="78" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">3_thumb</text><text x="350" y="112" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the shape stays: 100 x 75, 75 x 100, 100 x 56</text></svg><div class="mentor"><b>The Old Mechanic:</b> 233 lines: a database with migrations, a thumbnail for every upload, a catch-up in the background, uploads, a system thread for the slow work so the async flow stays fast, forms, JSON and search. Rust is really productive once you get going. Homework: make the repeated parts generic.</div><div class="mentor"><b>On the PLC panel:</b> The same split as a PLC cycle: the fast task answers the HMI every scan; the slow job (writing a report, converting a file) runs in a background task and sets a done bit later.</div><div class="chap"><div class="num">The Front Office · Chapter 6</div><h1>Bad days at the desk</h1><div class="video">video 2.3.17 · 3.16, and what today&#x27;s crates add</div><p class="story">Not every customer is easy. One asks for photo 99, which does not exist. One brings a poster-sized print. &#x27;The desk must survive all of them,&#x27; said the Old Mechanic. &#x27;Today it survives some, and we see exactly where it does not.&#x27;</p></div><div class="scene"><h3>Photo 99</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; GET /image/99
+  no answer: RemoteDisconnected: Remote end closed connection without response
+
+(the server prints:)
+
+thread &#x27;tokio-rt-worker&#x27; (7648) panicked at thumbs\src\main.rs:121:55:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: &quot;The system cannot find the file specified.&quot; }
+
+(and the next customer?)
+&gt; GET /images
+  200  content-type: application/json  (119 bytes)
+  [{&quot;id&quot;:1,&quot;tags&quot;:&quot;red truck&quot;},{&quot;id&quot;:2,&quot;tags&quot;:&quot;yellow bus&quot;},{&quot;id&quot;:3,&quot;tags&quot;:&quot;blue car&quot;},{&quot;id&quot;:4,&quot;tags&quot;:&quot;red truck again&quot;}]</div><p>The video met the same panic: his thumbnail function opened the wrong file name, the browser showed 'cannot find the file specified' and the line number pointed at the unwrap. A panic in a handler ends only that request's task: the next customer is served normally. Still, the customer got no answer, not even a 404.</p></div><div class="scene"><h3>The poster-sized print</h3><p>A 6.8 MB photo to the real desk:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">(upload big_plate.jpg, 6827536 bytes)
+&gt; POST /upload
+  no answer: ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+(the server prints:)
+
+thread &#x27;tokio-rt-worker&#x27; (24408) panicked at thumbs\src\main.rs:64:40:
+called `Result::unwrap()` on an `Err` value: MultipartError { source: failed to read stream }</div><p>Not in the video. Axum limits a request body to 2 MB by default; the multipart stream stops, <code>unwrap</code> panics and the connection is cut. One line raises the limit:</p></div><div class="scene"><h3>Raise the limit</h3><div class="lbl">WRITTEN (thumbs/src/bin/upload_limit.rs, main)</div><div class="code">#[tokio::main]
+async fn main() {
+    let app = Router::new()
+        .route(&quot;/upload&quot;, post(uploader))
+        .layer(DefaultBodyLimit::max(10 * 1024 * 1024));
+    let listener = tokio::net::TcpListener::bind(&quot;127.0.0.1:3000&quot;).await.unwrap();
+    axum::serve(listener, app).await.unwrap();</div><div class="lbl">THE MACHINE SAYS (real run: without the line, then with it)</div><div class="out">(upload big_plate.jpg, 6827536 bytes, to upload_echo)
+&gt; POST /upload
+  no answer: ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  (the server prints:)
+  tags is 9 bytes
+  thread &#x27;tokio-rt-worker&#x27; (10964) panicked at thumbs\src\bin\upload_echo.rs:14:40:
+  called `Result::unwrap()` on an `Err` value: MultipartError { source: failed to read stream }
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+(upload red_truck.jpg, 57980 bytes, to upload_limit)
+&gt; POST /upload
+  200  content-type: text/plain; charset=utf-8  (2 bytes)
+  Ok
+  (the server prints:)
+  tags is 9 bytes
+  image is 57980 bytes
+(upload big_plate.jpg, 6827536 bytes, to upload_limit)
+&gt; POST /upload
+  200  content-type: text/plain; charset=utf-8  (2 bytes)
+  Ok
+  (the server prints:)
+  tags is 9 bytes
+  image is 6827536 bytes</div></div><table class="t"><tr><th>unwrap in the desk</th><th>What a finished desk does instead</th></tr><tr><td>file not there (photo 99, thumbnail not ready)</td><td>answer 404 Not Found</td></tr><tr><td>unknown form field, missing field</td><td>answer 400 Bad Request and log a warning</td></tr><tr><td>body too large</td><td>a clear 413 Payload Too Large, or a raised limit</td></tr><tr><td>database error</td><td>answer 500 and log the error</td></tr></table><p>The video names the way: a handler can return a Result, and an error can become an HTTP status. That is the next step after this module, and Book 8's first chapter already gave the tools (thiserror, anyhow).</p><div class="mentor"><b>The Old Mechanic:</b> Panic while you develop so you see what you missed. Before customers come, every unwrap at the desk becomes an answer.</div><div class="chap"><div class="num">Side page · items 2.3.18 and 2.3.19</div><h1>The whole module on one page</h1><p class="story">The Module 3 Review PDF gives every lesson one page: a summary, key takeaways, key concepts. Here it is in one table, with the book and chapter where the yard met it. Open the PDF, mark it complete; no reading needed.</p></div><table class="t"><tr><th>Lesson</th><th>The review&#x27;s point, in short</th><th>Book · ch</th></tr><tr><td>3.0 Overview</td><td>OS threads are preempted; async tasks need an executor (async-std is another one)</td><td>7 · 1</td></tr><tr><td>3.1 Hello async</td><td>async fns pause and resume; await; join_all over a Vec of futures</td><td>7 · 2</td></tr><tr><td>3.2 Tokio</td><td>current-thread or multi-thread runtime, many knobs; #[tokio::main]</td><td>7 · 3</td></tr><tr><td>3.3 Futures</td><td>join! returns a tuple; spawn runs in the background; yield_now lets others run</td><td>7 · 4</td></tr><tr><td>3.4 Blocking</td><td>slow sync work goes to spawn_blocking</td><td>7 · 5</td></tr><tr><td>3.5 Testing</td><td>#[tokio::test]; fast, focused, deterministic tests</td><td>7 · 6</td></tr><tr><td>3.6 Errors</td><td>Result, ?, anyhow with bail!, thiserror</td><td>8 · 1</td></tr><tr><td>3.7 File I/O</td><td>tokio::fs::File, BufReader, line by line</td><td>8 · 2</td></tr><tr><td>3.8 Network I/O</td><td>reqwest (HTTP, JSON); Tokio TCP client and server</td><td>8 · 3</td></tr><tr><td>3.9 Channels</td><td>mpsc and broadcast between tasks and threads</td><td>8 · 4</td></tr><tr><td>3.10 Shared state</td><td>atomics unchanged; Tokio mutexes are awaited</td><td>8 · 5</td></tr><tr><td>3.11 select!</td><td>first future wins, the rest are cancelled; timeouts</td><td>8 · 6</td></tr><tr><td>3.12 Pinning</td><td>Box::pin, async_recursion; avoid manual pins</td><td>8 · 7</td></tr><tr><td>3.13 Tracing</td><td>levels, structured logs, spans with busy and idle time</td><td>9 · 1</td></tr><tr><td>3.14 Databases</td><td>sqlx: queries, structs, streams, migrations</td><td>9 · 2</td></tr><tr><td>3.15 Axum</td><td>routes, HTML and JSON answers, POST</td><td>9 · 3</td></tr><tr><td>3.16 Thumbnails</td><td>everything together, dependency injection, image processing</td><td>9 · 4-6</td></tr></table><p>Two small differences with the yard's real runs: the review says migrations 'can be rolled back if necessary'; the video only adds and runs them (rolling back needs reversible migrations, <code>sqlx migrate add -r</code>). And for 3.12 the review sends you to the async_recursion crate; Book 8 found that today's compiler suggests <code>Box::pin</code> and it works without a crate.</p><p>The quiz has 5 questions; nothing was answered here, it is yours. Its first question asks which of these is NOT a characteristic of system threads: managed by the operating system, preemptively multitasked, cooperatively multitasked, can be used to schedule work. Book 7, chapter 1 is the place to look.</p><div class="chap"><div class="num">Notes from the road</div><h1>Where today's road differs from the video</h1></div><table class="t"><tr><th>In the video</th><th>Today (Rust 1.96, axum 0.8.9, sqlx 0.8.6, this PC)</th><th>Ch</th></tr><tr><td>close time.busy=517µs time.idle=274µs</td><td>busy=91.7µs idle=28.2µs (debug build)</td><td>1</td></tr><tr><td>(RUST_LOG level not shown)</td><td>EnvFilter with RUST_LOG unset prints errors only</td><td>1</td></tr><tr><td>one enter and one exit per call</td><td>an async span is entered and left once per poll: two pairs, three after a sleep</td><td>1</td></tr><tr><td>tokio-console demo (screenshot)</td><td>not run: console-subscriber is not in this PC's offline cache</td><td>1</td></tr><tr><td>sqlx features runtime-tokio-native-tls, sqlite</td><td>sqlx 0.8: runtime-tokio + sqlite (TLS is separate)</td><td>2</td></tr><tr><td>dotenv</td><td>dotenvy, the maintained fork, same call</td><td>2, 4</td></tr><tr><td>migrate run: 7 ms, -shm and -wal files appear</td><td>454.8 µs, no -shm or -wal files, database works</td><td>2</td></tr><tr><td>axum::Server::bind(...).serve(...)</td><td>E0433, cannot find Server in axum: TcpListener + axum::serve</td><td>3</td></tr><tr><td>route "/image/:id"</td><td>builds, then panics at start-up: captures are written {id}</td><td>4</td></tr><tr><td>StreamBody::new(ReaderStream::new(file))</td><td>Body::from_stream(ReaderStream::new(file))</td><td>4</td></tr><tr><td>image crate with default features</td><td>default-features = false, jpeg only (other codecs not cached)</td><td>4</td></tr><tr><td>thumbnail is 100 x 100, aspect ratio ignored</td><td>thumbnail() keeps the shape: 100 x 75, 75 x 100, 100 x 56</td><td>5</td></tr><tr><td>(not in the video)</td><td>server started before sqlx database create: code 14, unable to open database file</td><td>4</td></tr><tr><td>(not in the video)</td><td>thumbnail asked at once after upload: not written yet, the request panics</td><td>5</td></tr><tr><td>(not in the video)</td><td>a 6.8 MB upload: MultipartError, 2 MB default body limit; DefaultBodyLimit::max raises it</td><td>6</td></tr></table><div class="chap"><div class="num">Closing time</div><h1>What the yard can do now</h1><p class="story">That evening the front office closed its door for the first time. The logbook held every event with its time; the records room remembered four photos and their tags; the desk had served the page, the register, a search and the pictures, and had sent the slow shrinking to the back shed. 'That is the whole async module,' said the Old Mechanic. 'Next comes the theory: how Rust keeps its memory in order.' Arun was already thinking of his printer's controller, and of a page that shows every printed layer.</p></div><table class="t"><tr><th>rcnc, stage S6 (the machine on the network)</th><th>From today</th></tr><tr><td>an event log with levels and timed spans for each layer</td><td>ch 1</td></tr><tr><td>the alarm and event log in SQLite, created by migrations</td><td>ch 2</td></tr><tr><td>a small web page on the controller: status as JSON</td><td>ch 3</td></tr><tr><td>the layer-preview server: each layer as a PNG, made in the back shed</td><td>ch 4-5</td></tr><tr><td>every unwrap at the network edge replaced by a status code</td><td>ch 6</td></tr></table><div class="wisdom">A front office is only as good as its back rooms: write everything down, keep the records in order, and never let the slow work stop the counter.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>tracing, <code>info!</code> / <code>warn!</code> / <code>error!</code></td><td>emit log events with a level</td><td>1</td></tr><tr><td>subscriber</td><td>receives the events and sends them somewhere (screen, JSON, a server)</td><td>1</td></tr><tr><td><code>set_global_default</code></td><td>make one subscriber receive everything</td><td>1</td></tr><tr><td>structured logging</td><td>log lines as data (JSON) instead of free text</td><td>1</td></tr><tr><td><code>RUST_LOG</code>, env-filter</td><td>choose the level with an environment variable</td><td>1</td></tr><tr><td>span, <code>#[tracing::instrument]</code></td><td>a timed piece of work: enter, exit, close</td><td>1</td></tr><tr><td>busy / idle</td><td>time working / time waiting inside a span</td><td>1</td></tr><tr><td>OpenTelemetry</td><td>a common standard for sending telemetry to one system</td><td>1</td></tr><tr><td>tokio-console</td><td>a live view of every async task (needs tokio_unstable)</td><td>1</td></tr><tr><td>sqlx, sqlx-cli</td><td>the async SQL crate / its command-line tool</td><td>2</td></tr><tr><td><code>.env</code>, <code>DATABASE_URL</code></td><td>a file of environment variables / where the database is</td><td>2</td></tr><tr><td>migration</td><td>a numbered change to the database, run once</td><td>2</td></tr><tr><td>connection pool</td><td>ready database connections, cheap to clone</td><td>2</td></tr><tr><td><code>query</code>, <code>query_as</code>, <code>FromRow</code></td><td>a SQL statement / straight into a struct / the derive that allows it</td><td>2</td></tr><tr><td><code>fetch_all</code>, <code>fetch</code>, <code>fetch_one</code></td><td>all rows in a Vec / a stream / exactly one row</td><td>2</td></tr><tr><td><code>bind</code>, <code>execute</code></td><td>fill a ? placeholder / run a statement with no rows back</td><td>2</td></tr><tr><td>SQL injection</td><td>a value that rewrites your query; bind prevents it</td><td>2</td></tr><tr><td>ORM</td><td>maps tables to objects (Diesel, SeaORM); sqlx is not one</td><td>2</td></tr><tr><td>Axum, <code>Router</code>, route</td><td>the web framework / the list of paths / one path with a verb</td><td>3</td></tr><tr><td>handler</td><td>the async fn that answers a route</td><td>3</td></tr><tr><td><code>Html</code>, <code>Json</code></td><td>answer types that set the content-type</td><td>3</td></tr><tr><td><code>include_str!</code></td><td>bake a file into the program at compile time</td><td>3</td></tr><tr><td>dependency injection, <code>Extension</code></td><td>hand shared things (a pool) to every handler</td><td>4</td></tr><tr><td>layer</td><td>something wrapped around the whole router (tower)</td><td>4</td></tr><tr><td>extractor: <code>Path</code>, <code>Form</code>, <code>Multipart</code></td><td>pull data out of the request</td><td>4</td></tr><tr><td>multipart form</td><td>a browser upload: fields sent as separate chunks</td><td>4</td></tr><tr><td><code>RETURNING id</code></td><td>SQL: hand back the new row's id</td><td>4</td></tr><tr><td><code>IntoResponse</code>, <code>Content-Disposition</code></td><td>anything that can be an answer / the file-name header</td><td>4</td></tr><tr><td><code>ReaderStream</code>, <code>Body::from_stream</code></td><td>a file as a stream / an answer sent chunk by chunk</td><td>4</td></tr><tr><td>thumbnail</td><td>a small copy of a picture</td><td>5</td></tr><tr><td><code>guess_format</code></td><td>the image crate reads the header to know the format</td><td>5</td></tr><tr><td>client-side / server-side rendering</td><td>the browser builds the page / the server does</td><td>5</td></tr><tr><td><code>LIKE &#x27;%text%&#x27;</code></td><td>SQL: contains text</td><td>5</td></tr><tr><td><code>DefaultBodyLimit</code></td><td>Axum's request-size limit, 2 MB unless raised</td><td>6</td></tr><tr><td>HTTP status 404, 400, 413, 500</td><td>not found, bad request, too large, server error</td><td>6</td></tr></table></body></html>

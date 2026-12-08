@@ -1,0 +1,3 @@
+$ sqlx migrate info
+20261208222209/installed initial
+20261208222211/installed more messages

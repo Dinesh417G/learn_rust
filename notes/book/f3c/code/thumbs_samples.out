@@ -1,0 +1,5 @@
+$ cargo run -p thumbs --bin make_jpegs
+samples/red_truck.jpg: 1600 x 1200, 57980 bytes
+samples/yellow_bus.jpg: 1200 x 1600, 58767 bytes
+samples/blue_car.jpg: 640 x 360, 7550 bytes
+samples/big_plate.jpg: 3000 x 2000, 6827536 bytes

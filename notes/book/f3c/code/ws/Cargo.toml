@@ -1,0 +1,3 @@
+[workspace]
+members = ["tracing_demo", "database", "hello_web", "thumbs", "corners"]
+resolver = "3"

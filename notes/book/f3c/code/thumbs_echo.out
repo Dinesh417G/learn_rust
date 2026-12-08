@@ -1,0 +1,30 @@
+(upload red_truck.jpg, 57980 bytes, to upload_echo)
+> POST /upload
+  200  content-type: text/plain; charset=utf-8  (2 bytes)
+  Ok
+  (the server prints:)
+  tags is 9 bytes
+  image is 57980 bytes
+(upload big_plate.jpg, 6827536 bytes, to upload_echo)
+> POST /upload
+  no answer: ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  (the server prints:)
+  tags is 9 bytes
+  thread 'tokio-rt-worker' (10964) panicked at thumbs\src\bin\upload_echo.rs:14:40:
+  called `Result::unwrap()` on an `Err` value: MultipartError { source: failed to read stream }
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+(upload red_truck.jpg, 57980 bytes, to upload_limit)
+> POST /upload
+  200  content-type: text/plain; charset=utf-8  (2 bytes)
+  Ok
+  (the server prints:)
+  tags is 9 bytes
+  image is 57980 bytes
+(upload big_plate.jpg, 6827536 bytes, to upload_limit)
+> POST /upload
+  200  content-type: text/plain; charset=utf-8  (2 bytes)
+  Ok
+  (the server prints:)
+  tags is 9 bytes
+  image is 6827536 bytes

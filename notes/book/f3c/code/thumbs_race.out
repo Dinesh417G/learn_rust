@@ -1,0 +1,15 @@
+(upload red_truck.jpg again, then ask for its thumbnail at once)
+> POST /upload
+  200  content-type: text/html; charset=utf-8  (238 bytes)
+> GET /thumb/4
+  no answer: RemoteDisconnected: Remote end closed connection without response
+
+(the server prints:)
+
+thread 'tokio-rt-worker' (24408) panicked at thumbs\src\main.rs:132:55:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "The system cannot find the file specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+(1.5 s later)
+> GET /thumb/4
+  200  content-type: image/jpeg  (2810 bytes)

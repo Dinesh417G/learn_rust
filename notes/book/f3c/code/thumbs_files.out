@@ -1,0 +1,15 @@
+$ dir images
+1.jpg
+1_thumb.jpg
+2.jpg
+2_thumb.jpg
+3.jpg
+3_thumb.jpg
+
+$ cargo run -p thumbs --bin dims images/*
+images/1.jpg: 1600 x 1200, 57980 bytes
+images/1_thumb.jpg: 100 x 75, 2810 bytes
+images/2.jpg: 1200 x 1600, 58767 bytes
+images/2_thumb.jpg: 75 x 100, 3014 bytes
+images/3.jpg: 640 x 360, 7550 bytes
+images/3_thumb.jpg: 100 x 56, 1587 bytes

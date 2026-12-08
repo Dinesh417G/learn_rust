@@ -1,0 +1,30 @@
+$ cargo run -p hello_web   (the server prints:)
+listening on http://127.0.0.1:3000
+
+(the browser's side, asked by this runner:)
+> GET /text
+  200  content-type: text/plain; charset=utf-8  (13 bytes)
+  Hello, world!
+> GET /html
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  <h1>Hello, world!</h1>
+> GET /included
+  200  content-type: text/html; charset=utf-8  (670 bytes)
+  <html>
+  
+  <head>
+      <title>Hello World</title>
+  </head>
+  
+  <body>
+      <p>Greetings, oh lovel ...
+> GET /
+  200  content-type: text/html; charset=utf-8  (670 bytes)
+> GET /json
+  200  content-type: application/json  (27 bytes)
+  {"message":"Hello, World!"}
+> POST /post
+  200  content-type: text/plain; charset=utf-8  (12 bytes)
+  Hello, POST!
+> GET /nothing-here
+  404  content-type: None  (0 bytes)

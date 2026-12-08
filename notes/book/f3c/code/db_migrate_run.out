@@ -1,0 +1,7 @@
+$ sqlx migrate run
+Applied 20261208222209/migrate initial (454.8µs)
+$ dir /b
+.env
+Cargo.toml
+build.rs
+hello_db.db

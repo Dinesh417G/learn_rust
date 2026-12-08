@@ -1,0 +1,6 @@
+$ cargo run -p corners --bin old_server
+error[E0433]: cannot find `Server` in `axum`
+ --> old_server.rs:9:11
+  |
+9 |     axum::Server::bind(&addr)
+  |           ^^^^^^ could not find `Server` in `axum`
