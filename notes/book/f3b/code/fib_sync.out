@@ -1,0 +1,2 @@
+$ cargo run -p pinning --bin fib_sync
+fibonacci(10) = 55

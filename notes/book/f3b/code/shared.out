@@ -1,0 +1,4 @@
+$ cargo run -p shared
+counter = 100
+atomic ticks = 100
+notes = ["job 0 was here", "job 25 was here", "job 50 was here", "job 75 was here"]

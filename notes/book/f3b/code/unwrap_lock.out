@@ -1,0 +1,6 @@
+$ cargo run -p corners --bin unwrap_lock
+error[E0599]: no method named `unwrap` found for struct `tokio::sync::MutexGuard<'_, {integer}>` in the current scope
+ --> unwrap_lock.rs:7:32
+  |
+7 |     let mut n = m.lock().await.unwrap();
+  |                                ^^^^^^ method not found in `tokio::sync::MutexGuard<'_, {integer}>`

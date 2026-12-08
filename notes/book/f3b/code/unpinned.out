@@ -1,0 +1,8 @@
+$ cargo run -p corners --bin unpinned
+error[E0277]: `&mut {async block@corners\src\bin\unpinned.rs:4:22: 4:27}` is not a future
+ --> unpinned.rs:7:19
+  |
+7 |     (&mut future).await;
+  |                   ^^^^^ `&mut {async block@corners\src\bin\unpinned.rs:4:22: 4:27}` is not a future
+  |
+  = help: the trait `Unpin` is not implemented for `{async block@corners\src\bin\unpinned.rs:4:22: 4:27}`

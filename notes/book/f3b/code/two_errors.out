@@ -1,0 +1,4 @@
+$ cargo run --bin two_errors
+users.json: io error, kind NotFound: The system cannot find the file specified. (os error 2)
+bad_users.json: io error, kind UnexpectedEof: EOF while parsing an object at line 2 column 0
+good_users.json: [User { name: "Herbert" }, User { name: "Fred" }]

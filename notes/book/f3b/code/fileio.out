@@ -1,0 +1,7 @@
+$ cargo run
+Reading ../big_book.txt...
+Reading ../big_book.txt...
+Read 68596 lines in 0.051 seconds
+Read 68596 lines in 0.051 seconds
+Total lines: 137192
+In 0.051 seconds

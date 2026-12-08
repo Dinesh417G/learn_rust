@@ -1,0 +1,11 @@
+$ cargo run -p select --bin cancel   (10 runs, first line of each)
+run  1: slow job started
+run  2: quick job started
+run  3: slow job started
+run  4: slow job started
+run  5: slow job started
+run  6: slow job started
+run  7: slow job started
+run  8: quick job started
+run  9: slow job started
+run 10: slow job started

@@ -1,0 +1,4 @@
+$ cargo run --bin generic
+users.json: error: The system cannot find the file specified. (os error 2)
+bad_users.json: error: EOF while parsing an object at line 2 column 0
+good_users.json: [User { name: "Herbert" }, User { name: "Fred" }]

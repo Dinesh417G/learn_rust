@@ -1,0 +1,8 @@
+$ cargo run -p select --bin cancel
+[0.0 s] slow job started
+[0.0 s] quick job started
+[0.5 s] quick job finished
+[0.5 s] job card 'quick job' thrown away
+[0.5 s] job card 'slow job' thrown away
+[0.5 s] winner: quick
+[1.5 s] main ends

@@ -1,0 +1,3 @@
+$ cargo run --bin with_anyhow
+[User { name: "Herbert" }, User { name: "Fred" }]
+Error: Oh no! We can't go on

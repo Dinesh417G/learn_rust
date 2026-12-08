@@ -1,0 +1,9 @@
+$ cargo run -p select   (8 runs side by side, how each one ended)
+run 1: 10 messages, then PANIC: all branches are disabled and there is no else branch
+run 2: 10 messages, then quiet end
+run 3: 10 messages, then quiet end
+run 4: 10 messages, then quiet end
+run 5: 10 messages, then quiet end
+run 6: 10 messages, then quiet end
+run 7: 10 messages, then quiet end
+run 8: 10 messages, then quiet end

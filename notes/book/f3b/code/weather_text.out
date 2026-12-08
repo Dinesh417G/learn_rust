@@ -1,0 +1,2 @@
+$ cargo run -p weather --bin weather_text
+{"latitude":38.951122,"longitude":-92.335175,"generationtime_ms":0.13256072998046875,"utc_offset_seconds":0,"timezone":"GMT","timezone_abbreviation":"GMT","elevation":216.0,"current_weather_units":{"time":"iso8601","interval":"seconds","temperature":"°C","windspeed":"km/h","winddirection":"°","is_day":"","weathercode":"wmo code"},"current_weather":{"time":"2026-12-08T17:00","interval":900,"temperature":3.6,"windspeed":8.9,"winddirection":247,"is_day":1,"weathercode":0}}

@@ -1,0 +1,7 @@
+$ cargo run -p select --bin select_else
+[0.0 s] Received message 0 on the mpsc channel
+[1.0 s] Received message 1 on the broadcast channel
+[2.0 s] Received message 2 on the mpsc channel
+[3.0 s] Received message 3 on the broadcast channel
+[4.0 s] both channels closed, receiver stops
+[4.0 s] main ends

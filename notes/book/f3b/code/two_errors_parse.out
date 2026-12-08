@@ -1,0 +1,12 @@
+$ cargo run -p corners --bin two_errors_parse
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+ --> two_errors_parse.rs:5:45
+  |
+3 | fn read_count() -> Result<i32, std::io::Error> {
+  |                    --------------------------- expected `std::io::Error` because of this
+4 |     let raw_text = std::fs::read_to_string("count.txt")?;
+5 |     let count: i32 = raw_text.trim().parse()?;
+  |                                      -------^ the trait `From<ParseIntError>` is not implemented for `std::io::Error`
+  |                                      |
+  |                                      this can't be annotated with `?` because it has type `Result<_, ParseIntError>`
+  |

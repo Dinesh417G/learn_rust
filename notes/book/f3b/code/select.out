@@ -1,0 +1,11 @@
+$ cargo run -p select
+[0.0 s] Received message 0 on the mpsc channel
+[1.0 s] Received message 1 on the broadcast channel
+[2.0 s] Received message 2 on the mpsc channel
+[3.0 s] Received message 3 on the broadcast channel
+[4.0 s] Received message 4 on the mpsc channel
+[5.0 s] Received message 5 on the broadcast channel
+[6.0 s] Received message 6 on the mpsc channel
+[7.0 s] Received message 7 on the broadcast channel
+[8.0 s] Received message 8 on the mpsc channel
+[9.0 s] Received message 9 on the broadcast channel

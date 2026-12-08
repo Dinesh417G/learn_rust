@@ -1,0 +1,7 @@
+$ cargo run -p pinning
+One
+Two
+
+thread 'main' (29120) panicked at pinning\src\main.rs:17:14:
+invalid choice
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

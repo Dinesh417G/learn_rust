@@ -1,0 +1,5 @@
+$ cargo run --bin with_thiserror
+users.json: No users found   (debug: NoUsers)
+bad_users.json: No users found   (debug: NoUsers)
+good_users.json: [User { name: "Herbert" }, User { name: "Fred" }]
+crowd_users.json: Too many users were found   (debug: TooManyUsers)

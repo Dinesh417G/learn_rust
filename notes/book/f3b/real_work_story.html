@@ -1,0 +1,764 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Real Work in the Yard - Foundations 3.6-3.12</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; } .scene { break-inside: avoid; } h2 { break-after: avoid; font-family: Arial, sans-serif; font-size: 15pt; margin: 4mm 0 2mm 0; }</style><div class="cover"><h1>Real Work in the Yard</h1><h2>Broken jobs, long manuals, a phone line, radios between the bays and chocks on the wheels (Ultimate Rust Foundations, Module 3, lessons 3.6 to 3.12)</h2><svg viewBox="0 0 700 270" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="240" y="6" width="220" height="62" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="350.0" y="32.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">FOREMAN</text><text x="350.0" y="51.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the runtime (Tokio)</text><circle cx="350" cy="95" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="339" y="106" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="350" y="147" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">one mechanic</text><g transform="translate(30,85) scale(0.75)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(540,85) scale(0.7)"><rect x="0" y="0" width="175" height="54" rx="7" fill="#fff" stroke="#000" stroke-width="2.4"/><rect x="12" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="38" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="64" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="90" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="116" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="142" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="12" y="30" width="16" height="22" fill="none" stroke="#000" stroke-width="1.3"/><circle cx="36" cy="56" r="11" fill="#000"/><circle cx="36" cy="56" r="4.18" fill="#fff"/><circle cx="144" cy="56" r="11" fill="#000"/><circle cx="144" cy="56" r="4.18" fill="#fff"/></g><rect x="241" y="110" width="18" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><line x1="254" y1="110" x2="254" y2="98" stroke="#000" stroke-width="2"/><circle cx="250" cy="128" r="4" fill="none" stroke="#000" stroke-width="1.5"/><text x="250" y="156" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">radio</text><rect x="441" y="110" width="18" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><line x1="454" y1="110" x2="454" y2="98" stroke="#000" stroke-width="2"/><circle cx="450" cy="128" r="4" fill="none" stroke="#000" stroke-width="1.5"/><text x="450" y="156" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">radio</text><line x1="262" y1="122" x2="438" y2="122" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><rect x="20" y="190" width="200" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="120.0" y="216.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">a job went wrong</text><rect x="250" y="190" width="200" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="350.0" y="216.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">first horn wins</text><rect x="480" y="190" width="200" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="580.0" y="216.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">chocks on the wheels</text><path d="M560,168 L576,168 L560,156 Z" fill="#000"/><path d="M620,168 L636,168 L620,156 Z" fill="#000"/><text x="350" y="262" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the yard from Book 7, now doing the real jobs</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the gates open</div><h1>How to read this story</h1><p class="story">Yesterday Arun watched one mechanic keep forty vehicles moving because he never stood waiting. Today the Old Mechanic said: 'Yesterday was the idea. Today is the work. Jobs go wrong, manuals are thick, the phone rings, the bays talk on the radio, two mechanics reach for one tool, and sometimes the first answer is the only one you want.' This story is lessons 3.6 to 3.12 of the async module. Book 9 finishes it.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>a job card that comes back 'failed'</td><td><code>Result</code>: <code>Ok(value)</code> or <code>Err(error)</code></td><td>a function block's ERROR output with an error code</td></tr><tr><td>'failed? hand it back to whoever gave it to me'</td><td>the <code>?</code> operator</td><td>passing the error bit up to the caller</td></tr><tr><td>one tray that takes any fault slip</td><td><code>Box&lt;dyn Error&gt;</code>, <code>anyhow</code></td><td>one general fault bit</td></tr><tr><td>the yard's own printed fault list</td><td>a <code>thiserror</code> enum</td><td>your own fault-code table</td></tr><tr><td>reading a thick manual a page at a time</td><td><code>BufReader</code>, lines, a stream</td><td>reading a big recipe in chunks per scan</td></tr><tr><td>the phone line</td><td>TCP: <code>TcpListener</code>, <code>TcpStream</code></td><td>an Ethernet socket (TCP)</td></tr><tr><td>asking the weather office</td><td>a REST call with <code>reqwest</code></td><td>an HTTP request from a gateway</td></tr><tr><td>a radio between two bays</td><td>a channel (<code>mpsc</code>)</td><td>a message queue between two tasks</td></tr><tr><td>the back-shed crew's way back into the yard</td><td><code>Handle::current()</code>, <code>handle.spawn</code></td><td>a task writing into another task's buffer</td></tr><tr><td>the yard loudspeaker</td><td>a <code>broadcast</code> channel</td><td>one bit every station reads</td></tr><tr><td>the tool-board key you wait for</td><td><code>tokio::sync::Mutex</code>, <code>.lock().await</code></td><td>a semaphore / interlock</td></tr><tr><td>whichever horn sounds first</td><td><code>tokio::select!</code></td><td>a race between a done bit and a timer</td></tr><tr><td>chocks on the wheels</td><td>pinning: <code>tokio::pin!</code>, <code>Box::pin</code></td><td>a fixed memory address (no relocation)</td></tr></table><div class="chap"><div class="num">Real Work in the Yard · Chapter 1</div><h1>When a job goes wrong</h1><div class="video">video 2.3.7 · 3.6 Handling Errors (41:43)</div><p class="story">A truck came back from the paint bay with a slip that said only &#x27;-132&#x27;. Nobody knew what it meant. &#x27;Every yard has tried a different way of reporting a broken job,&#x27; said the Old Mechanic. &#x27;Rust picked the one that makes you read the slip.&#x27;</p></div><table class="t"><tr><th>Language</th><th>How a failed job is reported</th><th>The trouble</th></tr><tr><td>C</td><td>a number, or null</td><td>what does -132 mean? Look it up, if a table exists</td></tr><tr><td>C++</td><td>an exception: thrown, caught somewhere up, or the program crashes with a trace</td><td>slow when thrown often; nobody is forced to catch it</td></tr><tr><td>Java</td><td>checked exceptions: you must declare and catch them</td><td>people wrote one catch-everything at the top</td></tr><tr><td>Go, Rust</td><td>the job returns a result: a good path and an error path</td><td>many error types to deal with</td></tr></table><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><path d="M20,20 L156,20 L170,34 L170,80 L20,80 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M156,20 L156,34 L170,34" fill="none" stroke="#000" stroke-width="1.5"/><text x="91.0" y="47.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">read_to_string</text><text x="91.0" y="63.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">(a job)</text><line x1="175" y1="40" x2="330" y2="20" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="250" y="18" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">Ok(contents)</text><line x1="175" y1="60" x2="330" y2="90" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="250" y="96" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">Err(e)</text><rect x="335" y="2" width="230" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="450.0" y="26.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the text of the file</text><rect x="335" y="70" width="230" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="450.0" y="94.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">a slip: what went wrong</text><text x="640" y="30" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">two outcomes,</text><text x="640" y="46" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">one of them</text><text x="640" y="62" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">always comes</text></svg><p><code>Result</code> is an enum like <code>Option</code>: <code>Ok(data)</code> or <code>Err(error)</code>. It is not an exception: it does not climb the stack looking for a catch. You cannot reach the data without <code>unwrap</code>, <code>match</code> or <code>if let</code>, and an unused Result is at least a warning. The price: every library brings its own error types, and one function may have eight of them flowing in. 'A blessing and a curse.'</p><div class="scene"><h3>Read the slip</h3><div class="lbl">WRITTEN (errors/src/bin/open.rs)</div><div class="code">fn main() {
+    let my_file = Path::new(&quot;myfile.txt&quot;);
+    let contents = std::fs::read_to_string(my_file);
+    match contents {
+        Ok(contents) =&gt; println!(&quot;{contents}&quot;),
+        Err(e) =&gt; println!(&quot;{e:#?}&quot;),
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin open
+Os {
+    code: 2,
+    kind: NotFound,
+    message: &quot;The system cannot find the file specified.&quot;,
+}</div><p><code>Path::new</code> is only a path, not the file (it fixes the slashes for your OS). Every error can be printed with <code>{e:#?}</code>. The OS sent code 2; Rust decoded the kind, NotFound. His pet hate: 'file not found' without the file's name. Tell the user which file.</p></div><div class="scene"><h3>Handle the one you care about</h3><div class="lbl">WRITTEN (errors/src/bin/kind.rs, the match)</div><div class="code">    match contents {
+        Ok(contents) =&gt; println!(&quot;{contents}&quot;),
+        Err(e) =&gt; match e.kind() {
+            std::io::ErrorKind::NotFound =&gt; println!(&quot;File not found - myfile.txt&quot;),
+            _ =&gt; println!(&quot;Error: {e:#?}&quot;),
+        },
+    }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin kind
+File not found - myfile.txt</div><p>The list of kinds is huge, and many are network faults (NetworkDown, HostUnreachable...): the OS error numbers are one big batch, and new ones may come. Never try to match them all. Keep the <code>_</code> arm. Even the Linux kernel never wrote down which codes one call can return, only what each number means.</p></div><div class="scene"><h3>Hand the slip back with ?</h3><div class="lbl">WRITTEN (errors/src/bin/question.rs)</div><div class="code">// 3.6 return the Result, pass the error up with ?
+use std::path::Path;
+
+fn maybe_read_a_file() -&gt; Result&lt;String, std::io::Error&gt; {
+    let my_file = Path::new(&quot;myfile.txt&quot;);
+    std::fs::read_to_string(my_file) // same signature: the error passes straight through
+}
+
+fn file_to_uppercase() -&gt; Result&lt;String, std::io::Error&gt; {
+    let contents = maybe_read_a_file()?; // error? leave now with it. Ok? here is the String
+    Ok(contents.to_uppercase())
+}
+
+fn main() {
+    let _ = file_to_uppercase(); // &quot;I do not care&quot;: ignore the Result on purpose
+
+    if let Ok(content) = file_to_uppercase() {
+        println!(&quot;Contents: {content}&quot;);
+    }
+
+    match file_to_uppercase() {
+        Ok(content) =&gt; println!(&quot;Contents: {content}&quot;),
+        Err(e) =&gt; println!(&quot;Could not read it: {e}&quot;),
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin question
+Could not read it: The system cannot find the file specified. (os error 2)</div><p><code>maybe_read_a_file</code> has the same signature as <code>read_to_string</code>, so its result passes straight through. <code>?</code> means: an Err? return it from this function now. Ok? unwrap it and carry on. <code>let _ =</code> is the honest way to say 'I do not care'. <code>?</code> in main needs a main that returns a Result.</p></div><svg viewBox="0 0 700 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><path d="M10,25 L146,25 L160,39 L160,75 L10,75 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M146,25 L146,39 L160,39" fill="none" stroke="#000" stroke-width="1.5"/><text x="81.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">file_to_uppercase</text><line x1="162" y1="50" x2="260" y2="50" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="211" y="40" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">calls</text><path d="M265,25 L401,25 L415,39 L415,75 L265,75 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M401,25 L401,39 L415,39" fill="none" stroke="#000" stroke-width="1.5"/><text x="336.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">maybe_read_a_file</text><line x1="417" y1="50" x2="520" y2="50" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="468" y="40" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">Err comes back</text><rect x="525" y="20" width="165" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="607.5" y="45.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">? sends it up</text><text x="607.5" y="62.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">one more level</text><line x1="600" y1="82" x2="90" y2="82" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><text x="345" y="104" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the slip travels up the chain until someone matches it</text></svg><div class="scene"><h3>Two kinds of slip in one job</h3><p>load_users reads a file (an io::Error) and then parses JSON (a serde_json::Error). The video says the second <code>?</code> will not compile: one error type expected, another found. Today's run:</p><div class="lbl">WRITTEN (errors/src/bin/two_errors.rs, load_users)</div><div class="code">fn load_users(file: &amp;str) -&gt; Result&lt;Vec&lt;User&gt;, std::io::Error&gt; {
+    let my_path = Path::new(file);
+    let raw_text = std::fs::read_to_string(my_path)?;
+    let users: Vec&lt;User&gt; = serde_json::from_str(&amp;raw_text)?;
+    Ok(users)
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin two_errors
+users.json: io error, kind NotFound: The system cannot find the file specified. (os error 2)
+bad_users.json: io error, kind UnexpectedEof: EOF while parsing an object at line 2 column 0
+good_users.json: [User { name: &quot;Herbert&quot; }, User { name: &quot;Fred&quot; }]</div><p>It compiles. serde_json ships its own wiring, 'a serde_json::Error can become an io::Error', and <code>?</code> uses it. The broken JSON comes back as an io::Error of kind UnexpectedEof. The trap is real for an error that has no such wiring, a number parse:</p></div><div class="scene"><h3>The real trap</h3><div class="lbl">WRITTEN (corners/src/bin/two_errors_parse.rs)</div><div class="code">fn read_count() -&gt; Result&lt;i32, std::io::Error&gt; {
+    let raw_text = std::fs::read_to_string(&quot;count.txt&quot;)?;
+    let count: i32 = raw_text.trim().parse()?;
+    Ok(count)
+}</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin two_errors_parse
+error[E0277]: `?` couldn&#x27;t convert the error to `std::io::Error`
+ --&gt; two_errors_parse.rs:5:45
+  |
+3 | fn read_count() -&gt; Result&lt;i32, std::io::Error&gt; {
+  |                    --------------------------- expected `std::io::Error` because of this
+4 |     let raw_text = std::fs::read_to_string(&quot;count.txt&quot;)?;
+5 |     let count: i32 = raw_text.trim().parse()?;
+  |                                      -------^ the trait `From&lt;ParseIntError&gt;` is not implemented for `std::io::Error`
+  |                                      |
+  |                                      this can&#x27;t be annotated with `?` because it has type `Result&lt;_, ParseIntError&gt;`
+  |</div></div><p>Three ways out, from the video:</p><div class="scene"><h3>Way 1: one tray for any slip</h3><div class="lbl">WRITTEN (errors/src/bin/generic.rs)</div><div class="code">type GenericResult&lt;T&gt; = std::result::Result&lt;T, Box&lt;dyn std::error::Error&gt;&gt;;
+
+#[derive(Deserialize, Debug)]
+struct User {
+    name: String,
+}
+
+fn load_users(file: &amp;str) -&gt; GenericResult&lt;Vec&lt;User&gt;&gt; {
+    let my_path = Path::new(file);
+    let raw_text = std::fs::read_to_string(my_path)?; // an io::Error fits in the box
+    let users: Vec&lt;User&gt; = serde_json::from_str(&amp;raw_text)?; // so does a serde_json::Error
+    Ok(users)
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin generic
+users.json: error: The system cannot find the file specified. (os error 2)
+bad_users.json: error: EOF while parsing an object at line 2 column 0
+good_users.json: [User { name: &quot;Herbert&quot; }, User { name: &quot;Fred&quot; }]</div><p><code>type</code> makes an alias, checked by the compiler. <code>Box</code> points to the heap and its size is worked out at run time; <code>dyn</code> says 'work out what it is at run time'; anything with the Error trait fits. Every <code>?</code> now lands in one tray. Fine for your own program and early development. He writes the alias once and reuses it: the syntax is a mouthful.</p></div><div class="scene"><h3>Way 2: anyhow, the ready-made tray</h3><div class="lbl">WRITTEN (errors/src/bin/with_anyhow.rs)</div><div class="code">fn load_users(file: &amp;str) -&gt; anyhow::Result&lt;Vec&lt;User&gt;&gt; {
+    let my_path = Path::new(file);
+    let raw_text = std::fs::read_to_string(my_path)?;
+    let users: Vec&lt;User&gt; = serde_json::from_str(&amp;raw_text)?;
+    if users.is_empty() {
+        anyhow::bail!(&quot;Oh no! We can&#x27;t go on&quot;);
+    }
+    Ok(users)
+}
+
+fn main() -&gt; anyhow::Result&lt;()&gt; {
+    println!(&quot;{:?}&quot;, load_users(&quot;good_users.json&quot;)?);
+    println!(&quot;{:?}&quot;, load_users(&quot;empty_users.json&quot;)?); // bail! ends main here
+    println!(&quot;never printed&quot;);
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin with_anyhow
+[User { name: &quot;Herbert&quot; }, User { name: &quot;Fred&quot; }]
+Error: Oh no! We can&#x27;t go on</div><p><code>anyhow::Result</code> is the same tray with helpers for adding context. <code>bail!</code> returns an error with your text from anywhere. main can return <code>anyhow::Result&lt;()&gt;</code>: its error is printed and the program stops. The community's standard for client programs: 'an error occurred, anyhow, carry on'.</p></div><div class="scene"><h3>Way 3: thiserror, the yard&#x27;s own fault list</h3><p>For a library: tell the user exactly what can go wrong.</p><div class="lbl">WRITTEN (errors/src/bin/with_thiserror.rs)</div><div class="code">#[derive(Debug, Error)]
+enum UsersError {
+    #[error(&quot;No users found&quot;)]
+    NoUsers,
+    #[error(&quot;Too many users were found&quot;)]
+    TooManyUsers,
+}
+
+#[derive(Deserialize, Debug)]
+struct User {
+    name: String,
+}
+
+fn load_users(file: &amp;str) -&gt; Result&lt;Vec&lt;User&gt;, UsersError&gt; {
+    let my_path = Path::new(file);
+    let raw_text = std::fs::read_to_string(my_path).map_err(|_| UsersError::NoUsers)?;
+    let users: Vec&lt;User&gt; = serde_json::from_str(&amp;raw_text).map_err(|_| UsersError::NoUsers)?;
+    if users.len() &gt; 2 {
+        return Err(UsersError::TooManyUsers);
+    }
+    Ok(users)
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin with_thiserror
+users.json: No users found   (debug: NoUsers)
+bad_users.json: No users found   (debug: NoUsers)
+good_users.json: [User { name: &quot;Herbert&quot; }, User { name: &quot;Fred&quot; }]
+crowd_users.json: Too many users were found   (debug: TooManyUsers)</div><p>thiserror writes the Display and Error boilerplate for you. An enum suits errors: each variant is one thing that can go wrong, and a variant can carry data. <code>map_err(|_| UsersError::NoUsers)?</code>: if this is an error, hand it to the closure and return mine instead. A missing file and broken JSON both become NoUsers: the caller matches two variants you promise, not 100 kinds. The closure can be a block that logs or keeps the original error inside the variant.</p></div><div class="scene"><h3>And in async?</h3><p>Exactly the same: await first, then <code>?</code>.</p><div class="lbl">WRITTEN (errors/src/bin/async_errors.rs)</div><div class="code">async fn maybe_read_a_file(file: &amp;str) -&gt; anyhow::Result&lt;String&gt; {
+    let text = tokio::fs::read_to_string(Path::new(file)).await?;
+    Ok(text)
+}
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    let text = maybe_read_a_file(&quot;good_users.json&quot;).await?;
+    println!(&quot;read {} bytes&quot;, text.len());
+    let text = maybe_read_a_file(&quot;myfile.txt&quot;).await?;
+    println!(&quot;read {} bytes&quot;, text.len());
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin async_errors
+read 37 bytes
+Error: The system cannot find the file specified. (os error 2)</div></div><div class="mentor"><b>The Old Mechanic:</b> Never unwrap in public, shared or production code. It is fine in class. At least expect with a reason. Best: a meaningful error that tells the user what went wrong and how to fix it. Use anyhow in your own programs, thiserror for the errors your library promises, and do not try to catch every kind a C-level library could ever send.</div><div class="mentor"><b>On the PLC panel:</b> A PLC function block has ERROR and ERRORID outputs. The caller checks them and passes a fault up to the sequence. The ? operator is that wiring. thiserror is your own alarm table: a short list of numbered faults the HMI knows, instead of every raw drive code.</div><div class="road"><b>Your road</b><br>In with_thiserror.rs add a third variant, <code>#[error(&quot;Bad file&quot;)] BadFile</code>, and map the JSON error to it instead of NoUsers. Before you run it, write down what bad_users.json will print.</div><div class="chap"><div class="num">Real Work in the Yard · Chapter 2</div><h1>The thick manual</h1><div class="video">video 2.3.8 · 3.7 File I/O (17:20)</div><p class="story">The yard kept a service manual three megabytes thick. A mechanic who copied the whole thing onto his bench before every job had no bench left. &#x27;Read it a page at a time,&#x27; said the Old Mechanic, &#x27;and while the next page comes, the other jobs keep moving.&#x27;</p></div><p><code>read_to_string</code> pulls the whole file into memory. War and Peace from Project Gutenberg is about 3.2 MB: fine once, but a server reading it for many users keeps many copies, and then you buy more RAM. A <b>buffered reader</b> reads a chunk at a time; <code>.lines()</code> hands out whole lines. The video's read_lines comes from Rust by Example; he gives them the credit. Our book is a made-up text of the same size:</p><div class="lbl">THE TEST BOOK (made by ws_run.py, not kept in git)</div><div class="out">big_book.txt: 3.1 MB, 80002 lines, 68596 not empty</div><div class="scene"><h3>The normal way</h3><div class="lbl">WRITTEN (fileio/src/bin/sync_lines.rs)</div><div class="code">// 3.7 the normal way: a buffered reader hands out one line at a time (read_lines from Rust by Example).
+use std::fs::File;
+use std::io::{self, BufRead};
+use std::path::Path;
+
+fn read_lines&lt;P&gt;(filename: P) -&gt; io::Result&lt;io::Lines&lt;io::BufReader&lt;File&gt;&gt;&gt;
+where
+    P: AsRef&lt;Path&gt;,
+{
+    let file = File::open(filename)?;
+    Ok(io::BufReader::new(file).lines())
+}
+
+fn main() {
+    let now = std::time::Instant::now();
+    let mut line_count = 0;
+    if let Ok(lines) = read_lines(&quot;../big_book.txt&quot;) {
+        lines.for_each(|line| {
+            if let Ok(line) = line {
+                if !line.trim().is_empty() {
+                    line_count += 1;
+                }
+            }
+        });
+    }
+    println!(&quot;Read {line_count} lines in {:.3} seconds&quot;, now.elapsed().as_secs_f32());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin sync_lines
+Read 68596 lines in 0.018 seconds</div><div class="lbl">RELEASE MODE (real run)</div><div class="out">$ cargo run --release --bin sync_lines
+Read 68596 lines in 0.005 seconds</div><p>Each line is trimmed (it still holds its line end) and counted if not empty. Under half a second in the video; here the file sits in the OS cache, so it is much faster. In release you are benchmarking the disk.</p></div><div class="scene"><h3>Async on the outside, blocking inside</h3><p>The same read_lines inside an async fn, two of them joined:</p><div class="lbl">WRITTEN (fileio/src/bin/fake_async.rs, line_count)</div><div class="code">async fn line_count(filename: String) -&gt; anyhow::Result&lt;usize&gt; {
+    let now = std::time::Instant::now();
+    let mut line_count = 0;
+    if let Ok(lines) = read_lines(filename) {
+        lines.for_each(|line| {
+            if let Ok(line) = line {
+                if !line.trim().is_empty() {
+                    line_count += 1;
+                }
+            }
+        });
+    }
+    println!(&quot;Read {line_count} lines in {:.3} seconds&quot;, now.elapsed().as_secs_f32());
+    Ok(line_count)
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin fake_async
+Reading ../big_book.txt twice
+Read 68596 lines in 0.018 seconds
+Read 68596 lines in 0.018 seconds
+Total lines: 137192
+In 0.035 seconds</div><p>It says async, but every line is read with blocking code: the trap from Book 7, chapter 5. The two counts run one after the other. spawn_blocking would fix it, at the cost of a thread per file read: overkill.</p></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="320" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="170" y="30" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">ITERATOR (std)</text><text x="170" y="54" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">next() gives a page at once</text><text x="170" y="72" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the bench waits for the disk</text><rect x="370" y="10" width="320" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="530" y="30" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">STREAM (Tokio)</text><text x="530" y="54" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">next_line().await: a page, when it comes</text><text x="530" y="72" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">other jobs run meanwhile</text><text x="530" y="96" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">self-pacing</text></svg><div class="scene"><h3>Really async</h3><div class="lbl">WRITTEN (fileio/src/main.rs)</div><div class="code">// 3.7 really async: Tokio&#x27;s File, BufReader and lines() give a stream; each next_line is awaited.
+use tokio::fs::File;
+use tokio::io::{AsyncBufReadExt, BufReader};
+
+async fn async_line_count(filename: String) -&gt; anyhow::Result&lt;usize&gt; {
+    println!(&quot;Reading {filename}...&quot;);
+    let now = std::time::Instant::now();
+    let mut line_count = 0;
+
+    let file = File::open(filename).await?; // opening is now an awaited job
+    let reader = BufReader::new(file); // no await: it only connects the two
+    let mut lines = reader.lines(); // a stream, not an iterator
+
+    while let Some(line) = lines.next_line().await? {
+        if !line.trim().is_empty() {
+            line_count += 1;
+        }
+    }
+
+    println!(&quot;Read {line_count} lines in {:.3} seconds&quot;, now.elapsed().as_secs_f32());
+    Ok(line_count)
+}
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    let now = std::time::Instant::now();
+    let (c1, c2) = tokio::join!(
+        async_line_count(&quot;../big_book.txt&quot;.to_string()),
+        async_line_count(&quot;../big_book.txt&quot;.to_string())
+    );
+    println!(&quot;Total lines: {}&quot;, c1? + c2?);
+    println!(&quot;In {:.3} seconds&quot;, now.elapsed().as_secs_f32());
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run
+Reading ../big_book.txt...
+Reading ../big_book.txt...
+Read 68596 lines in 0.051 seconds
+Read 68596 lines in 0.051 seconds
+Total lines: 137192
+In 0.051 seconds</div><div class="lbl">RELEASE MODE (real run)</div><div class="out">$ cargo run --release
+Reading ../big_book.txt...
+Reading ../big_book.txt...
+Read 68596 lines in 0.010 seconds
+Read 68596 lines in 0.010 seconds
+Total lines: 137192
+In 0.010 seconds</div><p>Everything Tokio mirrors becomes an awaited version: <code>File::open(...).await?</code>. <code>BufReader::new</code> is not awaited: it only connects the two. <code>lines()</code> now gives a <b>stream</b>: like an iterator, but each next is awaited, and <code>while let Some(line) = lines.next_line().await?</code> reads it. AsyncBufReadExt is hard to remember: let the editor or the compiler find it. Both counts now finish together, each a little slower than the blocking one.</p></div><div class="scene"><h3>Six readers at once</h3><div class="lbl">WRITTEN (fileio/src/bin/six.rs, main)</div><div class="code">#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    let now = std::time::Instant::now();
+    let f = &quot;../big_book.txt&quot;;
+    let _ = tokio::join!(
+        async_line_count(1, f),
+        async_line_count(2, f),
+        async_line_count(3, f),
+        async_line_count(4, f),
+        async_line_count(5, f),
+        async_line_count(6, f),
+    );
+    println!(&quot;all six in {:.3} seconds&quot;, now.elapsed().as_secs_f32());
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin six
+reader 3: 68596 lines in 0.170 seconds
+reader 6: 68596 lines in 0.170 seconds
+reader 1: 68596 lines in 0.170 seconds
+reader 4: 68596 lines in 0.170 seconds
+reader 5: 68596 lines in 0.170 seconds
+reader 2: 68596 lines in 0.171 seconds
+all six in 0.171 seconds</div><div class="lbl">RELEASE MODE (real run)</div><div class="out">$ cargo run --release --bin six
+reader 6: 68596 lines in 0.026 seconds
+reader 1: 68596 lines in 0.026 seconds
+reader 2: 68596 lines in 0.026 seconds
+reader 4: 68596 lines in 0.026 seconds
+reader 5: 68596 lines in 0.026 seconds
+reader 3: 68596 lines in 0.026 seconds
+all six in 0.027 seconds</div><p>Each reader is slower, all run concurrently, and the yard stays smooth: every task yields at every line, even on one thread. They finish in a mixed order.</p></div><div class="mentor"><b>The Old Mechanic:</b> Ask what you want. The fastest possible result: spawn_blocking, or plain sync code in a thread. Big files read smoothly while the server keeps answering everyone else: the async version. Tokio mirrors the standard I/O library, so the code looks almost the same.</div><div class="mentor"><b>On the PLC panel:</b> A big recipe file is not loaded in one scan: the PLC reads a block per cycle and the rest of the program keeps its scan time. A stream is that.</div><div class="chap"><div class="num">Real Work in the Yard · Chapter 3</div><h1>The phone line</h1><div class="video">video 2.3.9 · 3.8 Basic Network I/O (23:49)</div><p class="story">The yard got a phone. Arun called the weather office to ask if it would rain on the paint bay, and the Old Mechanic set up a second phone that simply repeated every word you said into it. &#x27;Silly,&#x27; said Arun. &#x27;It is how every server starts,&#x27; said the Old Mechanic.</p></div><p>Tokio's name comes from 'tokenized I/O': networking is where it shines. Two crates make HTTP calls: <b>reqwest</b>, simple and quick, and <b>hyper</b>, big and powerful, 'a bit like curl': set every option yourself. The video uses reqwest with its json feature, plus anyhow.</p><div class="scene"><h3>Calling the weather office</h3><p>open-meteo.com, an open-source weather service; his home town, Columbia, Missouri:</p><div class="lbl">WRITTEN (weather/src/bin/weather_text.rs)</div><div class="code">// 3.8 a REST client: one GET, the reply as plain text.
+const URL: &amp;str = &quot;https://api.open-meteo.com/v1/forecast?latitude=38.9517&amp;longitude=-92.3341&amp;current_weather=true&quot;;
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    let response = reqwest::get(URL).await?;
+    println!(&quot;{}&quot;, response.text().await?);
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p weather --bin weather_text
+{&quot;latitude&quot;:38.951122,&quot;longitude&quot;:-92.335175,&quot;generationtime_ms&quot;:0.13256072998046875,&quot;utc_offset_seconds&quot;:0,&quot;timezone&quot;:&quot;GMT&quot;,&quot;timezone_abbreviation&quot;:&quot;GMT&quot;,&quot;elevation&quot;:216.0,&quot;current_weather_units&quot;:{&quot;time&quot;:&quot;iso8601&quot;,&quot;interval&quot;:&quot;seconds&quot;,&quot;temperature&quot;:&quot;°C&quot;,&quot;windspeed&quot;:&quot;km/h&quot;,&quot;winddirection&quot;:&quot;°&quot;,&quot;is_day&quot;:&quot;&quot;,&quot;weathercode&quot;:&quot;wmo code&quot;},&quot;current_weather&quot;:{&quot;time&quot;:&quot;2026-12-08T17:00&quot;,&quot;interval&quot;:900,&quot;temperature&quot;:3.6,&quot;windspeed&quot;:8.9,&quot;winddirection&quot;:247,&quot;is_day&quot;:1,&quot;weathercode&quot;:0}}</div><p><code>reqwest::get(URL).await?</code> connects and fetches in the background; <code>?</code> bails on a network failure or an error code. <code>.text()</code> gives plain text; the bare response is cryptic. In the video it was 30 °C, 'pretty warm'. Here, a December evening.</p></div><div class="scene"><h3>The reply as Rust types</h3><div class="lbl">WRITTEN (weather/src/main.rs)</div><div class="code">#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
+struct Weather {
+    latitude: f64,
+    longitude: f64,
+    current_weather: CurrentWeather,
+}
+
+#[derive(Deserialize, Debug)]
+#[allow(dead_code)]
+struct CurrentWeather {
+    temperature: f64,
+    windspeed: f64,
+}
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    let response = reqwest::get(URL).await?;
+    let weather: Weather = response.json().await?;
+    println!(&quot;{weather:#?}&quot;);
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p weather
+Weather {
+    latitude: 38.951122,
+    longitude: -92.335175,
+    current_weather: CurrentWeather {
+        temperature: 3.6,
+        windspeed: 8.9,
+    },
+}</div><p>serde again: a struct per pair of braces; JSON numbers come in as f64. <code>response.json().await?</code> deserialises for you. reqwest has every verb: get, post, put, delete. 'A 100 % Rust REST client.'</p></div><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="30" width="170" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="95.0" y="67.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">THE SERVER</text><text x="95.0" y="84.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">TcpListener</text><text x="95.0" y="101.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">127.0.0.1:8123</text><line x1="182" y1="70" x2="300" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="241" y="60" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">someone rings</text><rect x="305" y="40" width="160" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="385.0" y="65.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">a task per caller</text><text x="385.0" y="82.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">tokio::spawn</text><line x1="467" y1="70" x2="530" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="535" y="20" width="155" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="612.5" y="45.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">read 0..1024</text><text x="612.5" y="62.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">bytes, write</text><text x="612.5" y="79.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">them back;</text><text x="612.5" y="96.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">0 bytes =</text><text x="612.5" y="113.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">hung up</text><text x="95" y="152" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">zero CPU while nobody calls</text></svg><div class="scene"><h3>A phone that repeats you, and a caller</h3><p>Server and client in one program, as at the end of the video:</p><div class="lbl">WRITTEN (net/src/main.rs)</div><div class="code">// 3.8 a TCP echo server and a client that talks to it, in one program.
+use std::time::Duration;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::{TcpListener, TcpStream};
+
+async fn tcp_client() -&gt; anyhow::Result&lt;()&gt; {
+    let mut stream = TcpStream::connect(&quot;127.0.0.1:8123&quot;).await?;
+    println!(&quot;Connected to the server!&quot;);
+    stream.write_all(b&quot;Hello World&quot;).await?; // b&quot;...&quot; = the text as bytes
+    let mut buf = vec![0u8; 1024];
+    let bytes_read = stream.read(&amp;mut buf).await?;
+    println!(&quot;Response: {}&quot;, String::from_utf8_lossy(&amp;buf[..bytes_read]));
+    Ok(())
+}
+
+async fn client_runner() {
+    loop {
+        tokio::time::sleep(Duration::from_secs(1)).await; // give the server time to start
+        let _ = tcp_client().await;
+    }
+}
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    tokio::spawn(client_runner());
+
+    let listener = TcpListener::bind(&quot;127.0.0.1:8123&quot;).await?;
+    loop {
+        let (mut socket, address) = listener.accept().await?; // sleep until someone rings
+        tokio::spawn(async move {
+            println!(&quot;Connection from {address:?}&quot;);
+            let mut buf = vec![0; 1024];
+            loop {
+                let n = socket.read(&amp;mut buf).await.expect(&quot;failed to read data from socket&quot;);
+                if n == 0 {
+                    return; // the other side hung up: this task ends
+                }
+                socket.write_all(&amp;buf[0..n]).await.expect(&quot;failed to write data to socket&quot;);
+            }
+        });
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p net
+[1.0 s] Connected to the server!
+[1.0 s] Connection from 127.0.0.1:53269
+[1.0 s] Response: Hello World
+[2.0 s] Connected to the server!
+[2.0 s] Connection from 127.0.0.1:53270
+[2.0 s] Response: Hello World
+[3.0 s] Connected to the server!
+[3.0 s] Connection from 127.0.0.1:53271
+[3.0 s] Response: Hello World
+[3.6 s] (stopped here with Ctrl+C: it never ends by itself)</div><p>Server: bind to localhost (other computers cannot connect) on a port above 1024; <code>accept().await</code> sleeps until a connection comes and gives the socket and the caller's address. <code>async move</code> moves both into a new task; main goes back to waiting. <code>read</code> never takes more than the buffer; 0 means the other side hung up: the task returns, the yard goes on. <code>expect</code> inside a task crashes only that task. <code>write_all</code> sends back exactly what came. Client: <code>TcpStream::connect</code> (the tokio::net one), <code>b&quot;Hello World&quot;</code> is the text as bytes, <code>from_utf8_lossy</code> turns bytes back into text, skipping anything that is not valid. The caller's port is random each time.</p></div><p>In the video he also connects with telnet/PuTTY (plain text in, plain text out) and his typing comes back. About 1 KB per caller plus Tokio's few hundred bytes: thousands of callers, 34 lines of code. About 64,000 connections per port; add a port for more.</p><div class="mentor"><b>The Old Mechanic:</b> REST with JSON is the enterprise default: reqwest or hyper, and Axum for the server later. If you own both ends and bandwidth matters, build a binary protocol (bincode, CBOR, protobuf) over TCP instead of spelling out every field name in JSON.</div><div class="mentor"><b>On the PLC panel:</b> The echo server is a Modbus TCP slave in miniature: listen on a port, accept, read a frame, answer. A real slave reads the request and answers with register values instead of the same bytes.</div><div class="chap"><div class="num">Real Work in the Yard · Chapter 4</div><h1>Radios between the bays</h1><div class="video">video 2.3.10 · 3.9 Async Channels (Tokio) (14:27)</div><p class="story">The back shed, with its own crew of real threads, needed to talk to the yard. Shouting across worked one way. &#x27;But if the yard mechanic stands at the fence waiting for the shed to shout back,&#x27; said the Old Mechanic, &#x27;the whole yard waits with him.&#x27;</p></div><div class="scene"><h3>The radio from the threads book</h3><p>A std channel into a real thread; the async side sends:</p><div class="lbl">WRITTEN (channels/src/bin/thread_channel.rs, main)</div><div class="code">#[tokio::main]
+async fn main() {
+    let (tx, rx) = mpsc::channel::&lt;Command&gt;();
+
+    std::thread::spawn(move || {
+        // a real OS thread, outside Tokio: it sleeps until a command arrives
+        while let Ok(command) = rx.recv() {
+            match command {
+                Command::Print(s) =&gt; println!(&quot;{s}&quot;),
+            }
+        }
+    });
+
+    let mut counter = 0;
+    loop {
+        tokio::time::sleep(Duration::from_secs(1)).await; // sleeping the Tokio way
+        tx.send(Command::Print(format!(&quot;Hello {counter}&quot;))).unwrap(); // sending never blocks
+        counter += 1;
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p channels --bin thread_channel
+[1.0 s] Hello 0
+[2.0 s] Hello 1
+[3.0 s] Hello 2
+[3.6 s] (stopped here with Ctrl+C: it never ends by itself)</div><p>Threads and rayon still exist inside Tokio. The thread is the OS's, with no Tokio context, sleeping until a command comes. Sending from async is fine: calling sync code from async is always allowed. <code>tokio::time::sleep</code> sleeps the Tokio way.</p></div><p>Receiving is the problem: a std <code>recv()</code> inside async is a blocking call, the mechanic at the fence. So the reply radio is a Tokio channel, <code>tokio::sync::mpsc::channel::&lt;String&gt;(10)</code>. Tokio insists on a <b>bound</b>: at most 10 messages may wait. But the shed is not in async land and cannot <code>.await</code>. The escape hatch is a <b>handle</b>:</p><svg viewBox="0 0 700 165" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="250" height="145" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="135" y="30" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">THE YARD (Tokio)</text><circle cx="205" cy="40" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="194" y="51" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="170" y="62" font-size="12" text-anchor="end" font-weight="normal" fill="#000">sender</text><circle cx="205" cy="100" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="194" y="111" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="170" y="122" font-size="12" text-anchor="end" font-weight="normal" fill="#000">listener</text><rect x="440" y="10" width="250" height="145" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="565" y="30" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">THE BACK SHED (a thread)</text><circle cx="590" cy="62" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="579" y="73" width="22" height="26" rx="5" fill="#000" stroke="#000" stroke-width="2"/><text x="590" y="114" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">shed crew</text><line x1="222" y1="58" x2="570" y2="58" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="350" y="50" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">std mpsc</text><line x1="570" y1="130" x2="222" y2="130" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><text x="350" y="148" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">handle.spawn</text></svg><div class="scene"><h3>Reaching back into the yard</h3><div class="lbl">WRITTEN (channels/src/main.rs, main)</div><div class="code">#[tokio::main]
+async fn main() {
+    let (tx, rx) = mpsc::channel::&lt;Command&gt;();
+    let (tx_reply, mut rx_reply) = tokio::sync::mpsc::channel::&lt;String&gt;(10); // bound: 10 waiting at most
+    let handle = tokio::runtime::Handle::current(); // a way back into this runtime
+
+    std::thread::spawn(move || {
+        while let Ok(command) = rx.recv() {
+            match command {
+                Command::Print(s) =&gt; {
+                    let tx_reply = tx_reply.clone();
+                    handle.spawn(async move {
+                        // this block runs inside Tokio, so it may await
+                        tx_reply.send(s).await.unwrap();
+                    });
+                }
+            }
+        }
+    });
+
+    tokio::spawn(async move {
+        while let Some(reply) = rx_reply.recv().await {
+            println!(&quot;{reply}&quot;);
+        }
+    });
+
+    let mut counter = 0;
+    loop {
+        tokio::time::sleep(Duration::from_secs(1)).await;
+        tx.send(Command::Print(format!(&quot;Hello {counter}&quot;))).unwrap();
+        counter += 1;
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p channels
+[1.0 s] Hello 0
+[2.0 s] Hello 1
+[3.0 s] Hello 2
+[3.6 s] (stopped here with Ctrl+C: it never ends by itself)</div><p><code>Handle::current()</code> is a handle to the running runtime; take it out to the thread. <code>handle.spawn(async move { ... })</code> is tokio::spawn from the outside: the block is put in the yard's task queue and runs there, so inside it you may await. The reply sender is cloned (many senders, one receiver). The listener is a spawned <code>while let Some(reply) = rx_reply.recv().await</code>; rx_reply must be mut because receiving changes it. The output looks the same, but the printing now happens in the yard.</p></div><div class="mentor"><b>The Old Mechanic:</b> This is the pattern for a server where some real threads do the heavy lifting (resizing images, parsing big files) and the async part stays responsive to the customers. Even a one-thread runtime can take the results in.</div><div class="scene"><h3>The yard loudspeaker</h3><p>A broadcast channel: everybody hears every message.</p><div class="lbl">WRITTEN (channels/src/bin/broadcast.rs, main)</div><div class="code">#[tokio::main]
+async fn main() {
+    let (tx, _) = broadcast::channel::&lt;String&gt;(16); // type and bound
+
+    let mut workers = Vec::new();
+    for id in 1..=3 {
+        let mut rx = tx.subscribe(); // one receiver per worker
+        workers.push(tokio::spawn(async move {
+            let msg = rx.recv().await.unwrap();
+            println!(&quot;worker {id} heard: {msg}, cleaning up&quot;);
+        }));
+    }
+
+    tx.send(&quot;closing time&quot;.to_string()).unwrap();
+    for w in workers {
+        w.await.unwrap();
+    }
+    println!(&quot;all workers stopped&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p channels --bin broadcast
+worker 1 heard: closing time, cleaning up
+worker 2 heard: closing time, cleaning up
+worker 3 heard: closing time, cleaning up
+all workers stopped</div><p>'You probably won't use it.' Chat systems built on it get swamped as listeners grow: do not broadcast to 10,000 tasks. Its best use: telling every child task 'we are closing' when they need clean-up that Drop cannot do. How long to wait for them before stopping anyway stays a hard question. The video says you clone the receiver; in today's Tokio new receivers come from <code>tx.subscribe()</code>, and it is the sender that can be cloned.</p></div><div class="mentor"><b>On the PLC panel:</b> A channel is a FIFO between two tasks. The handle is like a slow background task writing its result into the fast task&#x27;s input buffer, instead of the fast task polling it.</div><div class="chap"><div class="num">Real Work in the Yard · Chapter 5</div><h1>The tool board</h1><div class="video">video 2.3.11 · 3.10 Shared State (Tokio) (3:46)</div><p class="story">One torque wrench hung on the tool board, and a hundred jobs needed it. In the workshop a mechanic waiting for the wrench stood still. In the yard he hangs his card on the hook and does something else until the wrench is his.</p></div><p>Atomics are exactly the same in async: one CPU operation, nothing to await. A <code>std::sync::Mutex</code> is different: locking it makes the whole thread wait, because the OS does not know you are in async code. Use <code>tokio::sync::Mutex</code>: you <code>.await</code> the lock ('Tokio, wake me when it is mine'), and there is no poisoning, so no unwrap. RwLock the same.</p><div class="scene"><h3>A hundred jobs, one wrench</h3><div class="lbl">WRITTEN (shared/src/main.rs)</div><div class="code">// 3.10 Tokio&#x27;s Mutex and RwLock: await the lock, no unwrap (no poisoning).
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use tokio::sync::{Mutex, RwLock};
+
+static TICKS: AtomicUsize = AtomicUsize::new(0); // atomics: exactly as with threads
+
+#[tokio::main]
+async fn main() {
+    let counter = Arc::new(Mutex::new(0));
+    let notes = Arc::new(RwLock::new(Vec::&lt;String&gt;::new()));
+
+    let mut jobs = Vec::new();
+    for i in 0..100 {
+        let counter = counter.clone();
+        let notes = notes.clone();
+        jobs.push(tokio::spawn(async move {
+            TICKS.fetch_add(1, Ordering::Relaxed);
+            let mut n = counter.lock().await; // &quot;Tokio, wake me when it is mine&quot;
+            *n += 1;
+            if i % 25 == 0 {
+                notes.write().await.push(format!(&quot;job {i} was here&quot;));
+            }
+        }));
+    }
+    for j in jobs {
+        j.await.unwrap();
+    }
+
+    println!(&quot;counter = {}&quot;, *counter.lock().await);
+    println!(&quot;atomic ticks = {}&quot;, TICKS.load(Ordering::Relaxed));
+    println!(&quot;notes = {:?}&quot;, *notes.read().await);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p shared
+counter = 100
+atomic ticks = 100
+notes = [&quot;job 0 was here&quot;, &quot;job 25 was here&quot;, &quot;job 50 was here&quot;, &quot;job 75 was here&quot;]</div></div><div class="scene"><h3>Unwrap out of habit</h3><div class="lbl">WRITTEN (corners/src/bin/unwrap_lock.rs, the lock)</div><div class="code">    let mut n = m.lock().await.unwrap();</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin unwrap_lock
+error[E0599]: no method named `unwrap` found for struct `tokio::sync::MutexGuard&lt;&#x27;_, {integer}&gt;` in the current scope
+ --&gt; unwrap_lock.rs:7:32
+  |
+7 |     let mut n = m.lock().await.unwrap();
+  |                                ^^^^^^ method not found in `tokio::sync::MutexGuard&lt;&#x27;_, {integer}&gt;`</div><p>No poisoning, so nothing to unwrap. He likes it that way: he prefers to handle his own errors.</p></div><div class="scene"><h3>The std key carried across a wait</h3><p>The video says a std mutex in async may make Tokio 'bark'. Held across an .await inside a spawned task, it does not even compile:</p><div class="lbl">WRITTEN (corners/src/bin/std_across_await.rs, the task)</div><div class="code">    tokio::spawn(async move {
+        let mut n = m2.lock().unwrap();
+        tokio::time::sleep(Duration::from_millis(10)).await; // the guard is still held here
+        *n += 1;
+    })</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin std_across_await
+error: future cannot be sent between threads safely
+   --&gt; std_across_await.rs:9:5
+    |
+  9 | /     tokio::spawn(async move {
+ 10 | |         let mut n = m2.lock().unwrap();
+ 11 | |         tokio::time::sleep(Duration::from_millis(10)).await; // the guard is still held here
+ 12 | |         *n += 1;
+ 13 | |     })
+    | |______^ future created by async block is not `Send`
+    |
+    = help: within `{async block@corners\src\bin\std_across_await.rs:9:18: 9:28}`, the trait `Send` is not implemented for `std::sync::MutexGuard&lt;&#x27;_, i32&gt;`
+note: future is not `Send` as this value is used across an await
+   --&gt; std_across_await.rs:11:55
+    |
+ 10 |         let mut n = m2.lock().unwrap();
+    |             ----- has type `std::sync::MutexGuard&lt;&#x27;_, i32&gt;` which is not `Send`
+ 11 |         tokio::time::sleep(Duration::from_millis(10)).await; // the guard is still held here
+    |                                                       ^^^^^ await occurs here, with `mut n` maybe used later
+note: required by a bound in `tokio::spawn`
+   ... (rest of the message cut)</div><p>A std MutexGuard may not travel to another thread, and a task may move between workers at any await. If you must use a std mutex (a library hands you one): spawn_blocking, lock inside the closure, put the data in, let go. A little overhead, no frozen yard.</p></div><div class="mentor"><b>On the PLC panel:</b> The tool board is an interlock: a PLC task never waits in the scan for it, it checks again next scan. .lock().await does that for you.</div><div class="chap"><div class="num">Real Work in the Yard · Chapter 6</div><h1>Whichever horn sounds first</h1><div class="video">video 2.3.12 · 3.11 Selecting Futures (9:15)</div><p class="story">Arun sent a lorry to the depot and told the gatekeeper: &#x27;If it is not back in one hour, call the tow truck.&#x27; Whichever came first, the lorry or the hour, he would act on, and forget the other.</p></div><p><code>join!</code> waits for all. <code>tokio::select!</code> runs several futures, takes the first answer and cancels the rest. Each arm reads <code>pattern = future =&gt; what to do</code>.</p><div class="scene"><h3>A job against a clock</h3><div class="lbl">WRITTEN (select/src/bin/timeout.rs)</div><div class="code">async fn do_work() {
+    // pretending to work, really sleeping at the desk
+    tokio::time::sleep(Duration::from_secs(2)).await;
+}
+
+async fn timeout(seconds: f32) {
+    tokio::time::sleep(Duration::from_secs_f32(seconds)).await;
+}
+
+#[tokio::main]
+async fn main() {
+    let start = Instant::now();
+    tokio::select! {
+        _ = do_work() =&gt; println!(&quot;do_work finished first&quot;),
+        _ = timeout(1.0) =&gt; println!(&quot;timeout finished first&quot;),
+    }
+    println!(&quot;  (after {:.1} s)&quot;, start.elapsed().as_secs_f32());
+
+    // the video&#x27;s second run: the timeout longer than do_work
+    let start = Instant::now();
+    tokio::select! {
+        _ = do_work() =&gt; println!(&quot;do_work finished first&quot;),
+        _ = timeout(3.0) =&gt; println!(&quot;timeout finished first&quot;),
+    }
+    println!(&quot;  (after {:.1} s)&quot;, start.elapsed().as_secs_f32());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p select --bin timeout
+[1.0 s] timeout finished first
+[1.0 s]   (after 1.0 s)
+[3.0 s] do_work finished first
+[3.0 s]   (after 2.0 s)</div><p>Timeout 1 s against 2 s of work: the timeout wins. Make it 3 s and do_work wins. <code>_</code> ignores the result. Uses: a REST call against a timeout ('one second is a bit optimistic'); the same question to several servers, DNS from Google, Cloudflare and your own network, take the first reply.</p></div><div class="scene"><h3>What &#x27;cancel&#x27; means</h3><p>The video says select deletes the losing future: no more time slices, its data dropped. To see it, each job carries a card that announces when it is thrown away:</p><div class="lbl">WRITTEN (select/src/bin/cancel.rs, the jobs and main)</div><div class="code">async fn slow_job() -&gt; &amp;&#x27;static str {
+    let _card = JobCard(&quot;slow job&quot;);
+    println!(&quot;slow job started&quot;);
+    tokio::time::sleep(Duration::from_secs(5)).await;
+    println!(&quot;slow job finished&quot;); // never printed
+    &quot;slow&quot;
+}
+
+async fn quick_job() -&gt; &amp;&#x27;static str {
+    let _card = JobCard(&quot;quick job&quot;);
+    println!(&quot;quick job started&quot;);
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    println!(&quot;quick job finished&quot;);
+    &quot;quick&quot;
+}
+
+#[tokio::main]
+async fn main() {
+    let winner = tokio::select! {
+        w = slow_job() =&gt; w,
+        w = quick_job() =&gt; w,
+    };
+    println!(&quot;winner: {winner}&quot;);
+    tokio::time::sleep(Duration::from_secs(1)).await;
+    println!(&quot;main ends&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p select --bin cancel
+[0.0 s] slow job started
+[0.0 s] quick job started
+[0.5 s] quick job finished
+[0.5 s] job card &#x27;quick job&#x27; thrown away
+[0.5 s] job card &#x27;slow job&#x27; thrown away
+[0.5 s] winner: quick
+[1.5 s] main ends</div><div class="lbl">WHICH JOB STARTED FIRST (real runs)</div><div class="out">$ cargo run -p select --bin cancel   (10 runs, first line of each)
+run  1: slow job started
+run  2: quick job started
+run  3: slow job started
+run  4: slow job started
+run  5: slow job started
+run  6: slow job started
+run  7: slow job started
+run  8: quick job started
+run  9: slow job started
+run 10: slow job started</div><p>The slow job started and never finished; its card was dropped the moment the quick job won. No clean-up code from us. And the order changes from run to run: Tokio's docs say select! picks the first branch to check at random, unless you write <code>biased;</code>.</p></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="81" y="22" width="18" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><line x1="94" y1="22" x2="94" y2="10" stroke="#000" stroke-width="2"/><circle cx="90" cy="40" r="4" fill="none" stroke="#000" stroke-width="1.5"/><text x="70" y="42" font-size="12" text-anchor="end" font-weight="normal" fill="#000">mpsc</text><rect x="81" y="78" width="18" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><line x1="94" y1="78" x2="94" y2="66" stroke="#000" stroke-width="2"/><circle cx="90" cy="96" r="4" fill="none" stroke="#000" stroke-width="1.5"/><text x="70" y="98" font-size="12" text-anchor="end" font-weight="normal" fill="#000">broadcast</text><line x1="105" y1="37" x2="300" y2="55" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="105" y1="93" x2="300" y2="65" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="305" y="30" width="200" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="3"/><text x="405.0" y="55.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">select!</text><text x="405.0" y="72.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">whichever speaks first</text><line x1="507" y1="60" x2="570" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><circle cx="620" cy="30" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="609" y="41" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="620" y="82" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">receiver</text></svg><div class="scene"><h3>Two radios, one listener</h3><div class="lbl">WRITTEN (select/src/main.rs)</div><div class="code">// 3.11: one receiver listens on two channels at once with select!
+use std::time::Duration;
+use tokio::sync::{broadcast, mpsc};
+
+async fn receiver(mut rx: mpsc::Receiver&lt;u32&gt;, mut broadcast_rx: broadcast::Receiver&lt;u32&gt;) {
+    loop {
+        tokio::select! {
+            Some(n) = rx.recv() =&gt; println!(&quot;Received message {n} on the mpsc channel&quot;),
+            Ok(n) = broadcast_rx.recv() =&gt; println!(&quot;Received message {n} on the broadcast channel&quot;),
+        }
+    }
+}
+
+#[tokio::main]
+async fn main() {
+    let (tx, rx) = mpsc::channel::&lt;u32&gt;(1);
+    let (broadcast_tx, broadcast_rx) = broadcast::channel::&lt;u32&gt;(1);
+
+    tokio::spawn(receiver(rx, broadcast_rx));
+
+    for count in 0..10 {
+        if count % 2 == 0 {
+            tx.send(count).await.unwrap();
+        } else {
+            broadcast_tx.send(count).unwrap();
+        }
+        tokio::time::sleep(Duration::from_secs(1)).await;
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p select
+[0.0 s] Received message 0 on the mpsc channel
+[1.0 s] Received message 1 on the broadcast channel
+[2.0 s] Received message 2 on the mpsc channel
+[3.0 s] Received message 3 on the broadcast channel
+[4.0 s] Received message 4 on the mpsc channel
+[5.0 s] Received message 5 on the broadcast channel
+[6.0 s] Received message 6 on the mpsc channel
+[7.0 s] Received message 7 on the broadcast channel
+[8.0 s] Received message 8 on the mpsc channel
+[9.0 s] Received message 9 on the broadcast channel</div><p>Even numbers go by mpsc, odd ones by broadcast. The left side of each arm is a pattern, like a match arm: mpsc gives an Option, broadcast a Result ('they should have cleaned that up'). No promise that the channels are served equally, so not for a huge barrage; good for 'a data radio plus a quit radio'.</p></div><div class="scene"><h3>The end of the shift</h3><p>That run ended quietly. Eight more, side by side:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p select   (8 runs side by side, how each one ended)
+run 1: 10 messages, then PANIC: all branches are disabled and there is no else branch
+run 2: 10 messages, then quiet end
+run 3: 10 messages, then quiet end
+run 4: 10 messages, then quiet end
+run 5: 10 messages, then quiet end
+run 6: 10 messages, then quiet end
+run 7: 10 messages, then quiet end
+run 8: 10 messages, then quiet end</div><p>When main ends, both senders are dropped, both <code>recv</code> calls report 'closed', no pattern matches, and select! has nothing left to wait on. Whether the receiver gets to look before the runtime stops is a race. The video never reaches that moment. The fix is an <code>else</code> arm:</p></div><div class="scene"><h3>A clean ending</h3><div class="lbl">WRITTEN (select/src/bin/select_else.rs, the receiver)</div><div class="code">async fn receiver(mut rx: mpsc::Receiver&lt;u32&gt;, mut broadcast_rx: broadcast::Receiver&lt;u32&gt;) {
+    loop {
+        tokio::select! {
+            Some(n) = rx.recv() =&gt; println!(&quot;Received message {n} on the mpsc channel&quot;),
+            Ok(n) = broadcast_rx.recv() =&gt; println!(&quot;Received message {n} on the broadcast channel&quot;),
+            else =&gt; {
+                println!(&quot;both channels closed, receiver stops&quot;);
+                break;
+            }
+        }
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p select --bin select_else
+[0.0 s] Received message 0 on the mpsc channel
+[1.0 s] Received message 1 on the broadcast channel
+[2.0 s] Received message 2 on the mpsc channel
+[3.0 s] Received message 3 on the broadcast channel
+[4.0 s] both channels closed, receiver stops
+[4.0 s] main ends</div></div><div class="mentor"><b>The Old Mechanic:</b> All branches start; on one thread you cannot choose which starts first, so they had better yield. A task can be cancelled from outside at any point until it gives its value, and Tokio cleans up. A thread is hard to cancel from outside: it has to stop itself. select is the easiest way to use that power. In production I mostly use it for timeouts.</div><div class="mentor"><b>On the PLC panel:</b> select! with a timeout is the classic step-timeout: wait for the &#x27;in position&#x27; bit OR the TON timer, and whichever comes first decides between the next step and the fault step.</div><div class="road"><b>Your road</b><br>In timeout.rs make the first timeout exactly 2.0, the same as do_work. Run it five times and write down who wins each time.</div><div class="chap"><div class="num">Real Work in the Yard · Chapter 7</div><h1>Chocks on the wheels</h1><div class="video">video 2.3.13 · 3.12 Pinning (16:47)</div><p class="story">A car on the lift must not roll while someone works under it. &#x27;Some jobs,&#x27; said the Old Mechanic, &#x27;are worked on by the yard in many small pieces, and in between, the yard must know the car is exactly where it left it. Those cars get chocks.&#x27;</p></div><p><b>Pinning</b> fixes an async value at one place in memory, so it is not moved, changed under you or deleted while work on it is paused. A Box is a pointer to heap memory; pin the box and its content stays put until the pin is removed.</p><div class="scene"><h3>Recursion, the normal way</h3><div class="lbl">WRITTEN (pinning/src/bin/fib_sync.rs)</div><div class="code">fn fibonacci(n: u32) -&gt; u32 {
+    match n {
+        0 =&gt; 0,
+        1 =&gt; 1,
+        _ =&gt; fibonacci(n - 1) + fibonacci(n - 2),
+    }
+}
+
+fn main() {
+    println!(&quot;fibonacci(10) = {}&quot;, fibonacci(10));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p pinning --bin fib_sync
+fibonacci(10) = 55</div><p>A function that calls itself twice: fine, the call stack holds each call (do not overflow it).</p></div><div class="scene"><h3>The same, async</h3><p>Add async and .await, 'pretty reasonable':</p><div class="lbl">WRITTEN (corners/src/bin/fib_async.rs, the function)</div><div class="code">async fn fibonacci(n: u32) -&gt; u32 {
+    match n {
+        0 =&gt; 0,
+        1 =&gt; 1,
+        _ =&gt; fibonacci(n - 1).await + fibonacci(n - 2).await,
+    }
+}</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin fib_async
+error[E0733]: recursion in an async fn requires boxing
+ --&gt; fib_async.rs:2:1
+  |
+2 | async fn fibonacci(n: u32) -&gt; u32 {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+6 |         _ =&gt; fibonacci(n - 1).await + fibonacci(n - 2).await,
+  |              ---------------------- recursive call here
+  |
+  = note: a recursive `async fn` call must introduce indirection such as `Box::pin` to avoid an infinitely sized future</div><p>A future holds its own state. A future that contains itself would be infinitely big. In the video the message suggested a boxed dyn Future and the async-recursion crate; today's message suggests Box::pin.</p></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><path d="M20,30 L96,30 L110,44 L110,80 L20,80 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M96,30 L96,44 L110,44" fill="none" stroke="#000" stroke-width="1.5"/><text x="61.0" y="60.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">fib(3)</text><path d="M130,30 L206,30 L220,44 L220,80 L130,80 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M206,30 L206,44 L220,44" fill="none" stroke="#000" stroke-width="1.5"/><text x="171.0" y="52.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">fib(2)</text><text x="171.0" y="68.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">inside</text><path d="M240,30 L316,30 L330,44 L330,80 L240,80 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M316,30 L316,44 L330,44" fill="none" stroke="#000" stroke-width="1.5"/><text x="281.0" y="52.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">fib(1)</text><text x="281.0" y="68.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">inside</text><text x="370" y="60" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">... forever</text><line x1="436" y1="41" x2="464" y2="69" stroke="#000" stroke-width="4"/><line x1="436" y1="69" x2="464" y2="41" stroke="#000" stroke-width="4"/><rect x="500" y="15" width="190" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="595.0" y="38.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Box::pin: the inner</text><text x="595.0" y="55.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">card lives on the heap,</text><text x="595.0" y="72.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the outer one only</text><text x="595.0" y="89.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">holds a pointer</text><text x="175" y="110" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">a card that contains itself has no size</text></svg><div class="scene"><h3>The futures crate&#x27;s BoxFuture</h3><p>He tried it and stopped: 'you start to realise you're in deep trouble'. The finished version wraps the whole body:</p><div class="lbl">WRITTEN (pinning/src/bin/fib_boxfuture.rs)</div><div class="code">use futures::future::{BoxFuture, FutureExt};
+
+fn fibonacci(n: u32) -&gt; BoxFuture&lt;&#x27;static, u32&gt; {
+    async move {
+        match n {
+            0 =&gt; 0,
+            1 =&gt; 1,
+            _ =&gt; fibonacci(n - 1).await + fibonacci(n - 2).await,
+        }
+    }
+    .boxed()
+}
+
+#[tokio::main]
+async fn main() {
+    println!(&quot;fibonacci(10) = {}&quot;, fibonacci(10).await);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p pinning --bin fib_boxfuture
+fibonacci(10) = 55</div></div><div class="scene"><h3>The compiler&#x27;s own advice</h3><p>The video adds the async-recursion crate (<code>#[async_recursion]</code> on the function, nothing else changed). It is not on this PC, so no run of it. Today the compiler's hint works with no crate at all:</p><div class="lbl">WRITTEN (pinning/src/bin/fib_boxpin.rs)</div><div class="code">async fn fibonacci(n: u32) -&gt; u32 {
+    match n {
+        0 =&gt; 0,
+        1 =&gt; 1,
+        _ =&gt; Box::pin(fibonacci(n - 1)).await + Box::pin(fibonacci(n - 2)).await,
+    }
+}
+
+#[tokio::main]
+async fn main() {
+    println!(&quot;fibonacci(10) = {}&quot;, fibonacci(10).await);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p pinning --bin fib_boxpin
+fibonacci(10) = 55</div></div><div class="scene"><h3>Holding a future by &amp;mut</h3><p>To hand a future to your own manager code, or keep a list of futures, you take a &mut to it. Awaiting that:</p><div class="lbl">WRITTEN (corners/src/bin/unpinned.rs)</div><div class="code">async fn main() {
+    let mut future = async {
+        println!(&quot;Hello, world&quot;);
+    };
+    (&amp;mut future).await;
+}</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin unpinned
+error[E0277]: `&amp;mut {async block@corners\src\bin\unpinned.rs:4:22: 4:27}` is not a future
+ --&gt; unpinned.rs:7:19
+  |
+7 |     (&amp;mut future).await;
+  |                   ^^^^^ `&amp;mut {async block@corners\src\bin\unpinned.rs:4:22: 4:27}` is not a future
+  |
+  = help: the trait `Unpin` is not implemented for `{async block@corners\src\bin\unpinned.rs:4:22: 4:27}`</div><p>The video's message said 'cannot be unpinned, consider using Box::pin'. Today: 'is not a future', with the reason underneath: Unpin is not implemented. Same meaning: Rust cannot be sure it stays put.</p></div><div class="scene"><h3>Chocks: tokio::pin!</h3><div class="lbl">WRITTEN (pinning/src/bin/pin_macro.rs)</div><div class="code">#[tokio::main]
+async fn main() {
+    let future = async {
+        println!(&quot;Hello, world&quot;);
+    };
+    tokio::pin!(future); // without this line: &quot;cannot be unpinned&quot;
+    (&amp;mut future).await;
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p pinning --bin pin_macro
+Hello, world</div><p>Under the hood a pin and a lot of syntax. The future is fixed in memory until the pin leaves scope. Common with select on dynamic sources and when you write your own streams.</p></div><div class="scene"><h3>Chocks by hand: Box::pin</h3><p>Choose a job at run time and hand it back:</p><div class="lbl">WRITTEN (pinning/src/main.rs)</div><div class="code">use std::future::Future;
+use std::pin::Pin;
+
+async fn one() {
+    println!(&quot;One&quot;);
+}
+
+async fn two() {
+    println!(&quot;Two&quot;);
+}
+
+fn call_one_of_them(n: u32) -&gt; Pin&lt;Box&lt;dyn Future&lt;Output = ()&gt;&gt;&gt; {
+    match n {
+        1 =&gt; Box::pin(one()),
+        2 =&gt; Box::pin(two()),
+        _ =&gt; panic!(&quot;invalid choice&quot;),
+    }
+}
+
+#[tokio::main]
+async fn main() {
+    call_one_of_them(1).await;
+    call_one_of_them(2).await;
+    call_one_of_them(3).await;
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p pinning
+One
+Two
+
+thread &#x27;main&#x27; (29120) panicked at pinning\src\main.rs:17:14:
+invalid choice
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</div><p><code>Pin&lt;Box&lt;dyn Future&lt;Output = ()&gt;&gt;&gt;</code>: a pin, a box (size known at run time), dyn (depends on what goes in), a Future whose Output matches the functions. <code>Box::pin</code> makes the box and the pin in one go. The pattern for commands, dynamically loaded work and plugins: in async you cannot avoid some pinning.</p></div><table class="t"><tr><th>Help</th><th>When</th></tr><tr><td><code>tokio::pin!</code></td><td>most cases: a future you hold by &mut</td></tr><tr><td>async-recursion (or <code>Box::pin</code> today)</td><td>an async fn that calls itself</td></tr><tr><td>async-trait</td><td>async functions in traits</td></tr><tr><td>pin-project, pin-project-lite</td><td>Tokio uses them inside; you will meet them when reading its code</td></tr></table><div class="mentor"><b>The Old Mechanic:</b> Pinning is ugly; I still look it up. I have taken whole projects from design to production without one pin, and in stream-heavy code I pin a lot and hide it behind a facade so users of my library never see it. Looking things up is fine. It is hard for all of us.</div><div class="mentor"><b>On the PLC panel:</b> A pinned future is like a data block whose address must not change while an interrupt routine holds a pointer to it: no online change may move it.</div><div class="chap"><div class="num">Notes from the road</div><h1>Where today's road differs from the video</h1></div><table class="t"><tr><th>In the video</th><th>Today (Rust 1.96, tokio 1.54, this PC)</th><th>Ch</th></tr><tr><td>a serde error with ? in an io::Error function will not compile</td><td>it compiles: serde_json converts its error into an io::Error (kind UnexpectedEof). A ParseIntError still fails (E0277)</td><td>1</td></tr><tr><td>War and Peace: under half a second</td><td>a made-up 3.1 MB book in the OS cache: milliseconds</td><td>2</td></tr><tr><td>async reads: 'a little slower each, no stutter'</td><td>true: two async reads together take longer than two blocking reads in a row</td><td>2</td></tr><tr><td>reqwest with default features</td><td>reqwest 0.13 without system-proxy (two Windows crates not cached here)</td><td>3</td></tr><tr><td>30 °C in Columbia, Missouri</td><td>a December evening there</td><td>3</td></tr><tr><td>broadcast: one sender, clone the receiver</td><td>the sender is Clone; receivers come from subscribe()</td><td>4</td></tr><tr><td>std mutex in async may make Tokio 'bark'</td><td>held across .await in tokio::spawn: 'future cannot be sent between threads safely'</td><td>5</td></tr><tr><td>select cancels the loser</td><td>seen: the loser's data is dropped at once; the start order is random</td><td>6</td></tr><tr><td>the two-channel select loop</td><td>sometimes panics at the end: 'all branches are disabled'; fix with else</td><td>6</td></tr><tr><td>E0733 suggests BoxFuture and async-recursion</td><td>suggests Box::pin; Box::pin(fibonacci(n - 1)).await works, no crate</td><td>7</td></tr><tr><td>'cannot be unpinned, consider Box::pin'</td><td>'is not a future', the trait Unpin is not implemented</td><td>7</td></tr></table><div class="chap"><div class="num">Closing time</div><h1>What the yard can do now</h1><p class="story">By evening the yard had read its manual without clearing a bench, answered the phone, talked to the back shed by radio, shared one wrench among a hundred jobs, raced a lorry against the clock and chocked the cars on the lift. 'One book left,' said the Old Mechanic. 'Tomorrow the yard keeps a logbook, files its records and opens a front office for customers.' That is Book 9: tracing, databases, Axum. Arun was already thinking of his printer's controller.</p></div><table class="t"><tr><th>rcnc, stage S6 (the machine on the network)</th><th>From today</th></tr><tr><td><code>MachineError</code> with thiserror; anyhow in the console</td><td>ch 1</td></tr><tr><td>reading a job file of thousands of layers without freezing the controller</td><td>ch 2</td></tr><tr><td>controller ⇄ virtual drives over TCP</td><td>ch 3</td></tr><tr><td>the motion thread reporting back into the async controller</td><td>ch 4 (Handle::current)</td></tr><tr><td>one shared machine status for the HMI and the network</td><td>ch 5 (tokio Mutex / RwLock)</td></tr><tr><td><code>select!</code> on command / tick / E-stop, with a timeout per move</td><td>ch 6</td></tr></table><div class="wisdom">A good yard does not avoid trouble. It writes every trouble down, passes it to the one who can fix it, and never lets a car roll while someone is under it.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>exception</td><td>other languages' error that climbs up until something catches it</td><td>1</td></tr><tr><td>checked exception</td><td>Java's: you must declare and catch it</td><td>1</td></tr><tr><td><code>Result</code>, <code>Ok</code>, <code>Err</code></td><td>a job's outcome: the value or the error</td><td>1</td></tr><tr><td>fallible</td><td>may fail</td><td>1</td></tr><tr><td><code>ErrorKind</code></td><td>the decoded kind of an io::Error (NotFound, ...)</td><td>1</td></tr><tr><td>the <code>?</code> operator</td><td>Err: return it now; Ok: unwrap and go on</td><td>1</td></tr><tr><td>type alias</td><td><code>type GenericResult&lt;T&gt; = ...</code>: a new name for a type</td><td>1</td></tr><tr><td><code>Box&lt;dyn Error&gt;</code></td><td>a pointer to any error, its type known only at run time</td><td>1</td></tr><tr><td>anyhow, <code>bail!</code></td><td>a ready-made any-error result / return an error with a message</td><td>1</td></tr><tr><td>thiserror</td><td>derive your own error enum with messages</td><td>1</td></tr><tr><td><code>map_err</code></td><td>turn one error into another</td><td>1</td></tr><tr><td>buffered reader</td><td>reads a file a chunk at a time</td><td>2</td></tr><tr><td>stream</td><td>an async iterator: each next is awaited</td><td>2</td></tr><tr><td><code>AsyncBufReadExt</code></td><td>the trait that gives Tokio's BufReader lines()</td><td>2</td></tr><tr><td>reqwest, hyper</td><td>HTTP client crates: simple / detailed</td><td>3</td></tr><tr><td>REST, GET</td><td>web calls with HTTP verbs / fetch something</td><td>3</td></tr><tr><td>TCP, socket, port</td><td>a connection between two endpoints / its handle / its number on a machine</td><td>3</td></tr><tr><td>localhost, 127.0.0.1</td><td>your own computer</td><td>3</td></tr><tr><td><code>TcpListener</code>, <code>accept</code></td><td>waits for connections / picks one up</td><td>3</td></tr><tr><td><code>write_all</code>, <code>from_utf8_lossy</code></td><td>send a whole slice / bytes to text, skipping bad ones</td><td>3</td></tr><tr><td>binary protocol</td><td>data sent as bytes, not text like JSON</td><td>3</td></tr><tr><td>bounded channel</td><td>a channel with a maximum queue length</td><td>4</td></tr><tr><td><code>Handle::current()</code></td><td>a handle to the running Tokio runtime</td><td>4</td></tr><tr><td><code>broadcast</code>, <code>subscribe</code></td><td>every receiver hears every message / make a receiver</td><td>4</td></tr><tr><td><code>tokio::sync::Mutex</code></td><td>a mutex you await, no poisoning</td><td>5</td></tr><tr><td>Send</td><td>may move to another thread</td><td>5</td></tr><tr><td><code>tokio::select!</code></td><td>first future to finish wins, the others are cancelled</td><td>6</td></tr><tr><td>cancel</td><td>drop a future before it finishes</td><td>6</td></tr><tr><td><code>biased;</code></td><td>check select's branches in the written order</td><td>6</td></tr><tr><td>pinning, <code>Pin</code></td><td>fixing a value in memory so it cannot move</td><td>7</td></tr><tr><td><code>Box::pin</code>, <code>tokio::pin!</code></td><td>pin on the heap / pin a local future</td><td>7</td></tr><tr><td><code>BoxFuture</code></td><td>the futures crate's name for a pinned, boxed future</td><td>7</td></tr><tr><td>Unpin</td><td>safe to move even while pinned; async blocks are not</td><td>7</td></tr><tr><td>command pattern</td><td>choose the work at run time and hand it back</td><td>7</td></tr></table></body></html>

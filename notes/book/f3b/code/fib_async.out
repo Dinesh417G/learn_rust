@@ -1,0 +1,11 @@
+$ cargo run -p corners --bin fib_async
+error[E0733]: recursion in an async fn requires boxing
+ --> fib_async.rs:2:1
+  |
+2 | async fn fibonacci(n: u32) -> u32 {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+6 |         _ => fibonacci(n - 1).await + fibonacci(n - 2).await,
+  |              ---------------------- recursive call here
+  |
+  = note: a recursive `async fn` call must introduce indirection such as `Box::pin` to avoid an infinitely sized future

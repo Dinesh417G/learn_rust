@@ -1,0 +1,2 @@
+$ cargo run --bin sync_lines
+Read 68596 lines in 0.018 seconds

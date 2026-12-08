@@ -1,0 +1,21 @@
+$ cargo run -p corners --bin std_across_await
+error: future cannot be sent between threads safely
+   --> std_across_await.rs:9:5
+    |
+  9 | /     tokio::spawn(async move {
+ 10 | |         let mut n = m2.lock().unwrap();
+ 11 | |         tokio::time::sleep(Duration::from_millis(10)).await; // the guard is still held here
+ 12 | |         *n += 1;
+ 13 | |     })
+    | |______^ future created by async block is not `Send`
+    |
+    = help: within `{async block@corners\src\bin\std_across_await.rs:9:18: 9:28}`, the trait `Send` is not implemented for `std::sync::MutexGuard<'_, i32>`
+note: future is not `Send` as this value is used across an await
+   --> std_across_await.rs:11:55
+    |
+ 10 |         let mut n = m2.lock().unwrap();
+    |             ----- has type `std::sync::MutexGuard<'_, i32>` which is not `Send`
+ 11 |         tokio::time::sleep(Duration::from_millis(10)).await; // the guard is still held here
+    |                                                       ^^^^^ await occurs here, with `mut n` maybe used later
+note: required by a bound in `tokio::spawn`
+   ... (rest of the message cut)

@@ -1,0 +1,13 @@
+// 3.12 corner: the "reasonable" async version of fibonacci.
+async fn fibonacci(n: u32) -> u32 {
+    match n {
+        0 => 0,
+        1 => 1,
+        _ => fibonacci(n - 1).await + fibonacci(n - 2).await,
+    }
+}
+
+#[tokio::main]
+async fn main() {
+    println!("fibonacci(10) = {}", fibonacci(10).await);
+}

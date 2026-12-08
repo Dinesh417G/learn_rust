@@ -1,0 +1,11 @@
+$ cargo run -p net
+[1.0 s] Connected to the server!
+[1.0 s] Connection from 127.0.0.1:53269
+[1.0 s] Response: Hello World
+[2.0 s] Connected to the server!
+[2.0 s] Connection from 127.0.0.1:53270
+[2.0 s] Response: Hello World
+[3.0 s] Connected to the server!
+[3.0 s] Connection from 127.0.0.1:53271
+[3.0 s] Response: Hello World
+[3.6 s] (stopped here with Ctrl+C: it never ends by itself)

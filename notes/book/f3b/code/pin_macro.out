@@ -1,0 +1,2 @@
+$ cargo run -p pinning --bin pin_macro
+Hello, world

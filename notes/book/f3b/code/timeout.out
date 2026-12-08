@@ -1,0 +1,5 @@
+$ cargo run -p select --bin timeout
+[1.0 s] timeout finished first
+[1.0 s]   (after 1.0 s)
+[3.0 s] do_work finished first
+[3.0 s]   (after 2.0 s)

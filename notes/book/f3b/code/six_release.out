@@ -1,0 +1,8 @@
+$ cargo run --release --bin six
+reader 6: 68596 lines in 0.026 seconds
+reader 1: 68596 lines in 0.026 seconds
+reader 2: 68596 lines in 0.026 seconds
+reader 4: 68596 lines in 0.026 seconds
+reader 5: 68596 lines in 0.026 seconds
+reader 3: 68596 lines in 0.026 seconds
+all six in 0.027 seconds

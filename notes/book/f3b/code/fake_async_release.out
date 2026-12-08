@@ -1,0 +1,6 @@
+$ cargo run --release --bin fake_async
+Reading ../big_book.txt twice
+Read 68596 lines in 0.005 seconds
+Read 68596 lines in 0.005 seconds
+Total lines: 137192
+In 0.009 seconds

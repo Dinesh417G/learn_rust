@@ -1,0 +1,3 @@
+[workspace]
+members = ["errors", "fileio", "net", "weather", "channels", "shared", "select", "pinning", "corners"]
+resolver = "3"

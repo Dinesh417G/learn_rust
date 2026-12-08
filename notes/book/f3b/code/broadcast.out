@@ -1,0 +1,5 @@
+$ cargo run -p channels --bin broadcast
+worker 1 heard: closing time, cleaning up
+worker 2 heard: closing time, cleaning up
+worker 3 heard: closing time, cleaning up
+all workers stopped

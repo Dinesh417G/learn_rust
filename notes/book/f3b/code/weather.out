@@ -1,0 +1,9 @@
+$ cargo run -p weather
+Weather {
+    latitude: 38.951122,
+    longitude: -92.335175,
+    current_weather: CurrentWeather {
+        temperature: 3.6,
+        windspeed: 8.9,
+    },
+}

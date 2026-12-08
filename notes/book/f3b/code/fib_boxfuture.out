@@ -1,0 +1,2 @@
+$ cargo run -p pinning --bin fib_boxfuture
+fibonacci(10) = 55
