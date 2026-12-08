@@ -1,0 +1,6 @@
+$ cargo test -p corners --bin test_typo
+error: Unknown attribute workers_threads is specified; expected one of: `flavor`, `worker_threads`, `start_paused`, `crate`, `unhandled_panic`, `name`.
+ --> test_typo.rs:8:40
+  |
+8 | #[tokio::test(flavor = "multi_thread", workers_threads = 2)]
+  |                                        ^^^^^^^^^^^^^^^^^^^

@@ -1,0 +1,3 @@
+$ cargo run -p hello_tokio --bin flavor
+Hello Tokio from thread Some("main")
+a spawned job runs on Some("main")

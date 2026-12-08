@@ -1,0 +1,4 @@
+$ cargo run -p tokio_futures --bin join_yield   (many threads, yield_now)
+Hello Tokio
+order of the 20 ticks, by ticker: 1 2 1 2 1 2 1 2 2 1 2 1 2 1 2 1 2 1 2 1
+Finished

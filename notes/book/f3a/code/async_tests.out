@@ -1,0 +1,7 @@
+$ cargo test -p async_tests
+running 4 tests
+test test::simple_test ... ok
+test test::the_hard_way ... ok
+test test::the_easy_way ... ok
+test test::the_easy_way_two_workers ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

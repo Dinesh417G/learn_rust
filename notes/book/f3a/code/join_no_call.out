@@ -1,0 +1,16 @@
+$ cargo run -p corners --bin join_no_call
+error[E0277]: `fn() -> impl futures::Future<Output = ()> {second_function}` is not a future
+  --> join_no_call.rs:12:24
+   |
+12 |         futures::join!(second_function, say_goodbye);
+   |         ---------------^^^^^^^^^^^^^^^--------------
+   |         |              |
+   |         |              `fn() -> impl futures::Future<Output = ()> {second_function}` is not a future
+   |         required by a bound introduced by this call
+   |
+   = help: the trait `futures::Future` is not implemented for fn item `fn() -> impl futures::Future<Output = ()> {second_function}`
+note: required by a bound in `maybe_done`
+  --> maybe_done.rs:44:24
+   |
+44 | pub fn maybe_done<Fut: Future>(future: Fut) -> MaybeDone<Fut> {
+   |                        ^^^^^^ required by this bound in `maybe_done`

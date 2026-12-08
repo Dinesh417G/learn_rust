@@ -1,0 +1,8 @@
+$ cargo run -p tokio_futures
+Hello Tokio
+Hello Tokio 2
+(3, 4)
+one = 3, two = 4
+Hello Tokio
+Hello Tokio
+[3, 3]

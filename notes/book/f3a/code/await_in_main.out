@@ -1,0 +1,8 @@
+$ cargo run -p corners --bin await_in_main
+error[E0728]: `await` is only allowed inside `async` functions and blocks
+ --> await_in_main.rs:7:17
+  |
+6 | fn main() {
+  | --------- this is not `async`
+7 |     say_hello().await;
+  |                 ^^^^^ only allowed inside `async` functions and blocks

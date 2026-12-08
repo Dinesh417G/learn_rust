@@ -1,0 +1,8 @@
+$ cargo test -p corners --bin test_await
+error[E0728]: `await` is only allowed inside `async` functions and blocks
+  --> test_await.rs:10:26
+   |
+ 9 | fn will_not_compile() {
+   | --------------------- this is not `async`
+10 |     assert_eq!(double(2).await, 4);
+   |                          ^^^^^ only allowed inside `async` functions and blocks

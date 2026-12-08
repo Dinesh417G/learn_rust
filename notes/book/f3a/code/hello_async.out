@@ -1,0 +1,8 @@
+$ cargo run -p hello_async
+Hello
+Hello again
+Goodbye
+Hello again
+8
+[2, 4, 6]
+Not async!

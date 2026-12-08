@@ -1,0 +1,7 @@
+$ cargo run -p blocking --bin tokio_sleep
+[0.0 s] Task 1 has started
+[0.0 s] Task 2 has started
+[0.0 s] Task 3 has started
+[1.5 s] Task 1 is done
+[2.0 s] Task 2 is done
+[3.5 s] Task 3 is done

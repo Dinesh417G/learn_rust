@@ -1,0 +1,6 @@
+$ cargo run -p tokio_futures --bin spawn_slow
+[0.0 s] Hello Tokio
+[0.0 s] tick 0
+[0.1 s] tick 1
+[0.2 s] tick 2
+[0.3 s] main is done
