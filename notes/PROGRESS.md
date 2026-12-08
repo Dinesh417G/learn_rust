@@ -15,11 +15,11 @@ metal printer (3 axes, layer loop, drives, HMI), built stage by stage with the v
 | Scoreboard | |
 |---|---|
 | Chapters | 36 / 301 items · runs 138 / 2572 (5 %) |
-| Pace needed | RRR 115.9 runs a day (2434 off 21 overs; 1 run = 1 video min) |
+| Pace needed | RRR 121.7 runs a day (2434 off 20 overs; 1 run = 1 video min) |
 | Layers printed | 3 (build height 0.12 mm; 1 layer = 0.04 mm) |
 | Bosses beaten | 0 / 9 |
 | Streak | 1 day |
-| Innings | innings 3 · 3 wkts · below par 1/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
+| Innings | innings 3 · 3 wkts · below par 2/3 · green run 0/5 · rain days 2 · last over red (`python tools/score.py`) |
 
 PDF, quiz, exam = open it, mark complete, 1 run, no reading. The level check is the boss on `rcnc`.
 
