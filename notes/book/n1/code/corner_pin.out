@@ -1,0 +1,12 @@
+$ cargo build -p corner_pin   (the adapter without pin-project-lite)
+error[E0599]: no method named `poll_next` found for struct `LinesStream<R>` in the current scope
+   --> main.rs:17:21
+    |
+ 17 |         self.stream.poll_next(cx)
+    |                     ^^^^^^^^^
+    |
+help: consider pinning the expression
+    |
+ 17 ~         let mut pinned = std::pin::pin!(self.stream);
+ 18 ~         pinned.as_mut().poll_next(cx)
+    |

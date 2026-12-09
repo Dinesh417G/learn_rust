@@ -1,0 +1,25 @@
+$ Book 15 binaries: the collector alone, the server 8 s later
+ 0.00s collector | --- collector started ---
+ 0.01s collector | collector id (38 digits)
+ 1.18s collector | Encoded 56 bytes, 1 waiting
+ 3.20s collector | Unable to connect to the server
+ 3.20s collector | Encoded 56 bytes, 2 waiting
+ 5.20s collector | Unable to connect to the server
+ 5.20s collector | Encoded 56 bytes, 3 waiting
+ 7.21s collector | Unable to connect to the server
+ 7.21s collector | Encoded 56 bytes, 4 waiting
+ 8.01s server    | --- server started ---
+ 8.21s server    | New connection from 127.0.0.1:60080
+ 8.21s server    | Received 56 bytes
+ 8.21s collector | Ack received
+ 8.21s server    | Received 56 bytes
+ 8.21s collector | Ack received
+ 8.21s server    | Received 56 bytes
+ 8.21s collector | Ack received
+ 8.21s server    | Received 56 bytes
+ 8.21s collector | Ack received
+ 8.21s collector | Encoded 56 bytes, 1 waiting
+ 8.21s server    | No data received - connection closed
+ 8.21s server    | New connection from 127.0.0.1:60082
+ 8.21s server    | Received 56 bytes
+ 8.21s collector | Ack received

@@ -1,0 +1,11 @@
+$ cargo tree -p collector -e normal -i rand_chacha
+error: package ID specification `rand_chacha` did not match any packages
+$ cargo tree -p collector -e normal -i chacha20
+chacha20 v0.10.2
+└── rand v0.10.3
+    └── uuid v1.26.1
+        └── collector v0.1.0 (D:\RustroverProjects\learn_rust\notes\book\n1\code\ws\collector)
+$ cargo tree -p collector -i rayon
+error: package ID specification `rayon` did not match any packages
+
+help: a package with a similar name exists: `rand`

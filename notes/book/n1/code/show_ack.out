@@ -1,0 +1,3 @@
+$ cargo run -p shared_data --bin show_ack
+Ack(0) -> 8 bytes [0, 0, 0, 0, 0, 0, 0, 0] -> Ack(0)
+Ack(123) -> 8 bytes [0, 0, 0, 0, 123, 0, 0, 0] -> Ack(123)

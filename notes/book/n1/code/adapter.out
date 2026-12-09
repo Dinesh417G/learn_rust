@@ -1,0 +1,22 @@
+$ cargo run -p adapter   (in the adapter folder)
+listening on http://127.0.0.1:3001
+$ GET http://127.0.0.1:3001/
+HTTP 200
+content-type: text/toml; charset=utf-8
+content-disposition: attachment; filename="Cargo.toml"
+transfer-encoding: chunked
+content-length: None
+
+[PACKAGE]
+NAME = "ADAPTER"
+VERSION = "0.1.0"
+EDITION = "2024"
+
+[DEPENDENCIES]
+TOKIO = { VERSION = "1", FEATURES = ["FULL"] }
+AXUM = "0.8"
+TOKIO-STREAM = { VERSION = "0.1", FEATURES = ["IO-UTIL"] }
+TOKIO-UTIL = "0.7"
+PIN-PROJECT-LITE = "0.2"
+
+(file on disk 241 bytes, body received 241 bytes)

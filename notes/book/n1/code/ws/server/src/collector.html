@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- 2.5.8: one collector: two graphs (Apache ECharts, from a CDN) and the raw rows. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Collector</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    body { font-family: sans-serif; margin: 2em; }
+    .graph { width: 900px; height: 260px; }
+    table { border-collapse: collapse; font-size: 12px; } td, th { border: 1px solid #999; padding: 2px 8px; }
+  </style>
+</head>
+<body>
+  <h1>Collector <span id="uuid"></span></h1>
+  <div id="cpu" class="graph"></div>
+  <div id="ram" class="graph"></div>
+  <h2>Raw data</h2>
+  <table><thead><tr><th>id</th><th>received</th><th>total memory</th><th>used memory</th><th>CPU %</th></tr></thead>
+    <tbody id="rows"></tbody></table>
+  <script>
+    function graph(id, title, times, values) {
+      echarts.init(document.getElementById(id), null, { renderer: 'svg' }).setOption({
+        animation: false, title: { text: title }, grid: { left: 60, right: 20 },
+        xAxis: { type: 'category', data: times }, yAxis: { type: 'value' },
+        series: [{ type: 'line', data: values, showSymbol: false, lineStyle: { color: '#000' } }]
+      });
+    }
+    async function loadCollector() {
+      const uuid = new URLSearchParams(location.search).get('uuid');   // the id comes from the address bar
+      document.getElementById('uuid').textContent = uuid;
+      const rows = await (await fetch('/api/collector/' + uuid)).json();
+      const times = rows.map(r => new Date(r.received * 1000).toLocaleTimeString());
+      graph('cpu', 'CPU use, %', times, rows.map(r => r.average_cpu.toFixed(1)));
+      graph('ram', 'Memory used, GB', times, rows.map(r => (r.used_memory / 1e9).toFixed(2)));
+      document.getElementById('rows').innerHTML = rows.slice(-8).map(r =>
+        `<tr><td>${r.id}</td><td>${r.received}</td><td>${r.total_memory}</td><td>${r.used_memory}</td>` +
+        `<td>${r.average_cpu.toFixed(2)}</td></tr>`).join('');
+    }
+    loadCollector();
+  </script>
+</body>
+</html>

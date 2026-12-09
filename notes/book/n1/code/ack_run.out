@@ -1,0 +1,30 @@
+$ server, then the collector; about 5 s
+ 0.16s server    | --- server started ---
+ 1.20s collector | --- collector started ---
+ 1.21s collector | collector id (38 digits)
+ 2.76s collector | Encoded 56 bytes, 1 waiting
+ 2.76s server    | New connection from 127.0.0.1:60048
+ 2.76s server    | Received 56 bytes
+ 2.80s collector | Ack received
+ 2.80s server    | No data received - connection closed
+ 3.76s collector | Encoded 56 bytes, 1 waiting
+ 3.76s server    | New connection from 127.0.0.1:60049
+ 3.76s server    | Received 56 bytes
+ 3.76s collector | Ack received
+ 3.76s server    | No data received - connection closed
+ 4.76s collector | Encoded 56 bytes, 1 waiting
+ 4.76s server    | New connection from 127.0.0.1:60050
+ 4.76s server    | Received 56 bytes
+ 4.76s collector | Ack received
+ 4.76s server    | No data received - connection closed
+ 5.76s collector | Encoded 56 bytes, 1 waiting
+ 5.76s server    | New connection from 127.0.0.1:60051
+ 5.76s server    | Received 56 bytes
+ 5.76s collector | Ack received
+ 5.76s server    | No data received - connection closed
+ 6.76s collector | Encoded 56 bytes, 1 waiting
+ 6.76s server    | New connection from 127.0.0.1:60053
+ 6.76s server    | Received 56 bytes
+ 6.76s collector | Ack received
+ 6.76s server    | No data received - connection closed
+rows in timeseries: 5

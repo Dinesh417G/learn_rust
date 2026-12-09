@@ -1,0 +1,14 @@
+$ cargo build -p corner_pin2   (the suggestion typed in)
+error[E0507]: cannot move out of dereference of `Pin<&mut ToUpper>`
+  --> main.rs:17:41
+   |
+17 |         let mut pinned = std::pin::pin!(self.stream); // the compiler's suggestion
+   |                                         ^^^^^^^^^^^ move occurs because value has type `LinesStream<tokio::io::BufReader<tokio::fs::File>>`, which does not implement the `Copy` trait
+   |
+help: consider borrowing here
+   |
+17 |         let mut pinned = std::pin::pin!(&self.stream); // the compiler's suggestion
+   |                                         +
+
+For more information about this error, try `rustc --explain E0507`.
+error: could not compile `corner_pin2` (bin "corner_pin2") due to 1 previous error

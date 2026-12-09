@@ -1,0 +1,11 @@
+[package]
+name = "collector_noid"
+version = "0.1.0"
+edition = "2024"
+
+# not in the video: his idea tried out. The same collector without uuid (no random ids made here: the server
+# would hand one out on first contact). Only to weigh the difference; get_uuid reads the file or uses 0.
+[dependencies]
+shared_data = { path = "../shared_data" }
+sysinfo = { version = "0.37", default-features = false, features = ["system", "apple-app-store"] }
+thiserror = "2"

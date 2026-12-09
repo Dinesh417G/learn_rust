@@ -1,0 +1,10 @@
+$ the collector starts alone; the server comes 8 s later; both stopped 6 s after that
+--- Book 14 (no ACK)
+readings made by the collector: 13
+reads on the server: 10, first: Received 224 bytes
+rows stored in SQLite: 10
+--- Book 15 (ACK)
+readings made by the collector: 13
+reads on the server: 13, first: Received 56 bytes
+'Ack received' lines: 13
+rows stored in SQLite: 13

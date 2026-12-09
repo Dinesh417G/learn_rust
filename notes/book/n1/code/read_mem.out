@@ -1,0 +1,6 @@
+$ cargo run --release -p reader -- big_10M_lines.txt <one way>   (one process per way; peak private memory)
+read_to_string       10000000 lines in    546 ms   peak private memory  1043.2 MB
+BufReader            10000000 lines in    934 ms   peak private memory     0.8 MB
+mmap + BufReader     10000000 lines in    970 ms   peak private memory     2.7 MB
+mmap, count bytes    10000000 lines in    582 ms   peak private memory     2.7 MB
+mmap + rayon         10000000 lines in    134 ms   peak private memory     3.5 MB

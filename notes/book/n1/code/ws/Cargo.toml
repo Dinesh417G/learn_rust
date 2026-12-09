@@ -1,0 +1,3 @@
+[workspace]
+members = ["shared_data", "server", "collector", "compare", "corner_bincode3", "reader", "adapter", "corner_pin", "corner_pin2", "panicker", "collector_noid"]
+resolver = "3"

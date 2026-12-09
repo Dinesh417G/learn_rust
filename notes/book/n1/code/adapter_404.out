@@ -1,0 +1,4 @@
+$ cargo run -p adapter   (started in an empty folder)
+$ GET http://127.0.0.1:3001/
+HTTP 404
+File not found: The system cannot find the file specified. (os error 2)

@@ -1,0 +1,31 @@
+$ make_text: two made-up text files (no download)
+war_and_peace_size.txt         2,902,043 bytes
+big_10M_lines.txt          1,040,479,051 bytes   (both made in 3 s)
+$ cargo run -p reader -- war_and_peace_size.txt
+read_to_string          66000 lines in      4 ms
+BufReader               66000 lines in     11 ms
+mmap + BufReader        66000 lines in     10 ms
+mmap, count bytes       66000 lines in     12 ms
+mmap + rayon            66000 lines in      6 ms
+$ cargo run --release -p reader -- war_and_peace_size.txt
+read_to_string          66000 lines in      1 ms
+BufReader               66000 lines in      4 ms
+mmap + BufReader        66000 lines in      4 ms
+mmap, count bytes       66000 lines in      1 ms
+mmap + rayon            66000 lines in      1 ms
+$ cargo run --release -p reader -- big_10M_lines.txt   (three runs)
+run 1  read_to_string       10000000 lines in    574 ms
+run 1  BufReader            10000000 lines in    935 ms
+run 1  mmap + BufReader     10000000 lines in    948 ms
+run 1  mmap, count bytes    10000000 lines in    567 ms
+run 1  mmap + rayon         10000000 lines in    129 ms
+run 2  read_to_string       10000000 lines in    546 ms
+run 2  BufReader            10000000 lines in    946 ms
+run 2  mmap + BufReader     10000000 lines in    973 ms
+run 2  mmap, count bytes    10000000 lines in    567 ms
+run 2  mmap + rayon         10000000 lines in    128 ms
+run 3  read_to_string       10000000 lines in    551 ms
+run 3  BufReader            10000000 lines in    969 ms
+run 3  mmap + BufReader     10000000 lines in    967 ms
+run 3  mmap, count bytes    10000000 lines in    577 ms
+run 3  mmap + rayon         10000000 lines in    133 ms

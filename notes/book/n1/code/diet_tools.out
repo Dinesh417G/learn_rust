@@ -1,0 +1,5 @@
+$ cargo bloat --version
+error: no such command: `bloat`
+
+$ rustup toolchain list
+stable-x86_64-pc-windows-msvc (active, default)

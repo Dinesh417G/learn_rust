@@ -1,0 +1,8 @@
+$ cargo build --release -p collector, one step at a time (each step keeps the ones above)
+default release (opt-level 3)      359,424 bytes   (without uuid   352,256)
+opt-level = "s"                    337,408 bytes   (without uuid   329,216)
+opt-level = "z"                    334,336 bytes   (without uuid   324,608)
++ strip = true                     334,848 bytes   (without uuid   325,120)
++ lto = true                       281,600 bytes   (without uuid   269,312)
++ codegen-units = 1                276,480 bytes   (without uuid   265,216)
++ panic = "abort"                  242,688 bytes   (without uuid   233,472)
