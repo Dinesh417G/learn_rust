@@ -1,0 +1,4 @@
+$ sqlx database create
+$ sqlx migrate run
+Applied 20261209080919/migrate initial (599.2µs)
+files: collection.db

@@ -1,0 +1,27 @@
+$ server, then collector A and collector B in two empty folders; about 27 s
+ 0.00s server      | --- server started ---
+ 1.01s collector A | --- collector A started ---
+ 1.01s collector A | collector id 262689476143065979282905296795157441350
+ 1.51s collector B | --- collector B started ---
+ 1.52s collector B | collector id 140347770498571683319841123448359971800
+ 2.20s collector A | Encoded 56 bytes, 1 waiting
+ 2.20s server      | New connection from 127.0.0.1:61619
+ 2.20s server      | Received 56 bytes
+ 2.21s server      | No data received - connection closed
+ 2.70s collector B | Encoded 56 bytes, 1 waiting
+ 2.70s server      | New connection from 127.0.0.1:61622
+ 2.70s server      | Received 56 bytes
+ 2.70s server      | No data received - connection closed
+ 3.20s collector A | Encoded 56 bytes, 1 waiting
+ 3.20s server      | New connection from 127.0.0.1:61623
+ 3.20s server      | Received 56 bytes
+ 3.20s server      | No data received - connection closed
+ 3.70s collector B | Encoded 56 bytes, 1 waiting
+ 3.70s server      | New connection from 127.0.0.1:61624
+ 3.70s server      | Received 56 bytes
+ 3.70s server      | No data received - connection closed
+ 4.20s collector A | Encoded 56 bytes, 1 waiting
+   ...
+$ GET /api/print   (the server prints 49 rows on its console; first 2)
+26.58s server      | DataPoint { id: 1, collector_id: "c5a0271f-1377-4439-9e8b-ea70beb0ab46", received: 1796804350, total_memory: 33396543488, used_memory: 13031604224, average_cpu: 3.6172638 }
+26.58s server      | DataPoint { id: 2, collector_id: "6995ff54-8004-4575-a8c4-187c553b6bd8", received: 1796804350, total_memory: 33396543488, used_memory: 13029957632, average_cpu: 1.5985947 }

@@ -1,0 +1,3 @@
+$ cargo build --release -p collector -p server
+collector.exe     319,488 bytes
+server.exe      3,983,872 bytes

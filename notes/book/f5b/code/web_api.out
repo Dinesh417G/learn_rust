@@ -1,0 +1,36 @@
+$ GET /api/collectors
+[
+ {
+  "collector_id": "6995ff54-8004-4575-a8c4-187c553b6bd8",
+  "last_seen": 1796804373
+ },
+ {
+  "collector_id": "c5a0271f-1377-4439-9e8b-ea70beb0ab46",
+  "last_seen": 1796804374
+ }
+]
+$ GET /api/collector/c5a0271f-1377-4439-9e8b-ea70beb0ab46   (25 rows; first 2 shown)
+[
+ {
+  "id": 1,
+  "collector_id": "c5a0271f-1377-4439-9e8b-ea70beb0ab46",
+  "received": 1796804350,
+  "total_memory": 33396543488,
+  "used_memory": 13031604224,
+  "average_cpu": 3.6172638
+ },
+ {
+  "id": 3,
+  "collector_id": "c5a0271f-1377-4439-9e8b-ea70beb0ab46",
+  "received": 1796804351,
+  "total_memory": 33396543488,
+  "used_memory": 13088772096,
+  "average_cpu": 6.9925
+ }
+]
+$ GET /api/all   (49 rows from both collectors)
+$ GET /   (first 4 lines of the page)
+<!DOCTYPE html>
+<!-- 2.5.8: the front page: every collector that ever reported, and when it was last seen. -->
+<html>
+<head>

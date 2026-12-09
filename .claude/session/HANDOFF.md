@@ -32,27 +32,22 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-09 10:42:06 +05:30 (trigger: PreCompact)
-- Branch: main    HEAD: feba854
-- Budget band: **limited** - 5h at 36% -> normal. 7-day at 91% is over 70%, so dropped one band tighter to limited.
-- 5h used: 36%    7-day used: 91%
+- Refreshed: 2026-12-09 13:50:57 +05:30 (trigger: PreCompact)
+- Branch: main    HEAD: d5341fc
+- Budget band: **limited** - 5h at 11% -> normal. 7-day at 96% is over 70%, so dropped one band tighter to limited.
+- 5h used: 11%    7-day used: 96%
 
 ### Working tree
 ```
-M .claude/session/HANDOFF.md
- M notes/innings.json
- M tools/lesson_capture.py
-?? notes/book/f5_plan.md
-?? notes/book/f5a/
-?? parts/p03_status_panel/Cargo.lock
+?? notes/book/f5b/
 ```
 
 ### Last 5 commits
 ```
+d5341fc chore: session end 2026-12-09
+1712a1a book: the courier run (Foundations 5.0-5.4, protocol to queued collector)
 feba854 book: the freight dock (Foundations 4.10-4.13 + Module 4 review, arenas to FFI)
 488295d book: the road train (Foundations 4.6-4.9, traits to linked lists)
 c2a4338 book: the parking lot (Foundations 4.0-4.5, unsafe to lifetimes)
-b01ab26 P02 twist closed (refusal turns the beam off); P03 status panel frame
-76609cd book: the front office (Foundations 3.13-3.16, tracing to the thumbnail server)
 ```
 <!-- AUTO:END -->

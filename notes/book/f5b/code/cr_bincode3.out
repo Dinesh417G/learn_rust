@@ -1,0 +1,6 @@
+$ cargo build   (bincode = "3", what cargo add picks today)
+error: https://xkcd.com/2347/
+ --> lib.rs:1:1
+  |
+1 | compile_error!("https://xkcd.com/2347/");
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

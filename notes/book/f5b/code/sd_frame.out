@@ -1,0 +1,11 @@
+$ cargo run -p shared_data --bin show_frame
+56 bytes on the wire
+header  [4, 210, 0, 1, 107, 25, 14, 210, 0, 0, 0, 40]
+payload 40 bytes:
+  enum variant [0, 0, 0, 0]
+  collector_id [210, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  total_memory [100, 0, 0, 0, 0, 0, 0, 0]
+  used_memory  [50, 0, 0, 0, 0, 0, 0, 0]
+  average_cpu  [205, 204, 204, 61]
+crc     [159, 193, 19, 65]
+decoded: SubmitData { collector_id: 1234, total_memory: 100, used_memory: 50, average_cpu_usage: 0.1 }

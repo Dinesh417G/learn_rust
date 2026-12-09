@@ -1,0 +1,7 @@
+[package]
+name = "corner_bincode3"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bincode = "3" # what `cargo add bincode` picks today

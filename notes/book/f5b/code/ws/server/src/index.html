@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- 2.5.8: the front page: every collector that ever reported, and when it was last seen. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>WidgetCorp data</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; }
+    table { border-collapse: collapse; } td, th { border: 1px solid #999; padding: 4px 10px; }
+  </style>
+</head>
+<body>
+  <h1>WidgetCorp data collectors</h1>
+  <table><thead><tr><th>Collector</th><th>Last seen</th></tr></thead><tbody id="collectors"></tbody></table>
+  <script>
+    async function loadCollectors() {
+      const rows = await (await fetch('/api/collectors')).json();
+      document.getElementById('collectors').innerHTML = rows.map(c =>
+        `<tr><td><a href="/collector.html?uuid=${c.collector_id}">${c.collector_id}</a></td>` +
+        `<td>${new Date(c.last_seen * 1000).toLocaleString()}</td></tr>`).join('');
+    }
+    loadCollectors();
+  </script>
+</body>
+</html>

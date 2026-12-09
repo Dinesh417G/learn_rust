@@ -1,0 +1,8 @@
+$ cargo run -p collector   (run 1 in an empty folder; stopped after 2 s, no server)
+collector id 45902558475678948647544278702114469668
+files in the folder: ['uuid']
+$ cargo run -p collector   (run 2 in the same folder; stopped after 2 s, no server)
+collector id 45902558475678948647544278702114469668
+files in the folder: ['uuid']
+$ type uuid
+45902558475678948647544278702114469668

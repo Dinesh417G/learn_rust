@@ -1,0 +1,4 @@
+$ cargo run -p compare
+the unit test's reading: JSON frame 112 bytes, bincode frame 56 bytes
+a real reading: JSON frame 169 bytes, bincode frame 56 bytes
+bincode payload: [0, 0, 0, 0, 145, 58, 127, 142, 43, 13, 198, 161, 88, 78, 61, 123, 30, 47, 76, 154, 0, 208, 150, 198, 7, 0, 0, 0, 0, 112, 201, 192, 2, 0, 0, 0, 64, 248, 108, 64]
