@@ -32,26 +32,23 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-09 19:40:07 +05:30 (trigger: PreCompact)
-- Branch: main    HEAD: e1b068a
-- Budget band: **limited** - 5h at 59% -> limited.
-- 5h used: 59%    7-day used: 8%
+- Refreshed: 2026-12-09 23:35:39 +05:30 (trigger: PreCompact)
+- Branch: main    HEAD: 7991869
+- Budget band: **limited** - 5h at 53% -> limited.
+- 5h used: 53%    7-day used: 19%
 
 ### Working tree
 ```
-M notes/book/b4a/notes.md
-?? books/16_best_practices_1_inspection_bay.pdf
-?? notes/book/b4a/book.py
-?? notes/book/b4a/code/
-?? notes/book/b4a/inspection_bay_story.html
+M .claude/session/HANDOFF.md
+?? notes/book/u2c/
 ```
 
 ### Last 5 commits
 ```
-e1b068a book 16: captures done, notes (Best Practices Module 1)
-1318d2c plan: books 16-17 (Ultimate Rust Best Practices)
-7211fc4 book 15: nightly build-std and cargo bloat real runs; P03 done
-b83e4ad book: the return road (Next Steps 1.0-1.4 + review)
-6b8ec64 book 15: captures done, notes and real runs (Next Steps 1.0-1.4)
+7991869 book 19: the test bench (Ultimate Rust 2, lessons 2.10-2.16)
+ebca05c book 18: the house style (Ultimate Rust 2 intro, Module 1, lessons 2.1-2.9)
+724e767 plan: books 18-22 (Ultimate Rust 2: Intermediate Concepts)
+6de5cbf book 17: the driving lessons (Best Practices Modules 2-3 + outro)
+585e1a5 book 16: the inspection bay (Best Practices Module 1 Tooling)
 ```
 <!-- AUTO:END -->
