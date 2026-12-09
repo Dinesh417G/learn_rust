@@ -1,0 +1,7 @@
+$ cargo package   (git repo, src/lib.rs changed)
+error: 1 files in the working directory contain changes that were not yet committed into git:
+
+src\lib.rs
+
+to proceed despite this and include the uncommitted changes, pass the `--allow-dirty` flag
+(exit code 101)

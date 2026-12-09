@@ -1,0 +1,34 @@
+--- src/lib.rs ---
+//! A pumpkin is a squash.[1] Cooks love it.[2]
+
+/// # History
+///
+/// Big orange thing, see [Pumpkins].
+pub struct Pumpkin;
+
+$ cargo doc --no-deps
+warning: unresolved link to `1`
+ --> src\lib.rs:1:28
+  |
+1 | //! A pumpkin is a squash.[1] Cooks love it.[2]
+  |                            ^ no item named `1` in scope
+  |
+  = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+  = note: `#[warn(rustdoc::broken_intra_doc_links)]` on by default
+warning: unresolved link to `2`
+ --> src\lib.rs:1:46
+  |
+1 | //! A pumpkin is a squash.[1] Cooks love it.[2]
+  |                                              ^ no item named `2` in scope
+  |
+  = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+warning: unresolved link to `Pumpkins`
+ --> src\lib.rs:5:28
+  |
+5 | /// Big orange thing, see [Pumpkins].
+  |                            ^^^^^^^^ no item named `Pumpkins` in scope
+  |
+  = help: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+warning: `doc_corner` (lib doc) generated 3 warnings
+   Generated <temp>\doc_corner\target\doc\doc_corner\index.html
+(exit code 0)

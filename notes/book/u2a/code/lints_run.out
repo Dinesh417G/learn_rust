@@ -1,0 +1,17 @@
+$ cargo run -q -p lints
+warning: unnecessary parentheses around function argument
+  --> lints\src\main.rs:15:12
+   |
+15 |     double((x + 1))
+   |            ^     ^
+   |
+   = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+   |
+15 -     double((x + 1))
+15 +     double(x + 1)
+   |
+42 true 4
+36 36
+3
+(exit code 0)

@@ -1,0 +1,10 @@
+$ cargo run -q -p closures --bin capture
+add(1, 2) = 3
+borrowing closure: 🍓
+borrowing closure: 🍓
+outside, s is still here: 🍓
+move closure owns: 🍓
+move closure with a clone: 🍓
+outside, the original is still here: 🍓
+from another thread: 🍓
+(exit code 0)

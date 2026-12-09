@@ -1,0 +1,9 @@
+warning: float has excessive precision
+error: approximate value of `f{32, 64}::consts::PI` found
+warning: unneeded `return` statement
+warning: use of a disallowed/placeholder name `foo`
+warning: this `if` statement can be collapsed
+warning: manual implementation of an assign operation
+warning: constant `pi` should have an upper case name
+warning: `idiomatic` (bin "idiomatic") generated 6 warnings
+error: could not compile `idiomatic` (bin "idiomatic") due to 1 previous error; 6 warnings emitted

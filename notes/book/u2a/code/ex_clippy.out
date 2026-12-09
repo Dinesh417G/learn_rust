@@ -1,0 +1,19 @@
+$ cargo clippy -p closures_iterators_done
+warning: empty line after outer attribute
+ --> closures_iterators_done\src\main.rs:2:1
+  |
+2 | / #[allow(unused_mut)]
+3 | |
+  | |_^
+4 |   fn main() {
+  |   ------- the attribute applies to this function
+  |
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#empty_line_after_outer_attr
+  = note: `#[warn(clippy::empty_line_after_outer_attr)]` on by default
+  = help: if the empty line is unintentional, remove it
+help: if the attribute should apply to the crate use an inner attribute
+  |
+2 | #![allow(unused_mut)]
+  |  +
+warning: `closures_iterators_done` (bin "closures_iterators_done") generated 1 warning
+(exit code 0)

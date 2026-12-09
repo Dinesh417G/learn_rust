@@ -1,0 +1,16 @@
+$ cargo clippy --version
+clippy 0.1.96 (ac68faa20c 2026-05-25)
+$ clippy-driver -W help   (count of the clippy:: lint rows)
+809 Clippy lints listed
+482 of them on by default (warn or deny); 68 deny (an error)
+327 allow by default (pedantic, restriction, nursery, cargo groups)
+groups:
+  clippy::cargo: 5 lints
+  clippy::complexity: 139 lints
+  clippy::correctness: 68 lints
+  clippy::nursery: 52 lints
+  clippy::pedantic: 140 lints
+  clippy::perf: 36 lints
+  clippy::restriction: 130 lints
+  clippy::style: 157 lints
+  clippy::suspicious: 82 lints

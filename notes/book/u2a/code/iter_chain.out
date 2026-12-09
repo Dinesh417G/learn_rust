@@ -1,0 +1,14 @@
+$ cargo run -q -p iterators --bin chain
+for loop: 6
+for loop: 7
+for loop: 8
+for_each: 6
+for_each: 7
+for_each: 8
+kept: 18
+kept: 24
+sum with an annotated variable: 42
+sum with the turbofish: 42
+collect into Vec<_>: [18, 21, 24]
+collect with the turbofish: [18, 21, 24]
+(exit code 0)

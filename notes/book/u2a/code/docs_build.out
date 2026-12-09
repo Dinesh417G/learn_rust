@@ -1,0 +1,11 @@
+$ cargo doc --no-deps -p docs
+   Generated ws\target\doc\docs\index.html
+(exit code 0)
+
+$ cargo doc --no-deps -p docs_done
+   Generated ws\target\doc\docs_done\index.html
+(exit code 0)
+
+$ cargo doc --no-deps -p puzzles
+   Generated ws\target\doc\puzzles\index.html
+(exit code 0)

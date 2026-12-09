@@ -1,0 +1,104 @@
+--- gone.rs ---
+fn main() {
+    let v = vec![6, 7, 8];
+    for num in v {
+        println!("{}", num);
+    }
+    println!("{:?}", v);
+}
+
+$ rustc gone.rs
+error[E0382]: borrow of moved value: `v`
+   --> gone.rs:7:22
+    |
+  3 |     let v = vec![6, 7, 8];
+    |         - move occurs because `v` has type `Vec<i32>`, which does not implement the `Copy` trait
+  4 |     for num in v {
+    |                - `v` moved due to this implicit call to `.into_iter()`
+...
+  7 |     println!("{:?}", v);
+    |                      ^ value borrowed here after move
+    |
+note: `into_iter` takes ownership of the receiver `self`, which moves `v`
+   --> ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\iter\traits\collect.rs:312:18
+    |
+312 |     fn into_iter(self) -> Self::IntoIter;
+    |                  ^^^^
+help: consider iterating over a slice of the `Vec<i32>`'s content to avoid moving into the `for` loop
+    |
+  4 |     for num in &v {
+    |                +
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0382`.
+(exit code 1)
+
+--- sum_infer.rs ---
+fn total() -> impl std::fmt::Display {
+    let v = vec![6, 7, 8];
+    v.into_iter().map(|x| x * 3).sum()
+}
+
+fn main() {
+    println!("{}", total());
+}
+
+$ rustc sum_infer.rs
+error[E0283]: type annotations needed
+    --> sum_infer.rs:4:34
+     |
+   4 |     v.into_iter().map(|x| x * 3).sum()
+     |                                  ^^^ cannot infer type of the type parameter `S` declared on the method `sum`
+     |
+     = note: the type must implement `Sum<i32>`
+help: the trait `Sum` is implemented for `i32`
+    --> ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\iter\traits\accum.rs:50:9
+     |
+  50 |         impl Sum for $a {
+     |         ^^^^^^^^^^^^^^^
+...
+ 206 | integer_sum_product! { i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize }
+     | ---------------------------------------------------------------------------- in this macro invocation
+note: required by a bound in `std::iter::Iterator::sum`
+    --> ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\iter\traits\iterator.rs:3674:12
+     |
+3671 |     fn sum<S>(self) -> S
+     |        --- required by a bound in this associated function
+...
+3674 |         S: [const] Sum<Self::Item>,
+     |            ^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::sum`
+     = note: this error originates in the macro `integer_sum_product` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider specifying the generic argument
+     |
+   4 |     v.into_iter().map(|x| x * 3).sum::<S>()
+     |                                     +++++
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0283`.
+(exit code 1)
+
+--- collect_infer.rs ---
+fn main() {
+    let v = vec![6, 7, 8];
+    let all = v.into_iter().map(|x| x * 3).collect();
+    println!("{:?}", all);
+}
+
+$ rustc collect_infer.rs
+error[E0283]: type annotations needed
+    --> collect_infer.rs:4:9
+     |
+   4 |     let all = v.into_iter().map(|x| x * 3).collect();
+     |         ^^^                                ------- type must be known at this point
+     |
+     = note: the type must implement `FromIterator<i32>`
+note: required by a bound in `collect`
+    --> ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\iter\traits\iterator.rs:2079:19
+     |
+2079 |     fn collect<B: FromIterator<Self::Item>>(self) -> B
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::collect`
+help: consider giving `all` an explicit type
+     |
+   4 |     let all: Vec<_> = v.into_iter().map(|x| x * 3).collect();
+     |            ++++++++
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0283`.
+(exit code 1)

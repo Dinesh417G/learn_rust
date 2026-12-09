@@ -1,0 +1,29 @@
+$ cargo clippy -p idiomatic_done
+(exit code 0)
+
+$ cargo run -q -p idiomatic_done
+I can count to 5
+(exit code 0)
+
+$ cargo test -q -p idiomatic_done
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+(exit code 0)
+
+$ cargo clippy --all-targets -p idiomatic_done
+warning: used `assert_eq!` with a literal bool
+  --> idiomatic_done\src\main.rs:33:9
+   |
+33 |         assert_eq!(count_to_5() == 5, true);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#bool_assert_comparison
+   = note: `#[warn(clippy::bool_assert_comparison)]` on by default
+help: replace it with `assert!(..)`
+   |
+33 -         assert_eq!(count_to_5() == 5, true);
+33 +         assert!(count_to_5() == 5);
+   |
+warning: `idiomatic_done` (bin "idiomatic_done" test) generated 1 warning (run `cargo clippy --fix --bin "idiomatic_done" -p idiomatic_done --tests -- ` to apply 1 suggestion)
+(exit code 0)

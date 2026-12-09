@@ -1,0 +1,86 @@
+$ cargo clippy   (after cargo fmt)
+warning: float has excessive precision
+  --> src\main.rs:11:17
+   |
+11 | const pi: f32 = 3.14159265358979323846;
+   |                 ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#excessive_precision
+   = note: `#[warn(clippy::excessive_precision)]` on by default
+help: consider changing the type or truncating it to
+   |
+11 - const pi: f32 = 3.14159265358979323846;
+11 + const pi: f32 = 3.141_592_7;
+   |
+error: approximate value of `f{32, 64}::consts::PI` found
+  --> src\main.rs:11:17
+   |
+11 | const pi: f32 = 3.14159265358979323846;
+   |                 ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: consider using the constant directly
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#approx_constant
+   = note: `#[deny(clippy::approx_constant)]` on by default
+warning: unneeded `return` statement
+  --> src\main.rs:22:5
+   |
+22 |     return 5;
+   |     ^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_return
+   = note: `#[warn(clippy::needless_return)]` on by default
+help: remove `return`
+   |
+22 -     return 5;
+22 +     5
+   |
+warning: use of a disallowed/placeholder name `foo`
+  --> src\main.rs:13:13
+   |
+13 |     let mut foo = 0;
+   |             ^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#disallowed_names
+   = note: `#[warn(clippy::disallowed_names)]` on by default
+warning: this `if` statement can be collapsed
+  --> src\main.rs:15:9
+   |
+15 | /         if foo > pi as i32 {
+16 | |             if foo > 5 {
+17 | |                 break;
+18 | |             }
+19 | |         }
+   | |_________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#collapsible_if
+   = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+   |
+15 ~         if foo > pi as i32
+16 ~             && foo > 5 {
+17 |                 break;
+18 ~             }
+   |
+warning: manual implementation of an assign operation
+  --> src\main.rs:20:9
+   |
+20 |         foo = foo + 1;
+   |         ^^^^^^^^^^^^^ help: replace it with: `foo += 1`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#assign_op_pattern
+   = note: `#[warn(clippy::assign_op_pattern)]` on by default
+warning: constant `pi` should have an upper case name
+  --> src\main.rs:11:7
+   |
+11 | const pi: f32 = 3.14159265358979323846;
+   |       ^^
+   |
+   = note: `#[warn(non_upper_case_globals)]` (part of `#[warn(nonstandard_style)]`) on by default
+help: convert the identifier to upper case
+   |
+11 - const pi: f32 = 3.14159265358979323846;
+11 + const PI: f32 = 3.14159265358979323846;
+   |
+warning: `idiomatic` (bin "idiomatic") generated 6 warnings
+error: could not compile `idiomatic` (bin "idiomatic") due to 1 previous error; 6 warnings emitted
+(exit code 101)

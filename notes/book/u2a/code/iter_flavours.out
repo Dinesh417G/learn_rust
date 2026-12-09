@@ -1,0 +1,10 @@
+$ cargo run -q -p iterators --bin flavours
+6 7 8 <- iter(), v still has 3 items
+after iter_mut(): [60, 70, 80]
+60 70 80 <- for x in &v
+after for x in &mut v: [61, 71, 81]
+keys ["bolt", "nut"] values [25, 40]
+drained [61, 71, 81], v is now [] and can still be used
+v after push: [1]
+HashMap drain gave [("bolt", 40), ("nut", 25)], map now has 0 entries
+(exit code 0)

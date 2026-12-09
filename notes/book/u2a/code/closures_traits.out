@@ -1,0 +1,6 @@
+$ cargo run -q -p closures --bin traits
+Fn: 49
+FnMut ran twice, count = 2
+FnOnce: strawberry
+returned closure: 42
+(exit code 0)

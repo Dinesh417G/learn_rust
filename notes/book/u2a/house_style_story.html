@@ -1,0 +1,792 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The House Style - Ultimate Rust 2, Modules 1-2 (part 1)</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><div class="cover"><h1>The House Style</h1><h2>A new teacher comes to the workshop: Nathan, who wrote the first course. He teaches Arun the house style, the manual, the national parts catalogue, the conveyor and the tool that remembers its setting (Ultimate Rust 2: Intermediate Concepts, the intro, Module 1 and Module 2 lessons 2.1 to 2.9)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(20,120) scale(0.9)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><rect x="190" y="20" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="265.0" y="37.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">1 the new teacher</text><text x="265.0" y="53.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">Module 1</text><rect x="350" y="20" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="425.0" y="37.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">2 the house style</text><text x="425.0" y="53.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">fmt + Clippy</text><rect x="510" y="20" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="37.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">3 the manual</text><text x="585.0" y="53.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">cargo doc</text><rect x="190" y="84" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="265.0" y="101.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">4 the catalogue</text><text x="265.0" y="117.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">crates.io</text><rect x="350" y="84" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="425.0" y="101.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">5 the conveyor</text><text x="425.0" y="117.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">iterators</text><rect x="510" y="84" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="101.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">6 the set tool</text><text x="585.0" y="117.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">closures</text><rect x="190" y="148" width="470" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="425.0" y="165.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">at the back: the three exercise walk-throughs</text><text x="425.0" y="181.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">idiomatic · docs · closures and iterators</text><line x1="190" y1="236" x2="660" y2="236" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="425.0" y="226" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">write Rust the way the whole trade writes it</text><text x="420" y="284" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">idiomatic: as a native speaker would say it</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">Books 3 to 17 were Herbert's courses. This one starts the second course by Nathan Stocks, the teacher of the crash course that came first: Ultimate Rust 2, Intermediate Concepts. It has five books. This is the first: the course intro, Module 1, and the first nine lessons of Module 2, which come in pairs, a lecture then an exercise. Each exercise is a 'Your road' job in the chapter; Nathan's walk-through of it is at the back, so you can try first. His examples and the course's exercises were run on this PC; where today's Rust differs from the video, a 'Today's road' box says so.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>the new teacher and his workbench</td><td>Nathan's course and its repository (examples, exercises)</td><td>the vendor's training rig</td></tr><tr><td>the house style every mechanic keeps</td><td>idiomatic code: <code>cargo fmt</code> and <code>cargo clippy</code></td><td>the company's naming and layout rules</td></tr><tr><td>the owner's manual</td><td><code>///</code> and <code>//!</code> doc comments, <code>cargo doc</code></td><td>the block's help text and comments</td></tr><tr><td>the national parts catalogue</td><td>crates.io, <code>cargo publish</code>, docs.rs</td><td>the vendor's library catalogue</td></tr><tr><td>the conveyor and its stations</td><td>iterators, adapters, consumers</td><td>a FOR loop over an array; array function blocks</td></tr><tr><td>a tool that remembers its setting</td><td>a closure: a function that captures values from around it</td><td>an FB instance that keeps its own settings</td></tr></table><div class="chap"><div class="num">The House Style · Chapter 1</div><h1>The new teacher</h1><div class="video">text 5.0.1 · video 5.1.1 · 1.1 Introduction (2:08) · video 5.1.2 · 1.2 Exercises Overview (1:10)</div><p class="story">A new man came to the workshop on Monday. &#x27;Nathan,&#x27; said the Old Mechanic. &#x27;He taught you to drive the first time, in the crash course. Now he teaches you to drive like the people who do it every day.&#x27;</p></div><p>The course page lists who it is for: anyone who needs code that is fast, efficient and secure under tight constraints, with few bugs; 'aspiring systems programmers, developers, engineers, wizards, warriors and hobbits'. Basic programming is the requirement; Python or C helps; Rust installed, because you learn more by doing. The outline: Module 1 Introduction (two lessons), Module 2 Lectures and Exercises (2.1 to 2.23), Module 3 a project that learns Rusty Engine, Module 4 the game Road Race, Module 5 the game Car Shoot.</p><p>Nathan's introduction: more than twenty years as a developer, at start-ups and at Amazon and GitHub; teaching Rust since 2017 in conference talks, half-day workshops, company trainings and online courses. By the end you write idiomatic Rust, use standard-library features like threads and channels, and work with other professional Rust developers 'without stepping on their toes'. It is fun to watch like a movie, but 'practice makes perfect, not listening makes perfect': every topic has an exercise. Later, step by step, small game prototypes with Rusty Engine, a game engine he built for this course; it needs Vulkan drivers on Linux and Windows (a real machine with a graphics card) or a recent macOS. The courses are a side effect of his building Rust games; people learn better when it is interesting.</p><p>His ideal student already gets non-trivial code to compile: syntax, control flow, simple types, structs, traits and above all ownership. If not, take the crash course first. The course is for the experienced developer who wants efficient, high-performance code, wants to work on bigger projects with other Rust developers 'without embarrassing themselves', and wants to deploy Rust to production.</p><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="200" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="70.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">ultimate_rust2</text><text x="120.0" y="88.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">(CleanCut on GitHub)</text><line x1="220" y1="50" x2="300" y2="30" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="220" y1="100" x2="300" y2="120" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="300" y="5" width="380" height="52" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="490.0" y="26.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">example/</text><text x="490.0" y="43.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the code from the lectures</text><rect x="300" y="95" width="380" height="52" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="490.0" y="116.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">exercise/&lt;name&gt;/</text><text x="490.0" y="133.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">one standalone project each: open it, read src/main.rs</text></svg><p>Lesson 1.2: a companion repository on GitHub, user CleanCut, name ultimate_rust2. Clone it or download it. The <code>example</code> folder holds code from many lectures; the <code>exercise</code> folder the exercises. A virtual environment such as GitHub Codespaces is fine for the exercises; the games later need a physical machine with a modern graphics card. Every exercise folder is a standalone Rust project: open that directory as the project, open <code>src/main.rs</code>, follow the numbered directions in the comments.</p><p>On this PC the repository sits in <code>ardan/ultimate_rust2</code> and is never edited. The book's runs use copies in <code>notes/book/u2a/code/ws</code>: the exercises <code>idiomatic</code>, <code>docs</code> and <code>closures_iterators</code> untouched, the same three with the walk-through done, the lecture's <code>puzzles</code> library, and small crates for each lecture.</p><div class="mentor"><b>The Old Mechanic:</b> He will say it in every exercise: pause the video, do it yourself, then come back. Watching a mechanic is not the same as holding the spanner.</div><div class="scene"><h3>On the PLC panel</h3><p>The vendor's training rig: a demo project for the lectures and a set of small exercise projects, each opened on its own. Same shape.</p></div><div class="chap"><div class="num">Side page · 5.1.3 Module 1 Review (PDF) · 5.1.4 Quiz</div><h1>The Module 1 review</h1><p class="story">Two printed pages, one per lesson; the quiz is yours, unopened here.</p></div><table class="t"><tr><th>Lesson</th><th>The review&#x27;s key concepts</th><th>Ch</th></tr><tr><td>1.1 Introduction</td><td>Idiomatic Rust Code: 'the native, preferred style of experienced Rust developers', for efficiency, performance and easy collaboration. Hands-on Course Structure: active participation, not passive viewing. Rusty Engine: a game engine for this course, a simplification layer wrapping the Bevy engine (a fact the video did not say aloud).</td><td>1</td></tr><tr><td>1.2 Exercises Overview</td><td>Companion Repository (the PDF spells it UltimateRust2 under Cleancut). Standalone Rust Project: each exercise independent and runnable. Project Structure: open the project directory, follow <code>src/main.rs</code> (the PDF writes 'source/main.rs').</td><td>1</td></tr></table><div class="chap"><div class="num">The House Style · Chapter 2</div><h1>The house style</h1><div class="video">video 5.2.1 · 2.1 Idiomatic Code (6:30)</div><p class="story">Arun&#x27;s first report was correct and nobody could read it. &#x27;Every shop has a house style,&#x27; said Nathan. &#x27;Rust&#x27;s is so well agreed that two machines check it for you. You only have to run them.&#x27;</p></div><svg viewBox="0 0 700 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="300" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="170.0" y="52.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the layout checker</text><text x="170.0" y="69.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">cargo fmt</text><text x="170.0" y="86.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">spaces, indents, commas: rewritten for you</text><rect x="380" y="20" width="300" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="530.0" y="52.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the inspector with a clipboard</text><text x="530.0" y="69.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">cargo clippy</text><text x="530.0" y="86.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">compiles, then lists what a native would do differently</text></svg><p>Idiomatic: if the language were English, using English like a native speaker. Here: Rust like someone who has used it every day for years. Nathan claims he can teach all of it in a few minutes, because the community distilled everything it could think of into two tools.</p><p>The first is rustfmt ('f-m-t is pronounced format'). As with <code>cargo run</code> instead of calling the compiler, we call it through cargo: <code>cargo fmt</code>. It is the de facto Rust style guide: no thousand rules to memorise, just run it. His example: a struct all on one line with no spaces round the braces, an enum scattered over several lines, no indentation. After <code>cargo fmt</code>: tidy, and a comma added after the last field and the last variant.</p><div class="scene"><h3>A messy cat, formatted</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- src/main.rs before ---
+struct Cat{name:String,age:u8}
+enum Mood
+{
+Happy,
+        Grumpy,
+  Sleepy
+}
+fn main(){let c=Cat{name:String::from(&quot;Frodo&quot;),age:3};
+let m=Mood::Sleepy;
+match m{Mood::Happy=&gt;println!(&quot;{} purrs&quot;,c.name),Mood::Grumpy=&gt;println!(&quot;{} hisses&quot;,c.name),Mood::Sleepy=&gt;println!(&quot;{} ({}) naps&quot;,c.name,c.age)}}
+$ cargo fmt
+(exit code 0)
+--- after cargo fmt ---
+struct Cat {
+    name: String,
+    age: u8,
+}
+enum Mood {
+    Happy,
+    Grumpy,
+    Sleepy,
+}
+fn main() {
+    let c = Cat {
+        name: String::from(&quot;Frodo&quot;),
+        age: 3,
+    };
+    let m = Mood::Sleepy;
+    match m {
+        Mood::Happy =&gt; println!(&quot;{} purrs&quot;, c.name),
+        Mood::Grumpy =&gt; println!(&quot;{} hisses&quot;, c.name),
+        Mood::Sleepy =&gt; println!(&quot;{} ({}) naps&quot;, c.name, c.age),
+    }
+}
+$ cargo run -q
+warning: variants `Happy` and `Grumpy` are never constructed
+ --&gt; src\main.rs:6:5
+5 | enum Mood {
+  |      ---- variants in this enum
+6 |     Happy,
+  |     ^^^^^
+7 |     Grumpy,
+  |     ^^^^^^
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+Frodo (3) naps
+(exit code 0)</div><p>Every comma, space and indent rewritten; the three blank lines became one. It added a trailing comma after <code>age: u8</code> and after <code>Sleepy</code>, as in the video. (The warning on the run is about two moods never used, not about the layout.)</p></div><p>Two things it does not do: it adds no blank lines (it only collapses several into one), and it does not check that the code compiles. It takes care of most whitespace and punctuation so the layout is idiomatic.</p><div class="scene"><h3>Formatting code that does not build</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- src/main.rs (does not compile) ---
+fn main(){let x:i32=&quot;five&quot;;println!(&quot;{}&quot;,x)}
+$ cargo fmt
+(exit code 0)
+--- after cargo fmt ---
+fn main() {
+    let x: i32 = &quot;five&quot;;
+    println!(&quot;{}&quot;, x)
+}
+$ cargo build -q
+error[E0308]: mismatched types
+ --&gt; src\main.rs:2:18
+2 |     let x: i32 = &quot;five&quot;;
+  |            ---   ^^^^^^ expected `i32`, found `&amp;str`
+  |            |
+  |            expected due to this
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `fmt_cat` (bin &quot;fmt_cat&quot;) due to 1 previous error
+(exit code 101)</div><p>Formatted perfectly, and still wrong: <code>cargo fmt</code> exit code 0, <code>cargo build</code> E0308. The layout checker is not the inspector.</p></div><p>Set your editor to run it on every save. In VS Code the global 'format on save' option, which rust-analyzer turns into rustfmt; in IntelliJ the rustfmt options in the Rust plugin's settings. The defaults are great and most people use them as they are; if you absolutely disagree with a choice, a config file at the project root changes it for that project (Book 16 showed <code>rustfmt.toml</code>).</p><p>The second, 'even more interesting' tool is Clippy (not the paper clip from Office 95, though that inspired the name). How do you run it? <code>cargo clippy</code>: 'we use cargo for just about everything, I am not kidding'. It compiles your code and checks for over 450 specific problems, in four big categories.</p><div class="scene"><h3>Four kinds of warning in one small file</h3><div class="lbl">WRITTEN (lints/src/main.rs)</div><div class="code">// The four kinds of Clippy warning from lesson 2.1, one small function each.
+
+// 1. Style: works, but not idiomatic.
+fn double(x: i32) -&gt; i32 {
+    return x * 2;
+}
+
+// 2. Correctness: compiles, but is wrong or useless.
+fn same_as_itself(x: i32) -&gt; bool {
+    x == x
+}
+
+// 3a. Complexity, for sure: extra parentheses.
+fn next(x: i32) -&gt; i32 {
+    double((x + 1))
+}
+
+// 3b. Complexity, a guess: more than seven arguments.
+fn mix(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32, g: i32, h: i32) -&gt; i32 {
+    a + b + c + d + e + f + g + h
+}
+
+// 3c. The same function, the guess switched off with an outer attribute.
+#[allow(clippy::too_many_arguments)]
+fn mix_allowed(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32, g: i32, h: i32) -&gt; i32 {
+    a + b + c + d + e + f + g + h
+}
+
+// 4. Performance: clone everything into a new Vec only to count it.
+fn how_many(v: &amp;[i32]) -&gt; usize {
+    v.iter().cloned().collect::&lt;Vec&lt;i32&gt;&gt;().len()
+}
+
+fn main() {
+    let v = vec![6, 7, 8];
+    println!(&quot;{} {} {}&quot;, double(21), same_as_itself(5), next(1));
+    println!(&quot;{} {}&quot;, mix(1, 2, 3, 4, 5, 6, 7, 8), mix_allowed(1, 2, 3, 4, 5, 6, 7, 8));
+    println!(&quot;{}&quot;, how_many(&amp;v));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy -p lints
+warning: unnecessary parentheses
+  --&gt; lints\src\main.rs:15:12
+15 |     double((x + 1))
+   |            ^^^^^^^ help: remove them: `x + 1`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#double_parens
+   = note: `#[warn(clippy::double_parens)]` on by default
+warning: unnecessary parentheses around function argument
+  --&gt; lints\src\main.rs:15:12
+15 |     double((x + 1))
+   |            ^     ^
+   = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+15 -     double((x + 1))
+15 +     double(x + 1)
+warning: unneeded `return` statement
+ --&gt; lints\src\main.rs:5:5
+5 |     return x * 2;
+  |     ^^^^^^^^^^^^
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_return
+  = note: `#[warn(clippy::needless_return)]` on by default
+help: remove `return`
+5 -     return x * 2;
+5 +     x * 2
+error: equal expressions as operands to `==`
+  --&gt; lints\src\main.rs:10:5
+10 |     x == x
+   |     ^^^^^^
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#eq_op
+   = note: `#[deny(clippy::eq_op)]` on by default
+warning: this function has too many arguments (8/7)
+  --&gt; lints\src\main.rs:19:1
+19 | fn mix(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32, g: i32, h: i32) -&gt; i32 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+   = note: `#[warn(clippy::too_many_arguments)]` on by default
+warning: called `iter().cloned().collect()` on a slice to create a `Vec`. Calling `to_vec()` is both faster and more readable
+  --&gt; lints\src\main.rs:31:6
+31 |     v.iter().cloned().collect::&lt;Vec&lt;i32&gt;&gt;().len()
+   |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `.to_vec()`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#iter_cloned_collect
+   = note: `#[warn(clippy::iter_cloned_collect)]` on by default
+warning: `lints` (bin &quot;lints&quot;) generated 5 warnings
+error: could not compile `lints` (bin &quot;lints&quot;) due to 1 previous error; 5 warnings emitted
+(exit code 101)</div></div><p>1. Style: a more idiomatic way exists. <code>return x * 2;</code> on the last line works, but Clippy says <code>needless_return</code>: use a tail expression, remove the <code>return</code> and the semicolon.</p><p>2. Correctness: code that compiles but is outright wrong or useless. Nathan's slide showed code that 'does absolutely nothing'; this book's example compares a number with itself. Look at the label: an <code>error</code>, not a warning. Clippy's correctness lints are set to deny, so <code>cargo clippy</code> fails, while <code>cargo run</code> still builds the program.</p><p>3. Complexity, in two flavours. Clippy knows for sure that extra parentheses are too complex: remove them. It can only guess that more than seven arguments make a function too complex: usually right, sometimes the code is fine. To silence it, take the lint's name from the warning's note line, <code>clippy::too_many_arguments</code>, and put it in an allow attribute right above the function. An attribute starts with a hash and square brackets; <code>allow</code> works like a function call with one or more warnings separated by commas; this one is an outer attribute, because it applies to the next item, outside of which it stands. Cheat: copy it from Clippy's output and change <code>warn</code> to <code>allow</code>. <code>mix_allowed</code> above got no warning.</p><p>4. Performance: Nathan's example clones every integer out of an iterator into a new vector only to read its length; Clippy says calling <code>count()</code> on the iterator is much faster: no clones, no vector built and thrown away.</p><div class="road"><b>Today&#x27;s road: the inspector has more rules, and some moved</b><br>Clippy 0.1.96 on this PC lists 809 lints (Nathan: 'over 450'). 482 are on when you type <code>cargo clippy</code>, 68 of them at deny (the correctness group); the other 327 wait in groups you switch on: pedantic, restriction, nursery, cargo.<br>The extra parentheses get two warnings here: Clippy's <code>double_parens</code> and the compiler's own <code>unused_parens</code>. The second also shows up in <code>cargo run</code>.<br>The performance example today gets a different hint: <code>iter_cloned_collect</code>, 'call to_vec()'. The <code>count()</code> advice from the video is the lint <code>needless_collect</code>, now in the nursery group: ask for it and it says exactly that (below).</div><div class="scene"><h3>Asking for the video&#x27;s hint by name</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy -p lints -- -W clippy::needless_collect
+warning: avoid using `collect()` when not needed
+  --&gt; lints\src\main.rs:31:23
+31 |     v.iter().cloned().collect::&lt;Vec&lt;i32&gt;&gt;().len()
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `count()`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_collect
+   = note: requested on the command line with `-W clippy::needless-collect`</div></div><div class="scene"><h3>Today&#x27;s Clippy, counted</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy --version
+clippy 0.1.96 (ac68faa20c 2026-05-25)
+$ clippy-driver -W help   (count of the clippy:: lint rows)
+809 Clippy lints listed
+482 of them on by default (warn or deny); 68 deny (an error)
+327 allow by default (pedantic, restriction, nursery, cargo groups)
+groups:
+  clippy::cargo: 5 lints
+  clippy::complexity: 139 lints
+  clippy::correctness: 68 lints
+  clippy::nursery: 52 lints
+  clippy::pedantic: 140 lints
+  clippy::perf: 36 lints
+  clippy::restriction: 130 lints
+  clippy::style: 157 lints
+  clippy::suspicious: 82 lints</div></div><p>'Google clippy lints': the first result is the master list. If you want to get serious about Rust, reading the descriptions 'reads a lot like a list of tips and tricks to write better code'.</p><div class="road"><b>Your road: the idiomatic exercise (2.2)</b><ol style="margin:1mm 0 1mm 0;"><li>Copy <code>ardan/ultimate_rust2/exercise/idiomatic</code> and open <code>src/main.rs</code>. The code is one squashed line.</li><li>Run <code>cargo fmt</code>. Then add blank lines where they help: rustfmt never adds them.</li><li>Run <code>cargo clippy</code>. Fix the bottom warning, run again, until Clippy is silent.</li><li>Challenge: Clippy does not find everything. What else would you change?</li></ol><p class="small">Try it before you turn the page. The Old Mechanic's walk-through is at the back: Answer A.</p></div><div class="mentor"><b>The Old Mechanic:</b> You do not argue with the house style. You run the two machines and spend your thinking on the work.</div><div class="scene"><h3>On the PLC panel</h3><p>The company's naming rules for tags and the layout of every POU, checked by a static-analysis tool before a program goes on site: rustfmt is the layout half, Clippy the analysis half.</p></div><div class="chap"><div class="num">The House Style · Chapter 3</div><h1>The owner&#x27;s manual</h1><div class="video">video 5.2.3 · 2.3 Documentation (7:09)</div><p class="story">A customer phoned: what does the number 42 on the puzzle machine mean? Arun did not know. &#x27;Then the manual is missing a line,&#x27; said Nathan, &#x27;and the manual is written in the code.&#x27;</p></div><p>Documentation is only useful if it is readable, so <code>cargo doc</code> builds a good-looking website from it. Nathan almost always types <code>cargo doc --no-deps --open</code>: <code>--no-deps</code> builds only your library's docs, not every dependency's; <code>--open</code> opens the index page in your browser, instead of opening <code>target/doc/&lt;package&gt;/index.html</code> by hand, 'a waste of valuable time'.</p><p>His example is the course's <code>puzzles</code> library. A public constant gets documented; public items go on the website. Private items can be documented too, but stay off the site unless you pass a special argument. A doc comment is a normal comment with an extra slash, <code>///</code>, then a space and the text, as many lines as you like.</p><div class="scene"><h3>The puzzles library, documented</h3><div class="lbl">WRITTEN (puzzles/src/lib.rs)</div><div class="code">use log::{error, info};
+use std::fs::File;
+use thiserror::Error;
+
+/// Number of pieces in the puzzle
+///
+/// # History
+///
+/// This is a separate paragraph.
+/// - Clickable link: [PUZZLE_PIECES]
+/// - We tried `7`, but this is better
+pub const PUZZLE_PIECES: u32 = 42;
+
+/// This is a Puzzle!
+#[derive(Clone, Debug)]
+pub struct Puzzle {
+    /// Number of pieces
+    pub num_pieces: u32,
+    /// Descriptive name
+    pub name: String,
+}
+</div><div class="lbl">THE MACHINE SAYS (real run: cargo doc --no-deps -p puzzles, the constant&#x27;s page)</div><img src="code/docs_puzzle.png" style="width:100%; border:1.5px solid #000; filter: grayscale(1); margin-bottom:2mm;"></div><p>The index page is the front page of the library's documentation. Only the first paragraph of each item shows there, so give it extra attention. Click the item and its own page has the whole text, with the item's code shown on top. Doc comments are CommonMark markdown, the flavour GitHub uses: one hash at the start of a line, <code># History</code>, makes a header, a linkable anchor ('snazzy'; yellow in his dark theme). Notice the header is not first: the description is. Put the header first and 'History' becomes the description on the index page, a terrible one. Rule: a description first, then sections with headers.</p><div class="scene"><h3>The header that went first</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- src/lib.rs ---
+//! A pumpkin is a squash.[1] Cooks love it.[2]
+
+/// # History
+///
+/// Big orange thing, see [Pumpkins].
+pub struct Pumpkin;</div><div class="lbl">THE MACHINE SAYS (real run: the index page)</div><img src="code/docs_corner.png" style="width:80%; border:1.5px solid #000; filter: grayscale(1); margin-bottom:2mm;"><p>The struct's one-line summary on the index page is 'History'. Exactly Nathan's warning.</p></div><p>Block doc comments exist too, <code>/** ... */</code>, a block comment with an extra asterisk; he uses line comments. The rest is standard markdown with a couple of exceptions; the notable one is the intra-doc link, a link to another part of the docs. For an item in scope, put its name in square brackets and backticks, [<code>`PUZZLE_PIECES`</code>], and the link is built for you. The backticks are optional: with them a monospace code font (usually wanted for code), without them body text. If you don't want it to look like code, use the normal markdown form, any text in square brackets and the item in parentheses; an item not in scope gets its absolute path there.</p><div class="road"><b>Today&#x27;s road: what rustdoc says about stray brackets</b><br>The corner file above also had <code>[1]</code> and <code>[2]</code> (footnote marks, like the ones on a pasted web page) and a link to <code>[Pumpkins]</code>, which does not exist. <code>cargo doc</code> still builds, with three warnings 'unresolved link', and the help: escape the brackets as <code>\[</code> <code>\]</code>.<br><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo doc --no-deps
+warning: unresolved link to `1`
+ --&gt; src\lib.rs:1:28
+1 | //! A pumpkin is a squash.[1] Cooks love it.[2]
+  |                            ^ no item named `1` in scope
+  = help: to escape `[` and `]` characters, add &#x27;\&#x27; before them like `\[` or `\]`
+  = note: `#[warn(rustdoc::broken_intra_doc_links)]` on by default
+warning: unresolved link to `2`
+ --&gt; src\lib.rs:1:46
+1 | //! A pumpkin is a squash.[1] Cooks love it.[2]
+  |                                              ^ no item named `2` in scope
+  = help: to escape `[` and `]` characters, add &#x27;\&#x27; before them like `\[` or `\]`
+warning: unresolved link to `Pumpkins`
+ --&gt; src\lib.rs:5:28
+5 | /// Big orange thing, see [Pumpkins].
+  |                            ^^^^^^^^ no item named `Pumpkins` in scope
+  = help: to escape `[` and `]` characters, add &#x27;\&#x27; before them like `\[` or `\]`
+warning: `doc_corner` (lib doc) generated 3 warnings
+   Generated &lt;temp&gt;\doc_corner\target\doc\doc_corner\index.html
+(exit code 0)</div></div><p>So far outer doc comments: outside the thing documented. For the thing you are inside of, the library itself or a module, an inner doc comment: <code>//!</code> (an exclamation mark instead of the extra slash), block style <code>/*! ... */</code>. The front page of a library is <code>//!</code> lines at the top of <code>lib.rs</code>, because there is no place outside <code>lib.rs</code> to stand.</p><p>The real page is more than his trimmed screenshots: a sidebar, a top bar, a fully searchable site; the gear for settings, a help button with tips and keyboard shortcuts. Inner comments for libraries and modules; outer for pretty much everything else.</p><div class="scene"><h3>A struct, its fields and its methods</h3><div class="lbl">WRITTEN (puzzles/src/lib.rs)</div><div class="code">/// This is a Puzzle!
+#[derive(Clone, Debug)]
+pub struct Puzzle {
+    /// Number of pieces
+    pub num_pieces: u32,
+    /// Descriptive name
+    pub name: String,
+}
+
+impl Puzzle {
+    /// Make a new puzzle!
+    pub fn new() -&gt; Self {
+        let puzzle = Default::default();
+        info!(&quot;Created a puzzle with new(): {:?}&quot;, puzzle);
+        puzzle
+    }
+    /// Load a puzzle from a file
+    pub fn from_file(_fh: File) -&gt; Result&lt;Self, PuzzleError&gt; {</div><div class="lbl">THE MACHINE SAYS (real run: the Puzzle page)</div><img src="code/docs_puzzle_struct.png" style="width:100%; border:1.5px solid #000; filter: grayscale(1); margin-bottom:2mm;"><p>The struct's text on top, each field's own <code>///</code> in the Fields section, each method's text with the method. Nathan does not usually document the <code>impl</code> block: there is rarely anything to say about the group that the struct docs did not say. If you do, it shows below the fields and above the methods. Do document every function and method.</p></div><div class="road"><b>Today&#x27;s road: the site has grown</b><br>The page lists 'Auto Trait Implementations' and 'Blanket Implementations' that the compiler worked out by itself; today's list includes <code>UnsafeUnpin</code>, which the 2021 video could not show. The screenshots here are taken in the light theme for printing, with pictures switched off.</div><div class="road"><b>Your road: the docs exercise (2.4)</b><ol style="margin:1mm 0 1mm 0;"><li>Copy <code>exercise/docs</code>; the work is in <code>lib.rs</code>.</li><li>Module docs with <code>//!</code>, then a picture at the end: <code>![alt text](url)</code>.</li><li>Document <code>Pumpkin</code>: 'Big orange thing', a Recipes header, each field's meaning.</li><li>Document <code>smash</code> and <code>BURNT_ORANGE</code> (with a link to the struct).</li><li>Challenge: the <code>cargo doc</code> option that shows the private enum too.</li></ol><p class="small">Try it before you turn the page. The Old Mechanic's walk-through is at the back: Answer B.</p></div><div class="mentor"><b>The Old Mechanic:</b> Write in the manual what the code cannot say: that roundness is a percentage, that orangeness runs from 8 to 27. The type it already says.</div><div class="scene"><h3>On the PLC panel</h3><p>The help text of a function block and the comment on every input are the manual. A tag called <code>rRoundness</code> says it is a REAL; only the comment says it is a percentage.</p></div><div class="chap"><div class="num">The House Style · Chapter 4</div><h1>The national parts catalogue</h1><div class="video">video 5.2.5 · 2.5 Publishing (5:50) · video 5.2.6 · 2.6 Exercise: Publishing (0:50)</div><p class="story">Arun&#x27;s bracket was good enough for other workshops. &#x27;Then put it in the national catalogue,&#x27; said Nathan. &#x27;But think first. Whatever goes into that book is printed for ever.&#x27;</p></div><p>crates.io is the Rust community's crate registry (Nathan says package and crate for the same thing). First rule: whatever you publish is permanent, no way to remove it, so take care. Never publish private credentials: passwords, private SSH keys, AWS access tokens. Don't publish useless packages nobody is meant to use. In 2021 names must be unique: one shared, global namespace. Publish one called Highlander and you know it is unique, 'there can only be one'. The community was experimenting with namespaces.</p><p>To publish: log in to crates.io with your GitHub account (no account: step zero, make a free one). The menu under your name, Account Settings, the API Access section near the bottom, the yellow New Token button. Then <code>cargo login</code> with that token, once per machine. That is the authentication.</p><div class="scene"><h3>The catalogue card: Cargo.toml</h3><p>Nathan's example is the <code>[package]</code> section of his own Rusty Engine. Only <code>name</code> and <code>version</code> are required; he strongly recommends the rest. Here the docs exercise's answer was dressed the same way, as a demo that is never uploaded.</p><div class="lbl">WRITTEN (a copy of the docs answer, with catalogue fields)</div><div class="out">--- Cargo.toml ---
+[package]
+name = &quot;pumpkin_patch_demo&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2021&quot;
+description = &quot;Big orange things (a dry-run demo, never published)&quot;
+homepage = &quot;https://example.com/pumpkin_patch_demo&quot;
+repository = &quot;https://example.com/pumpkin_patch_demo&quot;
+readme = &quot;README.md&quot;
+keywords = [&quot;pumpkin&quot;, &quot;docs&quot;, &quot;demo&quot;]
+categories = [&quot;game-engines&quot;]
+license = &quot;MIT OR Apache-2.0&quot;
+[dependencies]</div></div><table class="t"><tr><th>Field</th><th>Nathan&#x27;s advice</th></tr><tr><td><code>description</code>, <code>version</code> ...</td><td>seen before; they show on crates.io, so make them look right</td></tr><tr><td><code>homepage</code></td><td>a website for the project; small projects like his reuse the repository link</td></tr><tr><td><code>repository</code></td><td>host it anywhere: GitHub is needed to log in to crates.io, not for the code; GitLab, Bitbucket, self-hosted are fine. For issues and contributions he recommends GitHub: least friction</td></tr><tr><td><code>readme</code></td><td>a markdown file shown as the crate's page; almost always the README at the root</td></tr><tr><td><code>keywords</code></td><td>up to five, free form, to help crates.io search ('does it help? I don't know, it can't hurt')</td></tr><tr><td><code>categories</code></td><td>up to five from crates.io's list of valid category slugs; Rusty Engine fits only game engines</td></tr><tr><td><code>license</code></td><td>two licences in one string with OR: <code>MIT OR Apache-2.0</code>, everywhere in Rust game engines</td></tr></table><p><code>cargo publish</code> checks that nothing is uncommitted, recompiles the whole project to make sure it builds, checks that this version was never published, then logs in and uploads. The output looks like a build with extra packaging, verifying and uploading steps. Everything except the upload can be run safely on this PC:</p><div class="scene"><h3>Everything but the upload</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo package --list --allow-dirty
+Cargo.lock
+Cargo.toml
+Cargo.toml.orig
+README.md
+src\lib.rs
+src\main.rs
+(exit code 0)
+$ cargo publish --dry-run --allow-dirty
+error: attempting to make an HTTP request, but --offline was specified
+(exit code 101)
+$ cargo package --allow-dirty
+   Packaging pumpkin_patch_demo v0.1.0 (&lt;temp&gt;\pumpkin_patch_demo)
+    Packaged 6 files, 3.1KiB (1.7KiB compressed)
+   Verifying pumpkin_patch_demo v0.1.0 (&lt;temp&gt;\pumpkin_patch_demo)
+   Compiling pumpkin_patch_demo v0.1.0 (&lt;temp&gt;\pumpkin_patch_demo\target\package\pumpkin_patch_demo-0.1.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+(exit code 0)</div><p>The list of what would go up: 6 files, 3.1KiB (1.7KiB compressed). The verify step unpacks that and builds it as a stranger would. <code>cargo publish --dry-run</code> itself wants to ask crates.io, so it stopped at the offline switch.</p></div><div class="scene"><h3>The uncommitted-changes check</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo package   (git repo, src/lib.rs changed)
+error: 1 files in the working directory contain changes that were not yet committed into git:
+src\lib.rs
+to proceed despite this and include the uncommitted changes, pass the `--allow-dirty` flag
+(exit code 101)</div><p>In a git repository with one line changed and not committed, cargo refuses, and names the file.</p></div><p>The really cool part: every published crate gets its documentation built and hosted on docs.rs, a site that exists only for that, for every crate. It is often the first place people look; it takes away the friction of publishing docs. No exercise for publishing (lesson 2.6 is a placeholder): it is not nice to use up unique names for practice. If namespaces arrive, he will add one that publishes under your own name.</p><div class="road"><b>Today&#x27;s road: the catalogue&#x27;s rules, checked</b><br>Permanent? The Cargo book still says a publish is 'generally permanent'. crates.io's policy page now lets an owner delete a crate in its first 72 hours, or later if it has a single owner, under 1,000 downloads for each month published and no other crate depends on it. Read from the crates.io source on GitHub, 2026-12-09.<br>Namespaces: the RFC 'Packages as (optional) namespaces' (3243) was accepted; its Cargo tracking issue is still open. Not here yet, so still no exercise.<br>The token now has its own page, crates.io/settings/tokens (the Cargo book's link).<br>Six keywords: <code>cargo package</code> on this PC accepted six without a word. The limit of five is crates.io's, met only at upload: not tried.</div><div class="mentor"><b>The Old Mechanic:</b> The catalogue is for parts other people will use. Your practice brackets stay on your own shelf.</div><div class="scene"><h3>On the PLC panel</h3><p>The vendor's library catalogue: once a library version is released to customers it stays released. You bring out a new version; you do not pull the old one out of their projects.</p></div><div class="chap"><div class="num">The House Style · Chapter 5</div><h1>The conveyor</h1><div class="video">video 5.2.7 · 2.7 Iterators (10:34)</div><p class="story">On the line, parts rode a conveyor past stations: one painted, one sorted out the scratched ones, one counted. &#x27;Nothing moves,&#x27; said Nathan, &#x27;until someone at the end takes the parts off. That is an iterator.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="45" width="110" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="65.0" y="70.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the bin</text><text x="65.0" y="87.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">vec![6, 7, 8]</text><line x1="120" y1="75" x2="160" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="140.0" y="65" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">into_iter</text><rect x="165" y="45" width="120" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="225.0" y="62.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">station: map</text><text x="225.0" y="78.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">x * 3</text><text x="225.0" y="94.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">(takes the part)</text><line x1="285" y1="75" x2="315" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="320" y="45" width="130" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="385.0" y="62.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">station: filter</text><text x="385.0" y="78.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">*y % 2 == 0</text><text x="385.0" y="94.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">(looks at &amp;part)</text><line x1="450" y1="75" x2="480" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="485" y="45" width="200" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="62.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">the end: a consumer</text><text x="585.0" y="78.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">for_each / sum / collect</text><text x="585.0" y="94.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">pulls the parts through</text><text x="350" y="135" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">adapters build the line; only a consumer starts the belt</text></svg><p>In the crash course Nathan said a for loop iterates over anything iterable, because for loops use iterators under the hood. The vector is not used directly: the loop works on an iterator, and if it gets something else it calls <code>into_iter()</code>, the method of the <code>IntoIterator</code> trait. That iterator takes ownership of the collection and consumes it; that is why the crash course only looped over vectors it no longer needed.</p><div class="scene"><h3>After the loop, the vector is gone</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- gone.rs ---
+fn main() {
+    let v = vec![6, 7, 8];
+    for num in v {
+        println!(&quot;{}&quot;, num);
+    }
+    println!(&quot;{:?}&quot;, v);
+}
+$ rustc gone.rs
+error[E0382]: borrow of moved value: `v`
+   --&gt; gone.rs:7:22
+  3 |     let v = vec![6, 7, 8];
+    |         - move occurs because `v` has type `Vec&lt;i32&gt;`, which does not implement the `Copy` trait
+  4 |     for num in v {
+    |                - `v` moved due to this implicit call to `.into_iter()`
+...
+  7 |     println!(&quot;{:?}&quot;, v);
+    |                      ^ value borrowed here after move
+note: `into_iter` takes ownership of the receiver `self`, which moves `v`
+   --&gt; ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\iter\traits\collect.rs:312:18
+312 |     fn into_iter(self) -&gt; Self::IntoIter;
+    |                  ^^^^
+help: consider iterating over a slice of the `Vec&lt;i32&gt;`&#x27;s content to avoid moving into the `for` loop
+  4 |     for num in &amp;v {
+    |                +
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0382`.
+(exit code 1)</div><p>The compiler names the culprit: 'moved due to this implicit call to <code>.into_iter()</code>', and suggests <code>&amp;v</code>. More on that below.</p></div><p>The same loop in functional style: call <code>into_iter()</code> yourself and give <code>for_each</code> a closure that does what the loop body did. Why? Iterators are typically faster than for loops, and you can use iterator adapters: tools from functional programming that take an iterator and give a different one, acting on values as they pass. Many of the <code>Iterator</code> trait's methods are adapters.</p><div class="scene"><h3>The lesson&#x27;s chain, run</h3><div class="lbl">WRITTEN (iterators/src/bin/chain.rs)</div><div class="code">// Lesson 2.7: the for loop, the same thing in functional style, adapters and consumers.
+fn main() {
+    let v = vec![6, 7, 8];
+    for num in v {
+        println!(&quot;for loop: {}&quot;, num);
+    }
+    // `v` is gone here: the for loop called into_iter() and consumed it.
+
+    let v = vec![6, 7, 8];
+    v.into_iter().for_each(|num| println!(&quot;for_each: {}&quot;, num));
+
+    let v = vec![6, 7, 8];
+    v.into_iter()
+        .map(|x: i32| x * 3) // 6, 7, 8 -&gt; 18, 21, 24 (map takes ownership)
+        .filter(|y: &amp;i32| *y % 2 == 0) // keep the even ones (filter gets a reference)
+        .for_each(|z| println!(&quot;kept: {}&quot;, z));
+
+    let v = vec![6, 7, 8];
+    let total: i32 = v.into_iter().map(|x| x * 3).filter(|y| y % 2 == 0).sum();
+    println!(&quot;sum with an annotated variable: {}&quot;, total);
+
+    let v = vec![6, 7, 8];
+    println!(&quot;sum with the turbofish: {}&quot;, v.into_iter().map(|x| x * 3).filter(|y| y % 2 == 0).sum::&lt;i32&gt;());
+
+    let v = vec![6, 7, 8];
+    let all: Vec&lt;_&gt; = v.into_iter().map(|x| x * 3).collect();
+    println!(&quot;collect into Vec&lt;_&gt;: {:?}&quot;, all);
+
+    let v = vec![6, 7, 8];
+    let again = v.into_iter().map(|x| x * 3).collect::&lt;Vec&lt;_&gt;&gt;();
+    println!(&quot;collect with the turbofish: {:?}&quot;, again);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p iterators --bin chain
+for loop: 6
+for loop: 7
+for loop: 8
+for_each: 6
+for_each: 7
+for_each: 8
+kept: 18
+kept: 24
+sum with an annotated variable: 42
+sum with the turbofish: 42
+collect into Vec&lt;_&gt;: [18, 21, 24]
+collect with the turbofish: [18, 21, 24]
+(exit code 0)</div></div><p><code>map</code> transforms each item: its closure takes ownership of the value and whatever it returns is the new value, even of another type; here 6, 7, 8 become 18, 21, 24. <code>filter</code> drops what fails a condition: its closure gets an immutable reference, because a kept value is left alone; true keeps, false drops. With annotations you can see it: <code>|x: i32|</code> for map, <code>|y: &amp;i32|</code> for filter. How do you know? The documentation: every adapter is documented with examples. filter's page says the predicate (a general word for a function-like thing) takes <code>&amp;Self::Item</code>: a reference to an integer, so dereference it with <code>*</code>. Even numbers stay: 18 and 24. 'Well, sort of.'</p><div class="scene"><h3>A line with no one at the end</h3><div class="lbl">WRITTEN (iterators/src/bin/lazy.rs)</div><div class="code">// Lesson 2.7: adapters alone do nothing. No consumer at the end of the chain.
+fn main() {
+    let v = vec![6, 7, 8];
+    v.iter().map(|x| {
+        println!(&quot;map saw {}&quot;, x);
+        x * 3
+    });
+    println!(&quot;end of main&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p iterators --bin lazy
+warning: unused `Map` that must be used
+ --&gt; iterators\src\bin\lazy.rs:4:5
+4 | /     v.iter().map(|x| {
+5 | |         println!(&quot;map saw {}&quot;, x);
+6 | |         x * 3
+7 | |     });
+  | |______^
+  = note: iterators are lazy and do nothing unless consumed
+  = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+4 |     let _ = v.iter().map(|x| {
+  |     +++++++
+end of main
+(exit code 0)</div><p>'map saw' never printed. Adapters only build new iterators; iterators are lazy and do nothing unless consumed. The compiler's own note says it in those words.</p></div><p>So every chain ends in an iterator consumer, which consumes the last iterator and makes the whole chain do its work. <code>for_each</code> is one: each value goes to a closure whose return value is thrown away. <code>sum</code> adds them all up, but the plain version does not quite work: consumers use generics so heavily that they often cannot tell what type to return. Annotate the variable, <code>let total: i32</code>, and it is 42. With no variable, say returning the sum from a block, it works only if the block's type is known.</p><div class="scene"><h3>The sum that could not choose</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- sum_infer.rs ---
+fn total() -&gt; impl std::fmt::Display {
+    let v = vec![6, 7, 8];
+    v.into_iter().map(|x| x * 3).sum()
+}
+fn main() {
+    println!(&quot;{}&quot;, total());
+}
+$ rustc sum_infer.rs
+error[E0283]: type annotations needed
+    --&gt; sum_infer.rs:4:34
+   4 |     v.into_iter().map(|x| x * 3).sum()
+     |                                  ^^^ cannot infer type of the type parameter `S` declared on the method `sum`
+     = note: the type must implement `Sum&lt;i32&gt;`
+help: the trait `Sum` is implemented for `i32`
+    --&gt; ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\iter\traits\accum.rs:50:9
+  50 |         impl Sum for $a {
+     |         ^^^^^^^^^^^^^^^
+...
+ 206 | integer_sum_product! { i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize }
+     | ---------------------------------------------------------------------------- in this macro invocation
+note: required by a bound in `std::iter::Iterator::sum`
+    --&gt; ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\iter\traits\iterator.rs:3674:12
+3671 |     fn sum&lt;S&gt;(self) -&gt; S
+     |        --- required by a bound in this associated function
+...
+3674 |         S: [const] Sum&lt;Self::Item&gt;,
+     |            ^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::sum`
+     = note: this error originates in the macro `integer_sum_product` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider specifying the generic argument
+   4 |     v.into_iter().map(|x| x * 3).sum::&lt;S&gt;()
+     |                                     +++++
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0283`.
+(exit code 1)</div><p>The video's words were 'cannot infer type for type parameter S declared on the associated function sum'; today's: 'cannot infer type of the type parameter S declared on the method sum', and the help at the end is the same: specify the generic argument, <code>sum::&lt;S&gt;()</code>.</p></div><p>That is the turbofish, <code>::&lt;&gt;</code>, one of Rust's oddest quirks: the right side looks like a fish swimming fast to the right, in turbo mode, leaving bubbles. It gives the type of a generic function's parameter, and sits between the name and the argument list: <code>.sum::&lt;i32&gt;()</code>. 'Someday this will hopefully be replaced with a simpler syntax.'</p><p><code>collect</code> gathers the items into a new collection, but which? Annotate <code>let v: Vec&lt;i32&gt;</code>. It only needs the container; it knows the item type, so <code>Vec&lt;_&gt;</code> is enough, a great help with big complicated item types. Or the turbofish <code>.collect::&lt;Vec&lt;_&gt;&gt;()</code>: 'despite the amusing name, one of the least favourite bits of Rust syntax'. The outer part is the turbofish, the inner part the same type as before.</p><div class="scene"><h3>collect without a container</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- collect_infer.rs ---
+fn main() {
+    let v = vec![6, 7, 8];
+    let all = v.into_iter().map(|x| x * 3).collect();
+    println!(&quot;{:?}&quot;, all);
+}
+$ rustc collect_infer.rs
+error[E0283]: type annotations needed
+    --&gt; collect_infer.rs:4:9
+   4 |     let all = v.into_iter().map(|x| x * 3).collect();
+     |         ^^^                                ------- type must be known at this point
+     = note: the type must implement `FromIterator&lt;i32&gt;`
+note: required by a bound in `collect`
+    --&gt; ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\iter\traits\iterator.rs:2079:19
+2079 |     fn collect&lt;B: FromIterator&lt;Self::Item&gt;&gt;(self) -&gt; B
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::collect`
+help: consider giving `all` an explicit type
+   4 |     let all: Vec&lt;_&gt; = v.into_iter().map(|x| x * 3).collect();
+     |            ++++++++
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0283`.
+(exit code 1)</div><p>Today's help line says it straight: 'consider giving <code>all</code> an explicit type', <code>Vec&lt;_&gt;</code>.</p></div><p>Not wanting to destroy the collection: as you can borrow a variable immutably or mutably, iterators can hand out references to the items. <code>into_iter</code> consumes and gives owned items. <code>iter</code> gives immutable references, for looking: call it at the top of a for loop and the loop variable is a reference. <code>iter_mut</code> gives mutable references to change items in place. These three flavours are everywhere, and there are others: a HashMap has iterators over just keys, just values, or both. The three are so common they have short forms: <code>for x in v</code>, <code>for x in &amp;v</code>, <code>for x in &amp;mut v</code>.</p><div class="scene"><h3>Three flavours, other iterators, and drain</h3><div class="lbl">WRITTEN (iterators/src/bin/flavours.rs)</div><div class="code">fn main() {
+    let mut v = vec![6, 7, 8];
+
+    for x in v.iter() {
+        print!(&quot;{} &quot;, x); // x is &amp;i32: only looking
+    }
+    println!(&quot;&lt;- iter(), v still has {} items&quot;, v.len());
+
+    for x in v.iter_mut() {
+        *x *= 10; // x is &amp;mut i32: change in place
+    }
+    println!(&quot;after iter_mut(): {:?}&quot;, v);
+
+    for x in &amp;v {
+        print!(&quot;{} &quot;, x); // short form of v.iter()
+    }
+    println!(&quot;&lt;- for x in &amp;v&quot;);
+
+    for x in &amp;mut v {
+        *x += 1; // short form of v.iter_mut()
+    }
+    println!(&quot;after for x in &amp;mut v: {:?}&quot;, v);
+
+    let mut parts = HashMap::new();
+    parts.insert(&quot;bolt&quot;, 40);
+    parts.insert(&quot;nut&quot;, 25);
+    let mut keys: Vec&lt;_&gt; = parts.keys().collect();
+    keys.sort();
+    let mut values: Vec&lt;_&gt; = parts.values().collect();
+    values.sort();
+    println!(&quot;keys {:?} values {:?}&quot;, keys, values);
+
+    let drained: Vec&lt;i32&gt; = v.drain(..).collect();
+    println!(&quot;drained {:?}, v is now {:?} and can still be used&quot;, drained, v);
+    v.push(1);
+    println!(&quot;v after push: {:?}&quot;, v);
+
+    let mut pairs: Vec&lt;_&gt; = parts.drain().collect();
+    pairs.sort();
+    println!(&quot;HashMap drain gave {:?}, map now has {} entries&quot;, pairs, parts.len());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p iterators --bin flavours
+6 7 8 &lt;- iter(), v still has 3 items
+after iter_mut(): [60, 70, 80]
+60 70 80 &lt;- for x in &amp;v
+after for x in &amp;mut v: [61, 71, 81]
+keys [&quot;bolt&quot;, &quot;nut&quot;] values [25, 40]
+drained [61, 71, 81], v is now [] and can still be used
+v after push: [1]
+HashMap drain gave [(&quot;bolt&quot;, 40), (&quot;nut&quot;, 25)], map now has 0 entries
+(exit code 0)</div></div><p>The last corner: emptying a collection without consuming the collection itself. <code>drain</code> takes different arguments per collection, but always returns an iterator that takes ownership of some or all items, removing them and leaving the collection to be used again. Vec's takes a range; a bare <code>..</code> empties it all. HashMap's takes none and gives every key-value pair. The other std collections do something similar.</p><div class="mentor"><b>The Old Mechanic:</b> Build the line with adapters, start it with a consumer, and choose how the parts ride: handed over, looked at, or worked on in place. Book 17&#x27;s &#x27;plan the route&#x27; chapter is the same habit seen from the road.</div><div class="scene"><h3>On the PLC panel</h3><p>A FOR loop over an array of parts is the hand-carried way. The conveyor is the array blocks you chain: select, scale, sum. And <code>drain</code> is emptying the hopper while the hopper stays on the machine.</p></div><div class="chap"><div class="num">The House Style · Chapter 6</div><h1>The tool that remembers its setting</h1><div class="video">video 5.2.8 · 2.8 Closures (3:17)</div><p class="story">Nathan set a torque wrench to 40 newton-metres and handed it to Arun. &#x27;Now it is not just a wrench. It is a wrench that remembers 40. Give it to anyone and it tightens to 40.&#x27;</p></div><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="200" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="57.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">borrow (default)</text><text x="120.0" y="74.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">|| uses s</text><text x="120.0" y="91.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">s must outlive the tool</text><rect x="250" y="20" width="200" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="57.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">move</text><text x="350.0" y="74.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">move || uses s</text><text x="350.0" y="91.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the tool owns s now</text><rect x="480" y="20" width="200" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="580.0" y="57.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">move a copy</text><text x="580.0" y="74.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">let c = s.clone();</text><text x="580.0" y="91.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">move || uses c; s stays</text></svg><p>A closure is an anonymous function that can borrow or capture data from the scope it is nested in. The parameters go between two pipes, usually without type annotations, then an expression, often a block. You can assign it to a variable, pass it around, call it later. The syntax came from Ruby and Smalltalk. The compiler works out the argument and return types from how you use it: <code>let add = |x, y| x + y;</code> and <code>add(1, 2)</code> is 3. No parameters: empty pipes; no body: <code>|| {}</code>, valid and not very interesting.</p><div class="scene"><h3>Borrow, move, clone</h3><div class="lbl">WRITTEN (closures/src/bin/capture.rs)</div><div class="code">// Lesson 2.8: closures borrow, move, or take a clone.
+fn main() {
+    let add = |x, y| x + y;
+    println!(&quot;add(1, 2) = {}&quot;, add(1, 2));
+
+    let nothing = || {};
+    nothing();
+
+    let s = &quot;🍓&quot;.to_string();
+    let f = || println!(&quot;borrowing closure: {}&quot;, s);
+    f();
+    f();
+    println!(&quot;outside, s is still here: {}&quot;, s);
+
+    let g = move || println!(&quot;move closure owns: {}&quot;, s);
+    g();
+    // println!(&quot;{}&quot;, s); // would not compile: s moved into g
+
+    let s2 = &quot;🍓&quot;.to_string();
+    let s2_clone = s2.clone();
+    let h = move || println!(&quot;move closure with a clone: {}&quot;, s2_clone);
+    h();
+    println!(&quot;outside, the original is still here: {}&quot;, s2);
+
+    let handle = std::thread::spawn(move || format!(&quot;from another thread: {}&quot;, s2));
+    println!(&quot;{}&quot;, handle.join().unwrap());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p closures --bin capture
+add(1, 2) = 3
+borrowing closure: 🍓
+borrowing closure: 🍓
+outside, s is still here: 🍓
+move closure owns: 🍓
+move closure with a clone: 🍓
+outside, the original is still here: 🍓
+from another thread: 🍓
+(exit code 0)</div></div><p>The interesting part: a closure automatically borrows what it uses. The closure <code>f</code> borrows <code>s</code> and prints a strawberry each call. That is fine as long as the closure goes before the value; if the compiler cannot be sure the value lives longer, it will not compile.</p><div class="scene"><h3>A closure that would outlive its strawberry</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- outlive.rs ---
+fn make_printer() -&gt; impl Fn() {
+    let s = String::from(&quot;strawberry&quot;);
+    || println!(&quot;{}&quot;, s)
+}
+fn main() {
+    let f = make_printer();
+    f();
+}
+$ rustc outlive.rs
+error[E0373]: closure may outlive the current function, but it borrows `s`, which is owned by the current function
+ --&gt; outlive.rs:4:5
+4 |     || println!(&quot;{}&quot;, s)
+  |     ^^                - `s` is borrowed here
+  |     |
+  |     may outlive borrowed value `s`
+note: closure is returned here
+ --&gt; outlive.rs:4:5
+4 |     || println!(&quot;{}&quot;, s)
+  |     ^^^^^^^^^^^^^^^^^^^^
+help: to force the closure to take ownership of `s` (and any other referenced variables), use the `move` keyword
+4 |     move || println!(&quot;{}&quot;, s)
+  |     ++++
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0373`.
+(exit code 1)</div><p>Returned from the function, the borrowing closure would point at a <code>s</code> that is gone. The compiler's help is Nathan's next sentence: use <code>move</code>.</p></div><p><code>move</code> before the pipes makes the closure move what it uses into itself and own it: <code>s</code> is dropped only when the closure is. Now it can go to another thread (the last line above) or be returned from a function. The price: <code>s</code> is gone from the outer scope. If you still need it there, clone it and move the clone in: the closure has its own strawberry and you keep yours.</p><div class="scene"><h3>Using what the closure took</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- moved.rs ---
+fn main() {
+    let s = String::from(&quot;strawberry&quot;);
+    let f = move || println!(&quot;{}&quot;, s);
+    f();
+    println!(&quot;{}&quot;, s);
+}
+$ rustc moved.rs
+error[E0382]: borrow of moved value: `s`
+ --&gt; moved.rs:6:20
+3 |     let s = String::from(&quot;strawberry&quot;);
+  |         - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+4 |     let f = move || println!(&quot;{}&quot;, s);
+  |             -------                - variable moved due to use in closure
+  |             |
+  |             value moved into closure here
+5 |     f();
+6 |     println!(&quot;{}&quot;, s);
+  |                    ^ value borrowed here after move
+help: consider cloning the value before moving it into the closure
+4 ~     let value = s.clone();
+5 ~     let f = move || println!(&quot;{}&quot;, value);
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0382`.
+(exit code 1)</div><p>Today the help writes the clone for you: <code>let value = s.clone();</code>.</p></div><p>Passing closures into or out of functions needs their type, written with one of three traits from <code>std::ops</code>. Nathan leaves them out of the course as advanced: read up on them in the standard library if you need them. Here they are once, run, so the names are not strangers:</p><div class="scene"><h3>Fn, FnMut, FnOnce</h3><div class="lbl">WRITTEN (closures/src/bin/traits.rs)</div><div class="code">// Lesson 2.8: passing closures to and from functions needs Fn, FnMut or FnOnce from std::ops.
+fn apply&lt;F: Fn(i32) -&gt; i32&gt;(f: F, x: i32) -&gt; i32 {
+    f(x)
+}
+
+fn apply_twice&lt;F: FnMut()&gt;(mut f: F) {
+    f();
+    f();
+}
+
+fn consume&lt;F: FnOnce() -&gt; String&gt;(f: F) -&gt; String {
+    f()
+}
+
+fn make_adder(n: i32) -&gt; impl Fn(i32) -&gt; i32 {
+    move |x| x + n
+}
+
+fn main() {
+    println!(&quot;Fn: {}&quot;, apply(|x| x * x, 7));
+    let mut count = 0;
+    apply_twice(|| count += 1);
+    println!(&quot;FnMut ran twice, count = {}&quot;, count);
+    let s = String::from(&quot;strawberry&quot;);
+    println!(&quot;FnOnce: {}&quot;, consume(move || s));
+    let add5 = make_adder(5);
+    println!(&quot;returned closure: {}&quot;, add5(37));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p closures --bin traits
+Fn: 49
+FnMut ran twice, count = 2
+FnOnce: strawberry
+returned closure: 42
+(exit code 0)</div><p><code>Fn</code> may be called again and again and only reads; <code>FnMut</code> may change what it captured (the counter); <code>FnOnce</code> may give away what it owns, so it runs once. A function can return a closure as <code>impl Fn(i32) -&gt; i32</code>.</p></div><div class="road"><b>Your road: the closures and iterators exercise (2.9)</b><ol style="margin:1mm 0 1mm 0;"><li>Copy <code>exercise/closures_iterators</code>; four blocks are commented out.</li><li>A closure <code>square</code>; then a <code>map</code> over tuples that adds one to the first number.</li><li>Multiply every number by three through mutable references (bonus: the short form).</li><li>Words without an 'h', in capitals, collected into a vector.</li><li>Challenge: step 2 as a for loop, step 3 without a for loop.</li></ol><p class="small">Try it before you turn the page. The Old Mechanic's walk-through is at the back: Answer C.</p></div><div class="mentor"><b>The Old Mechanic:</b> A closure is a tool that carries its setting with it. Decide whether it borrows the setting, owns it, or owns a copy, and the compiler will hold you to it.</div><div class="scene"><h3>On the PLC panel</h3><p>An FB instance keeps its own parameters between calls: a closure with <code>move</code>. Handing a function block a pointer to someone else's settings is the borrowing closure, and it is only safe while that someone still exists.</p></div><div class="chap"><div class="num">At the back of the book</div><h1>The walk-throughs</h1><p class="story">Nathan's answers to the three exercises, in the order he did them, every step run here. Each exercise video opens the same way: 'pause the video, do the exercise yourself, then come back'.</p></div><div class="scene"><h3>Answer A · the idiomatic exercise (video 5.2.2 · 2.2, 9:18)</h3><p>He repeats the repository for the first exercise: ultimate_rust2 under CleanCut, the <code>exercise</code> folder, open the folder as the project, read <code>main.rs</code>; any editor, but get the Rust plugin working (VS Code: rust-analyzer). He turns format-on-save off for this exercise only, so you see <code>cargo fmt</code> work by hand.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- idiomatic/src/main.rs before (lines 12-23) ---
+fn count_to_5()-&gt;i32{let mut foo =0;loop{if foo&gt;pi as i32{if foo &gt; 5{break;}}foo=foo+1;}return 5;}
+fn main() {
+println!(&quot;I can count to {}&quot;, count_to_5());
+}
+#[cfg(test)]
+mod test {
+use super::*;
+#[test]
+fn test_counting() {
+assert_eq!(count_to_5() == 5, true);
+}
+}
+$ cargo fmt
+(exit code 0)
+--- after cargo fmt (from line 12) ---
+fn count_to_5() -&gt; i32 {
+    let mut foo = 0;
+    loop {
+        if foo &gt; pi as i32 {
+            if foo &gt; 5 {
+                break;
+            }
+        }
+        foo = foo + 1;
+    }
+    return 5;
+}
+fn main() {
+    println!(&quot;I can count to {}&quot;, count_to_5());
+}
+#[cfg(test)]
+mod test {
+    use super::*;
+    #[test]
+    fn test_counting() {
+        assert_eq!(count_to_5() == 5, true);
+    }
+}</div><p>Step 1: proper indentation, nothing crammed onto one line, 'for a first pass, pretty good'. Step 2: blank lines between things like the constant and the functions, his taste; several blank lines in a row are collapsed to one, otherwise rustfmt leaves them alone.</p></div><div class="scene"><p>Step 3, Clippy until silent. His method: fix the bottom warning first (no scrolling), run again, repeat. He started with six warnings; the headlines today, all in the first run:</p><div class="lbl">THE MACHINE SAYS (real run, the headlines)</div><div class="out">warning: float has excessive precision
+error: approximate value of `f{32, 64}::consts::PI` found
+warning: unneeded `return` statement
+warning: use of a disallowed/placeholder name `foo`
+warning: this `if` statement can be collapsed
+warning: manual implementation of an assign operation
+warning: constant `pi` should have an upper case name</div></div><table class="t"><tr><th>Nathan&#x27;s order</th><th>What it said</th><th>His fix</th></tr><tr><td>1</td><td>constant <code>pi</code> should have an upper-case name</td><td>rename both places to <code>PI</code> (VS Code rename)</td></tr><tr><td>2</td><td>manual implementation of an assign operation</td><td><code>foo += 1</code>: the expected way, also <code>*=</code> and friends</td></tr><tr><td>3</td><td>'blacklisted' placeholder name <code>foo</code> (foo, bar, baz mean nothing)</td><td>rename to <code>number</code></td></tr><tr><td>4</td><td>unneeded <code>return</code></td><td>a tail expression</td></tr><tr><td>5</td><td>float has excessive precision: f32 cannot hold the digits</td><td>copy Clippy's shorter literal (the underscores are only for looks)</td></tr><tr><td>6</td><td>an error: 'I recognise that constant, it is pi'</td><td>delete the constant; <code>use std::f32::consts::PI;</code></td></tr><tr><td>7</td><td>this <code>if</code> can be collapsed</td><td>one <code>if</code> with <code>&amp;&amp;</code>; <code>cargo fmt</code> tightens it; format-on-save back on</td></tr></table><div class="road"><b>Today&#x27;s road: the same inspector, newer words</b><br>All seven came in the first run here, the pi error included; in the video it appeared only after the precision fix. Nathan counted six warnings; today it says 6 warnings and 1 error.<br>The upper-case constant warning is the compiler's own <code>non_upper_case_globals</code>, not Clippy's.<br>'Blacklisted name' is now <code>disallowed_names</code>: 'use of a disallowed/placeholder name <code>foo</code>'.<br>Clippy's precision fix is <code>3.141_592_7</code>; and the error's name is <code>approx_constant</code>.</div><div class="scene"><h3>The answer, and the challenge&#x27;s first clue</h3><div class="lbl">WRITTEN (idiomatic_done/src/main.rs)</div><div class="code">use std::f32::consts::PI;
+
+fn count_to_5() -&gt; i32 {
+    let mut number = 0;
+    loop {
+        if number &gt; PI as i32 &amp;&amp; number &gt; 5 {
+            break;
+        }
+        number += 1;
+    }
+    5
+}
+
+fn main() {
+    println!(&quot;I can count to {}&quot;, count_to_5());
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    #[test]
+    fn test_counting() {
+        assert_eq!(count_to_5() == 5, true);
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy -p idiomatic_done
+(exit code 0)
+$ cargo run -q -p idiomatic_done
+I can count to 5
+(exit code 0)
+$ cargo test -q -p idiomatic_done
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+(exit code 0)
+$ cargo clippy --all-targets -p idiomatic_done
+warning: used `assert_eq!` with a literal bool
+  --&gt; idiomatic_done\src\main.rs:33:9
+33 |         assert_eq!(count_to_5() == 5, true);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#bool_assert_comparison
+   = note: `#[warn(clippy::bool_assert_comparison)]` on by default
+help: replace it with `assert!(..)`
+33 -         assert_eq!(count_to_5() == 5, true);
+33 +         assert!(count_to_5() == 5);
+warning: `idiomatic_done` (bin &quot;idiomatic_done&quot; test) generated 1 warning (run `cargo clippy --fix --bin &quot;idiomatic_done&quot; -p idiomatic_done --tests -- ` to apply 1 suggestion)
+(exit code 0)</div><p>Clippy silent, the program counts to 5, the test passes. The challenge Nathan leaves to you ('Clippy doesn't find everything'); one clue, found by asking Clippy to look at the tests too: <code>--all-targets</code> flags <code>assert_eq!(.., true)</code>. The rest of the challenge is still yours: what does <code>count_to_5</code> really do before it returns 5?</p></div><div class="scene"><h3>Answer B · the docs exercise (video 5.2.4 · 2.4, 10:06)</h3><p><code>main.rs</code> says the exercise is in <code>lib.rs</code> this time. Before any work, the generated site already has a skeleton: a Structs section with Pumpkin, a Constants section with BURNT_ORANGE, no descriptions; the fields' types are there because they are structure, not documentation.</p><div class="lbl">THE MACHINE SAYS (real run: the exercise untouched, cargo doc --no-deps -p docs)</div><img src="code/docs_before.png" style="width:80%; border:1.5px solid #000; filter: grayscale(1); margin-bottom:2mm;"></div><p>Step 1: Wikipedia's first paragraph about pumpkins as module docs, with <code>//!</code> because we are inside the library. The pasted paragraph has square brackets (citation marks): delete them, markdown takes them for links (the corner in chapter 3 shows the warnings). The lines reflow into one paragraph on the page, as markdown does. Step 2: the picture, <code>![pumpkin image](url)</code> at the end. Step 3: <code>///</code> on the struct: 'Big orange thing' first (it is the index summary), a <code># Recipes</code> header, 'recipes will most assuredly be coming very, very soon'; then on the fields themselves, roundness is a percentage, orangeness a number from 8 to 27, in backticks for the code font. That is what docs are for: meaning that is not in the code, 'pretty arbitrary, that is why it goes in the documentation'.</p><div class="scene"><p>Step 4: <code>smash</code> documented on the method, not above the <code>impl</code> (that text would sit above all the implementations). Source code is UTF-8, so a real sobbing emoji replaces :'-(. Step 5: <code>BURNT_ORANGE</code> with a link, <code>[Pumpkin]</code>, in scope, so the link just works; not in scope, give the absolute path in parentheses; an ordinary URL works too.</p><div class="lbl">WRITTEN (docs_done/src/lib.rs; the opening paragraph is the teacher&#x27;s own words, not Wikipedia&#x27;s)</div><div class="code">//! A pumpkin is a large, round squash with a thick orange rind and a hollow middle full of seeds.
+//! Farmers grow it on long vines; cooks turn it into soup and pie, and at the end of October many
+//! are carved into lanterns.
+//! (In the video: the first paragraph of Wikipedia&#x27;s Pumpkin page. Here: the teacher&#x27;s own words.)
+//!
+//! ![pumpkin image](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/FrenchMarketPumpkinsB.jpg/700px-FrenchMarketPumpkinsB.jpg)
+
+/// Big orange thing
+///
+/// # Recipes
+///
+/// Recipes will most assuredly be coming very, very soon.
+pub struct Pumpkin {
+    /// `roundness` is a percentage
+    pub roundness: f32,
+    /// `orangeness` is a number from 8 to 27
+    pub orangeness: i32,
+}
+
+impl Pumpkin {
+    /// If you smash the pumpkin, it will be gone. Then it can&#x27;t be used for pie. 😭
+    pub fn smash(self) {}
+}
+
+/// `BURNT_ORANGE` is for the `orangeness` field in the [Pumpkin] struct.
+pub const BURNT_ORANGE: i32 = 13;
+
+/// For internal use only. In fact, this documentation is so private that it won&#x27;t be generated.</div></div><div class="scene"><h3>The finished manual</h3><div class="lbl">THE MACHINE SAYS (real run: the index page; pictures off for printing, so the alt text shows)</div><img src="code/docs_index.png" style="width:100%; border:1.5px solid #000; filter: grayscale(1); margin-bottom:2mm;"><div class="lbl">THE MACHINE SAYS (real run: the Pumpkin page)</div><img src="code/docs_struct.png" style="width:100%; border:1.5px solid #000; filter: grayscale(1); margin-bottom:2mm;"><div class="lbl">THE MACHINE SAYS (real run: the constant, with its link to Pumpkin)</div><img src="code/docs_const.png" style="width:85%; border:1.5px solid #000; filter: grayscale(1); margin-bottom:2mm;"></div><div class="scene"><h3>The challenge, run</h3><p>Nathan leaves the private enum's option to you. Its name is in <code>cargo doc -h</code>; the run with it:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo doc --no-deps -p docs_done --document-private-items
+   Generated ws\target\doc\docs_done\index.html
+(exit code 0)
+target/doc/docs_done/enum.PrivateEnum.html exists: True</div><div class="lbl">THE MACHINE SAYS (real run: the index page now has an Enums section)</div><img src="code/docs_private.png" style="width:100%; border:1.5px solid #000; filter: grayscale(1); margin-bottom:2mm;"></div><div class="scene"><h3>Answer C · the closures and iterators exercise (video 5.2.9 · 2.9, 9:50)</h3><p>Step 1: <code>let square = |x| x * x;</code>. The semicolon is not part of the closure; it ends the <code>let</code>. Everything between the pipe and the semicolon is the body; several statements would need braces. Step 2: <code>|t| (t.0 + 1, t.1)</code> with tuple indexing, or destructure in the parameter list, <code>|(x, y)| (x + 1, y)</code>, which reads nicer unless you need the whole tuple (works in functions and <code>let</code> too). Step 3: <code>numbers.iter_mut()</code>, then <code>*x *= 3</code> (more idiomatic than <code>*x = *x * 3</code>, from the idiomatic exercise), then the short form <code>&amp;mut numbers</code>. Step 4: <code>into_iter</code> by hand (not a for loop); filter gets a reference (<code>&amp;&amp;str</code> if annotated), and <code>contains(&quot;h&quot;)</code> would KEEP the h-words, so negate it; map takes ownership and returns the new value; still only adapters, so <code>collect</code>, told the container by <code>Vec&lt;_&gt;</code> or the turbofish.</p><div class="lbl">WRITTEN (closures_iterators_done/src/main.rs)</div><div class="code">fn main() {
+    // 1. A closure that returns the square of an integer.
+    let square = |x| x * x;
+    println!(&quot;5 squared is {}&quot;, square(5));
+
+    // 2. map with a closure over a tuple: first + 1, second left alone (tuple indexing).
+    let pairs = vec![(0, 1), (2, 3), (4, 5)];
+    pairs
+        .into_iter()
+        .map(|t| (t.0 + 1, t.1))
+        .for_each(|t| println!(&quot;{:?}&quot;, t));
+
+    // 2, the other way: destructure the tuple in the parameter list.
+    let pairs = vec![(0, 1), (2, 3), (4, 5)];
+    pairs
+        .into_iter()
+        .map(|(x, y)| (x + 1, y))
+        .for_each(|t| println!(&quot;{:?}&quot;, t));
+
+    // 3. iter_mut, then the short form &amp;mut.
+    let mut numbers = vec![1, 2, 3, 4];
+    for x in numbers.iter_mut() {
+        *x *= 3;
+    }
+    println!(&quot;{:?}&quot;, numbers); // should print [3, 6, 9, 12]
+    let mut numbers = vec![1, 2, 3, 4];
+    for x in &amp;mut numbers {
+        *x *= 3;
+    }
+    println!(&quot;{:?}&quot;, numbers);
+
+    // 4. into_iter, filter out words with an &quot;h&quot;, upper-case the rest, collect.
+    let words = vec![&quot;autobot&quot;, &quot;beach&quot;, &quot;car&quot;, &quot;decepticon&quot;, &quot;energon&quot;, &quot;frothy&quot;];
+    let transformed = words
+        .into_iter()
+        .filter(|s| !s.contains(&quot;h&quot;))
+        .map(|w| w.to_uppercase())
+        .collect::&lt;Vec&lt;_&gt;&gt;();
+    println!(&quot;Transformed: {:?}&quot;, transformed);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p closures_iterators_done
+5 squared is 25
+(1, 1)
+(3, 3)
+(5, 5)
+(1, 1)
+(3, 3)
+(5, 5)
+[3, 6, 9, 12]
+[3, 6, 9, 12]
+Transformed: [&quot;AUTOBOT&quot;, &quot;CAR&quot;, &quot;DECEPTICON&quot;, &quot;ENERGON&quot;]
+(exit code 0)</div></div><div class="road"><b>Today&#x27;s road: Clippy reads the exercise file too</b><br>The exercise's first lines put <code>#[allow(unused_mut)]</code> above a blank line and then <code>fn main</code>. Today's Clippy warns 'empty line after outer attribute': the attribute applies to <code>main</code>; if you meant the whole file, write <code>#![allow(unused_mut)]</code>.<br><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy -p closures_iterators_done
+warning: empty line after outer attribute
+ --&gt; closures_iterators_done\src\main.rs:2:1
+2 | / #[allow(unused_mut)]
+3 | |
+  | |_^
+4 |   fn main() {
+  |   ------- the attribute applies to this function
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#empty_line_after_outer_attr
+  = note: `#[warn(clippy::empty_line_after_outer_attr)]` on by default
+  = help: if the empty line is unintentional, remove it
+help: if the attribute should apply to the crate use an inner attribute
+2 | #![allow(unused_mut)]
+  |  +
+warning: `closures_iterators_done` (bin &quot;closures_iterators_done&quot;) generated 1 warning
+(exit code 0)</div></div><p>Untouched, the exercise prints nothing at all: everything is commented out (<code>cargo run</code>, exit code 0, no lines). The challenge, again, is yours.</p><div class="chap"><div class="num">Today's road</div><h1>Where the road has changed</h1><p class="story">Every place where a run on this PC (Rust 1.96, edition 2024 for the new crates, 2021 for the course's own) differs from the 2021 videos, or where something was not run.</p></div><table class="t"><tr><th>In the video</th><th>Today, on this PC</th><th>Ch</th></tr><tr><td>Clippy: 'over 450' lints</td><td>809 listed, 482 on by default</td><td>2</td></tr><tr><td>clone-collect-len: 'call count()'</td><td><code>iter_cloned_collect</code>: 'call to_vec()'; the count() hint is <code>needless_collect</code> in nursery</td><td>2</td></tr><tr><td>extra parentheses: a Clippy warning</td><td>Clippy's <code>double_parens</code> and rustc's <code>unused_parens</code></td><td>2</td></tr><tr><td>'blacklisted name'</td><td><code>disallowed_names</code>: 'disallowed/placeholder name'</td><td>A</td></tr><tr><td>six warnings, then the pi error after the fix</td><td>6 warnings and the error in the first run</td><td>A</td></tr><tr><td>'cannot infer type for type parameter S'</td><td>'cannot infer type of the type parameter S declared on the method sum'; same turbofish help</td><td>5</td></tr><tr><td>publishing is permanent</td><td>deletion allowed within 72 h, or for small single-owner crates (crates.io policy)</td><td>4</td></tr><tr><td>namespaces: 'experimenting'</td><td>RFC 3243 accepted, Cargo tracking issue still open</td><td>4</td></tr><tr><td>Account Settings, API Access, New Token</td><td>crates.io/settings/tokens</td><td>4</td></tr><tr><td><code>cargo login</code>, <code>cargo publish</code></td><td>not run: no uploads from a teaching PC; the package and verify steps run instead</td><td>4</td></tr><tr><td>docs pages in a dark theme, with the pumpkin photo</td><td>light theme and pictures off, for printing</td><td>3, B</td></tr><tr><td>the exercise's <code>#[allow(unused_mut)]</code></td><td>Clippy: 'empty line after outer attribute'</td><td>C</td></tr><tr><td>Wikipedia's paragraph pasted</td><td>the teacher's own two lines instead (the book is public)</td><td>B</td></tr></table><div class="chap"><div class="num">End of the first week</div><h1>What Arun keeps</h1><p class="story">Arun's code now looked like everyone else's, which was the point. It had a manual, it could go into the catalogue, its parts rode a conveyor, and his tools remembered their settings. 'Next week,' said Nathan, 'the standard fittings every part should have, the fault report form, and the test bench.'</p></div><table class="t"><tr><th>rcnc, stage S3 (shop-floor quality)</th><th>From today</th></tr><tr><td><code>cargo fmt</code> and <code>cargo clippy</code> clean before every commit; any <code>allow</code> has a reason</td><td>2, A</td></tr><tr><td>axes and limits counted with consts, never hand-typed constants like pi</td><td>A</td></tr><tr><td><code>//!</code> front page for the machine library; <code>///</code> on every command: units and limits (Z in micrometres, laser 0-400 W)</td><td>3, B</td></tr><tr><td>the HMI's API docs built with <code>cargo doc --no-deps</code></td><td>3</td></tr><tr><td><code>Cargo.toml</code> with description, licence and readme; no publishing, the machine stays in-house</td><td>4</td></tr><tr><td>the hatch-line generator for one layer: a range, <code>map</code>, <code>filter</code>, <code>collect</code></td><td>5</td></tr><tr><td>the layer loop's per-layer callbacks as closures; the recoater thread gets a <code>move</code> closure (S5)</td><td>6</td></tr></table><div class="wisdom">Run the two machines, write the meaning into the manual, think before the catalogue, build the line and start the belt, and know what your tool keeps.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>idiomatic</td><td>written the way experienced users of the language write it</td><td>2</td></tr><tr><td>rustfmt, <code>cargo fmt</code></td><td>the formatter: layout rewritten to the one house style</td><td>2</td></tr><tr><td>Clippy, lint</td><td>the extra checker / one rule it checks</td><td>2</td></tr><tr><td>style, correctness, complexity, perf</td><td>the four big lint groups Nathan names</td><td>2</td></tr><tr><td>pedantic, nursery, restriction</td><td>lint groups that are off until you ask</td><td>2</td></tr><tr><td>attribute, <code>#[allow(...)]</code></td><td>a note to the compiler on the next item / silence these lints</td><td>2</td></tr><tr><td>outer, inner</td><td>applies to the next item / to the item you are inside (<code>#!</code>, <code>//!</code>)</td><td>2, 3</td></tr><tr><td>tail expression</td><td>the last expression of a block, without <code>;</code>: its value is returned</td><td>2</td></tr><tr><td><code>cargo doc</code>, <code>--no-deps</code>, <code>--open</code></td><td>build the docs site / only yours / open it</td><td>3</td></tr><tr><td>doc comment <code>///</code>, <code>//!</code></td><td>outer / inner documentation</td><td>3</td></tr><tr><td>CommonMark</td><td>the markdown flavour doc comments use</td><td>3</td></tr><tr><td>intra-doc link</td><td>[<code>`Name`</code>]: a link to another item in the docs</td><td>3</td></tr><tr><td><code>--document-private-items</code></td><td>put private items in the docs too</td><td>B</td></tr><tr><td>crates.io, docs.rs</td><td>the crate registry / the site that hosts every crate's docs</td><td>4</td></tr><tr><td><code>cargo login</code>, <code>cargo publish</code>, <code>cargo package</code></td><td>store your token / upload / pack and verify without uploading</td><td>4</td></tr><tr><td>namespace</td><td>a name space per owner, so names need not be globally unique</td><td>4</td></tr><tr><td><code>IntoIterator</code>, <code>into_iter</code></td><td>the trait a for loop uses / turn a collection into an iterator</td><td>5</td></tr><tr><td>iterator adapter</td><td>takes an iterator, gives another: <code>map</code>, <code>filter</code></td><td>5</td></tr><tr><td>iterator consumer</td><td>pulls the items through: <code>for_each</code>, <code>sum</code>, <code>collect</code></td><td>5</td></tr><tr><td>lazy</td><td>does nothing until asked</td><td>5</td></tr><tr><td>predicate</td><td>a function-like thing that answers true or false</td><td>5</td></tr><tr><td>turbofish <code>::&lt;&gt;</code></td><td>the type for a generic function, between name and arguments</td><td>5</td></tr><tr><td><code>iter</code>, <code>iter_mut</code></td><td>references to each item / mutable references</td><td>5</td></tr><tr><td><code>drain</code></td><td>take items out, keep the collection</td><td>5</td></tr><tr><td>closure</td><td>an anonymous function that can capture values around it</td><td>6</td></tr><tr><td>capture, <code>move</code></td><td>use a value from the surrounding scope / take ownership of it</td><td>6</td></tr><tr><td><code>Fn</code>, <code>FnMut</code>, <code>FnOnce</code></td><td>the closure traits: only reads / may change / may run once</td><td>6</td></tr></table></body></html>

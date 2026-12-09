@@ -32,3 +32,11 @@ Five books, 18-22. Characters as before: Arun and the Old Mechanic.
 3. `code/ws`: every output a real run (`code/ws_run.py`).
 4. Book rendered to `books/18_ultimate_rust_2_<name>.pdf` ... `books/22_...`, checked, sent.
 5. Bookkeeping, commit, push. No ticks.
+
+## Done
+- Book 18 DONE 2026-12-09: `books/18_ultimate_rust_2_house_style.pdf` (45 pages, 6 chapters + Module 1 review side page +
+  three walk-throughs at the back, The House Style). Notes `notes/book/u2a/notes.md`, real runs `notes/book/u2a/code`
+  (ws_run.py). Finds: Clippy 0.1.96 lists 809 lints (482 on by default); clone-collect-len now hints to_vec()
+  (iter_cloned_collect), count() is needless_collect in nursery; the pi error comes in the first Clippy run;
+  disallowed_names; crates.io allows deletion within 72 h or for small single-owner crates; namespaces RFC 3243
+  accepted, not shipped; the exercise's own `#[allow(unused_mut)]` trips empty_line_after_outer_attr. No ticks.

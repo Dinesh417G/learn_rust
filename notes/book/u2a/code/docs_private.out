@@ -1,0 +1,4 @@
+$ cargo doc --no-deps -p docs_done --document-private-items
+   Generated ws\target\doc\docs_done\index.html
+(exit code 0)
+target/doc/docs_done/enum.PrivateEnum.html exists: True

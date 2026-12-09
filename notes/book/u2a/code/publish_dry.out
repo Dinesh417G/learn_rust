@@ -1,0 +1,35 @@
+--- Cargo.toml ---
+[package]
+name = "pumpkin_patch_demo"
+version = "0.1.0"
+edition = "2021"
+description = "Big orange things (a dry-run demo, never published)"
+homepage = "https://example.com/pumpkin_patch_demo"
+repository = "https://example.com/pumpkin_patch_demo"
+readme = "README.md"
+keywords = ["pumpkin", "docs", "demo"]
+categories = ["game-engines"]
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+
+$ cargo package --list --allow-dirty
+Cargo.lock
+Cargo.toml
+Cargo.toml.orig
+README.md
+src\lib.rs
+src\main.rs
+(exit code 0)
+
+$ cargo publish --dry-run --allow-dirty
+error: attempting to make an HTTP request, but --offline was specified
+(exit code 101)
+
+$ cargo package --allow-dirty
+   Packaging pumpkin_patch_demo v0.1.0 (<temp>\pumpkin_patch_demo)
+    Packaged 6 files, 3.1KiB (1.7KiB compressed)
+   Verifying pumpkin_patch_demo v0.1.0 (<temp>\pumpkin_patch_demo)
+   Compiling pumpkin_patch_demo v0.1.0 (<temp>\pumpkin_patch_demo\target\package\pumpkin_patch_demo-0.1.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+(exit code 0)

@@ -1,0 +1,18 @@
+$ cargo run -q -p iterators --bin lazy
+warning: unused `Map` that must be used
+ --> iterators\src\bin\lazy.rs:4:5
+  |
+4 | /     v.iter().map(|x| {
+5 | |         println!("map saw {}", x);
+6 | |         x * 3
+7 | |     });
+  | |______^
+  |
+  = note: iterators are lazy and do nothing unless consumed
+  = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+  |
+4 |     let _ = v.iter().map(|x| {
+  |     +++++++
+end of main
+(exit code 0)

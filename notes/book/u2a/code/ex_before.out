@@ -1,0 +1,2 @@
+$ cargo run -q -p closures_iterators
+(exit code 0)

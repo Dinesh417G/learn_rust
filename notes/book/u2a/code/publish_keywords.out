@@ -1,0 +1,7 @@
+$ cargo package --allow-dirty   (six keywords)
+   Packaging pumpkin_patch_demo v0.1.0 (<temp>\pumpkin_patch_demo)
+    Packaged 6 files, 3.1KiB (1.7KiB compressed)
+   Verifying pumpkin_patch_demo v0.1.0 (<temp>\pumpkin_patch_demo)
+   Compiling pumpkin_patch_demo v0.1.0 (<temp>\pumpkin_patch_demo\target\package\pumpkin_patch_demo-0.1.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s
+(exit code 0)

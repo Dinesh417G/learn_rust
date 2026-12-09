@@ -1,0 +1,63 @@
+--- outlive.rs ---
+fn make_printer() -> impl Fn() {
+    let s = String::from("strawberry");
+    || println!("{}", s)
+}
+
+fn main() {
+    let f = make_printer();
+    f();
+}
+
+$ rustc outlive.rs
+error[E0373]: closure may outlive the current function, but it borrows `s`, which is owned by the current function
+ --> outlive.rs:4:5
+  |
+4 |     || println!("{}", s)
+  |     ^^                - `s` is borrowed here
+  |     |
+  |     may outlive borrowed value `s`
+  |
+note: closure is returned here
+ --> outlive.rs:4:5
+  |
+4 |     || println!("{}", s)
+  |     ^^^^^^^^^^^^^^^^^^^^
+help: to force the closure to take ownership of `s` (and any other referenced variables), use the `move` keyword
+  |
+4 |     move || println!("{}", s)
+  |     ++++
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0373`.
+(exit code 1)
+
+--- moved.rs ---
+fn main() {
+    let s = String::from("strawberry");
+    let f = move || println!("{}", s);
+    f();
+    println!("{}", s);
+}
+
+$ rustc moved.rs
+error[E0382]: borrow of moved value: `s`
+ --> moved.rs:6:20
+  |
+3 |     let s = String::from("strawberry");
+  |         - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+4 |     let f = move || println!("{}", s);
+  |             -------                - variable moved due to use in closure
+  |             |
+  |             value moved into closure here
+5 |     f();
+6 |     println!("{}", s);
+  |                    ^ value borrowed here after move
+  |
+help: consider cloning the value before moving it into the closure
+  |
+4 ~     let value = s.clone();
+5 ~     let f = move || println!("{}", value);
+  |
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0382`.
+(exit code 1)

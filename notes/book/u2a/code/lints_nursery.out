@@ -1,0 +1,25 @@
+$ cargo clippy -p lints -- -W clippy::nursery
+$ cargo clippy -p lints -- -W clippy::nursery
+warning: unnecessary parentheses
+   = note: `#[warn(clippy::double_parens)]` on by default
+warning: unnecessary parentheses around function argument
+warning: this could be a `const fn`
+  = note: `-W clippy::missing-const-for-fn` implied by `-W clippy::nursery`
+  = help: to override `-W clippy::nursery` add `#[allow(clippy::missing_const_for_fn)]`
+warning: unneeded `return` statement
+  = note: `#[warn(clippy::needless_return)]` on by default
+warning: this could be a `const fn`
+error: equal expressions as operands to `==`
+   = note: `#[deny(clippy::eq_op)]` on by default
+warning: this could be a `const fn`
+warning: this function has too many arguments (8/7)
+   = note: `#[warn(clippy::too_many_arguments)]` on by default
+warning: this could be a `const fn`
+warning: avoid using `collect()` when not needed
+   = note: `-W clippy::needless-collect` implied by `-W clippy::nursery`
+   = help: to override `-W clippy::nursery` add `#[allow(clippy::needless_collect)]`
+warning: called `iter().cloned().collect()` on a slice to create a `Vec`. Calling `to_vec()` is both faster and more readable
+   = note: `#[warn(clippy::iter_cloned_collect)]` on by default
+warning: `lints` (bin "lints") generated 10 warnings
+error: could not compile `lints` (bin "lints") due to 1 previous error; 10 warnings emitted
+(exit code 101)

@@ -1,0 +1,4 @@
+[workspace]
+resolver = "2"
+members = ["idiomatic", "idiomatic_done", "lints", "docs", "docs_done", "puzzles", "iterators", "closures",
+           "closures_iterators", "closures_iterators_done"]

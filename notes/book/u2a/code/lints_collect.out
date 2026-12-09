@@ -1,0 +1,9 @@
+$ cargo clippy -p lints -- -W clippy::needless_collect
+warning: avoid using `collect()` when not needed
+  --> lints\src\main.rs:31:23
+   |
+31 |     v.iter().cloned().collect::<Vec<i32>>().len()
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `count()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_collect
+   = note: requested on the command line with `-W clippy::needless-collect`
