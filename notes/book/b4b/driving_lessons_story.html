@@ -1,0 +1,665 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Driving Lessons - Best Practices Modules 2-3</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><div class="cover"><h1>The Driving Lessons</h1><h2>Arun can drive now. The Old Mechanic teaches him to drive well: plan the route, lend instead of copying, build from parts, keep trips short, sign the clever shortcut, trust the trip meter in whole steps, fit one dashboard to every country, pay the toll knowingly, leave the roof box at home, check the papers at every border, and keep the garage fast (Ultimate Rust Best Practices, Modules 2 and 3)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(20,120) scale(0.9)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><rect x="170" y="20" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="230.0" y="35.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">1 plan the route</text><text x="230.0" y="51.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">iterators</text><rect x="300" y="20" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="360.0" y="35.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">2 lend, don&#x27;t copy</text><text x="360.0" y="51.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">clone</text><rect x="430" y="20" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="490.0" y="35.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">3 built from parts</text><text x="490.0" y="51.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">not OOP</text><rect x="560" y="20" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="620.0" y="35.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">4 short trips</text><text x="620.0" y="51.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">small functions</text><rect x="170" y="80" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="230.0" y="95.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">5 the shortcut</text><text x="230.0" y="111.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">clever code</text><rect x="300" y="80" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="360.0" y="95.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">6 trip meter</text><text x="360.0" y="111.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">floats</text><rect x="430" y="80" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="490.0" y="95.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">7 left/right drive</text><text x="490.0" y="111.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">platform code</text><rect x="560" y="80" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="620.0" y="95.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">8 the toll road</text><text x="620.0" y="111.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">TANSTAAFL</text><rect x="170" y="140" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="230.0" y="155.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">9 the roof box</text><text x="230.0" y="171.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">YAGNI</text><rect x="300" y="140" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="360.0" y="155.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">10 the border</text><text x="360.0" y="171.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">domain boundaries</text><rect x="430" y="140" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="490.0" y="155.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">11 the garage</text><text x="490.0" y="171.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">compile times</text><rect x="560" y="140" width="120" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="620.0" y="155.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">12 the last mile</text><text x="620.0" y="171.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">the outro</text><line x1="170" y1="230" x2="680" y2="230" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="425.0" y="220" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">twelve lessons, one road</text><text x="350" y="280" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">habits for code that future you can still read</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The van passed the inspection bay (Book 16). Now the driver. Module 2 of Best Practices is habits for the code itself, seven videos; Module 3 is general wisdom from Herbert's years of work, four short videos; then the outro, which ties the whole course together and names the books he recommends. Each lesson below is one video. Herbert's own examples were rebuilt and run on this PC; where today's Rust differs from the video, a 'Today's road' box says so.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>planning the whole route before setting off</td><td>an iterator pipeline: filter, map, count</td><td>a FOR loop over an array vs one block call on the whole array</td></tr><tr><td>photocopying the logbook / lending it / the shared board</td><td><code>clone()</code> / <code>&amp;</code> / <code>Arc</code></td><td>copying a DB vs passing a reference to it</td></tr><tr><td>a car built from an engine, wheels and seats</td><td>composition: a struct that has structs</td><td>a DUT made of DUTs</td></tr><tr><td>short trips, a passenger who hops in</td><td>small functions; inlining</td><td>small FBs and functions</td></tr><tr><td>the secret shortcut, signed and on the map</td><td>clever code behind a simple facade</td><td>a vendor library with a clean interface</td></tr><tr><td>the trip meter that drifts</td><td>floating point</td><td>REAL vs DINT counts</td></tr><tr><td>left- and right-hand drive</td><td><code>#[cfg]</code> and feature flags</td><td>conditional compile per target PLC</td></tr><tr><td>the toll road</td><td>TANSTAAFL: every gain has a price</td><td>scan time vs features</td></tr><tr><td>the roof box nobody opens</td><td>YAGNI</td><td>function blocks nobody calls</td></tr><tr><td>the border post</td><td>a domain boundary between teams or programs</td><td>the fieldbus between two controllers</td></tr><tr><td>the garage's waiting room</td><td>compile time</td><td>download and compile time of a big project</td></tr></table><div class="chap"><div class="num">The Driving Lessons · Chapter 1</div><h1>Plan the route</h1><div class="video">video 4.2.1 · 2.0 Favor Iterators (8:07)</div><p class="story">Arun drove the way he had been taught at first: at every junction he stopped, looked, decided, drove on. &#x27;Turn by turn,&#x27; said the Old Mechanic. &#x27;It works. Now plan the route: take all the roads, keep the ones that go north, count the kilometres. Say what you want, not every turn of the wheel.&#x27;</p></div><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="300" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="30" y="48.7" font-size="12" text-anchor="start" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">turn by turn (imperative)</text><text x="30" y="65.7" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">for row in rows {</text><text x="30" y="82.7" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">  if row.language == &quot;French&quot; {</text><text x="30" y="99.7" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">    print; break } }</text><line x1="330" y1="70" x2="380" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="390" y="20" width="290" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="400" y="48.7" font-size="12" text-anchor="start" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">the planned route (iterator)</text><text x="400" y="65.7" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">rows.iter()</text><text x="400" y="82.7" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">  .filter(french)</text><text x="400" y="99.7" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">  .for_each(print)</text></svg><p>Herbert calls this one of his favourite best practices, and a natural progression. Coming from an imperative language you first write <code>for</code>, <code>loop</code> and <code>while</code>; as you understand how iterators and data pipelines work, you move to iterators, and they are frequently the better answer. Why is a mystery to a new Rust user, so he shows a few cases, plus a carrot at the end of the tunnel: an iterator converts to a stream, or to Rayon, often a huge speed-up for very little effort.</p><p>His first example is a struct <code>Row</code> with a language and a message, and a table of greetings: English hello, French bonjour, Spanish hola, and so on. Three ways to find the French one: a <code>for</code> loop over <code>rows.iter()</code> (at least not <code>for i in 0..rows.len()</code>: Clippy tells you not to) with <code>break</code> so you stop paying for the rest of the loop; <code>filter</code> and <code>for_each</code>, one statement that formats to three lines; and <code>find</code>, which returns an Option: did it find something? Slightly less code still.</p><div class="scene"><h3>Three ways to find bonjour</h3><div class="lbl">WRITTEN (greetings/src/bin/find_row.rs)</div><div class="code">        if row.language == &quot;French&quot; {
+            println!(&quot;imperative: {}&quot;, row.message);
+            break;
+        }
+    }
+    let imperative = now.elapsed();
+
+    // Iterator: filter + for_each.
+    let now = Instant::now();
+    let rows = table();
+    rows.iter()
+        .filter(|r| r.language == &quot;French&quot;)
+        .for_each(|r| println!(&quot;filter + for_each: {}&quot;, r.message));
+    let filtered = now.elapsed();
+
+    // Iterator: find returns an Option.
+    let now = Instant::now();
+    let rows = table();
+    let found = rows.iter().find(|r| r.language == &quot;French&quot;);
+    if let Some(r) = found {
+        println!(&quot;find: {}&quot;, r.message);
+    }
+    let find = now.elapsed();
+
+    // Imperative again, now that stdout is warmed up.
+    let now = Instant::now();</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p greetings --bin find_row
+imperative: Bonjour
+filter + for_each: Bonjour
+find: Bonjour
+imperative again: Bonjour
+imperative           35700 ns
+filter + for_each     5200 ns
+find                  4300 ns
+imperative again      5700 ns
+(exit code 0)
+
+$ cargo run -q -p greetings --bin find_row --release
+imperative: Bonjour
+filter + for_each: Bonjour
+find: Bonjour
+imperative again: Bonjour
+imperative           30900 ns
+filter + for_each     3400 ns
+find                  3000 ns
+imperative again      4600 ns
+(exit code 0)
+</div></div><p>Herbert timed his: the imperative version took 187,500 ns, the iterator version 62,000 ns, in release mode too. That confused him, so he read the assembly: the compiler had optimised away most of the search, because the answer was always the same. The optimiser is more likely to find such things with iterators: the code handed to LLVM is easier to analyse, so it can prove only one row is ever needed and skip building the rest of the table.</p><div class="road"><b>Today&#x27;s road: the first one to speak pays for the microphone</b><br>Here too the imperative loop looks many times slower. But it is also the first code in the program to print, and the first <code>println!</code> pays for setting up the screen output. The same loop run again last, after the others, is close to them: compare 'imperative' with 'imperative again' above.<br>So measure fairly: warm up first, run each version several times, or use a benchmark tool (the course's benchmark lessons, 5.2.15-5.2.18). The habit stays right; this one number is not the reason for it.</div><p>The way of thinking: take the collection, filter it, map it if you need to, emit what you need. A functional, data-pipeline approach instead of 'each step in turn': a mindset jump. And the toolbox is large: <code>zip</code> combines two iterators an item from each, <code>chain</code> gives everything from one source and then everything from another, <code>fold</code>, <code>reduce</code>, <code>map</code>, <code>skip</code>, <code>nth</code> for the nth element, every other element with <code>step_by</code>.</p><div class="scene"><h3>The toolbox on a week of layers</h3><div class="lbl">WRITTEN (greetings/src/bin/chains.rs)</div><div class="code">fn main() {
+    let days = [&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;];
+    let layers = [12, 15, 11, 18, 14];
+
+    let pairs: Vec&lt;String&gt; = days.iter().zip(layers.iter()).map(|(d, l)| format!(&quot;{d}:{l}&quot;)).collect();
+    println!(&quot;zip:     {pairs:?}&quot;);
+
+    let week: Vec&lt;&amp;str&gt; = days.iter().chain([&quot;Sat&quot;, &quot;Sun&quot;].iter()).copied().collect();
+    println!(&quot;chain:   {week:?}&quot;);
+
+    let total = layers.iter().fold(0, |acc, l| acc + l);
+    println!(&quot;fold:    {total} layers&quot;);
+
+    let most = layers.iter().copied().reduce(|a, b| a.max(b));
+    println!(&quot;reduce:  {most:?}&quot;);
+
+    println!(&quot;sum {} min {:?} max {:?} count {}&quot;, layers.iter().sum::&lt;i32&gt;(), layers.iter().min(),
+        layers.iter().max(), layers.iter().count());
+
+    let rest: Vec&lt;&amp;&amp;str&gt; = days.iter().skip(2).collect();
+    println!(&quot;skip(2): {rest:?}&quot;);
+    println!(&quot;nth(3):  {:?}&quot;, days.iter().nth(3));
+    let every_other: Vec&lt;&amp;&amp;str&gt; = days.iter().step_by(2).collect();
+    println!(&quot;step_by: {every_other:?}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p greetings --bin chains
+zip:     [&quot;Mon:12&quot;, &quot;Tue:15&quot;, &quot;Wed:11&quot;, &quot;Thu:18&quot;, &quot;Fri:14&quot;]
+chain:   [&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;]
+fold:    70 layers
+reduce:  Some(18)
+sum 70 min Some(11) max Some(18) count 5
+skip(2): [&quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;]
+nth(3):  Some(&quot;Thu&quot;)
+step_by: [&quot;Mon&quot;, &quot;Wed&quot;, &quot;Fri&quot;]
+(exit code 0)</div></div><p>His second example is the deliberately slow prime finder from Foundations: a number is prime if every number from 2 to half of it fails to divide it, <code>(2..=n/2).all(|i| n % i != 0)</code>. The imperative way checks each <code>n</code> in turn; the iterator way makes a range, filters it, and calls the built-in <code>count()</code> (count, sum, min and max are all there). Herbert found 17,984 primes in 1.09 s both ways: no speed-up, but less code, and the intent reads: with this range, filter it, count it. Then the magic, as at the end of Foundations' threads: an iterator becomes a parallel iterator with Rayon, spread over every CPU; his time fell to 0.1 s. Imperative code would have to be cut into chunks by hand, longer and harder to read.</p><div class="scene"><h3>17,984 primes, three ways</h3><div class="lbl">WRITTEN (greetings/src/bin/primes.rs)</div><div class="code">const MAX: u32 = 200_000;
+
+fn is_prime(n: u32) -&gt; bool {
+    (2..=n / 2).all(|i| n % i != 0)
+}
+
+fn main() {
+    let now = Instant::now();
+    let mut count = 0;
+    for n in 2..MAX {
+        if is_prime(n) {
+            count += 1;
+        }
+    }
+    println!(&quot;imperative: {count} primes in {:.2} s&quot;, now.elapsed().as_secs_f64());
+
+    let now = Instant::now();
+    let count = (2..MAX).filter(|n| is_prime(*n)).count();
+    println!(&quot;iterator:   {count} primes in {:.2} s&quot;, now.elapsed().as_secs_f64());
+
+    let now = Instant::now();
+    let count = (2..MAX).into_par_iter().filter(|n| is_prime(*n)).count();
+    println!(&quot;rayon:      {count} primes in {:.2} s ({} threads)&quot;, now.elapsed().as_secs_f64(),
+        rayon::current_num_threads());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p greetings --bin primes
+imperative: 17984 primes in 5.01 s
+iterator:   17984 primes in 4.99 s
+rayon:      17984 primes in 0.71 s (12 threads)
+(exit code 0)
+
+$ cargo run -q -p greetings --bin primes --release
+imperative: 17984 primes in 0.95 s
+iterator:   17984 primes in 0.94 s
+rayon:      17984 primes in 0.16 s (12 threads)
+(exit code 0)</div><p>Same count every time. In release: imperative 0.95 s, iterator 0.94 s (the same, as Herbert found), Rayon 0.16 s on this PC's 12 threads. One word changed: <code>into_par_iter</code>.</p></div><p>Last, a reminder: <code>.iter()</code> and <code>.into_iter()</code> look alike and are not (he thinks the names should be cleaned up). <code>iter()</code> walks the collection without harming it: you get a reference to each item and the original is still there. <code>into_iter()</code> turns the collection into an iterator, moving everything out of it: the original is destroyed. Use <code>iter</code> when you will use the data again, <code>into_iter</code> when this is the last time you look at it.</p><div class="scene"><h3>The vector that went into the iterator</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ rustc into_iter.rs
+error[E0382]: borrow of moved value: `v`
+   --&gt; into_iter.rs:5:16
+    |
+  3 |     let v = vec![1, 2];
+    |         - move occurs because `v` has type `Vec&lt;i32&gt;`, which does not implement the `Copy` trait
+  4 |     v.into_iter().for_each(|n| println!(&quot;{n}&quot;));
+    |       ----------- `v` moved due to this method call
+  5 |     println!(&quot;{v:?}&quot;);
+    |                ^ value borrowed here after move
+    |
+note: `into_iter` takes ownership of the receiver `self`, which moves `v`
+   --&gt; ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\iter\traits\collect.rs:312:18
+    |
+312 |     fn into_iter(self) -&gt; Self::IntoIter;
+    |                  ^^^^
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+  4 |     v.clone().into_iter().for_each(|n| println!(&quot;{n}&quot;));
+    |      ++++++++
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0382`.
+(exit code 1)</div><p>Exactly his example: <code>v</code> was moved by <code>into_iter</code>. Notice the compiler's help line: 'you can clone the value'. The next lesson is about that suggestion.</p></div><div class="mentor"><b>The Old Mechanic:</b> The biggest jump from &#x27;I write Rust&#x27; to &#x27;I write Rust like a Rustacean&#x27; is thinking in iterators: data piped from one operation to the next. Imperative code is not wrong; when it says better what you mean, write it. When the job is &#x27;here is data: filter it, adjust it, count it, sum it, do something with each&#x27;, plan the route.</div><div class="scene"><h3>On the PLC panel</h3><p>A FOR loop that walks an array with an index is the imperative way. Calling one library block on the whole array (a sum, a min/max, a search) is the planned route: shorter, and the vendor can make it fast.</p></div><div class="chap"><div class="num">The Driving Lessons · Chapter 2</div><h1>Lend, don&#x27;t photocopy</h1><div class="video">video 4.2.2 · 2.1 Minimize Cloning (Cloning Can Be a Code Smell) (2:16)</div><p class="story">The build log was a thousand pages thick. The inspector wanted to count the faults in it, so Arun went to the photocopier. &#x27;Stop,&#x27; said the Old Mechanic. &#x27;He only wants to read it. Lend it to him and take it back.&#x27;</p></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="190" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="47.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">photocopy</text><text x="115.0" y="64.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">clone(): a deep copy</text><text x="115.0" y="81.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">every page, every list</text><rect x="255" y="20" width="190" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="47.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">lend it</text><text x="350.0" y="64.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">&amp;log: a reference</text><text x="350.0" y="81.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">read, then give back</text><rect x="490" y="20" width="190" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="47.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the shared board</text><text x="585.0" y="64.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Arc: one log, a count</text><text x="585.0" y="81.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">of who holds it</text></svg><p>Herbert's word for it: a code smell. 'Like smelly underwear: if it starts to smell, consider treating it.' Stinky code might be bad code or only difficult code; a smell is not a guarantee. And <code>clone</code> is the number one smell he finds in newcomers: that function wants ownership and does not give it back, I still need the value, so I spin off a clone and send it on its merry way.</p><p>Some types are made to be cloned: <code>Arc</code>, <code>Rc</code>, a database connection pool. No smell at all. But a complicated type full of data gets slow to clone, because a clone is a deep copy: everything, every collection inside it, a complete copy. If speed matters, do not copy a giant data set when you can avoid it.</p><div class="scene"><h3>A million-line build log, three ways</h3><div class="lbl">WRITTEN (depot/src/main.rs)</div><div class="code">
+fn count_faults_owned(log: BuildLog) -&gt; usize {
+    log.lines.iter().filter(|l| l.contains(&quot;FAULT&quot;)).count()
+}
+
+fn count_faults(log: &amp;BuildLog) -&gt; usize {
+    log.lines.iter().filter(|l| l.contains(&quot;FAULT&quot;)).count()
+}
+
+fn count_faults_shared(log: Arc&lt;BuildLog&gt;) -&gt; usize {
+    log.lines.iter().filter(|l| l.contains(&quot;FAULT&quot;)).count()
+}
+
+fn main() {
+    let log = BuildLog {</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p depot --release
+clone, then give away: 1000 faults in     71993 us
+lend a reference:      1000 faults in     12271 us
+clone the Arc:         1000 faults in      9668 us
+Arc::clone alone:              0 ns, strong count 2
+deep clone alone:          38223 us, 1000000 lines copied
+(exit code 0)</div><p>Lending: about 12 ms to count. Cloning first and giving the copy away: about 70 ms; the copy alone takes about 40 ms, and throwing a million copied lines away afterwards costs more again. Cloning the <code>Arc</code> costs next to nothing: it only adds one to the count of holders (strong count 2).</p></div><p>His order of fixes: if the function only reads, change it to take a reference, and you keep ownership. If it really needs ownership and you need the value elsewhere too, use an <code>Arc</code> or <code>Rc</code>: the ownership problem goes away, the object owns itself, and whichever user stops last makes it go away. And if each function truly needs its own copy (the paths split for good), that is no smell; put a comment in the code to explain why you do something so expensive.</p><div class="scene"><h3>On the PLC panel</h3><p>Passing a whole DB by value to a function copies it every scan; passing it VAR_IN_OUT or as a reference does not. Same smell, same cure.</p></div><div class="chap"><div class="num">The Driving Lessons · Chapter 3</div><h1>A car is built from parts</h1><div class="video">video 4.2.3 · 2.2 Don&#x27;t Emulate OOP (5:08)</div><p class="story">Arun drew the family tree of vehicles from his old college book: a Vehicle, a WheeledVehicle under it, a Car under that. &#x27;Where does the engine go?&#x27; asked the Old Mechanic. &#x27;And the seat that is also a bed?&#x27; He turned the page over and drew a car as a box with an engine, four wheels and a seat inside. &#x27;A car HAS these.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="10" width="140" height="34" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="31.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Vehicle</text><rect x="20" y="58" width="140" height="34" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="79.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">WheeledVehicle</text><rect x="20" y="106" width="140" height="34" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="127.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Car</text><line x1="90" y1="44" x2="90" y2="58" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="90" y1="92" x2="90" y2="106" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="174" y1="59" x2="206" y2="91" stroke="#000" stroke-width="4"/><line x1="174" y1="91" x2="206" y2="59" stroke="#000" stroke-width="4"/><rect x="250" y="10" width="430" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="465.0" y="43.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">Employee</text><text x="465.0" y="61.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="465.0" y="79.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="465.0" y="97.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="465.0" y="115.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000"></text><rect x="270" y="50" width="120" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="330.0" y="80.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Name</text><text x="330.0" y="97.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">first, last</text><rect x="405" y="50" width="120" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="465.0" y="80.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Address</text><text x="465.0" y="97.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">(maybe none)</text><rect x="540" y="50" width="120" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="600.0" y="80.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">salary</text><text x="600.0" y="97.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">u32</text></svg><p>Rust is not an object-oriented language, but it gives you many ways that look like one: traits look just like interfaces, combining traits starts to look like inheritance, and <code>Any</code> lets you pretend to be a dynamic language like Python, not worried about types, at a speed cost. Herbert's point: it is an illusion. Approach Rust as an OOP language and you give yourself pain and heartache.</p><p>His own story: a tutorial for a roguelike game in Python. New to Rust, he wrote the same game with very Pythonic Rust. It worked in the end, and he came out thinking Rust is terrible and he never wanted to touch it again. He is still here only because a wise person on Discord showed him the error of his ways and he tried again.</p><p>The OOP habit: an employee 'implements a name', 'implements an address', 'implements a salary', each a trait. Fine, until a function needs a name and an address together. Then either a new trait that requires both (it gets messy) or a function that uses <code>Any</code> to downcast and check the named thing also has the address trait. Slow, nasty to read, and no longer Rust: 'Java 1.0, you just happen to have a Rust editor open'.</p><div class="scene"><h3>Both ways, side by side</h3><div class="lbl">WRITTEN (the OOP way: a trait per part, a downcast to find the address)</div><div class="code">// ---------- the OOP way ----------
+trait HasName {
+    fn name(&amp;self) -&gt; String;
+    fn as_any(&amp;self) -&gt; &amp;dyn Any;
+}
+trait HasAddress {
+    fn address(&amp;self) -&gt; String;
+}
+
+struct OopEmployee {
+    name: String,
+    address: String,
+}
+impl HasName for OopEmployee {
+    fn name(&amp;self) -&gt; String {
+        self.name.clone()
+    }
+    fn as_any(&amp;self) -&gt; &amp;dyn Any {
+        self
+    }
+}
+impl HasAddress for OopEmployee {
+    fn address(&amp;self) -&gt; String {
+        self.address.clone()
+    }
+}
+
+// Needs both a name and an address: downcast to find out whether the named thing has an address.
+fn label_oop(who: &amp;dyn HasName) -&gt; String {
+    match who.as_any().downcast_ref::&lt;OopEmployee&gt;() {
+        Some(e) =&gt; format!(&quot;{} / {}&quot;, who.name(), e.address()),
+        None =&gt; format!(&quot;{} / (no address?)&quot;, who.name()),
+    }
+}</div><div class="lbl">WRITTEN (composition: an employee has parts)</div><div class="code">// ---------- composition ----------
+struct Name {
+    first: String,
+    last: String,
+}
+struct Address {
+    city: String,
+}
+struct Employee {
+    name: Name,
+    address: Option&lt;Address&gt;,
+    salary: u32,
+}
+struct Department {
+    title: String,
+    staff: Vec&lt;Employee&gt;,
+}
+struct Company {
+    departments: Vec&lt;Department&gt;,
+}
+
+impl Employee {
+    // One &amp;mut self reaches down into every part of itself.
+    fn relocate(&amp;mut self, city: &amp;str, raise: u32) {
+        self.address = Some(Address { city: city.to_string() });
+        self.salary += raise;
+        self.name.last = self.name.last.to_uppercase();
+    }
+    fn label(&amp;self) -&gt; String {
+        let city = self.address.as_ref().map(|a| a.city.as_str()).unwrap_or(&quot;-&quot;);
+        format!(&quot;{} {} / {} / {}&quot;, self.name.first, self.name.last, city, self.salary)
+    }
+}
+</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p employees
+OOP:         Arun / Rustpur
+composition: Arun Kumar / - / 100
+composition: Arun KUMAR / Rustpur / 120 (Print shop)
+(exit code 0)</div></div><p>The cure is composition: attach structures to a structure. Not a trait for 'has a name' but a struct that is a <code>Name</code>, a concrete type, because a name is a thing. The Name may implement traits for generic work, but the employee has a name or it doesn't: <code>Option&lt;Name&gt;</code>. Then the borrow checker stops making your life miserable: a method on the employee with <code>&amp;mut self</code> reaches down into the name, the address and the salary and changes what it needs, as <code>relocate</code> does above. Logic hung on the name that needs the address ties you in a knot: the name must find out whether this employee is also an address, and you must convince the borrow checker it is fine to borrow one part of yourself mutably and then another.</p><div class="scene"><h3>The knot, for real</h3><p>Reaching into two fields is two borrows of two different parts. Asking for the same two parts through methods borrows the whole employee:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- getters.rs ---
+struct Employee {
+    name: String,
+    salary: u32,
+}
+
+impl Employee {
+    fn name_mut(&amp;mut self) -&gt; &amp;mut String { &amp;mut self.name }
+    fn salary(&amp;self) -&gt; &amp;u32 { &amp;self.salary }
+}
+
+fn main() {
+    let mut e = Employee { name: &quot;Arun&quot;.into(), salary: 100 };
+
+    // Reaching down into the fields: two borrows of two different parts, fine.
+    let n = &amp;mut e.name;
+    let s = &amp;e.salary;
+    n.push_str(&quot; K&quot;);
+    println!(&quot;{n} {s}&quot;);
+
+    // The same through getters: the first call borrows ALL of e mutably.
+    let n = e.name_mut();
+    let s = e.salary();
+    n.push_str(&quot;!&quot;);
+    println!(&quot;{n} {s}&quot;);
+}
+
+$ rustc getters.rs
+error[E0502]: cannot borrow `e` as immutable because it is also borrowed as mutable
+  --&gt; getters.rs:23:13
+   |
+22 |     let n = e.name_mut();
+   |             - mutable borrow occurs here
+23 |     let s = e.salary();
+   |             ^ immutable borrow occurs here
+24 |     n.push_str(&quot;!&quot;);
+   |     - mutable borrow later used here
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0502`.
+(exit code 1)</div><p>The direct field borrows compile; the getter pair does not (E0502). Inside one <code>&amp;mut self</code> method the employee can reach every part of itself, which is why composition plus methods on the owner works so well.</p></div><div class="mentor"><b>The Old Mechanic:</b> Think top down, in ownership: the employee has a name, an address, a salary; the department has employees; the company has departments. Compose. Do not rebuild the clever OOP trees you learned in college.</div><p>Nothing is wrong with OOP: a great paradigm, very useful for GUIs, and Herbert has sometimes wished for it while writing GUIs in Rust. It is not there; you can emulate it to an extent if you must, but Rust is not the best tool for it. Use the tool that matches the job.</p><div class="scene"><h3>On the PLC panel</h3><p>A structured DUT built from smaller DUTs (Axis has Position, Limits, Drive) is composition. Function blocks that EXTEND other function blocks are the inheritance tree: possible in CODESYS, but not in Rust.</p></div><div class="chap"><div class="num">The Driving Lessons · Chapter 4</div><h1>Short trips</h1><div class="video">video 4.2.4 · 2.3 Favor Small Functions (3:21)</div><p class="story">Arun&#x27;s delivery plan was one long trip: every stop, every detour, written on four pages. &#x27;Split it,&#x27; said the Old Mechanic. &#x27;One errand per trip, each with a name. And do not worry about the time between trips: on this road, the passenger simply hops into the next car while it is still moving.&#x27;</p></div><p>For code design Herbert recommends two books: The Pragmatic Programmer (its 20th anniversary edition is out; almost everything in it is still true; it coined 'don't repeat yourself') and Code Complete from Microsoft Press (all C++, but nearly everything in it applies to good Rust). One big lesson in them: keep functions small.</p><p>Not every language is as good as Rust at inlining. Inlining: the compiler notices you use a function once, or a few times, or that it is very short, and removes the overhead of calling it (push the variables to the stack, jump to the function, jump back) by pasting its body into your code. Rust is excellent at deciding when that helps; with link-time optimisation it does even better. So there is no excuse for giant multi-screen functions 'for performance'.</p><div class="scene"><h3>Where did the small functions go?</h3><p>Two small, pure functions and a main that uses them. The same file compiled twice, without and with optimisation, and the assembly read by a script:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- small.rs ---
+fn layer_height_um(layer: u32) -&gt; u32 {
+    layer * 40
+}
+
+fn is_recoat_check(layer: u32) -&gt; bool {
+    layer % 10 == 0
+}
+
+fn main() {
+    let n = std::env::args().count() as u32 * 5000; // known only when the program runs
+    let checked: u32 = (1..=n).filter(|l| is_recoat_check(*l)).map(layer_height_um).sum();
+    let plate = layer_height_um(5000); // every input known at compile time
+    println!(&quot;{checked} {plate}&quot;);
+}
+
+$ rustc --emit asm -C opt-level=0 small.rs
+(exit code 0)
+  functions defined in the assembly: 19; ours: is_recoat_check, layer_height_um, main
+  call instructions to layer_height_um / is_recoat_check: 3
+  the constant 200000 (= 5000 x 40) appears: no
+  assembly lines: 2767
+
+$ rustc --emit asm -C opt-level=3 small.rs
+(exit code 0)
+  functions defined in the assembly: 3; ours: main
+  call instructions to layer_height_um / is_recoat_check: 0
+  the constant 200000 (= 5000 x 40) appears: addl	$200000, %r14d
+  assembly lines: 587</div><p>Without optimisation both functions exist and main calls them 3 times. With optimisation they are gone: 0 calls, only main is left; their bodies were pasted in. The multiplication 5000 x 40 is not done when the program runs: the compiler worked it out and wrote the answer, 200000, straight into the code. The assembly shrank from 2,767 lines to 587.</p></div><p>His reasons, in order. A short function, half a screen to a screen, is easier to read: you see what it does without scrolling up and down to follow the logic. It is easier to test: one job, one or two branches, less to test, more certainty that you covered every possibility. It composes: in an iterator pipeline, filtering with a one-line closure or with a short predicate function beats something complicated; filtering twice with two small functions costs nothing you will notice, because Rust inlines and expands them in place. And the compiler optimises small functions better, especially pure ones, which change nothing outside: input in, output out. Occasionally the call becomes a constant, as above.</p><div class="mentor"><b>The Old Mechanic:</b> Small functions with good names, so it is obvious what each does. In six months you will see at a glance what you meant, and why you came back: probably because something broke.</div><div class="scene"><h3>On the PLC panel</h3><p>A 900-line PROGRAM with every step in it, against small functions and FBs with clear names: same machine, very different night shift when it stops.</p></div><div class="chap"><div class="num">The Driving Lessons · Chapter 5</div><h1>The clever shortcut</h1><div class="video">video 4.2.5 · 2.4 Clever Code (5:23)</div><p class="story">Arun found a shortcut through the industrial estate: two minutes faster, three unmarked turns. &#x27;Clever,&#x27; said the Old Mechanic. &#x27;Now put it on the map and put up signs. A shortcut only the clever driver can find is a trap for the next one.&#x27;</p></div><p>Many Ardan students come from Go, where the saying is 'don't write clever code'. It does not mean 'don't be clever'; it means write code you can look at and understand, do not skip steps, and above all create something you can explain to someone. Rust is a clever language: with this many options it is easy to pat yourself on the back for something extremely clever and super fast. So Herbert's version: do not write code you cannot explain.</p><p>If you find a superb optimisation, let it benefit everyone: wrap it in a library, document it well, and make the library not overly clever to use, so anyone on your team or later can use it. Document your cleverness, maybe with literate programming, name things well, so the next reader says 'that's ingenious, I see how you got there'. Wrap it in a user-friendly facade. Rust is low level (your own smart pointers, memory by hand, the operating system directly), so you often will need to be clever; all through Foundations the pattern was the same: take the difficult concept, wrap it nicely, offer an interface that does not need your genius level of that morning. Easier said than done.</p><p>How not to do it: GIS code. There are amazing GIS libraries in Rust, and before you know it you hold five or six definitions of latitude and longitude, none compatible, because nobody settled on a standard; many wrap libraries from other languages. So you write your own (now there are six) and <code>Into</code> conversions between them all. Everybody was clever ('strong types save the day'), but nobody talked to anybody about one standard. The closest is the <code>proj</code> crate, which projects between the standards; not perfect, and it compiles some C. His own LIDAR-to-height-map project: the LIDAR library, the coordinate library and the great-circle distance library all disagreed on how to give a latitude and longitude.</p><div class="scene"><h3>Three libraries, three ideas of where you are</h3><p>Rebuilt in miniature: one library wants degrees latitude first, one radians LONGITUDE first, one whole micro-degrees. The facade is one plain type with every conversion in one file:</p><div class="lbl">WRITTEN (the three libraries)</div><div class="code">mod lidar {
+    /// Degrees, latitude first.
+    pub struct Point { pub lat: f64, pub lon: f64 }
+}
+mod transform {
+    /// Radians, LONGITUDE first.
+    pub struct Coord(pub f64, pub f64);
+}
+mod distance {
+    /// Whole micro-degrees, latitude first.
+    pub struct Fix { pub lat_ude: i64, pub lon_ude: i64 }
+    pub fn great_circle_km(a: &amp;Fix, b: &amp;Fix) -&gt; f64 {
+        let (la1, lo1) = ((a.lat_ude as f64 / 1e6).to_radians(), (a.lon_ude as f64 / 1e6).to_radians());
+        let (la2, lo2) = ((b.lat_ude as f64 / 1e6).to_radians(), (b.lon_ude as f64 / 1e6).to_radians());
+        let h = ((la2 - la1) / 2.0).sin().powi(2) + la1.cos() * la2.cos() * ((lo2 - lo1) / 2.0).sin().powi(2);
+        2.0 * 6371.0 * h.sqrt().asin()
+    }
+}</div><div class="lbl">WRITTEN (the facade)</div><div class="code">/// The facade: one place type, conversions to and from every library in one file.
+#[derive(Debug, Clone, Copy)]
+pub struct Place { pub lat_deg: f64, pub lon_deg: f64 }
+
+impl From&lt;&amp;lidar::Point&gt; for Place {
+    fn from(p: &amp;lidar::Point) -&gt; Self { Place { lat_deg: p.lat, lon_deg: p.lon } }
+}
+impl From&lt;&amp;transform::Coord&gt; for Place {
+    fn from(c: &amp;transform::Coord) -&gt; Self { Place { lat_deg: c.1.to_degrees(), lon_deg: c.0.to_degrees() } }
+}
+impl From&lt;Place&gt; for distance::Fix {
+    fn from(p: Place) -&gt; Self {
+        distance::Fix { lat_ude: (p.lat_deg * 1e6).round() as i64, lon_ude: (p.lon_deg * 1e6).round() as i64 }
+    }
+}
+
+/// Plain to use: two places in, kilometres out.
+pub fn km_between(a: Place, b: Place) -&gt; f64 {
+    distance::great_circle_km(&amp;a.into(), &amp;b.into())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p latlon
+raw pair read as degrees: lat 1.3543 lon 0.2264
+facade: Place { lat_deg: 13.0827, lon_deg: 80.2707 } -&gt; Place { lat_deg: 12.971600000000002, lon_deg: 77.5946 }
+great circle: 290.2 km
+(exit code 0)</div><p>The first line is the trap without a facade: the transform library's pair, read as the LIDAR library's degrees, puts Bengaluru at latitude 1.35, longitude 0.23, in the sea off Africa, and nothing complains. Through the facade: 290 km from Chennai, plain to use. The tiny 12.971600000000002 is chapter 6 waving at you.</p></div><p>So if you write GIS code with latitude and longitude: please offer feature flags to work with the existing standard types, and an easy way to get data in and out. Offer an escape hatch.</p><div class="mentor"><b>The Old Mechanic:</b> When to be clever? Knuth said premature optimisation is the root of all evil. That does not mean &#x27;write terrible code, run the profiler, fix the red part&#x27;. Write good, solid, readable code you could explain to your partner over dinner, in twenty minutes, ideally two. Profile, take timings, find the part that is awful, and there be as clever as you possibly can. Then wrap it, so whoever takes your job, or you after six months, has the faintest idea what is going on.</div><div class="scene"><h3>On the PLC panel</h3><p>A vendor's motion library is clever inside and plain outside: MC_MoveAbsolute with a handful of inputs. Your own clever scan-time trick deserves the same: an FB with a plain interface and a comment that explains it.</p></div><div class="chap"><div class="num">The Driving Lessons · Chapter 6</div><h1>The trip meter that drifts</h1><div class="video">video 4.2.6 · 2.5 Floating Point Numbers (4:15)</div><p class="story">The printer&#x27;s build plate went down 0.04 mm per layer, five thousand layers. Arun added it up on the trip meter and got 199.99. &#x27;The plate travelled 200,&#x27; said the Old Mechanic. &#x27;Your meter counts in a way that cannot hold 0.04 exactly. Count whole micrometres instead, and the meter never drifts.&#x27;</p></div><svg viewBox="0 0 700 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="270" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="155.0" y="50.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">f32 trip meter: 199.99046 mm</text><text x="155.0" y="68.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">after 5000 x 0.04</text><rect x="380" y="20" width="270" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="515.0" y="50.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">i64 counter: 200000 um</text><text x="515.0" y="68.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">= 200.000 mm, exact</text><line x1="308" y1="43" x2="332" y2="67" stroke="#000" stroke-width="4"/><line x1="308" y1="67" x2="332" y2="43" stroke="#000" stroke-width="4"/><path d="M660,55 L666.6666666666666,62.0 L680,47.0" fill="none" stroke="#000" stroke-width="4"/></svg><p>From Python you may expect <code>0.01 + 0.02</code> to give <code>0.03</code>. But Rust implements standard IEEE 754 floating point (look it up if you are curious), and inaccuracy is built into how fractional numbers are stored. A 64-bit float is more accurate than a 32-bit one: his example works in 64 bits; add a few more zeros and it stops working again.</p><div class="scene"><h3>Small sums, money and the build plate</h3><div class="lbl">WRITTEN (floats/src/main.rs)</div><div class="code">fn main() {
+    println!(&quot;--- small sums ---&quot;);
+    println!(&quot;f64 0.01 + 0.02     = {}&quot;, 0.01_f64 + 0.02);
+    println!(&quot;f32 0.01 + 0.02     = {}&quot;, 0.01_f32 + 0.02);
+    println!(&quot;f64 0.1 + 0.2       = {}&quot;, 0.1_f64 + 0.2);
+    println!(&quot;f64 0.001 + 0.002   = {}&quot;, 0.001_f64 + 0.002);
+    println!(&quot;f64 0.0001 + 0.0002 = {}&quot;, 0.0001_f64 + 0.0002);
+    println!(&quot;f64 199.7 + 1.0     = {}&quot;, 199.7_f64 + 1.0);
+    println!(&quot;f32 199.7 + 1.0     = {}&quot;, 199.7_f32 + 1.0);
+    println!(&quot;0.1 + 0.2 == 0.3 ?    {}&quot;, 0.1_f64 + 0.2 == 0.3);
+    println!(&quot;|diff| &lt; 1e-9 ?       {}&quot;, ((0.1_f64 + 0.2) - 0.3).abs() &lt; 1e-9);
+
+    println!(&quot;--- money: one paisa added a million times ---&quot;);
+    let mut f32_rupees = 0.0_f32;
+    let mut f64_rupees = 0.0_f64;
+    let mut dec_rupees = Decimal::ZERO;
+    let paisa = Decimal::new(1, 2); // 0.01
+    for _ in 0..1_000_000 {
+        f32_rupees += 0.01;
+        f64_rupees += 0.01;
+        dec_rupees += paisa;
+    }
+    println!(&quot;f32     {f32_rupees}&quot;);
+    println!(&quot;f64     {f64_rupees}&quot;);
+    println!(&quot;Decimal {dec_rupees}&quot;);
+
+    println!(&quot;--- the build plate: 5000 layers of 0.04 mm ---&quot;);
+    let mut z32 = 0.0_f32;
+    let mut z64 = 0.0_f64;
+    let mut z_um: i64 = 0;
+    for _ in 0..5000 {
+        z32 += 0.04;
+        z64 += 0.04;
+        z_um += 40;
+    }
+    println!(&quot;f32 {z32} mm&quot;);
+    println!(&quot;f64 {z64} mm&quot;);
+    println!(&quot;i64 {z_um} um = {}.{:03} mm&quot;, z_um / 1000, z_um % 1000);
+    println!(&quot;f64 == 200.0 ? {}&quot;, z64 == 200.0);
+}</div></div><div class="scene"><h3>What the meter showed</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p floats
+--- small sums ---
+f64 0.01 + 0.02     = 0.03
+f32 0.01 + 0.02     = 0.03
+f64 0.1 + 0.2       = 0.30000000000000004
+f64 0.001 + 0.002   = 0.003
+f64 0.0001 + 0.0002 = 0.00030000000000000003
+f64 199.7 + 1.0     = 200.7
+f32 199.7 + 1.0     = 200.7
+0.1 + 0.2 == 0.3 ?    false
+|diff| &lt; 1e-9 ?       true
+--- money: one paisa added a million times ---
+f32     9865.224
+f64     10000.000000171856
+Decimal 10000.00
+--- the build plate: 5000 layers of 0.04 mm ---
+f32 199.99046 mm
+f64 199.9999999999945 mm
+i64 200000 um = 200.000 mm
+f64 == 200.0 ? false
+(exit code 0)</div><p>Exactly as he said: 0.01 + 0.02 prints 0.03, two more zeros and it does not. One paisa added a million times: the f32 meter shows 9865.22 rupees, more than 134 rupees gone, never to be seen again; f64 is off in the tenth decimal; the fixed-point <code>Decimal</code> says 10000.00. The build plate: f32 is almost 10 micrometres short after 5000 layers, f64 is close but not equal to 200.0, the whole-micrometre counter is exact.</p></div><p>So: never, ever store money in a float. Your accountants will be upset when a balance gets big enough to lose precision and a few pennies vanish. Floats are not designed to store an exact number; they store an approximation with some precision. Your database probably has a money type (Postgres certainly does): use it. On the Rust side it usually maps to <code>BigDecimal</code> from the crate <code>bigdecimal</code>, pretty much the standard: fixed point, no lost pennies, the numbers add up.</p><div class="road"><b>Today&#x27;s road: the decimal used here</b><br><code>bigdecimal</code> is not in this PC's crate cache (a download needs your word). The money run above uses <code>rust_decimal</code> 1.42.1, which was in the cache: also a fixed-point decimal, the same lesson.</div><p>And never compare two floats with <code>==</code>. They may be very, very close, one ending in ...0001 and the other in ...9999, both fitting the standard, and not equal; sometimes there is more than one way to store the same number, which is even worse. To compare, use the crate <code>approx</code>: helpers to check that numbers are absolutely equal, relatively equal, or equal within a margin of error; its documentation tells you everything. (Not in the cache either; the margin check by hand is in the run above: <code>|diff| &lt; 1e-9</code>.)</p><div class="scene"><h3>Who warns about float == ?</h3><p>Herbert: 'if you write float one equals float two, you get a compiler warning, incomprehensible until you follow the link'. Tried:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy -q -p floats
+(exit code 0)
+
+$ cargo clippy -p floats -- -W clippy::pedantic
+warning: strict comparison of `f32` or `f64`
+  --&gt; floats\src\main.rs:13:42
+   |
+13 |     println!(&quot;0.1 + 0.2 == 0.3 ?    {}&quot;, 0.1_f64 + 0.2 == 0.3);
+   |                                          ^^^^^^^^^^^^^^^^^^^^ help: consider comparing them within some margin of error: `(0.1_f64 + 0.2 - 0.3).abs() &lt; error_margin`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#float_cmp
+   = note: `-W clippy::float-cmp` implied by `-W clippy::pedantic`
+   = help: to override `-W clippy::pedantic` add `#[allow(clippy::float_cmp)]`</div><p>No warning from the compiler, and none from plain Clippy: the lint <code>float_cmp</code> now lives in Clippy's pedantic group. Ask for pedantic (or for the lint by name) and it appears, with the link and a sensible help line.</p></div><p>Porting C code built with the fast-math flag (which relaxes accuracy for trig functions and similar): you will almost never get Rust to give the same numbers. Rust's should be more accurate; the C version faster. If accuracy and precision matter more than speed, use a decimal type; arbitrary-precision numbers, stored effectively as strings, go far beyond the limits of normal numbers. 'I have yet to meet a programmer of more than a few years who was not bitten by something that looked as ordinary as adding 1.0 to 199.7.' (That one happens to print 200.7 here; 0.1 + 0.2 did not.)</p><div class="scene"><h3>On the PLC panel</h3><p>The same rule as a PLC's REAL: position in a DINT of micrometres or encoder counts, converted to mm only for the HMI. Never test REAL = REAL; test ABS(a - b) < tolerance.</p></div><div class="chap"><div class="num">The Driving Lessons · Chapter 7</div><h1>Left- and right-hand drive</h1><div class="video">video 4.2.7 · 2.6 Platform &amp; Feature Specific Code (6:20)</div><p class="story">The same van model was sold in India and in Germany. &#x27;One dashboard,&#x27; said the Old Mechanic, &#x27;the same buttons in the same order. Behind it, the wiring loom for the country. The driver never needs to know which loom is fitted, and the factory never fits both.&#x27;</p></div><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="10" width="200" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="34.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">one dashboard: trait Backend</text><rect x="20" y="90" width="200" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="114.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">text.rs (crossterm)</text><rect x="250" y="90" width="200" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="114.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">native_gl.rs (opengl)</text><rect x="480" y="90" width="200" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="580.0" y="114.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">web_gl.rs (opengl + wasm32)</text><line x1="120" y1="90" x2="300" y2="50" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="350" y1="90" x2="350" y2="50" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="580" y1="90" x2="400" y2="50" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><p>Ninety-nine times out of a hundred Rust code works the same on every platform. Sometimes it is platform- or feature-specific: graphics through OpenGL, Vulkan, and Metal on a Mac. Rust has feature flags, and compiler directives that detect the platform. First question, though: most libraries take care of this for you, and do you even need cross-platform code? Deploying only to Linux, it is fine to use the <code>nix</code> crate (POSIX only, some Linux-only features): you give up compatibility you will never need. Shipping to end users, not in a browser, you will meet Windows and Mac, and everything works until the one thing that is different; 'from experience, it's usually Windows'.</p><p>Feature flags in Cargo.toml change which crates are available: that part is well documented. Less documented is making it work inside your library. His preferred way: multi-file modules (<code>mod whatever;</code>). His example is from bracket-lib, a library he maintains: text rendering through crossterm or graphics through OpenGL, and OpenGL either native or in a browser through WebAssembly (a limited profile). That is where directives turn gnarly: <code>#[cfg(all(not(feature = &quot;opengl&quot;), feature = &quot;crossterm&quot;))]</code>: compile the next line or block only if everything listed is true. The backends cannot be true together, so the attributes stack up: a combinatorial explosion with many backends.</p><div class="scene"><h3>One Renderer, three files</h3><p>Rebuilt in miniature: the same type <code>Renderer</code> exported from three modules, each compiled only for its feature and target, all keeping one trait:</p><div class="lbl">WRITTEN (platform/Cargo.toml)</div><div class="code">[features]
+default = [&quot;crossterm&quot;]
+crossterm = []
+opengl = []</div><div class="lbl">WRITTEN (platform/src/backend/mod.rs)</div><div class="code">//! One `Renderer` type for the rest of the program; which file builds it is decided by features and target.
+
+/// The interface every backend keeps.
+pub trait Backend {
+    fn name(&amp;self) -&gt; &amp;&#x27;static str;
+    fn draw_layer(&amp;self, layer: u32) -&gt; String;
+}
+
+#[cfg(all(feature = &quot;crossterm&quot;, not(feature = &quot;opengl&quot;)))]
+mod text;
+#[cfg(all(feature = &quot;crossterm&quot;, not(feature = &quot;opengl&quot;)))]
+pub use text::Renderer;
+
+#[cfg(all(feature = &quot;opengl&quot;, not(target_arch = &quot;wasm32&quot;)))]
+mod native_gl;
+#[cfg(all(feature = &quot;opengl&quot;, not(target_arch = &quot;wasm32&quot;)))]
+pub use native_gl::Renderer;
+
+#[cfg(all(feature = &quot;opengl&quot;, target_arch = &quot;wasm32&quot;))]
+mod web_gl;
+#[cfg(all(feature = &quot;opengl&quot;, target_arch = &quot;wasm32&quot;))]
+pub use web_gl::Renderer;
+
+#[cfg(not(any(feature = &quot;crossterm&quot;, feature = &quot;opengl&quot;)))]
+compile_error!(&quot;no backend: build with --features crossterm or --features opengl&quot;);</div><div class="lbl">WRITTEN (platform/src/paths/mod.rs: one function, a file per platform)</div><div class="code">#[cfg(windows)]
+mod windows;
+#[cfg(windows)]
+pub use windows::settings_file;
+
+#[cfg(unix)]
+mod unix;
+#[cfg(unix)]
+pub use unix::settings_file;
+
+#[cfg(not(any(windows, unix)))]
+mod other;
+#[cfg(not(any(windows, unix)))]
+pub use other::settings_file;</div></div><div class="scene"><h3>Built with different flags</h3><p>After each build a script looked inside the program file for the backend names:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p platform
+renderer: TEXT backend (crossterm)
+layer 3: ###
+settings: ~\AppData\Roaming\rcnc\machine.json
+(exit code 0)
+  TEXT backend: IN, OPENGL backend: not in, WEBGL backend: not in, browser local storage: not in, AppData: IN
+
+$ cargo run -q -p platform --features opengl
+renderer: OPENGL backend (native window)
+layer 3: [][][]
+settings: ~\AppData\Roaming\rcnc\machine.json
+(exit code 0)
+  TEXT backend: not in, OPENGL backend: IN, WEBGL backend: not in, browser local storage: not in, AppData: IN
+
+$ cargo run -q -p platform --no-default-features
+error: no backend: build with --features crossterm or --features opengl
+  --&gt; platform\src\backend\mod.rs:25:1
+   |
+25 | compile_error!(&quot;no backend: build with --features crossterm or --features opengl&quot;);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+error: could not compile `platform` (bin &quot;platform&quot;) due to 1 previous error
+(exit code 101)</div><p>Only the chosen backend is in the binary: no bloat. With no backend at all, the build stops with the message we wrote. On <code>--features opengl</code> both features are on (crossterm is the default), and the <code>not(feature = &quot;opengl&quot;)</code> rule picks OpenGL.</p></div><p>Platforms: <code>#[cfg(windows)]</code>, Linux, Mac; and <code>unix</code>, basically everything that is not Windows. Tie whole modules to a feature or platform, export the same type with the same interface from each, perhaps a shared trait they all implement, and flag the <code>use</code> as well, importing into one generic module (the hardware abstraction layer) so there is only one <code>Renderer</code>. Teams can split by platform; the build takes the module that matches. Cross-compiling still works: compiling for WebAssembly sets the wasm flag, <code>target_arch = &quot;wasm32&quot;</code>.</p><div class="scene"><h3>Cross-compiling from this Windows PC</h3><p>Three targets and the flags each one sets, then a Linux check and a WebAssembly build:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ rustc --print cfg --target x86_64-pc-windows-msvc
+target_arch=&quot;x86_64&quot;
+target_family=&quot;windows&quot;
+target_os=&quot;windows&quot;
+windows
+
+$ rustc --print cfg --target x86_64-unknown-linux-gnu
+target_arch=&quot;x86_64&quot;
+target_family=&quot;unix&quot;
+target_os=&quot;linux&quot;
+unix
+
+$ rustc --print cfg --target wasm32-unknown-unknown
+target_arch=&quot;wasm32&quot;
+target_family=&quot;wasm&quot;
+target_os=&quot;unknown&quot;
+
+$ cargo check -p platform --target x86_64-unknown-linux-gnu
+(exit code 0)
+
+$ cargo build -p platform --features opengl --target wasm32-unknown-unknown
+(exit code 0)
+  platform.wasm: 1,689,609 bytes; TEXT backend: not in, OPENGL backend: not in, WEBGL backend: IN, browser local storage: IN, AppData: not in</div><p>Linux sets <code>unix</code>, so the unix file (which uses <code>std::os::unix</code>) is compiled and checked here without a Linux machine. WebAssembly is neither windows nor unix: the third settings file and the WebGL backend went in, and nothing else.</p></div><p>It gets messy; some mess is unavoidable. Save yourself complexity by always offering a trait or generic type as the interface, and tag whole files, not single lines. Do not mark this block for Windows and that block for Mac inside one function: it quickly becomes spaghetti, utterly unreadable. Maybe a whole function; better a module 'figure out the file path', marked Windows as a whole, beside its Linux and Mac twins.</p><div class="scene"><h3>Why the tag goes on the file</h3><p>The settings function written once, for Linux only, with no <code>cfg</code>, compiled on this Windows PC:</p><div class="lbl">THE MACHINE SAYS (real run, excerpt)</div><div class="out">$ rustc spaghetti.rs
+error[E0433]: cannot find `unix` in `os`
+  --&gt; spaghetti.rs:3:18
+   |
+ 3 |     use std::os::unix::fs::PermissionsExt;
+   |                  ^^^^ could not find `unix` in `os`
+   |
+...
+error[E0599]: no method named `mode` found for struct `Permissions` in the current scope
+ --&gt; spaghetti.rs:4:66
+  |
+4 |     let mode = std::fs::metadata(&quot;/etc&quot;).map(|m| m.permissions().mode()).unwrap_or(0);
+  |                                                                  ^^^^ method not found in `Permissions`
+error: aborting due to 2 previous errors
+Some errors have detailed explanations: E0433, E0599.
+For more information about an error, try `rustc --explain E0433`.
+(exit code 1)</div><p>On Windows <code>std::os::unix</code> does not exist. Tagged per file, the Windows build never even reads that code.</p></div><div class="mentor"><b>The Old Mechanic:</b> Like everything in Rust: take the complicated thing and give it a simple facade. Whoever does not work on platform code sees one interface; the platform people make it work underneath. Less work, easier teamwork, clearer code.</div><div class="scene"><h3>On the PLC panel</h3><p>One project, several target PLCs: the same POU interfaces, with the I/O mapping and hardware-specific blocks chosen per device. The application code never asks which CPU it runs on.</p></div><div class="chap"><div class="num">Side page · 4.2.8 Module 2 Review (PDF) · 4.2.9 Quiz</div><h1>The Module 2 review</h1><p class="story">Seven printed pages, one per lesson: a summary, the key takeaways, the key concepts. Everything in them is in chapters 1 to 7. The quiz is yours, and stays unopened here.</p></div><table class="t"><tr><th>Lesson</th><th>The review&#x27;s key words</th><th>Ch</th></tr><tr><td>2.0 iterators</td><td>functional vs imperative style; chaining; compiler optimisations; Rayon; <code>.iter()</code> gives <code>&amp;T</code>, <code>.into_iter()</code> moves <code>T</code></td><td>1</td></tr><tr><td>2.1 cloning</td><td>clone, code smell, deep copy, references, smart pointers (an Arc clone only bumps a count)</td><td>2</td></tr><tr><td>2.2 not OOP</td><td>OOP, traits, composition ('A has a B'), borrow checker, idiomatic Rust</td><td>3</td></tr><tr><td>2.3 small functions</td><td>small functions, inlining (by heuristics), readability, testability, composability</td><td>4</td></tr><tr><td>2.4 clever code</td><td>clever code, readability, maintainability, facade (a simple interface hiding a subsystem), premature optimisation</td><td>5</td></tr><tr><td>2.5 floats</td><td>floating point, precision, IEEE 754, fixed point (bigdecimal), approximate comparison (approx)</td><td>6</td></tr><tr><td>2.6 platform code</td><td>cross-platform, feature flags (switched on with cargo arguments), <code>#[cfg(...)]</code>, conditional compilation, abstraction layer</td><td>7</td></tr></table><p>One slip on the paper: page 1 (Lesson 2.0) is headed 'Module 1: Tooling'.</p><div class="chap"><div class="num">The Driving Lessons · Chapter 8</div><h1>The toll road</h1><div class="video">video 4.3.1 · 3.0 TANSTAAFL (3:58)</div><p class="story">The new highway saved an hour. At the end of it stood a toll booth. &#x27;Every faster road has a booth somewhere,&#x27; said the Old Mechanic. &#x27;Sometimes the toll is money, sometimes time, sometimes your patience. Pay it on purpose, and know what you bought.&#x27;</p></div><p>Module 3 is general wisdom Herbert collected over the years. This one comes with a story: long ago, when the internet was young, on a forum for game developers, he talked to someone whose handle was Tanstaafl. For a long time he thought the man was German; in a one-to-one chat he learnt: 'No, I'm from New York, it's an acronym: There Ain't No Such Thing As A Free Lunch.' Probably true in New York, he thought; only later did he see it is a programming idiom to keep in mind always.</p><p>Rust runs fast, and the price is a compiler that is slow compared with other languages: the more optimisations you switch on, the faster the program and the slower the compiler. The same build, three ways:</p><div class="scene"><h3>The primes program: build time against run time</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build --bin primes  (from clean)
+(exit code 0, 2.3 s wall clock)
+$ target/debug/primes.exe
+imperative: 17984 primes in 5.03 s
+iterator:   17984 primes in 4.97 s
+rayon:      17984 primes in 0.72 s (12 threads)
+(exit code 0, 10.8 s wall clock)
+  file size 451,584 bytes
+
+$ cargo build --bin primes --release (from clean)
+(exit code 0, 2.7 s wall clock)
+$ target/release/primes.exe
+imperative: 17984 primes in 0.94 s
+iterator:   17984 primes in 0.95 s
+rayon:      17984 primes in 0.16 s (12 threads)
+(exit code 0, 2.1 s wall clock)
+  file size 247,296 bytes
+
+$ cargo build --bin primes --release (from clean) with lto = fat, codegen-units = 1
+(exit code 0, 4.1 s wall clock)
+$ target/release/primes.exe
+imperative: 17984 primes in 0.94 s
+iterator:   17984 primes in 0.94 s
+rayon:      17984 primes in 0.16 s (12 threads)
+(exit code 0, 2.1 s wall clock)
+  file size 222,208 bytes</div><p>Debug builds in 2.3 s and runs for 10.8 s. Release builds in 2.7 s and runs in 2.1 s. The heaviest optimisation (link-time optimisation over the whole program, one code unit) takes 4.1 s to build and runs in... 2.1 s: the toll was paid and, for this program, nothing was bought except a smaller file (222,208 against 247,296 bytes). Measure before you pay.</p></div><p>Every trade-off in Foundations and in his other classes is exactly that, a trade, not a free lunch:</p><table class="t"><tr><th>You can trade</th><th>for</th><th>His note</th></tr><tr><td>developer time spent optimising</td><td>execution time, cheaper servers and data-centre space</td><td>or the reverse: accept more run time and cost to keep the developers fast. No right answer; your company chooses where on the spectrum</td></tr><tr><td>readability</td><td>performance</td><td>clever code gets messy to look at; more time documenting can keep it maintainable, but 'it's quite a dance' and it takes time: is it worth wading knee-deep into the swamp, when Rust already beats many high-level languages?</td></tr><tr><td>compile time</td><td>execution time and developer speed</td><td>traits, generics and especially macros make the compiler work harder but give a friendly interface; buying the developers a faster computer may be worth it</td></tr></table><div class="mentor"><b>The Old Mechanic:</b> Everything is a trade-off: performance, cost, compile time, development time, the cognitive load of understanding what you look at. Nothing is free.</div><div class="scene"><h3>On the PLC panel</h3><p>A faster task cycle costs CPU load; more diagnostics cost scan time; a richer HMI costs commissioning days. The good engineer knows which toll he is paying.</p></div><div class="chap"><div class="num">The Driving Lessons · Chapter 9</div><h1>The roof box</h1><div class="video">video 4.3.2 · 3.1 YAGNI: You Ain&#x27;t Gonna Need It (4:34)</div><p class="story">Arun fitted the van with a roof box, a bike rack, a second spare wheel and a fridge, for every trip he could imagine. The first delivery went across town. &#x27;You ain&#x27;t gonna need it,&#x27; said the Old Mechanic, and nothing more.</p></div><p>Early in his career Herbert wrote a truly beautiful piece of code. He had sorted through everything that could possibly interact with it and spent a week gold-plating it: by mid-90s Windows DLL standards it did everything, with interfaces for every way you might use it. He sent it to the team and got a one-word reply: 'YAGNI'. Someone explained the acronym: You Ain't Gonna Need It. He still did not get it, so he read how they used his library: one function of the fifty or more he wrote. He still felt good, because it was fine code, but nobody used it: a little depressing. It all got deleted, because compilers then were not as good at removing code you do not use: very depressing. It ended up on a floppy disk in his cupboard; he does not even remember how it worked.</p><div class="scene"><h3>Today the compiler says it for you</h3><p>A library of six ways to count layers, a program that uses one:</p><div class="lbl">THE MACHINE SAYS (real run, excerpt)</div><div class="out">--- yagni.rs ---
+fn layers_for(height_um: u32, layer_um: u32) -&gt; u32 { height_um / layer_um }
+fn layers_for_inches(h: f64, l: f64) -&gt; u32 { (h / l) as u32 }
+fn layers_for_with_shrink(h: u32, l: u32, shrink_ppm: u32) -&gt; u32 { h * (1_000_000 + shrink_ppm) / 1_000_000 / l }
+fn layers_for_async_preview(h: u32, l: u32) -&gt; u32 { h / l }
+fn layers_for_legacy_v1(h: u32, l: u32) -&gt; u32 { h / l }
+fn layers_for_legacy_v1_ex(h: u32, l: u32, _flags: u32) -&gt; u32 { h / l }
+
+fn main() {
+    println!(&quot;{} layers&quot;, layers_for(200_000, 40));
+}
+...
+$ rustc yagni.rs
+warning: function `layers_for_inches` is never used
+ --&gt; yagni.rs:3:4
+  |
+3 | fn layers_for_inches(h: f64, l: f64) -&gt; u32 { (h / l) as u32 }
+  |    ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+...
+warning: function `layers_for_legacy_v1_ex` is never used
+ --&gt; yagni.rs:7:4
+  |
+7 | fn layers_for_legacy_v1_ex(h: u32, l: u32, _flags: u32) -&gt; u32 { h / l }
+  |    ^^^^^^^^^^^^^^^^^^^^^^^
+warning: 5 warnings emitted
+(exit code 0)</div><p>Five warnings, one for each function nobody calls (the three in the middle are cut out here). In a program the compiler does not even keep them. In a library they stay public and quiet, so the question is yours to ask.</p></div><p>A valuable lesson, for life and for development: focus on what your code needs to do, and make the hot path, what you need first, first. You will be brimming with ideas for other uses: great. Note them down, document how you could build them; that is good personal development. But the company pays you for code it is going to use, and you want to avoid the sad-panda moment of a thousand lines written and two of them used (or three: 'I put up three fingers and said two').</p><p>His advice to lower-level managers: walk around saying 'YAGNI' to your junior developers. Do not explain, look wise, look grumpy, walk past; when someone asks, explain. Otherwise you end up writing Windows: one of the most amazing pieces of code ever written, which never throws anything away. There are still calls for parts of 16-bit Windows from the early 90s: CreateWindow, CreateWindowEx, 'with options', 'with options Ex', version after version, never removable because code from twenty years ago must still run.</p><div class="mentor"><b>The Old Mechanic:</b> Focus on what you need and finish the project. If your idea really matters, go and talk to the people who will use your code; persuade them they want it, and then you ARE going to need it. That is the other way to use YAGNI. Do not invent things just because they are cool.</div><div class="scene"><h3>On the PLC panel</h3><p>The library full of function blocks 'for the next machine' that nobody ever instantiates, and that every new engineer must still read to find the three that run.</p></div><div class="chap"><div class="num">The Driving Lessons · Chapter 10</div><h1>Doors and corners</h1><div class="video">video 4.3.3 · 3.2 Domain Boundaries (4:50)</div><p class="story">The van crossed the border twice a week. Both customs offices were friendly, both followed their rules, and every month a load was still held up: one office wanted the weight in kilograms, the other read it as pounds. &#x27;Nothing wrong on either side,&#x27; said the Old Mechanic. &#x27;Everything wrong in the middle.&#x27;</p></div><svg viewBox="0 0 700 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="220" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="130.0" y="50.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">team one&#x27;s code</text><text x="130.0" y="67.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">unit tests: all pass</text><rect x="460" y="20" width="220" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="570.0" y="50.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">team two&#x27;s code</text><text x="570.0" y="67.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">unit tests: all pass</text><line x1="240" y1="55" x2="460" y2="55" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="350.0" y="45" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the boundary: the bugs live here</text><line x1="340" y1="70" x2="360" y2="90" stroke="#000" stroke-width="4"/><line x1="340" y1="90" x2="360" y2="70" stroke="#000" stroke-width="4"/></svg><p>In large systems, especially distributed ones, the bugs are at the domain boundaries, together with the things that are technically not bugs but become integration bugs: what you thought you expressed is not what the user of your code thought you expressed. Very common. In one of his books Herbert slipped in a line: 'doors and corners, that's where they get you'. A doorway is a connection between two chunks of code. Team one writes its code and unit-tests it: it works. Team two the same. Join them, and the bugs are almost always where they connect, because something in the documentation was not clear and neither side quite knew what to expect.</p><p>Worst with FFI: you link a C library twenty years old, whose users know its fifteen-year-old bugs and work around them; unless you wade through discussions such as the Linux kernel mailing list you may never learn what not to do. So it is partly communication, partly defensive programming: even if you like team two (down the hall, lunch together), check the preconditions of all data coming in from them, and the postconditions of what you send out; explain what will not work and why, and write it down. Otherwise you get integration issues no unit test in the world catches. Integration testing belongs in your pipeline: test both modules together, do not only mock each other and test in isolation.</p><div class="scene"><h3>Say plainly what you cannot do</h3><p>His line-level advice: 'this function never works if x is less than 3', so make the error message say exactly that, and maybe the docs say why:</p><div class="lbl">WRITTEN (domain/src/main.rs)</div><div class="code">#[derive(Debug)]
+enum JobError {
+    LayerTooThin { asked_um: u32, min_um: u32 },
+    PartTooTall { asked_mm: u32, max_mm: u32 },
+}
+
+impl std::fmt::Display for JobError {
+    fn fmt(&amp;self, f: &amp;mut std::fmt::Formatter) -&gt; std::fmt::Result {
+        match self {
+            JobError::LayerTooThin { asked_um, min_um } =&gt; write!(
+                f,
+                &quot;layer of {asked_um} um refused: the recoater cannot spread powder thinner than {min_um} um&quot;
+            ),
+            JobError::PartTooTall { asked_mm, max_mm } =&gt; {
+                write!(f, &quot;part of {asked_mm} mm refused: the build plate travels {max_mm} mm at most&quot;)
+            }
+        }
+    }
+}
+
+/// Number of layers for a part.
+///
+/// # Errors
+/// `LayerTooThin` below 20 um (the recoater&#x27;s limit), `PartTooTall` above 200 mm (Z travel).
+fn layers_for(height_mm: u32, layer_um: u32) -&gt; Result&lt;u32, JobError&gt; {
+    if layer_um &lt; 20 {
+        return Err(JobError::LayerTooThin { asked_um: layer_um, min_um: 20 });
+    }
+    if height_mm &gt; 200 {
+        return Err(JobError::PartTooTall { asked_mm: height_mm, max_mm: 200 });
+    }
+    Ok(height_mm * 1000 / layer_um)
+}
+
+#[inline(never)]</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p domain --release
+200 mm at 40 um: 5000 layers
+200 mm at 10 um: layer of 10 um refused: the recoater cannot spread powder thinner than 20 um
+250 mm at 40 um: part of 250 mm refused: the build plate travels 200 mm at most</div><p>Whoever calls it with a 10 um layer learns the reason from the message, not from a meeting.</p></div><p>Boundaries are also where performance problems appear. Sharing data through network calls is great, and on one box through localhost it is almost instant; across several boxes you add bandwidth. Calling Go from C or Rust and back costs a small delay for marshalling (much faster than it was, but always there). Even creating a thread and sending it data is the same question. Do enough work to justify the call: making a network connection is probably the slowest thing you do if your functions are tiny, 'a hundred, two hundred microseconds on some platforms', and worse when far away.</p><div class="scene"><h3>What one request costs, on this PC</h3><p>The same tiny job (add one) a thousand times: as a function call, as a round trip to a worker thread, and as a fresh localhost TCP connection each time:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">1000 requests each: x=1000 y=1000 z=1000
+function call                 1 ns
+thread round trip           864 ns  (720x the call)
+localhost TCP + new      176698 ns  (147249x the call)
+(exit code 0)
+
+function call                 1 ns
+thread round trip           819 ns  (682x the call)
+localhost TCP + new      186892 ns  (155743x the call)
+(exit code 0)</div><p>A function call: about 1 ns. A thread round trip: about 864 ns. A new localhost connection: about 176 microseconds, right where Herbert said, and that is without leaving the machine.</p></div><div class="mentor"><b>The Old Mechanic:</b> Think about how your benchmarks meet your external dependencies, and remember those are where the bugs happen; they are communication bugs more than code bugs. Keep the conversation open, so what you send is what they think you send, and what they do with it is what you think they do. That is why architects have the jobs they have.</div><div class="scene"><h3>On the PLC panel</h3><p>Two controllers on a fieldbus, each commissioned alone and both fine: the trouble is the byte order, the scaling and the unit of the shared words. Write the interface list first, and check every received value's range.</p></div><div class="chap"><div class="num">The Driving Lessons · Chapter 11</div><h1>The garage&#x27;s waiting room</h1><div class="video">video 4.3.4 · 3.3 Taming Compile Times (2:50)</div><p class="story">Every change to the van meant an hour in the garage&#x27;s waiting room. The Old Mechanic did not make the mechanics faster. He bought a faster lift, split the van&#x27;s jobs into small bays that work at the same time, and stopped rebuilding the parts that never change.</p></div><p>Herbert loves Go's compiler: write the code, hit compile, it is done. With Rust the program runs very fast, but you wait for the compiler, and as more and more modules come in it gets painful. To keep the team happy: fast storage. More RAM in his laptop helped; a fast M.2 internal drive made a massive difference, 'link times went through the floor'. Beyond a certain amount of RAM, faster storage means faster links. Use workspaces, so you are not recompiling everything every time.</p><div class="scene"><h3>Cargo is very parallel</h3><p>The same crate built from clean on one core and on all twelve; then rebuilt with nothing changed, and with one file touched:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build -p floats -j 1 (from clean, 12 logical cores)
+(exit code 0, 3.8 s wall clock)
+$ cargo build -p floats  (from clean, 12 logical cores)
+(exit code 0, 2.4 s wall clock)
+
+$ cargo build -p domain (nothing changed)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+(exit code 0, 0.1 s wall clock)
+$ cargo build -p domain (main.rs touched)
+   Compiling domain v0.1.0 (ws\domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+(exit code 0, 0.3 s wall clock)</div><p>One core 3.8 s, all cores 2.4 s. Nothing changed: nothing compiled. One file touched: only that crate compiled again, in a fraction of a second. That is incremental compilation: break a big, settled piece of code into its own crate and it compiles once and almost never again, unless the compiler flags change.</p></div><p>Cargo is very parallel; Rust is all about parallelism. Code broken into many small module files compiles a lot faster than a handful of big files, because they compile at the same time and the linker, mostly disk speed, becomes the bottleneck when it combines them.</p><div class="scene"><h3>One target folder for every project</h3><p>An environment variable, <code>CARGO_TARGET_DIR</code>, sends every project's build to the same place. Two shops that both use the decimal crate:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build   (in shop_a, CARGO_TARGET_DIR=&lt;temp&gt;\shared_target)
+   Compiling serde_core v1.0.229
+   Compiling autocfg v1.5.1
+   Compiling serde v1.0.229
+   Compiling rust_decimal v1.42.1
+   Compiling arrayvec v0.7.8
+   Compiling num-traits v0.2.19
+   Compiling shop_a v0.1.0 (&lt;temp&gt;\shop_a)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.14s
+(exit code 0, 2.2 s wall clock)
+
+$ cargo build   (in shop_b, CARGO_TARGET_DIR=&lt;temp&gt;\shared_target)
+   Compiling shop_b v0.1.0 (&lt;temp&gt;\shop_b)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+(exit code 0, 0.1 s wall clock)</div><p>The second project compiled only itself: the dependencies were already in the shared folder. His warning: with different compiler flags you cannot rely on everything in a shared folder being compatible, and you get recompiles that way.</p></div><p>And be aware that macros add a whole extra layer of work for the compiler. Use them, they are really cool, but there is no such thing as a free lunch, 'and macros are quite an expensive lunch'.</p><div class="scene"><h3>The price of a derive</h3><p>Four hundred small structs, plain, and the same with five derives each (two of them serde's macros):</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build (from clean) plain_structs
+(exit code 0, 0.2 s wall clock)
+$ cargo build (lib.rs touched) plain_structs
+(exit code 0, 0.1 s wall clock)
+
+$ cargo build (from clean) derived_structs
+(exit code 0, 7.7 s wall clock)
+$ cargo build (lib.rs touched) derived_structs
+(exit code 0, 1.5 s wall clock)</div><p>From clean: 0.2 s plain against 7.7 s derived (the macro machinery itself must be built first). One file touched: 0.1 s against 1.5 s, because every derive runs again on every build of that crate.</p></div><div class="scene"><h3>On the PLC panel</h3><p>A big CODESYS project that downloads the whole application after a one-line change, against one where the settled libraries are compiled once and only the changed POU goes down.</p></div><div class="chap"><div class="num">Side page · 4.3.5 Quiz · 4.3.6 Module 3 Review (PDF)</div><h1>The Module 3 review</h1><p class="story">Four printed pages. The quiz is yours, unopened here.</p></div><table class="t"><tr><th>Lesson</th><th>The review&#x27;s key words</th><th>Ch</th></tr><tr><td>3.0 TANSTAAFL</td><td>(the page under this title repeats Lesson 2.6's text word for word: TANSTAAFL has no summary in any of the reviews; chapter 8 is the summary)</td><td>8</td></tr><tr><td>3.1 YAGNI</td><td>YAGNI, scope creep (requirements growing uncontrolled), complexity, maintainability, the hot path; 'note ideas down, build them when they are required and agreed by users'</td><td>9</td></tr><tr><td>3.2 domain boundaries</td><td>boundaries (API endpoints, calls between modules, inter-process communication), integration bugs, communication bugs, preconditions and postconditions, performance across boundaries; 'document inputs, outputs, errors and when a function may panic'</td><td>10</td></tr><tr><td>3.3 compile times</td><td>compile times, link times, workspaces, parallel compilation, incremental compilation; fast SSD and enough RAM; small crates and modules; macros cost</td><td>11</td></tr></table><div class="chap"><div class="num">The Driving Lessons · Chapter 12</div><h1>The last mile</h1><div class="video">video 4.4.1 · The Best Practices Outro (4:31)</div><p class="story">On the last evening the Old Mechanic did not teach anything new. He walked round the van with Arun and touched each thing they had fixed, one by one, and then handed him four books for the road.</p></div><p>Herbert's summary, in three parts. Tooling: cargo is very powerful, it supports plug-ins, it is extensible. Format your code, and connect git to the formatter so unformatted code is never committed: that has nasty repercussions in a shared repository, because blame should show who made a change, not the last person who remembered to run <code>cargo fmt</code>. Clippy is the friend who follows you around nagging you towards idiomatic code; it can be irritating, you learn to live with it, and after a while it stops nagging because you do the right thing. Documentation, everyone's least favourite topic: why it matters, and the Rust way with its tooling. Dependencies: thousands of crates, growing all the time, hard to know the good ones, easy to import a vulnerability or a licence problem; so cargo audit and cargo deny, so you are not caught by a well-known or freshly found vulnerability (the databases update fast) and you do not open-source your project by linking something GPL; keep dependencies up to date; vendor them for repeatable builds. (Book 16.)</p><p>Code: favour iterators (more options in the future, and idiomatic Rust), minimise cloning, do not emulate object-oriented programming, favour small functions; 'don't write clever code' applies to Rust too, but Rust encourages cleverness, so handle it without making something unreadable or unmanageable; the caveats of floating point; the differences between Mac, Windows and Linux. General: TANSTAAFL, always true; YAGNI, do not write what you do not need; the doors and corners between systems, where communication bugs hide more than code bugs; and how to speed up the compiler. (Chapters 1 to 11.)</p><p>With Ultimate Rust Foundations beside it, 'you've got an arsenal to get you going'. His reading list:</p><table class="t"><tr><th>Book</th><th>Why, in his words</th></tr><tr><td>Code Complete (Steve McConnell, Microsoft Press)</td><td>makes you a better programmer in any language</td></tr><tr><td>The Pragmatic Programmer</td><td>the same; it coined 'don't repeat yourself'</td></tr><tr><td>Zero To Production in Rust</td><td>walks through building an enterprise application, from zero to production</td></tr><tr><td>Rust in Action (Tim McNamara)</td><td>short and sweet examples: 'I want to do this with Rust, here is the idiomatic way'</td></tr><tr><td>The Rust Programming Language</td><td>for whenever you are really stuck: the whole language well defined, explained well by Steve Klabnik</td></tr></table><p>'So thank you for joining me.'</p><div class="chap"><div class="num">Side page · 4.5.1 Full Final Review (PDF) · 4.5.2 Final Exam</div><h1>The full final review</h1><p class="story">Nineteen printed pages: the three module reviews one after the other (Module 1 on pages 1 to 8, Module 2 on 9 to 15, Module 3 on 16 to 19). Nothing new beyond them, and the same three slips: page 8 repeats page 7&#x27;s key concepts, page 9 is headed Module 1, page 16 gives TANSTAAFL the platform lesson&#x27;s text. The final exam is yours, unopened here.</p></div><div class="chap"><div class="num">Today's road</div><h1>Where the road has changed</h1><p class="story">Every place where a run on this PC (Rust 1.96, edition 2024) differs from the video, or where something could not be run.</p></div><table class="t"><tr><th>In the video</th><th>Today, on this PC</th><th>Ch</th></tr><tr><td>imperative 187,500 ns vs iterator 62,000 ns</td><td>the first loop also pays for the first print; run again last it is close to the others</td><td>1</td></tr><tr><td>17,984 primes, 1.09 s both ways, Rayon 0.1 s</td><td>17,984; 0.95 s both ways, Rayon 0.16 s (release, 12 threads)</td><td>1</td></tr><tr><td>'a compiler warning' on float ==</td><td>none from rustc or plain Clippy: <code>float_cmp</code> is in Clippy's pedantic group</td><td>6</td></tr><tr><td><code>bigdecimal</code>, <code>approx</code></td><td>not in the crate cache (downloads need your word); <code>rust_decimal</code> and a margin check by hand used instead</td><td>6</td></tr><tr><td>'add 1.0 to 199.7 and be surprised'</td><td>prints 200.7 here; 0.1 + 0.2 and 0.0001 + 0.0002 do surprise</td><td>6</td></tr><tr><td>'more optimisation: faster program'</td><td>lto = fat built slower and ran no faster for the primes program</td><td>8</td></tr><tr><td>new connection '100, 200 microseconds'</td><td>about 176 microseconds on localhost</td><td>10</td></tr><tr><td>Module 3 review, TANSTAAFL page</td><td>a copy of the 2.6 page; no TANSTAAFL summary anywhere</td><td>side</td></tr></table><div class="chap"><div class="num">End of the road</div><h1>What the driver knows now</h1><p class="story">Arun planned his routes, lent the logbook instead of copying it, built his van from parts, kept his trips short, put his shortcut on the map, counted the plate in whole micrometres, fitted one dashboard to every country, paid only the tolls he meant to, left the roof box at home, read the papers at every border and kept the garage quick. 'Ultimate Rust Best Practices, done,' said the Old Mechanic. 'Now drive the machine.'</p></div><table class="t"><tr><th>rcnc, stage S3 (shop-floor quality) and later</th><th>From today</th></tr><tr><td>the hatch-line generator for one layer as an iterator pipeline; all layers with Rayon (S5)</td><td>ch 1</td></tr><tr><td>status passed as <code>&amp;Machine</code>; shared state in an <code>Arc</code> (S5)</td><td>ch 2</td></tr><tr><td><code>Machine</code> has axes, a laser, a recoater: composition, no trait trees</td><td>ch 3</td></tr><tr><td>each command a short function with a test (S3 boss)</td><td>ch 4</td></tr><tr><td>Z and W counted in whole micrometres (5000 x 0.04 mm = 200000 um), mm only on the HMI</td><td>ch 6</td></tr><tr><td>the LinuxCNC HAL part behind <code>#[cfg(target_os = &quot;linux&quot;)]</code>, a simulator elsewhere (S9)</td><td>ch 7</td></tr><tr><td><code>MachineError</code> messages that say the limit and the reason (S3)</td><td>ch 10</td></tr><tr><td>the machine library as its own crate in a workspace</td><td>ch 11</td></tr></table><div class="wisdom">Plan the route, lend before you copy, build from parts, keep trips short, sign your shortcuts, count in whole steps, give every country the same dashboard, know your tolls, leave the roof box, check the papers at the border.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>imperative, functional</td><td>step-by-step instructions / a pipeline of operations on data</td><td>1</td></tr><tr><td>iterator, adapter</td><td>something that hands out items one at a time / a step like filter or map</td><td>1</td></tr><tr><td><code>zip</code>, <code>chain</code>, <code>fold</code>, <code>reduce</code></td><td>pair two iterators / one after another / accumulate / combine pairwise</td><td>1</td></tr><tr><td><code>skip</code>, <code>nth</code>, <code>step_by</code></td><td>drop the first n / take item n / every n-th item</td><td>1</td></tr><tr><td><code>iter()</code>, <code>into_iter()</code></td><td>borrow each item / move each item out (the collection is used up)</td><td>1</td></tr><tr><td>Rayon, <code>into_par_iter</code></td><td>the crate that spreads an iterator over all cores</td><td>1</td></tr><tr><td>code smell</td><td>a sign that something may be wrong; not proof</td><td>2</td></tr><tr><td>deep copy</td><td>a copy of everything, all the way down</td><td>2</td></tr><tr><td>OOP, inheritance</td><td>objects in class trees / a class taking over another's insides</td><td>3</td></tr><tr><td>composition</td><td>a struct made of other structs: A has a B</td><td>3</td></tr><tr><td><code>Any</code>, downcast</td><td>a type checked at run time / turning it back into a concrete type</td><td>3</td></tr><tr><td>inlining</td><td>the compiler pastes a small function's body into the caller</td><td>4</td></tr><tr><td>LTO</td><td>link-time optimisation: optimise across the whole program</td><td>4, 8</td></tr><tr><td>pure function</td><td>changes nothing outside; same input, same output</td><td>4</td></tr><tr><td>facade</td><td>a simple interface in front of something complicated</td><td>5</td></tr><tr><td>premature optimisation, profiler</td><td>making code fast before knowing where it is slow / the tool that measures where the time goes</td><td>5</td></tr><tr><td>IEEE 754</td><td>the standard for floating-point numbers</td><td>6</td></tr><tr><td>fixed point, decimal</td><td>a number with a fixed count of decimal places, exact</td><td>6</td></tr><tr><td>fast-math</td><td>a C compiler flag that trades accuracy for speed</td><td>6</td></tr><tr><td>feature flag, <code>#[cfg]</code></td><td>an optional part of a crate / compile this only when a condition holds</td><td>7</td></tr><tr><td>target, cross-compiling</td><td>the platform you build for / building for another platform</td><td>7</td></tr><tr><td><code>compile_error!</code></td><td>stop the build with your own message</td><td>7</td></tr><tr><td>TANSTAAFL, YAGNI</td><td>There Ain't No Such Thing As A Free Lunch / You Ain't Gonna Need It</td><td>8, 9</td></tr><tr><td>hot path, scope creep</td><td>the code that runs most / requirements that keep growing</td><td>9</td></tr><tr><td>domain boundary</td><td>where two parts, teams or programs meet</td><td>10</td></tr><tr><td>precondition, postcondition</td><td>what must hold before a call / what the call promises after</td><td>10</td></tr><tr><td>integration test</td><td>testing parts together, not each alone</td><td>10</td></tr><tr><td>marshalling</td><td>packing data to cross from one language or process to another</td><td>10</td></tr><tr><td>incremental compilation, <code>CARGO_TARGET_DIR</code></td><td>only recompiling what changed / where cargo puts its build output</td><td>11</td></tr><tr><td>derive macro</td><td>code the compiler writes for you from <code>#[derive(...)]</code></td><td>11</td></tr></table></body></html>

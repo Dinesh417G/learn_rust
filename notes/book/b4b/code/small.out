@@ -1,0 +1,29 @@
+--- small.rs ---
+fn layer_height_um(layer: u32) -> u32 {
+    layer * 40
+}
+
+fn is_recoat_check(layer: u32) -> bool {
+    layer % 10 == 0
+}
+
+fn main() {
+    let n = std::env::args().count() as u32 * 5000; // known only when the program runs
+    let checked: u32 = (1..=n).filter(|l| is_recoat_check(*l)).map(layer_height_um).sum();
+    let plate = layer_height_um(5000); // every input known at compile time
+    println!("{checked} {plate}");
+}
+
+$ rustc --emit asm -C opt-level=0 small.rs
+(exit code 0)
+  functions defined in the assembly: 19; ours: is_recoat_check, layer_height_um, main
+  call instructions to layer_height_um / is_recoat_check: 3
+  the constant 200000 (= 5000 x 40) appears: no
+  assembly lines: 2767
+
+$ rustc --emit asm -C opt-level=3 small.rs
+(exit code 0)
+  functions defined in the assembly: 3; ours: main
+  call instructions to layer_height_um / is_recoat_check: 0
+  the constant 200000 (= 5000 x 40) appears: addl	$200000, %r14d
+  assembly lines: 587

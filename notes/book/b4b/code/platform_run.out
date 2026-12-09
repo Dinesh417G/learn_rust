@@ -1,0 +1,22 @@
+$ cargo run -q -p platform
+renderer: TEXT backend (crossterm)
+layer 3: ###
+settings: ~\AppData\Roaming\rcnc\machine.json
+(exit code 0)
+  TEXT backend: IN, OPENGL backend: not in, WEBGL backend: not in, browser local storage: not in, AppData: IN
+
+$ cargo run -q -p platform --features opengl
+renderer: OPENGL backend (native window)
+layer 3: [][][]
+settings: ~\AppData\Roaming\rcnc\machine.json
+(exit code 0)
+  TEXT backend: not in, OPENGL backend: IN, WEBGL backend: not in, browser local storage: not in, AppData: IN
+
+$ cargo run -q -p platform --no-default-features
+error: no backend: build with --features crossterm or --features opengl
+  --> platform\src\backend\mod.rs:25:1
+   |
+25 | compile_error!("no backend: build with --features crossterm or --features opengl");
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+error: could not compile `platform` (bin "platform") due to 1 previous error
+(exit code 101)

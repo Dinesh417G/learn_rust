@@ -1,0 +1,39 @@
+$ cargo clippy -q -p floats
+(exit code 0)
+
+$ cargo clippy -p floats -- -W clippy::pedantic
+warning: strict comparison of `f32` or `f64`
+  --> floats\src\main.rs:13:42
+   |
+13 |     println!("0.1 + 0.2 == 0.3 ?    {}", 0.1_f64 + 0.2 == 0.3);
+   |                                          ^^^^^^^^^^^^^^^^^^^^ help: consider comparing them within some margin of error: `(0.1_f64 + 0.2 - 0.3).abs() < error_margin`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#float_cmp
+   = note: `-W clippy::float-cmp` implied by `-W clippy::pedantic`
+   = help: to override `-W clippy::pedantic` add `#[allow(clippy::float_cmp)]`
+warning: strict comparison of `f32` or `f64`
+  --> floats\src\main.rs:42:35
+   |
+42 |     println!("f64 == 200.0 ? {}", z64 == 200.0);
+   |                                   ^^^^^^^^^^^^ help: consider comparing them within some margin of error: `(z64 - 200.0).abs() < error_margin`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#float_cmp
+(exit code 0)
+
+$ cargo clippy -p floats -- -W clippy::float_cmp
+warning: strict comparison of `f32` or `f64`
+  --> floats\src\main.rs:13:42
+   |
+13 |     println!("0.1 + 0.2 == 0.3 ?    {}", 0.1_f64 + 0.2 == 0.3);
+   |                                          ^^^^^^^^^^^^^^^^^^^^ help: consider comparing them within some margin of error: `(0.1_f64 + 0.2 - 0.3).abs() < error_margin`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#float_cmp
+   = note: requested on the command line with `-W clippy::float-cmp`
+warning: strict comparison of `f32` or `f64`
+  --> floats\src\main.rs:42:35
+   |
+42 |     println!("f64 == 200.0 ? {}", z64 == 200.0);
+   |                                   ^^^^^^^^^^^^ help: consider comparing them within some margin of error: `(z64 - 200.0).abs() < error_margin`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#float_cmp
+(exit code 0)

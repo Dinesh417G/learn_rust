@@ -1,0 +1,23 @@
+$ rustc --print cfg --target x86_64-pc-windows-msvc
+target_arch="x86_64"
+target_family="windows"
+target_os="windows"
+windows
+
+$ rustc --print cfg --target x86_64-unknown-linux-gnu
+target_arch="x86_64"
+target_family="unix"
+target_os="linux"
+unix
+
+$ rustc --print cfg --target wasm32-unknown-unknown
+target_arch="wasm32"
+target_family="wasm"
+target_os="unknown"
+
+$ cargo check -p platform --target x86_64-unknown-linux-gnu
+(exit code 0)
+
+$ cargo build -p platform --features opengl --target wasm32-unknown-unknown
+(exit code 0)
+  platform.wasm: 1,689,609 bytes; TEXT backend: not in, OPENGL backend: not in, WEBGL backend: IN, browser local storage: IN, AppData: not in

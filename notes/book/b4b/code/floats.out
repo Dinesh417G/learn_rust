@@ -1,0 +1,28 @@
+$ cargo run -q -p floats
+--- small sums ---
+f64 0.01 + 0.02     = 0.03
+f32 0.01 + 0.02     = 0.03
+f64 0.1 + 0.2       = 0.30000000000000004
+f64 0.001 + 0.002   = 0.003
+f64 0.0001 + 0.0002 = 0.00030000000000000003
+f64 199.7 + 1.0     = 200.7
+f32 199.7 + 1.0     = 200.7
+0.1 + 0.2 == 0.3 ?    false
+|diff| < 1e-9 ?       true
+--- money: one paisa added a million times ---
+f32     9865.224
+f64     10000.000000171856
+Decimal 10000.00
+--- the build plate: 5000 layers of 0.04 mm ---
+f32 199.99046 mm
+f64 199.9999999999945 mm
+i64 200000 um = 200.000 mm
+f64 == 200.0 ? false
+(exit code 0)
+
+--- the build plate: 5000 layers of 0.04 mm ---
+f32 199.99046 mm
+f64 199.9999999999945 mm
+i64 200000 um = 200.000 mm
+f64 == 200.0 ? false
+(exit code 0)

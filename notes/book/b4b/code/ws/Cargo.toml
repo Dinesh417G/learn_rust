@@ -1,0 +1,3 @@
+[workspace]
+members = ["greetings", "depot", "employees", "latlon", "floats", "platform", "domain"]
+resolver = "3"

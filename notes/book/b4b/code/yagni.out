@@ -1,0 +1,42 @@
+--- yagni.rs ---
+fn layers_for(height_um: u32, layer_um: u32) -> u32 { height_um / layer_um }
+fn layers_for_inches(h: f64, l: f64) -> u32 { (h / l) as u32 }
+fn layers_for_with_shrink(h: u32, l: u32, shrink_ppm: u32) -> u32 { h * (1_000_000 + shrink_ppm) / 1_000_000 / l }
+fn layers_for_async_preview(h: u32, l: u32) -> u32 { h / l }
+fn layers_for_legacy_v1(h: u32, l: u32) -> u32 { h / l }
+fn layers_for_legacy_v1_ex(h: u32, l: u32, _flags: u32) -> u32 { h / l }
+
+fn main() {
+    println!("{} layers", layers_for(200_000, 40));
+}
+
+$ rustc yagni.rs
+warning: function `layers_for_inches` is never used
+ --> yagni.rs:3:4
+  |
+3 | fn layers_for_inches(h: f64, l: f64) -> u32 { (h / l) as u32 }
+  |    ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+warning: function `layers_for_with_shrink` is never used
+ --> yagni.rs:4:4
+  |
+4 | fn layers_for_with_shrink(h: u32, l: u32, shrink_ppm: u32) -> u32 { h * (1_000_000 + shrink_ppm) / 1_000_000 / l }
+  |    ^^^^^^^^^^^^^^^^^^^^^^
+warning: function `layers_for_async_preview` is never used
+ --> yagni.rs:5:4
+  |
+5 | fn layers_for_async_preview(h: u32, l: u32) -> u32 { h / l }
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^
+warning: function `layers_for_legacy_v1` is never used
+ --> yagni.rs:6:4
+  |
+6 | fn layers_for_legacy_v1(h: u32, l: u32) -> u32 { h / l }
+  |    ^^^^^^^^^^^^^^^^^^^^
+warning: function `layers_for_legacy_v1_ex` is never used
+ --> yagni.rs:7:4
+  |
+7 | fn layers_for_legacy_v1_ex(h: u32, l: u32, _flags: u32) -> u32 { h / l }
+  |    ^^^^^^^^^^^^^^^^^^^^^^^
+warning: 5 warnings emitted
+(exit code 0)

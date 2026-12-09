@@ -1,0 +1,32 @@
+$ cargo run -q -p greetings --bin find_row
+imperative: Bonjour
+filter + for_each: Bonjour
+find: Bonjour
+imperative again: Bonjour
+imperative           35700 ns
+filter + for_each     5200 ns
+find                  4300 ns
+imperative again      5700 ns
+(exit code 0)
+
+$ cargo run -q -p greetings --bin find_row --release
+imperative: Bonjour
+filter + for_each: Bonjour
+find: Bonjour
+imperative again: Bonjour
+imperative           30900 ns
+filter + for_each     3400 ns
+find                  3000 ns
+imperative again      4600 ns
+(exit code 0)
+
+$ cargo run -q -p greetings --bin find_row --release
+imperative: Bonjour
+filter + for_each: Bonjour
+find: Bonjour
+imperative again: Bonjour
+imperative           24400 ns
+filter + for_each     3500 ns
+find                  2800 ns
+imperative again      4200 ns
+(exit code 0)

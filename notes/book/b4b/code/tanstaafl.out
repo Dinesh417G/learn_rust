@@ -1,0 +1,26 @@
+$ cargo build --bin primes  (from clean)
+(exit code 0, 2.3 s wall clock)
+$ target/debug/primes.exe
+imperative: 17984 primes in 5.03 s
+iterator:   17984 primes in 4.97 s
+rayon:      17984 primes in 0.72 s (12 threads)
+(exit code 0, 10.8 s wall clock)
+  file size 451,584 bytes
+
+$ cargo build --bin primes --release (from clean)
+(exit code 0, 2.7 s wall clock)
+$ target/release/primes.exe
+imperative: 17984 primes in 0.94 s
+iterator:   17984 primes in 0.95 s
+rayon:      17984 primes in 0.16 s (12 threads)
+(exit code 0, 2.1 s wall clock)
+  file size 247,296 bytes
+
+$ cargo build --bin primes --release (from clean) with lto = fat, codegen-units = 1
+(exit code 0, 4.1 s wall clock)
+$ target/release/primes.exe
+imperative: 17984 primes in 0.94 s
+iterator:   17984 primes in 0.94 s
+rayon:      17984 primes in 0.16 s (12 threads)
+(exit code 0, 2.1 s wall clock)
+  file size 222,208 bytes

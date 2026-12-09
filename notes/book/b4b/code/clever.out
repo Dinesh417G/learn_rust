@@ -1,0 +1,5 @@
+$ cargo run -q -p latlon
+raw pair read as degrees: lat 1.3543 lon 0.2264
+facade: Place { lat_deg: 13.0827, lon_deg: 80.2707 } -> Place { lat_deg: 12.971600000000002, lon_deg: 77.5946 }
+great circle: 290.2 km
+(exit code 0)

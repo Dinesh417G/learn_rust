@@ -1,0 +1,12 @@
+$ cargo build -p floats -j 1 (from clean, 12 logical cores)
+(exit code 0, 3.8 s wall clock)
+$ cargo build -p floats  (from clean, 12 logical cores)
+(exit code 0, 2.4 s wall clock)
+
+$ cargo build -p domain (nothing changed)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+(exit code 0, 0.1 s wall clock)
+$ cargo build -p domain (main.rs touched)
+   Compiling domain v0.1.0 (ws\domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+(exit code 0, 0.3 s wall clock)

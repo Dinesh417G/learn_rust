@@ -1,0 +1,10 @@
+$ cargo run -q -p greetings --bin chains
+zip:     ["Mon:12", "Tue:15", "Wed:11", "Thu:18", "Fri:14"]
+chain:   ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+fold:    70 layers
+reduce:  Some(18)
+sum 70 min Some(11) max Some(18) count 5
+skip(2): ["Wed", "Thu", "Fri"]
+nth(3):  Some("Thu")
+step_by: ["Mon", "Wed", "Fri"]
+(exit code 0)

@@ -27,6 +27,8 @@ Tools on this PC: rustfmt 1.9.0, clippy 0.1.96, cargo-deny 0.20.2, cargo-audit 0
 0.19.0, advisory DB cached. Refreshing the advisory DB or the crate index is a download: the student's word first.
 
 ## Book 17 · Modules 2-3 + outro (folder `notes/book/b4b`)
+DONE 2026-12-09: `books/17_best_practices_2_driving_lessons.pdf` (44 pages, The Driving Lessons).
+
 | Item | What | Length |
 |---|---|---|
 | 4.2.1-4.2.7 | Iterators, cloning, not OOP, small functions, clever code, floats, platform code | 35 min |

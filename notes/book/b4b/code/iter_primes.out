@@ -1,0 +1,11 @@
+$ cargo run -q -p greetings --bin primes
+imperative: 17984 primes in 5.01 s
+iterator:   17984 primes in 4.99 s
+rayon:      17984 primes in 0.71 s (12 threads)
+(exit code 0)
+
+$ cargo run -q -p greetings --bin primes --release
+imperative: 17984 primes in 0.95 s
+iterator:   17984 primes in 0.94 s
+rayon:      17984 primes in 0.16 s (12 threads)
+(exit code 0)

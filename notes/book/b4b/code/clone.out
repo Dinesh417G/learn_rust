@@ -1,0 +1,15 @@
+$ cargo run -q -p depot --release
+clone, then give away: 1000 faults in     71993 us
+lend a reference:      1000 faults in     12271 us
+clone the Arc:         1000 faults in      9668 us
+Arc::clone alone:              0 ns, strong count 2
+deep clone alone:          38223 us, 1000000 lines copied
+(exit code 0)
+
+$ cargo run -q -p depot --release
+clone, then give away: 1000 faults in     68842 us
+lend a reference:      1000 faults in     12725 us
+clone the Arc:         1000 faults in     10021 us
+Arc::clone alone:            100 ns, strong count 2
+deep clone alone:          39528 us, 1000000 lines copied
+(exit code 0)

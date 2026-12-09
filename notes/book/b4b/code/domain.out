@@ -1,0 +1,14 @@
+$ cargo run -q -p domain --release
+200 mm at 40 um: 5000 layers
+200 mm at 10 um: layer of 10 um refused: the recoater cannot spread powder thinner than 20 um
+250 mm at 40 um: part of 250 mm refused: the build plate travels 200 mm at most
+1000 requests each: x=1000 y=1000 z=1000
+function call                 1 ns
+thread round trip           864 ns  (720x the call)
+localhost TCP + new      176698 ns  (147249x the call)
+(exit code 0)
+
+function call                 1 ns
+thread round trip           819 ns  (682x the call)
+localhost TCP + new      186892 ns  (155743x the call)
+(exit code 0)

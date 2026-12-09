@@ -1,0 +1,42 @@
+--- spaghetti.rs ---
+fn settings_file() -> String {
+    use std::os::unix::fs::PermissionsExt;
+    let mode = std::fs::metadata("/etc").map(|m| m.permissions().mode()).unwrap_or(0);
+    format!("/etc/rcnc/machine.json ({mode:o})")
+}
+
+fn main() {
+    println!("{}", settings_file());
+}
+
+$ rustc spaghetti.rs
+error[E0433]: cannot find `unix` in `os`
+  --> spaghetti.rs:3:18
+   |
+ 3 |     use std::os::unix::fs::PermissionsExt;
+   |                  ^^^^ could not find `unix` in `os`
+   |
+note: found an item that was configured out
+  --> ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\std\src\os\mod.rs:36:9
+   |
+29 |     doc,
+   |     --- the item is gated here
+...
+36 | pub mod unix {}
+   |         ^^^^
+note: found an item that was configured out
+  --> ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\std\src\os\mod.rs:85:9
+   |
+84 | #[cfg(all(not(target_os = "hermit"), any(unix, doc)))]
+   |                                         ----------- the item is gated here
+85 | pub mod unix;
+   |         ^^^^
+error[E0599]: no method named `mode` found for struct `Permissions` in the current scope
+ --> spaghetti.rs:4:66
+  |
+4 |     let mode = std::fs::metadata("/etc").map(|m| m.permissions().mode()).unwrap_or(0);
+  |                                                                  ^^^^ method not found in `Permissions`
+error: aborting due to 2 previous errors
+Some errors have detailed explanations: E0433, E0599.
+For more information about an error, try `rustc --explain E0433`.
+(exit code 1)

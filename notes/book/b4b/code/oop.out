@@ -1,0 +1,46 @@
+$ cargo run -q -p employees
+OOP:         Arun / Rustpur
+composition: Arun Kumar / - / 100
+composition: Arun KUMAR / Rustpur / 120 (Print shop)
+(exit code 0)
+
+--- getters.rs ---
+struct Employee {
+    name: String,
+    salary: u32,
+}
+
+impl Employee {
+    fn name_mut(&mut self) -> &mut String { &mut self.name }
+    fn salary(&self) -> &u32 { &self.salary }
+}
+
+fn main() {
+    let mut e = Employee { name: "Arun".into(), salary: 100 };
+
+    // Reaching down into the fields: two borrows of two different parts, fine.
+    let n = &mut e.name;
+    let s = &e.salary;
+    n.push_str(" K");
+    println!("{n} {s}");
+
+    // The same through getters: the first call borrows ALL of e mutably.
+    let n = e.name_mut();
+    let s = e.salary();
+    n.push_str("!");
+    println!("{n} {s}");
+}
+
+$ rustc getters.rs
+error[E0502]: cannot borrow `e` as immutable because it is also borrowed as mutable
+  --> getters.rs:23:13
+   |
+22 |     let n = e.name_mut();
+   |             - mutable borrow occurs here
+23 |     let s = e.salary();
+   |             ^ immutable borrow occurs here
+24 |     n.push_str("!");
+   |     - mutable borrow later used here
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0502`.
+(exit code 1)

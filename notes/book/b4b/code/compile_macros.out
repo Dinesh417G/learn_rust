@@ -1,0 +1,9 @@
+$ cargo build (from clean) plain_structs
+(exit code 0, 0.2 s wall clock)
+$ cargo build (lib.rs touched) plain_structs
+(exit code 0, 0.1 s wall clock)
+
+$ cargo build (from clean) derived_structs
+(exit code 0, 7.7 s wall clock)
+$ cargo build (lib.rs touched) derived_structs
+(exit code 0, 1.5 s wall clock)

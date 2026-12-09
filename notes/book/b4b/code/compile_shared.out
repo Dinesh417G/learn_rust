@@ -1,0 +1,15 @@
+$ cargo build   (in shop_a, CARGO_TARGET_DIR=<temp>\shared_target)
+   Compiling serde_core v1.0.229
+   Compiling autocfg v1.5.1
+   Compiling serde v1.0.229
+   Compiling rust_decimal v1.42.1
+   Compiling arrayvec v0.7.8
+   Compiling num-traits v0.2.19
+   Compiling shop_a v0.1.0 (<temp>\shop_a)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.14s
+(exit code 0, 2.2 s wall clock)
+
+$ cargo build   (in shop_b, CARGO_TARGET_DIR=<temp>\shared_target)
+   Compiling shop_b v0.1.0 (<temp>\shop_b)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+(exit code 0, 0.1 s wall clock)
