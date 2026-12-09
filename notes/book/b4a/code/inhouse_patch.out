@@ -1,0 +1,18 @@
+--- app2/Cargo.toml ---
+[package]
+name = "app2"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "demo"
+
+[dependencies]
+uuid = { version = "1", features = ["v4"] }
+
+[patch.crates-io]
+uuid = { path = "../uuid" }
+
+$ cargo run
+the office copy of uuid
+<a fresh v4 uuid>
+(exit code 0)

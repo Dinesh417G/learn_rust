@@ -49,6 +49,14 @@ cargo-watch 8.5.3) showed, filled in after `code/ws_run.py`.
   customizations, but stay as close to the Rust formatting standard as you can, especially when sharing code.
 - Review PDF adds: `cargo fmt --check` verifies without making changes.
 
+- (note, `fmt_check.out`, `fmt_after.out`, `fmt_skip_file.out`, `hook.out`, `watch.out`: `cargo fmt --check` exits
+  1 and prints a diff per file; `#[rustfmt::skip]` on the consts module is left out. `ignore = [...]` in rustfmt.toml
+  is refused on stable rustfmt 1.9.0 ("unstable features are only available in nightly channel") and the generated
+  file is formatted anyway. Stable ways tried: `#[rustfmt::skip]` on the line `mod generated;` keeps the whole file
+  out (works); a `// @generated` comment at the top did NOT keep it out. A 4-line pre-commit hook in a fresh repo
+  refused the commit ("There are some code style issues. / Run cargo fmt first.", exit 1), passed after cargo fmt.
+  `cargo watch -x fmt` (cargo-watch 8.5.3) reformatted `fn  main( )  {` to `fn main() {` a moment after the save.)
+
 ## 4.1.2 1.1 Clippy (the linter) (6:07)
 - Clippy: "not to be confused with the old annoying paperclip from Microsoft Office", the name was surely inspired
   by it. A linter: looks at your code and suggests improvements, beyond compiler errors and warnings.
@@ -76,6 +84,11 @@ cargo-watch 8.5.3) showed, filled in after `code/ws_run.py`.
   the CI pipeline; he does not recommend it: 99 % of the time Clippy is right, 1 % it drives you crazy.
 - Review PDF adds: attributes `#[allow]`, `#[warn]`, `#[deny]`; `#[allow(clippy::lint_name)]` to suppress one Clippy
   warning in a targeted way; "idiomatic Rust".
+
+- (note, `clippy*.out`: the dead_code warning comes from rustc, the needless_range_loop from Clippy ("for <item> in
+  &numbers"); after the fix plus `#[allow(dead_code)]` with a reason, clippy is silent. Pedantic on an 11-line
+  average(): 3 warnings: needless_pass_by_value (take `&[i32]`), cast_lossless (`f64::from`), cast_precision_loss
+  (usize to f64). The "print item directly" tip is uninlined_format_args.)
 
 ## 4.1.3 1.2 Documentation (9:08)
 - "The best practice that everybody knows and nobody likes". He admits letting GitHub Copilot document some of his
@@ -116,6 +129,14 @@ cargo-watch 8.5.3) showed, filled in after `code/ws_run.py`.
   AI. Turn on missing_docs early; ask your managers about the company's documentation standards.
 - Review PDF adds: cargo doc writes `target/doc`; Documentation Tests are run by `cargo test`.
 
+- (note, `docs_*.out`: `#![warn(missing_docs)]` flags the one undocumented pub fn. The missing `# Safety` warning comes
+  from Clippy (missing_safety_doc), not rustc. Doc tests: 3 passed, 1 ignored: ```ignore = listed but NOT compiled
+  (its code does not compile, nobody notices); ```no_run = compiled, not run ("- compile ... ok"); ```skip = not a
+  rustdoc word, the block is taken for another language and silently left out. Edition 2024 merges doctests ("merged
+  doctests compilation took 0.22s"). rustdoc warns on a broken intra-doc link (`frobnicate_twice`).
+  `cargo doc --no-deps`: 62 files, 1.9 MB; without it for a tokio program: 2209 files, 52.3 MB, 19 crates.
+  cargo-spellcheck not installed (a download: ask).)
+
 ## 4.1.4 1.3 Understanding Dependencies (4:57)
 - Know what dependencies you have, and make builds repeatable: "this giant almost NPM-like setup" downloads from the
   internet and things get updated. A "gold build" shipped to customers must give the same binary every time.
@@ -135,6 +156,12 @@ cargo-watch 8.5.3) showed, filled in after `code/ws_run.py`.
   download: keep a repo with everything needed to rebuild 1.0 and 1.1 exactly, because "sooner or later you will
   get a call from a customer that you forgot you had five years ago" asking why 1.1 broke. Vendoring is very
   important for long-term support.
+
+- (note, `deps_*.out`: tokio "full" = 18 crates; ["rt","macros","time"] = 7 crates but `#[tokio::main]` fails ("The
+  default runtime flavor is multi_thread, but the rt-multi-thread feature is disabled"); with rt-multi-thread: 7 crates,
+  runs. Book 15's workspace: 131 crates under the server; two versions of bincode (1/3), cpufeatures, hashbrown, syn
+  (2/3), windows-link. Pinned `tokio = "=1.54.1"`: `cargo update --precise 1.40.0` refused. `cargo vendor` (offline,
+  from cache): 24 crate folders, 1963 files, 34.1 MB, 2 s; with the printed .cargo/config.toml the build used vendor/.)
 
 ## 4.1.5 1.4 Managing Your Own Dependencies (5:06)
 - As Rust use grows, more internal crates; the same debates as in other languages.
@@ -157,6 +184,14 @@ cargo-watch 8.5.3) showed, filled in after `code/ws_run.py`.
 - If you publish, be ready, and be ready for email from people who want to know what you wrote if it is not
   documented.
 
+- (note, `inhouse*.out`: a git dependency on a repo on the same disk: `--offline` refuses to check it out; without it
+  (no crates.io crate, so no internet needed) it builds; Cargo.lock keeps the commit; a new commit changes nothing until
+  `cargo update -p machine_lib`. `[patch.crates-io] uuid = { path = "../uuid" }` with an extra fn: builds and runs.
+  `cargo publish --dry-run --offline` needs HTTP; `cargo package` works and the packed Cargo.toml has NO patch section
+  (the uploaded crate would use the real uuid and not build); a path dependency without a version is refused
+  ("all dependencies must have a version requirement specified when packaging"). pin-project-lite 0.2.17 is yanked in
+  the cached index.)
+
 ## 4.1.6 1.5 Checking for Vulnerabilities (1:45)
 - Dependencies may include a crate with a horrible bug that opens a security hole. Tools help; put them in the CI
   pipeline.
@@ -170,6 +205,12 @@ cargo-watch 8.5.3) showed, filled in after `code/ws_run.py`.
 - Run it periodically, build it into the pipeline: due diligence.
 - Review PDF adds: transitive dependencies are checked too.
 
+- (note, `audit.out`: advisory DB last fetched 2026-11-19, 1550 advisories, `--no-fetch`. Book 13 (58 crates): no
+  vulnerability, 4 yanked warnings (pin-project-lite 0.2.17, serde/serde_core/serde_derive 1.0.229). Books 14/15 (231/
+  243 crates): 2 vulnerabilities: libsqlite3-sys 0.30.1 (RUSTSEC-2026-0459, SQLite CVE, medium 6.8, fix >=0.39.0) and
+  rsa 0.9.10 (RUSTSEC-2023-0071 Marvin attack, 5.9); bincode 1.3.3 and 3.0.0 unmaintained (RUSTSEC-2025-0141), exit 1.
+  libsqlite3-sys comes through sqlx-sqlite; rsa is in the lockfile but cargo tree -i prints nothing (never built).)
+
 ## 4.1.7 1.6 Check for Outdated Dependencies (1:42)
 - The other side: as updates come out, decide whether to apply them. `cargo install cargo-outdated`,
   `cargo outdated` checks the program you are in; `cargo outdated -w` the whole workspace.
@@ -179,6 +220,10 @@ cargo-watch 8.5.3) showed, filled in after `code/ws_run.py`.
   decide to work on an update; update gradually, in a controlled way; it may break things.
 - It "dovetails into a second tool" (cargo deny).
 - Review PDF adds: semver MAJOR.MINOR.PATCH; it shows current, latest compatible and latest versions.
+
+- (note, `outdated.out`: offline = against the cached index. ws: "All dependencies are up to date, yay!". old_shop
+  (rand 0.8, bincode 1): bincode 1.3.3 -> 3.0.0, rand 0.8.8 -> 0.10.3. Book 15's server: offline run fails, both
+  cached pin-project-lite versions are yanked.)
 
 ## 4.1.8 1.7 Denying Dependencies by Licensing (5:04)
 - `cargo deny` checks many things, including CVEs (like cargo audit, but it does not tie into GitHub's automatic
@@ -200,6 +245,12 @@ cargo-watch 8.5.3) showed, filled in after `code/ws_run.py`.
 - "Cargo is as much for your legal department as it is for you": how do we know we have not accidentally
   open-sourced our program? There is your answer.
 - Review PDF adds: unlisted licenses; ban crates outright; include it in CI.
+
+- (note, `deny_*.out`: `cargo deny init` = 239 lines, 181 comments. cargo-deny 0.20.2 refuses the video's keys
+  `unlicensed`, `deny`, `copyleft` ("this key has been removed", PR 611). Today: an allow list + exceptions; the
+  GPL-3.0-only path crate is rejected ("license is not explicitly allowed", shows Copyleft); an allowed but unused
+  license gives license-not-encountered; `[bans] deny = [{ name = "rand_chacha", reason = ... }]` fails bans through
+  rand 0.8.)
 
 ## 4.1.9 Module 1 Review PDF / 4.1.10 Quiz
 - 8 pages, one per lesson (summary, Key Takeaways, Key Concepts); page 8 repeats page 7's Key Concepts (a copy

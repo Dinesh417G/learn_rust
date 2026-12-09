@@ -1,0 +1,133 @@
+(advisory database on this PC: last fetched 2026-11-19; --no-fetch keeps it that way)
+
+$ cargo audit   (Book 13's workspace)
+      Loaded 1550 security advisories (from ~\.cargo\advisory-db)
+    Scanning notes\book\f5a\code\ws\Cargo.lock for vulnerabilities (58 crate dependencies)
+Crate:     pin-project-lite
+Version:   0.2.17
+Warning:   yanked
+Crate:     serde
+Version:   1.0.229
+Warning:   yanked
+Crate:     serde_core
+Version:   1.0.229
+Warning:   yanked
+Crate:     serde_derive
+Version:   1.0.229
+Warning:   yanked
+warning: 4 allowed warnings found
+(exit code 0)
+
+$ cargo audit   (Book 14's workspace)
+      Loaded 1550 security advisories (from ~\.cargo\advisory-db)
+    Scanning notes\book\f5b\code\ws\Cargo.lock for vulnerabilities (231 crate dependencies)
+Crate:     libsqlite3-sys
+Version:   0.30.1
+Title:     `libsqlite3-sys` via C SQLite CVE-2026-119375
+Date:      2026-10-30
+ID:        RUSTSEC-2026-0459
+URL:       https://rustsec.org/advisories/RUSTSEC-2026-0459
+Severity:  6.8 (medium)
+Solution:  Upgrade to >=0.39.0
+Crate:     rsa
+Version:   0.9.10
+Title:     Marvin Attack: potential key recovery through timing sidechannels
+Date:      2023-11-22
+ID:        RUSTSEC-2023-0071
+URL:       https://rustsec.org/advisories/RUSTSEC-2023-0071
+Severity:  5.9 (medium)
+Solution:  Upgrade to >=0.10.0
+Crate:     bincode
+Version:   1.3.3
+Warning:   unmaintained
+Title:     Bincode is unmaintained
+Date:      2025-12-16
+ID:        RUSTSEC-2025-0141
+URL:       https://rustsec.org/advisories/RUSTSEC-2025-0141
+Crate:     bincode
+Version:   3.0.0
+Warning:   unmaintained
+Title:     Bincode is unmaintained
+Date:      2025-12-16
+ID:        RUSTSEC-2025-0141
+URL:       https://rustsec.org/advisories/RUSTSEC-2025-0141
+Crate:     pin-project-lite
+Version:   0.2.17
+Warning:   yanked
+Crate:     serde
+Version:   1.0.229
+Warning:   yanked
+Crate:     serde_core
+Version:   1.0.229
+Warning:   yanked
+Crate:     serde_derive
+Version:   1.0.229
+Warning:   yanked
+error: 2 vulnerabilities found!
+warning: 6 allowed warnings found
+(exit code 1)
+
+$ cargo audit   (Book 15's workspace)
+      Loaded 1550 security advisories (from ~\.cargo\advisory-db)
+    Scanning notes\book\n1\code\ws\Cargo.lock for vulnerabilities (243 crate dependencies)
+Crate:     libsqlite3-sys
+Version:   0.30.1
+Title:     `libsqlite3-sys` via C SQLite CVE-2026-119375
+Date:      2026-10-30
+ID:        RUSTSEC-2026-0459
+URL:       https://rustsec.org/advisories/RUSTSEC-2026-0459
+Severity:  6.8 (medium)
+Solution:  Upgrade to >=0.39.0
+Crate:     rsa
+Version:   0.9.10
+Title:     Marvin Attack: potential key recovery through timing sidechannels
+Date:      2023-11-22
+ID:        RUSTSEC-2023-0071
+URL:       https://rustsec.org/advisories/RUSTSEC-2023-0071
+Severity:  5.9 (medium)
+Solution:  Upgrade to >=0.10.0
+Crate:     bincode
+Version:   1.3.3
+Warning:   unmaintained
+Title:     Bincode is unmaintained
+Date:      2025-12-16
+ID:        RUSTSEC-2025-0141
+URL:       https://rustsec.org/advisories/RUSTSEC-2025-0141
+Crate:     bincode
+Version:   3.0.0
+Warning:   unmaintained
+Title:     Bincode is unmaintained
+Date:      2025-12-16
+ID:        RUSTSEC-2025-0141
+URL:       https://rustsec.org/advisories/RUSTSEC-2025-0141
+Crate:     pin-project-lite
+Version:   0.2.17
+Warning:   yanked
+Crate:     serde
+Version:   1.0.229
+Warning:   yanked
+Crate:     serde_core
+Version:   1.0.229
+Warning:   yanked
+Crate:     serde_derive
+Version:   1.0.229
+Warning:   yanked
+error: 2 vulnerabilities found!
+warning: 6 allowed warnings found
+(exit code 1)
+
+$ cargo tree -i rsa   (Book 15: who brought it in?)
+warning: nothing to print.
+To find dependencies that require specific target platforms, try to use option `--target all` first, and then narrow your search scope accordingly.
+(exit code 0)
+
+$ cargo tree -i libsqlite3-sys   (Book 15: who brought it in?)
+libsqlite3-sys v0.30.1
+├── sqlx-sqlite v0.8.6
+│   └── sqlx v0.8.6
+│       └── server v0.1.0 (notes\book\n1\code\ws\server)
+└── sqlx-sqlite v0.8.6
+    └── sqlx-macros-core v0.8.6
+        └── sqlx-macros v0.8.6 (proc-macro)
+            └── sqlx v0.8.6 (*)
+(exit code 0)

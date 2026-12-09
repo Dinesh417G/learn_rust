@@ -3,6 +3,8 @@
 Student: "Next book". Same pipeline as Books 7-15. Part 4 = 19 videos, about 104 min, in two books.
 
 ## Book 16 · Module 1 Tooling (folder `notes/book/b4a`)
+DONE 2026-12-09: `books/16_best_practices_1_inspection_bay.pdf` (40 pages, The Inspection Bay). 4.0.1 marked complete at the student's go.
+
 | Item | What | Length | Plan |
 |---|---|---|---|
 | 4.0.1 | Intro text | Text | Mark complete in Ardan at the student's yes (it gates the videos). No tick. |

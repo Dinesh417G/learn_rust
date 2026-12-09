@@ -1,0 +1,29 @@
+$ cargo fmt --check
+Warning: can't set `ignore = IgnoreList { path_set: {"src/generated.rs"}, rustfmt_toml_path: "" }`, unstable features are only available in nightly channel.
+Diff in ws\ugly\src\generated.rs:1:
+ // written by a code generator on every build: never formatted by hand
+-pub fn banner()->&'static str{"made by a generator"}
++pub fn banner() -> &'static str {
++    "made by a generator"
++}
+
+Diff in ws\ugly\src\main.rs:5:
+     pub const Z_MAX:   i32 =  -200;
+     pub const W_MAX:   i32 =   400;
+ }
+-fn  main( ){let axes=vec![("x",limits::X_MAX),("z",limits::Z_MAX),("w",limits::W_MAX)];
+-for (name,max) in &axes {println!("{name} max {max}");}
+-        println!("{}",generated::banner());}
++fn main() {
++    let axes = vec![
++        ("x", limits::X_MAX),
++        ("z", limits::Z_MAX),
++        ("w", limits::W_MAX),
++    ];
++    for (name, max) in &axes {
++        println!("{name} max {max}");
++    }
++    println!("{}", generated::banner());
++}
+
+(exit code 1)

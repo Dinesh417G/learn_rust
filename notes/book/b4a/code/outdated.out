@@ -1,0 +1,26 @@
+(--offline: compared with the crate index cached on this PC, not with crates.io today)
+$ cargo outdated -w -R
+All dependencies are up to date, yay!
+(exit code 0)
+
+--- old_shop/Cargo.toml [dependencies] ---
+rand = "0.8"
+bincode = "1"
+anyhow = "1.0.100"
+$ cargo outdated -R
+Name     Project  Compat  Latest  Kind    Platform
+----     -------  ------  ------  ----    --------
+bincode  1.3.3    ---     3.0.0   Normal  ---
+rand     0.8.8    ---     0.10.3  Normal  ---
+(exit code 0)
+
+$ cargo outdated -R   (Book 15's server)
+warning: cannot compare serde crate version found in toml ^1 with crates.io latest 1.0.228
+warning: cannot compare serde crate version found in toml ^1 with crates.io latest 1.0.228
+error: failed to select a version for the requirement `pin-project-lite = "^0.2"`
+  version 0.2.16 is yanked
+  version 0.2.17 is yanked
+location searched: crates.io index
+required by package `adapter v0.1.0 (~\AppData\Local\Temp\cargo-outdatedLb7oyc\adapter)`
+As a reminder, you're using offline mode (--offline) which can sometimes cause surprising resolution failures, if this error is too confusing you may wish to retry without `--offline`.
+(exit code 1)

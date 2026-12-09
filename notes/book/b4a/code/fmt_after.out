@@ -1,0 +1,36 @@
+$ cargo fmt
+Warning: can't set `ignore = IgnoreList { path_set: {"src/generated.rs"}, rustfmt_toml_path: "" }`, unstable features are only available in nightly channel.
+(exit code 0)
+
+--- ugly/src/main.rs after cargo fmt ---
+mod generated;
+#[rustfmt::skip]
+mod limits {
+    pub const X_MAX:   i32 =   500;
+    pub const Z_MAX:   i32 =  -200;
+    pub const W_MAX:   i32 =   400;
+}
+fn main() {
+    let axes = vec![
+        ("x", limits::X_MAX),
+        ("z", limits::Z_MAX),
+        ("w", limits::W_MAX),
+    ];
+    for (name, max) in &axes {
+        println!("{name} max {max}");
+    }
+    println!("{}", generated::banner());
+}
+
+--- ugly/src/generated.rs after cargo fmt ---
+// written by a code generator on every build: never formatted by hand
+pub fn banner() -> &'static str {
+    "made by a generator"
+}
+
+$ cargo run
+x max 500
+z max -200
+w max 400
+made by a generator
+(exit code 0)

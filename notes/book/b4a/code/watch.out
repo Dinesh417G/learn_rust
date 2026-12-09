@@ -1,0 +1,13 @@
+$ cargo watch -x fmt   (left running; then an ugly edit is saved into src/main.rs)
+[Running 'cargo fmt']
+Warning: can't set `ignore = IgnoreList { path_set: {"src/generated.rs"}, rustfmt_toml_path: "" }`, unstable features are only available in nightly channel.
+[Finished running. Exit status: 0]
+[Running 'cargo fmt']
+Warning: can't set `ignore = IgnoreList { path_set: {"src/generated.rs"}, rustfmt_toml_path: "" }`, unstable features are only available in nightly channel.
+[Finished running. Exit status: 0]
+[Running 'cargo fmt']
+Warning: can't set `ignore = IgnoreList { path_set: {"src/generated.rs"}, rustfmt_toml_path: "" }`, unstable features are only available in nightly channel.
+[Finished running. Exit status: 0]
+
+the main line as saved:      fn  main( )  {
+the same line a moment later: fn main() {

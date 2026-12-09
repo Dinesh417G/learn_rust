@@ -1,0 +1,2 @@
+# 1.0: files the formatter must leave alone (code a generator writes again on every build)
+ignore = ["src/generated.rs"]

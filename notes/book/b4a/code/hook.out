@@ -1,0 +1,21 @@
+--- .git/hooks/pre-commit ---
+#!/bin/sh
+# refuse a commit while cargo fmt would still change something
+if ! cargo fmt -- --check > /dev/null 2>&1; then
+    echo "There are some code style issues."
+    echo "Run cargo fmt first."
+    exit 1
+fi
+
+$ git commit -m "ugly code"
+There are some code style issues.
+Run cargo fmt first.
+(exit code 1)
+$ cargo fmt
+Warning: can't set `ignore = IgnoreList { path_set: {"src/generated.rs"}, rustfmt_toml_path: "" }`, unstable features are only available in nightly channel.
+(exit code 0)
+$ git commit -m "formatted code"
+(exit code 0)
+$ git log --oneline
+<hash> formatted code
+(exit code 0)

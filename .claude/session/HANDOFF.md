@@ -32,27 +32,26 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-09 18:44:40 +05:30 (trigger: PreCompact)
-- Branch: main    HEAD: b83e4ad
-- Budget band: **normal** - 5h at 31% -> normal.
-- 5h used: 31%    7-day used: 4%
+- Refreshed: 2026-12-09 19:40:07 +05:30 (trigger: PreCompact)
+- Branch: main    HEAD: e1b068a
+- Budget band: **limited** - 5h at 59% -> limited.
+- 5h used: 59%    7-day used: 8%
 
 ### Working tree
 ```
-M notes/GRAPH.md
- M notes/PROGRESS.md
- M notes/book/n1/code/ws_run.py
- M parts/p03_status_panel/src/main.rs
-?? notes/book/n1/code/diet_bloat.out
-?? notes/book/n1/code/diet_nightly.out
+M notes/book/b4a/notes.md
+?? books/16_best_practices_1_inspection_bay.pdf
+?? notes/book/b4a/book.py
+?? notes/book/b4a/code/
+?? notes/book/b4a/inspection_bay_story.html
 ```
 
 ### Last 5 commits
 ```
+e1b068a book 16: captures done, notes (Best Practices Module 1)
+1318d2c plan: books 16-17 (Ultimate Rust Best Practices)
+7211fc4 book 15: nightly build-std and cargo bloat real runs; P03 done
 b83e4ad book: the return road (Next Steps 1.0-1.4 + review)
 6b8ec64 book 15: captures done, notes and real runs (Next Steps 1.0-1.4)
-4e7dcd6 chore: open 2026-12-09 17:48, P03 gap 2nd ask
-3adfc9a chore: session end 2026-12-09, Book 15 planned
-2bca7eb book: the records room (Foundations 5.5-5.8 + final reviews)
 ```
 <!-- AUTO:END -->

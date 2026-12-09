@@ -1,0 +1,2 @@
+$ cargo clippy --bin fixed
+(exit code 0)

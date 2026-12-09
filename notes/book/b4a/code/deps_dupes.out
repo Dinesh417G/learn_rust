@@ -1,0 +1,13 @@
+$ cargo tree -d --depth 0   (Book 15's workspace; only crates found in two versions)
+bincode v1.3.3
+bincode v3.0.0
+cpufeatures v0.2.17
+cpufeatures v0.3.1
+hashbrown v0.15.5
+hashbrown v0.17.1
+syn v2.0.119
+syn v3.0.10
+windows-link v0.1.3
+windows-link v0.2.1
+(exit code 0)
+crates in that workspace: 131 under the server alone

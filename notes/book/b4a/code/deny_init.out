@@ -1,0 +1,15 @@
+--- shop/Cargo.toml ---
+[package]
+name = "shop"
+version = "0.1.0"
+edition = "2024"
+license = "LicenseRef-Proprietary"
+publish = false
+
+[dependencies]
+gpl_widget = { path = "../gpl_widget" }
+rand = "0.8"
+
+$ cargo deny init
+(exit code 0)
+deny.toml: 239 lines, 181 of them comments

@@ -1,0 +1,42 @@
+$ cargo publish --dry-run --offline
+error: attempting to make an HTTP request, but --offline was specified
+(exit code 101)
+
+$ cargo package --no-verify   (what publish would upload: app2 with the patch)
+warning: manifest has no documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+warning: package `pin-project-lite v0.2.17` in Cargo.lock is yanked in registry `crates-io`, consider updating to a version that is not yanked
+(exit code 0)
+--- Cargo.toml inside app2-0.1.0.crate (comment header cut) ---
+[package]
+edition = "2024"
+name = "app2"
+version = "0.1.0"
+build = false
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "demo"
+readme = false
+license = "MIT"
+[[bin]]
+name = "app2"
+path = "src/main.rs"
+[dependencies.uuid]
+version = "1"
+features = ["v4"]
+
+$ cargo package --no-verify   (app: git + path dependencies)
+warning: manifest has no description, license, license-file, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+error: failed to verify manifest at `<temp>\inhouse\app\Cargo.toml`
+Caused by:
+  all dependencies must have a version requirement specified when packaging.
+  dependency `axis_lib` does not specify a version
+  Note: The packaged dependency will use the version from crates.io,
+  the `path` specification will be removed from the dependency declaration.
+(exit code 101)

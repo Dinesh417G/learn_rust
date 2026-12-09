@@ -1,0 +1,23 @@
+$ cargo clippy
+warning: function `ignore_me` is never used
+ --> linty\src\main.rs:9:4
+  |
+9 | fn ignore_me() {}
+  |    ^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+warning: the loop variable `i` is only used to index `numbers`
+ --> linty\src\main.rs:4:14
+  |
+4 |     for i in 0..numbers.len() {
+  |              ^^^^^^^^^^^^^^^^
+  |
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_range_loop
+  = note: `#[warn(clippy::needless_range_loop)]` on by default
+help: consider using an iterator
+  |
+4 -     for i in 0..numbers.len() {
+4 +     for <item> in &numbers {
+  |
+warning: `linty` (bin "linty") generated 2 warnings
+(exit code 0)

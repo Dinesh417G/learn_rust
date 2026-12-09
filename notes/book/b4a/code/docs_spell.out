@@ -1,0 +1,5 @@
+$ cargo spellcheck --version
+error: no such command: `spellcheck`
+help: view all installed commands with `cargo --list`
+help: find a package to install `spellcheck` with `cargo search cargo-spellcheck`
+(exit code 101)

@@ -1,0 +1,24 @@
+--- deny.toml [licenses], the video's keys ---
+unlicensed = "allow"
+allow = ["MIT", "Apache-2.0"]
+deny = ["GPL-1.0", "GPL-2.0", "GPL-3.0"]
+copyleft = "warn"
+confidence-threshold = 0.8
+$ cargo deny check licenses
+error[deprecated]: this key has been removed, see https://github.com/EmbarkStudios/cargo-deny/pull/611 for migration information
+   ┌─ <temp>\deny\shop\deny.toml:88:1
+   │
+88 │ unlicensed = "allow"
+   │ ━━━━━━━━━━
+error[deprecated]: this key has been removed, see https://github.com/EmbarkStudios/cargo-deny/pull/611 for migration information
+   ┌─ <temp>\deny\shop\deny.toml:91:1
+   │
+91 │ copyleft = "warn"
+   │ ━━━━━━━━
+error[deprecated]: this key has been removed, see https://github.com/EmbarkStudios/cargo-deny/pull/611 for migration information
+   ┌─ <temp>\deny\shop\deny.toml:90:1
+   │
+90 │ deny = ["GPL-1.0", "GPL-2.0", "GPL-3.0"]
+   │ ━━━━
+2026-12-09 14:04:20 [ERROR] failed to validate configuration file <temp>\deny\shop\deny.toml
+(exit code 1)

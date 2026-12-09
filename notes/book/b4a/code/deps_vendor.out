@@ -1,0 +1,11 @@
+$ cargo vendor
+      (17 lines 'Adding <crate>': bitflags, bytes, cfg-if, errno, libc, ...)
+To use vendored sources, add this to your .cargo/config.toml for this project:
+[source.crates-io]
+replace-with = "vendored-sources"
+[source.vendored-sources]
+directory = "vendor"
+(exit code 0)
+vendor/: 24 crates, 1963 files, 34.1 MB, in 2 s
+$ cargo build   (with that .cargo/config.toml: sources from vendor/)
+(exit code 0)

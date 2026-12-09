@@ -1,0 +1,31 @@
+--- app/Cargo.toml ---
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+machine_lib = { git = "file:///<temp>/machine_lib" }
+axis_lib = { path = "../axis_lib" }
+
+$ cargo run --offline
+machine_lib, second version
+["x", "z", "w"]
+(exit code 0)
+$ cargo run   (no crates.io crate here: nothing to fetch from the internet)
+machine_lib, second version
+["x", "z", "w"]
+(exit code 0)
+Cargo.lock: machine_lib source = git+file:///<temp>/machine_lib#<commit>
+
+(the office commits a second version of machine_lib)
+$ cargo run   (the lockfile still holds the first commit)
+machine_lib, second version
+["x", "z", "w"]
+(exit code 0)
+$ cargo update -p machine_lib
+(exit code 0)
+$ cargo run
+machine_lib, second version
+["x", "z", "w"]
+(exit code 0)

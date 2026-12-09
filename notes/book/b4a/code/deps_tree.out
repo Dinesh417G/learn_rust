@@ -1,0 +1,20 @@
+$ cargo tree -p deps_demo --depth 1
+deps_demo v0.1.0 (ws\deps_demo)
+└── tokio v1.54.1
+(exit code 0)
+crates below deps_demo with tokio "full": 18
+crates below deps_demo with tokio ["rt", "macros", "time"]: 7
+$ cargo run
+error: The default runtime flavor is `multi_thread`, but the `rt-multi-thread` feature is disabled.
+ --> deps_demo\src\main.rs:2:1
+  |
+2 | #[tokio::main]
+  | ^^^^^^^^^^^^^^
+  |
+  = note: this error originates in the attribute macro `tokio::main` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: could not compile `deps_demo` (bin "deps_demo") due to 1 previous error
+(exit code 101)
+crates below deps_demo with tokio ["rt-multi-thread", "macros", "time"]: 7
+$ cargo run
+one async nap taken
+(exit code 0)

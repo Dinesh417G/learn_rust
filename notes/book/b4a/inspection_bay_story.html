@@ -1,0 +1,689 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Inspection Bay - Best Practices Module 1</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; } .scene { break-inside: avoid; } img { display: block; margin: 4px 0 10px; }</style><div class="cover"><h1>The Inspection Bay</h1><h2>Before a vehicle leaves the workshop it passes eight stations: the tool board, the inspector, the manual, the parts list, the company parts store, the recall notices, the service dates and the import papers (Ultimate Rust Best Practices, Module 1: Tooling)</h2><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(10,150) scale(0.7)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><rect x="170" y="40" width="110" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="225.0" y="58.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">1 tool board</text><text x="225.0" y="74.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">cargo fmt</text><rect x="300" y="40" width="110" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="355.0" y="58.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">2 inspector</text><text x="355.0" y="74.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">cargo clippy</text><rect x="430" y="40" width="110" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="485.0" y="58.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">3 the manual</text><text x="485.0" y="74.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">cargo doc</text><rect x="560" y="40" width="120" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="620.0" y="58.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">4 parts list</text><text x="620.0" y="74.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">cargo tree</text><rect x="170" y="230" width="110" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="225.0" y="248.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">5 parts store</text><text x="225.0" y="264.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">git, path, patch</text><rect x="300" y="230" width="110" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="355.0" y="248.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">6 recalls</text><text x="355.0" y="264.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">cargo audit</text><rect x="430" y="230" width="110" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="485.0" y="248.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">7 service dates</text><text x="485.0" y="264.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">cargo outdated</text><rect x="560" y="230" width="120" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="620.0" y="248.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">8 import papers</text><text x="620.0" y="264.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">cargo deny</text><line x1="190" y1="160" x2="620" y2="160" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="405.0" y="150" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the vehicle rolls through the bay</text><text x="350" y="318" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">let the tooling help you: every station is a cargo command</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the gate opens</div><h1>How to read this story</h1><p class="story">The yard of Rustpur has become a workshop that ships vehicles to customers, and a shipped vehicle must be right every time. Best Practices is the course for that: Module 1 is the tooling, eight short videos, a review and a quiz. Herbert's plan for the whole course: first let the tooling help you, then a few habits for the code itself, then some general wisdom from years of development and a couple of books. 'The cargo ecosystem is enormous,' he says, 'it can do just about everything, because it is pluggable.' Each station below is one cargo command, run for real on this PC, offline, from the crates already in its cache.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>the tool board with chalk outlines</td><td>rustfmt, <code>cargo fmt</code></td><td>the company template for rungs and names</td></tr><tr><td>the gate that checks the board</td><td>a git pre-commit hook</td><td>a release checklist before download</td></tr><tr><td>the inspector with the clipboard</td><td>Clippy, <code>cargo clippy</code></td><td>the IDE's static analysis</td></tr><tr><td>the cranky senior inspector</td><td>Clippy's pedantic mode</td><td>a strict code review</td></tr><tr><td>the owner's manual</td><td>doc comments, <code>cargo doc</code></td><td>the comment on every POU and every I/O</td></tr><tr><td>the parts list</td><td>the dependency tree, <code>cargo tree</code></td><td>the library manager</td></tr><tr><td>a crate of every spare part in the store room</td><td><code>cargo vendor</code></td><td>a project archive with its libraries</td></tr><tr><td>the company parts store</td><td>git and path dependencies</td><td>the company library repository</td></tr><tr><td>the recall notice</td><td>a security advisory, <code>cargo audit</code></td><td>a vendor's firmware advisory</td></tr><tr><td>the service date</td><td>a newer version, <code>cargo outdated</code></td><td>a firmware update planned for a shutdown</td></tr><tr><td>the import papers</td><td>licenses, <code>cargo deny</code></td><td>the license terms of a bought library</td></tr></table><div class="chap"><div class="num">The Inspection Bay · Chapter 1</div><h1>The tool board</h1><div class="video">video 4.1.1 · 1.0 Introduction - Formatting (8:28)</div><p class="story">On Arun&#x27;s first morning in the workshop, every wrench hung inside a chalk outline. &#x27;Why so fussy?&#x27; he asked. &#x27;Because six people use this board,&#x27; said the Old Mechanic. &#x27;When every tool hangs in the same place, nobody wastes a minute, and nobody argues about where things go. Rust has the same board, and it draws the outlines for you.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="40" y="20" width="200" height="110" fill="#fff" stroke="#000" stroke-width="2.4"/><circle cx="54" cy="34" r="1.6" fill="#000"/><circle cx="78" cy="34" r="1.6" fill="#000"/><circle cx="102" cy="34" r="1.6" fill="#000"/><circle cx="126" cy="34" r="1.6" fill="#000"/><circle cx="150" cy="34" r="1.6" fill="#000"/><circle cx="174" cy="34" r="1.6" fill="#000"/><circle cx="198" cy="34" r="1.6" fill="#000"/><circle cx="222" cy="34" r="1.6" fill="#000"/><circle cx="54" cy="60" r="1.6" fill="#000"/><circle cx="78" cy="60" r="1.6" fill="#000"/><circle cx="102" cy="60" r="1.6" fill="#000"/><circle cx="126" cy="60" r="1.6" fill="#000"/><circle cx="150" cy="60" r="1.6" fill="#000"/><circle cx="174" cy="60" r="1.6" fill="#000"/><circle cx="198" cy="60" r="1.6" fill="#000"/><circle cx="222" cy="60" r="1.6" fill="#000"/><circle cx="54" cy="86" r="1.6" fill="#000"/><circle cx="78" cy="86" r="1.6" fill="#000"/><circle cx="102" cy="86" r="1.6" fill="#000"/><circle cx="126" cy="86" r="1.6" fill="#000"/><circle cx="150" cy="86" r="1.6" fill="#000"/><circle cx="174" cy="86" r="1.6" fill="#000"/><circle cx="198" cy="86" r="1.6" fill="#000"/><circle cx="222" cy="86" r="1.6" fill="#000"/><circle cx="54" cy="112" r="1.6" fill="#000"/><circle cx="78" cy="112" r="1.6" fill="#000"/><circle cx="102" cy="112" r="1.6" fill="#000"/><circle cx="126" cy="112" r="1.6" fill="#000"/><circle cx="150" cy="112" r="1.6" fill="#000"/><circle cx="174" cy="112" r="1.6" fill="#000"/><circle cx="198" cy="112" r="1.6" fill="#000"/><circle cx="222" cy="112" r="1.6" fill="#000"/><rect x="58" y="50" width="10" height="70" fill="#bbb" stroke="#000" stroke-width="1.5" transform="rotate(25 63 80)"/><rect x="88" y="50" width="10" height="55" fill="#bbb" stroke="#000" stroke-width="1.5" transform="rotate(-40 93 80)"/><rect x="118" y="50" width="10" height="70" fill="#bbb" stroke="#000" stroke-width="1.5" transform="rotate(70 123 80)"/><rect x="148" y="50" width="10" height="45" fill="#bbb" stroke="#000" stroke-width="1.5" transform="rotate(-15 153 80)"/><rect x="178" y="50" width="10" height="60" fill="#bbb" stroke="#000" stroke-width="1.5" transform="rotate(55 183 80)"/><rect x="208" y="50" width="10" height="70" fill="#bbb" stroke="#000" stroke-width="1.5" transform="rotate(-60 213 80)"/><text x="140" y="145" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">before: icky code</text><line x1="270" y1="75" x2="420" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="345.0" y="67" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">cargo fmt</text><rect x="450" y="20" width="200" height="110" fill="#fff" stroke="#000" stroke-width="2.4"/><circle cx="464" cy="34" r="1.6" fill="#000"/><circle cx="488" cy="34" r="1.6" fill="#000"/><circle cx="512" cy="34" r="1.6" fill="#000"/><circle cx="536" cy="34" r="1.6" fill="#000"/><circle cx="560" cy="34" r="1.6" fill="#000"/><circle cx="584" cy="34" r="1.6" fill="#000"/><circle cx="608" cy="34" r="1.6" fill="#000"/><circle cx="632" cy="34" r="1.6" fill="#000"/><circle cx="464" cy="60" r="1.6" fill="#000"/><circle cx="488" cy="60" r="1.6" fill="#000"/><circle cx="512" cy="60" r="1.6" fill="#000"/><circle cx="536" cy="60" r="1.6" fill="#000"/><circle cx="560" cy="60" r="1.6" fill="#000"/><circle cx="584" cy="60" r="1.6" fill="#000"/><circle cx="608" cy="60" r="1.6" fill="#000"/><circle cx="632" cy="60" r="1.6" fill="#000"/><circle cx="464" cy="86" r="1.6" fill="#000"/><circle cx="488" cy="86" r="1.6" fill="#000"/><circle cx="512" cy="86" r="1.6" fill="#000"/><circle cx="536" cy="86" r="1.6" fill="#000"/><circle cx="560" cy="86" r="1.6" fill="#000"/><circle cx="584" cy="86" r="1.6" fill="#000"/><circle cx="608" cy="86" r="1.6" fill="#000"/><circle cx="632" cy="86" r="1.6" fill="#000"/><circle cx="464" cy="112" r="1.6" fill="#000"/><circle cx="488" cy="112" r="1.6" fill="#000"/><circle cx="512" cy="112" r="1.6" fill="#000"/><circle cx="536" cy="112" r="1.6" fill="#000"/><circle cx="560" cy="112" r="1.6" fill="#000"/><circle cx="584" cy="112" r="1.6" fill="#000"/><circle cx="608" cy="112" r="1.6" fill="#000"/><circle cx="632" cy="112" r="1.6" fill="#000"/><rect x="468" y="40" width="10" height="70" fill="#bbb" stroke="#000" stroke-width="1.5"/><rect x="498" y="40" width="10" height="55" fill="#bbb" stroke="#000" stroke-width="1.5"/><rect x="528" y="40" width="10" height="70" fill="#bbb" stroke="#000" stroke-width="1.5"/><rect x="558" y="40" width="10" height="45" fill="#bbb" stroke="#000" stroke-width="1.5"/><rect x="588" y="40" width="10" height="60" fill="#bbb" stroke="#000" stroke-width="1.5"/><rect x="618" y="40" width="10" height="70" fill="#bbb" stroke="#000" stroke-width="1.5"/><text x="550" y="145" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">after: the common Rust style</text></svg><p>Cargo includes a code formatter, just like Go does, and Herbert's advice is strong: go with the default and use it all the time. <code>cargo fmt</code> runs next to your Cargo.toml, like running the code; it formats the whole package or workspace, and it takes a lot of options. Here is the workshop's own icky file: three axis limits lined up in columns on purpose, a <code>main</code> squashed onto three lines, and a file that a code generator writes again on every build.</p><div class="scene"><h3>The icky file</h3><div class="lbl">WRITTEN (ugly/src/main.rs, before)</div><div class="code">mod generated;
+#[rustfmt::skip]
+mod limits {
+    pub const X_MAX:   i32 =   500;
+    pub const Z_MAX:   i32 =  -200;
+    pub const W_MAX:   i32 =   400;
+}
+fn  main( ){let axes=vec![(&quot;x&quot;,limits::X_MAX),(&quot;z&quot;,limits::Z_MAX),(&quot;w&quot;,limits::W_MAX)];
+for (name,max) in &amp;axes {println!(&quot;{name} max {max}&quot;);}
+        println!(&quot;{}&quot;,generated::banner());}</div><div class="lbl">WRITTEN (ugly/src/generated.rs, as a generator would write it)</div><div class="code">// written by a code generator on every build: never formatted by hand
+pub fn banner()-&gt;&amp;&#x27;static str{&quot;made by a generator&quot;}</div><div class="lbl">WRITTEN (ugly/rustfmt.toml)</div><div class="code"># 1.0: files the formatter must leave alone (code a generator writes again on every build)
+ignore = [&quot;src/generated.rs&quot;]</div></div><div class="scene"><h3>Is it formatted? cargo fmt --check</h3><p>His check before changing anything: it says the code is not formatted and shows exactly what it would do, as a difference.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo fmt --check
+Warning: can&#x27;t set `ignore = IgnoreList { path_set: {&quot;src/generated.rs&quot;}, rustfmt_toml_path: &quot;&quot; }`, unstable features are only available in nightly channel.
+Diff in ws\ugly\src\generated.rs:1:
+ // written by a code generator on every build: never formatted by hand
+-pub fn banner()-&gt;&amp;&#x27;static str{&quot;made by a generator&quot;}
++pub fn banner() -&gt; &amp;&#x27;static str {
++    &quot;made by a generator&quot;
++}
+
+Diff in ws\ugly\src\main.rs:5:
+     pub const Z_MAX:   i32 =  -200;
+     pub const W_MAX:   i32 =   400;
+ }
+-fn  main( ){let axes=vec![(&quot;x&quot;,limits::X_MAX),(&quot;z&quot;,limits::Z_MAX),(&quot;w&quot;,limits::W_MAX)];
+-for (name,max) in &amp;axes {println!(&quot;{name} max {max}&quot;);}
+-        println!(&quot;{}&quot;,generated::banner());}
++fn main() {
++    let axes = vec![
++        (&quot;x&quot;, limits::X_MAX),
++        (&quot;z&quot;, limits::Z_MAX),
++        (&quot;w&quot;, limits::W_MAX),
++    ];
++    for (name, max) in &amp;axes {
++        println!(&quot;{name} max {max}&quot;);
++    }
++    println!(&quot;{}&quot;, generated::banner());
++}
+
+(exit code 1)</div><p>Exit code 1: a script or a hook can test that. The <code>#[rustfmt::skip]</code> module of limits is left out of the difference, as promised. The generated file is not: the first line of the output says why.</p></div><div class="scene"><h3>Format it: cargo fmt</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo fmt
+Warning: can&#x27;t set `ignore = IgnoreList { path_set: {&quot;src/generated.rs&quot;}, rustfmt_toml_path: &quot;&quot; }`, unstable features are only available in nightly channel.
+(exit code 0)
+
+--- ugly/src/main.rs after cargo fmt ---
+mod generated;
+#[rustfmt::skip]
+mod limits {
+    pub const X_MAX:   i32 =   500;
+    pub const Z_MAX:   i32 =  -200;
+    pub const W_MAX:   i32 =   400;
+}
+fn main() {
+    let axes = vec![
+        (&quot;x&quot;, limits::X_MAX),
+        (&quot;z&quot;, limits::Z_MAX),
+        (&quot;w&quot;, limits::W_MAX),
+    ];
+    for (name, max) in &amp;axes {
+        println!(&quot;{name} max {max}&quot;);
+    }
+    println!(&quot;{}&quot;, generated::banner());
+}
+
+--- ugly/src/generated.rs after cargo fmt ---
+// written by a code generator on every build: never formatted by hand
+pub fn banner() -&gt; &amp;&#x27;static str {
+    &quot;made by a generator&quot;
+}
+
+$ cargo run
+x max 500
+z max -200
+w max 400
+made by a generator
+(exit code 0)</div><p>The program does the same as before; only the layout changed. Run it often, and before every commit. Otherwise you commit icky code, a colleague formats it, and now their pull request is full of formatting changes in code they never wrote; the commit history no longer shows which file anybody was really editing. In an editor it is one key: in VS Code the command palette's Format Document, Shift+Alt+F.</p></div><div class="road"><b>Today&#x27;s road: rustfmt.toml cannot ignore a file on stable Rust</b><br>Herbert lists generated files (bindgen output, for example) under <code>ignore</code> in rustfmt.toml: 'since it's always going to be generated wrong, it might as well stay wrong'.<br>On stable rustfmt 1.9.0 that key is refused: 'unstable features are only available in nightly channel', and the generated file is formatted anyway (above). Two stable ways were tried, below.</div><div class="scene"><h3>Keeping the generated file out, on stable</h3><div class="lbl">TWO WAYS, TRIED (real run)</div><div class="out">--- try 1: #[rustfmt::skip] on the line `mod generated;` in main.rs, then cargo fmt ---
+generated.rs: // written by a code generator on every build: never formatted by hand | pub fn banner()-&gt;&amp;&#x27;static str{&quot;made by a generator&quot;}
+--- try 2: the comment `// @generated` in the file&#x27;s first lines, then cargo fmt ---
+generated.rs: // @generated by a code generator on every build: never formatted by hand | pub fn banner() -&gt; &amp;&#x27;static str { |     &quot;made by a generator&quot; | }</div><p>So on stable: put <code>#[rustfmt::skip]</code> on the line <code>mod generated;</code> and the whole file is left alone. The <code>@generated</code> comment did not keep this file out.</p></div><div class="scene"><h3>A gate in front of the repository</h3><p>His tip: a pre-commit hook, a small script git runs before every commit. Widely available online; this one is four lines. Tried for real in a fresh repository holding the icky crate:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- .git/hooks/pre-commit ---
+#!/bin/sh
+# refuse a commit while cargo fmt would still change something
+if ! cargo fmt -- --check &gt; /dev/null 2&gt;&amp;1; then
+    echo &quot;There are some code style issues.&quot;
+    echo &quot;Run cargo fmt first.&quot;
+    exit 1
+fi
+
+$ git commit -m &quot;ugly code&quot;
+There are some code style issues.
+Run cargo fmt first.
+(exit code 1)
+$ cargo fmt
+Warning: can&#x27;t set `ignore = IgnoreList { path_set: {&quot;src/generated.rs&quot;}, rustfmt_toml_path: &quot;&quot; }`, unstable features are only available in nightly channel.
+(exit code 0)
+$ git commit -m &quot;formatted code&quot;
+(exit code 0)
+$ git log --oneline
+&lt;hash&gt; formatted code
+(exit code 0)</div><p>The first commit is refused, nothing is stored; after <code>cargo fmt</code> it goes through. On Windows git runs the hook with its own sh. The hook lives in .git/hooks, which git does not share: every clone needs it installed again.</p></div><div class="scene"><h3>The apprentice who tidies when you put a tool down</h3><p><code>cargo install cargo-watch</code> (already on this PC), then <code>cargo watch -x fmt</code>: a cross-platform helper that runs a cargo command every time a file is saved, in any editor; nano or vim included. Left running while an ugly line was saved:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo watch -x fmt   (left running; then an ugly edit is saved into src/main.rs)
+[Running &#x27;cargo fmt&#x27;]
+Warning: can&#x27;t set `ignore = IgnoreList { path_set: {&quot;src/generated.rs&quot;}, rustfmt_toml_path: &quot;&quot; }`, unstable features are only available in nightly channel.
+[Finished running. Exit status: 0]
+[Running &#x27;cargo fmt&#x27;]
+Warning: can&#x27;t set `ignore = IgnoreList { path_set: {&quot;src/generated.rs&quot;}, rustfmt_toml_path: &quot;&quot; }`, unstable features are only available in nightly channel.
+[Finished running. Exit status: 0]
+[Running &#x27;cargo fmt&#x27;]
+Warning: can&#x27;t set `ignore = IgnoreList { path_set: {&quot;src/generated.rs&quot;}, rustfmt_toml_path: &quot;&quot; }`, unstable features are only available in nightly channel.
+[Finished running. Exit status: 0]
+
+the main line as saved:      fn  main( )  {
+the same line a moment later: fn main() {</div><p>It ran once at the start and again after the save; within a moment the line was tidy. Editors do the same in their own way (VS Code's format on save in settings.json; Neovim through its hook system and a plugin bundle he names, NvChad). cargo watch also helps elsewhere: recompiling a web server every time the HTML it bundles changes.</p></div><p>His lesson: format early, format often, only commit formatted code, and all agree on it. rustfmt.toml has many customizations, but stay as close to the standard Rust style as you can, especially when you share the code.</p><div class="mentor"><b>The Old Mechanic:</b> One board, one layout, no arguments. Tidy the board before you hand the van over, not after.</div><div class="mentor"><b>On the PLC panel:</b> The same reason a plant has a programming standard: rung layout, variable prefixes, comments in one style, so any engineer on the night shift can read any project.</div><div class="chap"><div class="num">The Inspection Bay · Chapter 2</div><h1>The inspector with the clipboard</h1><div class="video">video 4.1.2 · 1.1 Clippy (the linter) (6:07)</div><p class="story">The workshop&#x27;s inspector carried a clipboard and never touched a tool. &#x27;This van is not broken,&#x27; he said, walking round it, &#x27;but you did the long way round here, and here.&#x27; Arun grumbled. The Old Mechanic laughed: &#x27;He is right ninety-nine times in a hundred. The hundredth time, he will drive you crazy.&#x27;</p></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(30,30) scale(0.6)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><rect x="260" y="25" width="50" height="66" fill="#fff" stroke="#000" stroke-width="2.2"/><rect x="275.0" y="19" width="20" height="10" fill="#000"/><line x1="268" y1="41" x2="302" y2="41" stroke="#000" stroke-width="1.2"/><line x1="268" y1="52" x2="302" y2="52" stroke="#000" stroke-width="1.2"/><line x1="268" y1="63" x2="302" y2="63" stroke="#000" stroke-width="1.2"/><line x1="268" y1="74" x2="302" y2="74" stroke="#000" stroke-width="1.2"/><text x="285.0" y="106" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">Clippy</text><text x="470" y="40" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the loop variable i is only</text><text x="470" y="58" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">used to index numbers</text><text x="470" y="86" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">consider using an iterator</text><line x1="320" y1="60" x2="380" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><p>Clippy is the Rust linter, 'not to be confused with the old annoying paperclip from Microsoft Office', though he is sure that is where the name came from. A linter reads your code and suggests improvements, on top of the compiler's errors and warnings. His example is perfectly good code: a vector of 0 to 99, a loop with an index, every number printed.</p><div class="scene"><h3>Perfectly good code</h3><div class="lbl">WRITTEN (linty/src/main.rs)</div><div class="code">// 1.1: perfectly good code, as the video says. Clippy still has advice.
+fn main() {
+    let numbers: Vec&lt;i32&gt; = (0..100).collect();
+    for i in 0..numbers.len() {
+        println!(&quot;{}&quot;, numbers[i]);
+    }
+}
+
+fn ignore_me() {}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy
+warning: function `ignore_me` is never used
+ --&gt; linty\src\main.rs:9:4
+  |
+9 | fn ignore_me() {}
+  |    ^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+warning: the loop variable `i` is only used to index `numbers`
+ --&gt; linty\src\main.rs:4:14
+  |
+4 |     for i in 0..numbers.len() {
+  |              ^^^^^^^^^^^^^^^^
+  |
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_range_loop
+  = note: `#[warn(clippy::needless_range_loop)]` on by default
+help: consider using an iterator
+  |
+4 -     for i in 0..numbers.len() {
+4 +     for &lt;item&gt; in &amp;numbers {
+  |
+warning: `linty` (bin &quot;linty&quot;) generated 2 warnings
+(exit code 0)</div><p>Two voices. The first warning is the compiler's: <code>ignore_me</code> is never used. The second is Clippy's: <code>i</code> only indexes <code>numbers</code>, so loop over the items: <code>for item in &amp;numbers</code>. Less typing, and the code no longer looks inside by number. rust-analyzer often offers to apply such a fix for you (his editor offered a <code>for_each</code>; he prefers the plain loop).</p></div><div class="scene"><h3>The van after the inspection</h3><p>The loop over <code>&amp;numbers</code>, the item printed straight inside the braces (his next Clippy tip), and <code>ignore_me</code> kept with a waiver and a reason:</p><div class="lbl">WRITTEN (linty/src/bin/fixed.rs)</div><div class="code">// 1.1: the same program after taking Clippy&#x27;s advice.
+fn main() {
+    let numbers: Vec&lt;i32&gt; = (0..100).collect();
+    for item in &amp;numbers {
+        println!(&quot;{item}&quot;);
+    }
+}
+
+// Kept on purpose: the jog command will call it in stage S2.
+#[allow(dead_code)]
+fn ignore_me() {}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy --bin fixed
+(exit code 0)</div><p>Not a word: both voices are satisfied. The waiver <code>#[allow(dead_code)]</code> covers that one function only. 'Do not apply it globally' (<code>#![allow(...)]</code> with the exclamation mark, at the top of a file, silences it everywhere). Write the reason next to it, so a reviewer knows why you went against the advice: 'I'll use this function in the future' is fine; 'pure laziness' is harder to justify.</p></div><div class="scene"><h3>The cranky senior inspector: pedantic mode</h3><p>One line at the top of a module, <code>#![warn(clippy::pedantic)]</code>, turns on Clippy's super-picky mode for everything in it.</p><div class="lbl">WRITTEN (linty/src/bin/pedantic.rs)</div><div class="code">// 1.1: the cranky older programmer, switched on for this whole file.
+#![warn(clippy::pedantic)]
+
+fn average(numbers: Vec&lt;i32&gt;) -&gt; f64 {
+    let sum: i32 = numbers.iter().sum();
+    sum as f64 / numbers.len() as f64
+}
+
+fn main() {
+    let numbers: Vec&lt;i32&gt; = (0..100).collect();
+    println!(&quot;average {}&quot;, average(numbers));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy --bin pedantic
+warning: this argument is passed by value, but not consumed in the function body
+ --&gt; linty\src\bin\pedantic.rs:4:21
+  |
+4 | fn average(numbers: Vec&lt;i32&gt;) -&gt; f64 {
+  |                     ^^^^^^^^ help: consider changing the type to: `&amp;[i32]`
+  |
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_pass_by_value
+note: the lint level is defined here
+ --&gt; linty\src\bin\pedantic.rs:2:9
+  |
+2 | #![warn(clippy::pedantic)]
+  |         ^^^^^^^^^^^^^^^^
+  = note: `#[warn(clippy::needless_pass_by_value)]` implied by `#[warn(clippy::pedantic)]`
+warning: casts from `i32` to `f64` can be expressed infallibly using `From`
+ --&gt; linty\src\bin\pedantic.rs:6:5
+  |
+6 |     sum as f64 / numbers.len() as f64
+  |     ^^^^^^^^^^
+  |
+  = help: an `as` cast can become silently lossy if the types change in the future
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#cast_lossless
+  = note: `#[warn(clippy::cast_lossless)]` implied by `#[warn(clippy::pedantic)]`
+help: use `f64::from` instead
+  |
+6 -     sum as f64 / numbers.len() as f64
+6 +     f64::from(sum) / numbers.len() as f64
+  |
+warning: casting `usize` to `f64` may cause a loss of precision (`usize` can be up to 64 bits wide depending on the target architecture, but `f64`&#x27;s mantissa is only 52 bits wide)
+ --&gt; linty\src\bin\pedantic.rs:6:18
+  |
+6 |     sum as f64 / numbers.len() as f64
+  |                  ^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#cast_precision_loss
+  = note: `#[warn(clippy::cast_precision_loss)]` implied by `#[warn(clippy::pedantic)]`
+warning: `linty` (bin &quot;pedantic&quot;) generated 3 warnings (run `cargo clippy --fix --bin &quot;pedantic&quot; -p linty -- ` to apply 1 suggestion)
+(exit code 0)
+$ cargo run --bin pedantic
+average 49.5
+(exit code 0)</div><p>3 pedantic warnings on eleven lines that run fine: take a slice instead of the Vec you never consume; <code>f64::from</code> instead of an <code>as</code> cast that could become lossy if the types change later; and a usize that may not fit an f64 exactly. Smart, and sometimes a little irritating (now and then it suggests a tweak, then suggests turning it back). Think of it as a mini automated code review: the things people would point out if you posted the code on Reddit.</p></div><p>In VS Code, rust-analyzer checks your code with <code>cargo check</code> every time you save: fast, and a great thing. In the settings (Ctrl+, then search for 'check') the check command can be <code>clippy</code> instead: the yellow squiggles of the full linter appear while you type. He recommends that until the project grows huge, especially while you are learning the language.</p><p>His rules: run regular Clippy regularly and fix what it says, it is very accurate. Run pedantic now and then, never all the time ('you will go crazy'). Some teams put Clippy in the CI pipeline; he does not recommend it, because of the one time in a hundred. The review page adds the attribute family: <code>#[allow]</code>, <code>#[warn]</code>, <code>#[deny]</code>, and <code>#[allow(clippy::lint_name)]</code> to silence one Clippy lint in one place.</p><div class="mentor"><b>The Old Mechanic:</b> Let the inspector walk round every van. When you overrule him, sign the waiver and write down why.</div><div class="mentor"><b>On the PLC panel:</b> The IDE&#x27;s static analysis on a PLC project: unused variables, a timer written in two places, a CASE without ELSE. Nothing is broken yet; the check finds where it will break.</div><div class="chap"><div class="num">The Inspection Bay · Chapter 3</div><h1>The owner&#x27;s manual</h1><div class="video">video 4.1.3 · 1.2 Documentation (9:08)</div><p class="story">A customer phoned: how do I reset the recoater on the van you sold me? Nobody in the workshop remembered. &#x27;Six months ago,&#x27; said the Old Mechanic, &#x27;the person who built it knew. Now he stares at it like a stranger. That is why the manual is written while the van is built, not after.&#x27;</p></div><svg viewBox="0 0 700 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="40" y="15" width="60" height="78" fill="#fff" stroke="#000" stroke-width="2.2"/><rect x="40" y="15" width="8" height="78" fill="#000"/><rect x="56" y="25" width="36" height="14" fill="#ddd" stroke="#000" stroke-width="1"/><line x1="56" y1="51" x2="92" y2="51" stroke="#000" stroke-width="1.1"/><line x1="56" y1="61" x2="92" y2="61" stroke="#000" stroke-width="1.1"/><line x1="56" y1="71" x2="92" y2="71" stroke="#000" stroke-width="1.1"/><text x="70.0" y="108" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">//! the crate</text><rect x="170" y="15" width="60" height="78" fill="#fff" stroke="#000" stroke-width="2.2"/><rect x="170" y="15" width="8" height="78" fill="#000"/><rect x="186" y="25" width="36" height="14" fill="#ddd" stroke="#000" stroke-width="1"/><line x1="186" y1="51" x2="222" y2="51" stroke="#000" stroke-width="1.1"/><line x1="186" y1="61" x2="222" y2="61" stroke="#000" stroke-width="1.1"/><line x1="186" y1="71" x2="222" y2="71" stroke="#000" stroke-width="1.1"/><text x="200.0" y="108" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">/// a function</text><text x="420" y="30" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000"># Arguments  # Returns  # Examples</text><text x="420" y="55" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000"># Safety (unsafe)   # Panics</text><text x="420" y="85" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">cargo doc -&gt; an HTML site with search</text></svg><p>'The best practice that everybody knows and nobody likes.' Herbert admits he has let GitHub Copilot write some of the documentation in his open-source code. Rust has a full documentation system built in, very much like Go's, and the docs are written in Markdown inside the code.</p><div class="scene"><h3>The crate with a manual</h3><p>The first and most important line goes at the top of lib.rs: <code>#![warn(missing_docs)]</code>, with the exclamation mark so it covers the whole crate. Then <code>//!</code> for the scope (the whole crate here; every file once you split into files): a heading, what it does, an example. Then <code>///</code> right before every public function: one sentence of what it does, <code># Arguments</code>, <code># Returns</code>, <code># Examples</code>. A function that can panic gets <code># Panics</code>. Links are Markdown: <code>[text](address)</code>, or the name of an item in square brackets.</p><div class="lbl">WRITTEN (documented/src/lib.rs)</div><div class="code">//! # Documented
+//!
+//! This crate serves to demonstrate Rust&#x27;s documentation system and doesn&#x27;t do anything useful.
+//!
+//! ```
+//! assert_eq!(documented::example_function(2), 4);
+//! ```
+#![warn(missing_docs)]
+
+pub mod frobnicator;
+
+/// An example function: prints a message including the value of `n` and returns `n` times two.
+///
+/// # Arguments
+///
+/// * `n` - the number to double
+///
+/// # Returns
+///
+/// `n` times two.
+///
+/// # Examples
+///
+/// ```
+/// let four = documented::example_function(2);
+/// assert_eq!(four, 4);
+/// ```
+pub fn example_function(n: i32) -&gt; i32 {
+    println!(&quot;example_function got {n}&quot;);
+    n * 2
+}
+
+/// Divides `a` by `d`. See also [`example_function`] and the
+/// [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/).
+///
+/// # Panics
+///
+/// Panics when `d` is zero.
+pub fn divide(a: i32, d: i32) -&gt; i32 {
+    a / d
+}
+
+/// Reads an `i32` through a raw pointer.
+pub unsafe fn read_raw(p: *const i32) -&gt; i32 {
+    unsafe { *p }
+}
+
+pub fn undocumented() {}</div></div><div class="scene"><h3>The warning that keeps you honest</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build
+warning: missing documentation for a function
+  --&gt; documented\src\lib.rs:48:1
+   |
+48 | pub fn undocumented() {}
+   | ^^^^^^^^^^^^^^^^^^^^^
+   |
+note: the lint level is defined here
+  --&gt; documented\src\lib.rs:8:9
+   |
+ 8 | #![warn(missing_docs)]
+   |         ^^^^^^^^^^^^
+warning: `documented` (lib) generated 1 warning
+(exit code 0)</div><p>One public function has no documentation, and the build says so. Internal functions are not checked: the lint only asks for what other people will use.</p></div><div class="scene"><h3>Unsafe needs a Safety section</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy
+warning: unsafe function&#x27;s docs are missing a `# Safety` section
+  --&gt; documented\src\lib.rs:44:1
+   |
+44 | pub unsafe fn read_raw(p: *const i32) -&gt; i32 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#missing_safety_doc
+   = note: `#[warn(clippy::missing_safety_doc)]` on by default</div><p>Here the warning came from Clippy, not from the compiler. It checks only that the heading exists: 'blah' under it would silence it. Don't: a reader expects to learn why unsafe was needed and why it is better than safe code.</p></div><p>The examples are tested. Like Go, <code>cargo test</code> also compiles and runs the code in your documentation, so a change that breaks the example breaks a test, and you are warned. Never put anything destructive in there. For blocks that must not run, he names two words after the three backticks, 'skip' and 'ignore', and corrects himself mid-sentence about which does what. The frobnicator (his name for an example module) tries one of each, and the real answer:</p><div class="scene"><h3>Three kinds of example block</h3><div class="lbl">WRITTEN (documented/src/frobnicator.rs)</div><div class="code">//! The frobnicator: one example block of each kind.
+
+/// Frobnicates a value. See also [`frobnicate_twice`].
+///
+/// ```ignore
+/// documented::frobnicator::frobnicate(this_does_not_even_compile);
+/// ```
+///
+/// ```no_run
+/// // compiled, never run: it would loop forever
+/// loop { documented::frobnicator::frobnicate(1); }
+/// ```
+///
+/// ```skip
+/// documented::frobnicator::frobnicate(this_does_not_compile_either);
+/// ```
+pub fn frobnicate(x: i32) -&gt; i32 {
+    x + 1
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">   Doc-tests documented
+running 4 tests
+test documented\src\frobnicator.rs - frobnicator::frobnicate (line 5) ... ignored
+test documented\src\frobnicator.rs - frobnicator::frobnicate (line 9) - compile ... ok
+test documented\src\lib.rs - example_function (line 24) ... ok
+test documented\src\lib.rs - (line 5) ... ok
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+all doctests ran in 0.28s; merged doctests compilation took 0.22s
+(exit code 0)</div><p>3 passed, 1 ignored. <code>ignore</code> is listed but neither compiled nor run: its code does not even compile, and nobody notices. <code>no_run</code> is compiled and not run (the word 'compile' in its line): that is the one that 'makes sure it compiles'. <code>skip</code> is not a rustdoc word at all: the block is taken for another language and silently left out, not even listed. Edition 2024 also merges the doc tests into one program to compile them faster (the last line).</p></div><div class="scene"><h3>cargo doc: the manual as a website</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo doc --no-deps
+ Documenting documented v0.1.0 (ws\documented)
+warning: missing documentation for a function
+  --&gt; documented\src\lib.rs:48:1
+   |
+48 | pub fn undocumented() {}
+   | ^^^^^^^^^^^^^^^^^^^^^
+   |
+note: the lint level is defined here
+  --&gt; documented\src\lib.rs:8:9
+   |
+ 8 | #![warn(missing_docs)]
+   |         ^^^^^^^^^^^^
+warning: unresolved link to `frobnicate_twice`
+ --&gt; documented\src\frobnicator.rs:3:37
+  |
+3 | /// Frobnicates a value. See also [`frobnicate_twice`].
+  |                                     ^^^^^^^^^^^^^^^^ no item named `frobnicate_twice` in scope
+  |
+  = help: to escape `[` and `]` characters, add &#x27;\&#x27; before them like `\[` or `\]`
+  = note: `#[warn(rustdoc::broken_intra_doc_links)]` on by default
+warning: `documented` (lib doc) generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.33s
+   Generated ws\target\doc\documented\index.html
+(exit code 0)
+target/doc: 62 files, 1.9 MB; crates documented: documented
+
+$ cargo doc -p deps_demo   (no --no-deps)
+   Generated ws\target\doc\deps_demo\index.html
+target/doc: 2209 files, 52.3 MB; crates documented: 19</div><p>With <code>--no-deps</code>: 62 files, 1.9 MB, one crate. Without it, for a tiny program that uses tokio: 2209 files, 52.3 MB, 19 crates, because every dependency is documented too. The site looks exactly like the official Rust documentation, search included, 'because they use this tool too'; a company can put it on the intranet as one source of truth. Mouse over a documented function in VS Code and the same text appears. Not in the video: rustdoc also checks the square-bracket links, and the one to <code>frobnicate_twice</code> points at nothing.</p></div><div class="scene"><h3>Spelling</h3><p>His last tool: <code>cargo install cargo-spellcheck</code>, then <code>cargo spellcheck</code> lists the misspelled words in your docs.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo spellcheck --version
+error: no such command: `spellcheck`
+help: view all installed commands with `cargo --list`
+help: find a package to install `spellcheck` with `cargo search cargo-spellcheck`
+(exit code 101)</div><p>Not installed here: it is a download, so it waits for your word.</p></div><p>Where the rules live: search for 'Rust RFC 1574' (the 'mega-pedantic version') and for the Rust API Guidelines, full of best practices with a section on documentation. His last advice: do not leave documentation to the end, or you will face 110 functions in one boring day. Write it while the function is fresh. Copilot does a good job after the three slashes, but not every company allows AI; turn on missing_docs early, and ask your managers what the company standard is.</p><div class="mentor"><b>The Old Mechanic:</b> Write the manual while the van is on the lift. Six months from now you are the customer.</div><div class="mentor"><b>On the PLC panel:</b> A POU without a header comment, an I/O without a description: the commissioning engineer pays for it at 3 a.m. The I/O list is the manual of the panel.</div><div class="chap"><div class="num">The Inspection Bay · Chapter 4</div><h1>The parts list</h1><div class="video">video 4.1.4 · 1.3 Understanding Dependencies (4:57)</div><p class="story">The customer from Bharuch wanted a second van exactly like the first, built five years ago. &#x27;Exactly,&#x27; said the Old Mechanic, &#x27;means the same parts, not the newest parts. Do we still have them?&#x27; Arun opened the store room and found a crate with the van&#x27;s name on it, every spare inside.</p></div><p>Two questions about the crates you depend on. What is actually in the van? And will the same build give the same binary every time? Cargo is 'this giant almost NPM-like setup' that downloads from the internet, and what it downloads keeps being updated; a 'gold build' shipped to customers has to be repeatable.</p><div class="scene"><h3>What is in the van? cargo tree</h3><p>A two-line tokio program, first with the feature everyone types, <code>features = [&quot;full&quot;]</code>:</p><div class="lbl">WRITTEN (deps_demo/src/main.rs)</div><div class="code">// 1.3: a tiny async program; the question is what it drags in.
+#[tokio::main]
+async fn main() {
+    tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+    println!(&quot;one async nap taken&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo tree -p deps_demo --depth 1
+deps_demo v0.1.0 (ws\deps_demo)
+└── tokio v1.54.1
+(exit code 0)
+crates below deps_demo with tokio &quot;full&quot;: 18
+crates below deps_demo with tokio [&quot;rt&quot;, &quot;macros&quot;, &quot;time&quot;]: 7
+$ cargo run
+error: The default runtime flavor is `multi_thread`, but the `rt-multi-thread` feature is disabled.
+ --&gt; deps_demo\src\main.rs:2:1
+  |
+2 | #[tokio::main]
+  | ^^^^^^^^^^^^^^
+  |
+  = note: this error originates in the attribute macro `tokio::main` (in Nightly builds, run with -Z macro-backtrace for more info)
+error: could not compile `deps_demo` (bin &quot;deps_demo&quot;) due to 1 previous error
+(exit code 101)
+crates below deps_demo with tokio [&quot;rt-multi-thread&quot;, &quot;macros&quot;, &quot;time&quot;]: 7
+$ cargo run
+one async nap taken
+(exit code 0)</div><p>With full: 18 crates under the program. With only the features it uses: 7, but the first try did not build, because <code>#[tokio::main]</code> starts the multi-threaded runtime, and that is a feature of its own (<code>rt-multi-thread</code>); the error says so. With it: 7 crates, and the program runs. That is his advice: 'full' brings in the kitchen sink; near a release, look at what you actually use. <code>derive</code> is always fine. <code>cargo bloat</code> (Book 15) shows where the bytes went.</p></div><div class="scene"><h3>Two of the same part</h3><p>His other check: the same crate in two versions. Book 15's workspace, which holds the server with Axum and SQLx:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo tree -d --depth 0   (Book 15&#x27;s workspace; only crates found in two versions)
+bincode v1.3.3
+bincode v3.0.0
+cpufeatures v0.2.17
+cpufeatures v0.3.1
+hashbrown v0.15.5
+hashbrown v0.17.1
+syn v2.0.119
+syn v3.0.10
+windows-link v0.1.3
+windows-link v0.2.1
+(exit code 0)
+crates in that workspace: 131 under the server alone</div><p>131 crates under the server alone; he scrolls a list like that in the video to show how many a real project has. Two versions of one crate means both are built and both are in the binary; sometimes relaxing a version number lets both users share one. bincode 1 and 3 are Book 14's own doing: 3.0.0 was kept in a corner crate to show it is a stub. Build-only and test-only dependencies show up in the tree too, marked as such.</p></div><div class="scene"><h3>An exact part number: pinning</h3><p>During development a version like <code>&quot;0.6&quot;</code> or even <code>&quot;0&quot;</code> lets <code>cargo update</code> take the newest. Near a release he pins it with an equals sign, so the exact version is fetched and never updated:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- deps_demo/Cargo.toml, tokio pinned ---
+tokio = { version = &quot;=1.54.1&quot;, features = [&quot;full&quot;] }
+$ cargo update -p tokio --precise 1.40.0   (try to move it)
+error: failed to select a version for the requirement `tokio = &quot;=1.54.1&quot;`
+candidate versions found which didn&#x27;t match: 1.40.0
+location searched: crates.io index
+required by package `deps_demo v0.1.0 (ws\deps_demo)`
+note: offline mode (via `--offline`) can sometimes cause surprising resolution failures
+help: if this error is too confusing you may wish to retry without `--offline`
+(exit code 101)</div><p>Pinned at the version in the lockfile, the request to move it is refused outright.</p></div><div class="scene"><h3>A crate of every spare part: cargo vendor</h3><p>It copies the source of every crate the build needs into <code>vendor/</code> and prints the lines that make cargo build from there instead of the internet. On a big project, 'don't do this unless you've got a nice lunch break'.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo vendor
+      (17 lines &#x27;Adding &lt;crate&gt;&#x27;: bitflags, bytes, cfg-if, errno, libc, ...)
+To use vendored sources, add this to your .cargo/config.toml for this project:
+[source.crates-io]
+replace-with = &quot;vendored-sources&quot;
+[source.vendored-sources]
+directory = &quot;vendor&quot;
+(exit code 0)
+vendor/: 24 crates, 1963 files, 34.1 MB, in 2 s
+$ cargo build   (with that .cargo/config.toml: sources from vendor/)
+(exit code 0)</div><p>For a tokio program: 24 crates, 1963 files, 34.1 MB, in 2 s (from the local cache; from the internet it takes longer). With the printed lines in .cargo/config.toml it built from the folder alone. Share the whole tree and everybody builds the same versions; it also works as an offline mode.</p></div><p>How much it matters depends on the company. Pushing updates to a cluster every day: less. Software shipped on drives or for download: keep a repository with everything needed to rebuild 1.0 exactly, and 1.1 exactly, because 'sooner or later you will get a call from a customer that you forgot you had five years ago' asking why 1.1 just broke. Vendoring is long-term support.</p><div class="mentor"><b>The Old Mechanic:</b> Know every part in the van, buy only the ones you use, and keep a crate of spares for every van you sold.</div><div class="mentor"><b>On the PLC panel:</b> Archive the PLC project with its libraries, at the exact versions, the day the machine ships. The library on the next laptop will be newer, and newer is not the same.</div><div class="chap"><div class="num">The Inspection Bay · Chapter 5</div><h1>The company parts store</h1><div class="video">video 4.1.5 · 1.4 Managing Your Own Dependencies (5:06)</div><p class="story">The workshop had started making its own parts: a bracket, a sensor mount, a better hinge. &#x27;Do we sell them at the market?&#x27; asked Arun. &#x27;Only what we mean to give the world,&#x27; said the Old Mechanic. &#x27;The rest goes in the company store, where every bay can fetch it.&#x27;</p></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="150" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="95.0" y="45.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the public market</text><text x="95.0" y="62.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">crates.io</text><rect x="275" y="20" width="150" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="45.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the company store</text><text x="350.0" y="62.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">git repository</text><rect x="530" y="20" width="150" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="605.0" y="45.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the next bay</text><text x="605.0" y="62.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">path = &quot;../...&quot;</text><text x="95" y="105" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">only what you mean to share</text><text x="350" y="105" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">cargo update pulls changes</text><text x="605" y="105" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">cargo follows the path</text></svg><p>As a company uses more Rust, it has more crates of its own to share, and the same debates as in every other language. Option one, publish everything: fill in the metadata, <code>cargo publish</code>, and the crate is on crates.io for anyone on the internet. Only if you mean to give it away, with a license that lets people use it, and after talking about it in the company.</p><div class="scene"><h3>His usual choice: a git repository, and a path</h3><p>An internal GitLab, private GitHub repos: in Cargo.toml the dependency names the repository (git understands the same addresses as everywhere else, mostly https; a branch can be named). Crates side by side use a relative path; a workspace or a monorepo works the same way. Tried with a git repository on this disk:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- app/Cargo.toml ---
+[package]
+name = &quot;app&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2024&quot;
+
+[dependencies]
+machine_lib = { git = &quot;file:///&lt;temp&gt;/machine_lib&quot; }
+axis_lib = { path = &quot;../axis_lib&quot; }
+
+$ cargo run --offline
+machine_lib, second version
+[&quot;x&quot;, &quot;z&quot;, &quot;w&quot;]
+(exit code 0)
+$ cargo run   (no crates.io crate here: nothing to fetch from the internet)
+machine_lib, second version
+[&quot;x&quot;, &quot;z&quot;, &quot;w&quot;]
+(exit code 0)
+Cargo.lock: machine_lib source = git+file:///&lt;temp&gt;/machine_lib#&lt;commit&gt;
+
+(the office commits a second version of machine_lib)
+$ cargo run   (the lockfile still holds the first commit)
+machine_lib, second version
+[&quot;x&quot;, &quot;z&quot;, &quot;w&quot;]
+(exit code 0)
+$ cargo update -p machine_lib
+(exit code 0)
+$ cargo run
+machine_lib, second version
+[&quot;x&quot;, &quot;z&quot;, &quot;w&quot;]
+(exit code 0)</div><p>Cargo refuses to check out even a repository on the same disk in offline mode; with no crates.io crate involved it needs no internet, so it simply runs. The lockfile remembers the commit: a new commit in the office changes nothing until <code>cargo update</code> fetches it. That is how the company's change reaches every bay, on purpose.</p></div><div class="scene"><h3>A changed part from the market: [patch.crates-io]</h3><p>Sometimes a crates.io crate needs a fix of your own. The patch section says: wherever uuid is asked for, use this copy instead. Here the office copy of uuid has one extra function:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- app2/Cargo.toml ---
+[package]
+name = &quot;app2&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2024&quot;
+license = &quot;MIT&quot;
+description = &quot;demo&quot;
+
+[dependencies]
+uuid = { version = &quot;1&quot;, features = [&quot;v4&quot;] }
+
+[patch.crates-io]
+uuid = { path = &quot;../uuid&quot; }
+
+$ cargo run
+the office copy of uuid
+&lt;a fresh v4 uuid&gt;
+(exit code 0)</div><p>The program calls a function that only the office copy has, and it builds and runs.</p></div><div class="scene"><h3>Why such a crate is not published</h3><p>He says: once you patch, you cannot publish the crate to crates.io. The real behaviour, tried offline:</p><div class="lbl">THE MACHINE SAYS (real run; lines that only repeat cargo&#x27;s defaults cut from the packed Cargo.toml)</div><div class="out">$ cargo publish --dry-run --offline
+error: attempting to make an HTTP request, but --offline was specified
+(exit code 101)
+
+$ cargo package --no-verify   (what publish would upload: app2 with the patch)
+warning: manifest has no documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+warning: package `pin-project-lite v0.2.17` in Cargo.lock is yanked in registry `crates-io`, consider updating to a version that is not yanked
+(exit code 0)
+--- Cargo.toml inside app2-0.1.0.crate (comment header cut) ---
+[package]
+edition = &quot;2024&quot;
+name = &quot;app2&quot;
+version = &quot;0.1.0&quot;
+description = &quot;demo&quot;
+license = &quot;MIT&quot;
+[dependencies.uuid]
+version = &quot;1&quot;
+features = [&quot;v4&quot;]
+
+$ cargo package --no-verify   (app: git + path dependencies)
+warning: manifest has no description, license, license-file, documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+error: failed to verify manifest at `&lt;temp&gt;\inhouse\app\Cargo.toml`
+Caused by:
+  all dependencies must have a version requirement specified when packaging.
+  dependency `axis_lib` does not specify a version
+  Note: The packaged dependency will use the version from crates.io,
+  the `path` specification will be removed from the dependency declaration.
+(exit code 101)</div><p>Publishing needs the internet even for a dry run. Packaging (what publish would upload) works, and the packed Cargo.toml has no patch section at all: the patch is dropped. Everyone who downloaded it would get the real uuid, without <code>office_copy</code>, and the crate would not build for them. A path dependency without a version is refused outright.</p></div><p>His plea: do not turn cargo into NPM, with crates so small they do one thing. In the left-pad story a package of one line was pulled and left whole projects high and dry. crates.io should hold useful things; he would like a little more gatekeeping, and namespaces were being tried (a user name in front, so everybody can have a 'file server'). If you publish, be ready, and be ready for email from people asking what you wrote if you did not document it.</p><div class="mentor"><b>The Old Mechanic:</b> Sell at the market only what you mean to give away. Everything else stays in the company store.</div><div class="mentor"><b>On the PLC panel:</b> The company&#x27;s own function blocks belong in the company library repository, versioned, never copied by hand from one project into the next.</div><div class="chap"><div class="num">The Inspection Bay · Chapter 6</div><h1>The recall notice</h1><div class="video">video 4.1.6 · 1.5 Checking for Vulnerabilities (1:45)</div><p class="story">A letter came from a brake maker: a batch of pads could crack. &#x27;Which of our vans have them?&#x27; asked the Old Mechanic, and Arun went through the parts list of every van in the yard, line by line.</p></div><svg viewBox="0 0 700 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><path d="M44,60 Q44,26 60,24 Q76,26 76,60 Z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="60" cy="65" r="4" fill="#000"/><text x="160" y="35" font-size="12" text-anchor="start" font-weight="bold" fill="#000">RUSTSEC advisory</text><text x="160" y="55" font-size="11" text-anchor="start" font-weight="normal" font-style="italic" fill="#000">crate, versions, what is wrong, the fix</text><line x1="420" y1="45" x2="500" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="520" y="15" width="44" height="60" fill="#fff" stroke="#000" stroke-width="2.2"/><rect x="532.0" y="9" width="20" height="10" fill="#000"/><line x1="528" y1="31" x2="556" y2="31" stroke="#000" stroke-width="1.2"/><line x1="528" y1="42" x2="556" y2="42" stroke="#000" stroke-width="1.2"/><line x1="528" y1="53" x2="556" y2="53" stroke="#000" stroke-width="1.2"/><line x1="528" y1="64" x2="556" y2="64" stroke="#000" stroke-width="1.2"/><text x="542.0" y="90" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">Cargo.lock</text><text x="630" y="50" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">every line</text></svg><p>Many dependencies means some risk that one has a horrible bug that opens a security hole. <code>cargo install cargo-audit</code>, then <code>cargo audit</code>: it downloads the list of known vulnerabilities (updated all the time) and checks everything you depend on, the crates of your crates included. GitHub has it built in: turn it on in the repository's security settings.</p><p>Run here on the lockfiles of the last three books, with the advisory database as it was last fetched on this PC (2026-11-19, 1550 advisories; <code>--no-fetch</code> keeps it from going online):</p><div class="scene"><h3>Book 13: the courier run</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo audit   (Book 13&#x27;s workspace)
+    Scanning notes\book\f5a\code\ws\Cargo.lock for vulnerabilities (58 crate dependencies)
+Crate:     pin-project-lite
+Version:   0.2.17
+Warning:   yanked
+Crate:     serde
+Version:   1.0.229
+Warning:   yanked
+Crate:     serde_core
+Version:   1.0.229
+Warning:   yanked
+Crate:     serde_derive
+Version:   1.0.229
+Warning:   yanked
+warning: 4 allowed warnings found
+(exit code 0)</div><p>58 crates, no vulnerability; four warnings of the kind 'yanked': the cached index on this PC says those exact versions were pulled back by their authors. The fix is usually <code>cargo update</code>.</p></div><div class="scene"><h3>Book 15: the return road</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo audit   (Book 15&#x27;s workspace)
+    Scanning notes\book\n1\code\ws\Cargo.lock for vulnerabilities (243 crate dependencies)
+Crate:     libsqlite3-sys
+Version:   0.30.1
+Title:     `libsqlite3-sys` via C SQLite CVE-2026-119375
+Date:      2026-10-30
+ID:        RUSTSEC-2026-0459
+URL:       https://rustsec.org/advisories/RUSTSEC-2026-0459
+Severity:  6.8 (medium)
+Solution:  Upgrade to &gt;=0.39.0
+Crate:     rsa
+Version:   0.9.10
+Title:     Marvin Attack: potential key recovery through timing sidechannels
+Date:      2023-11-22
+ID:        RUSTSEC-2023-0071
+URL:       https://rustsec.org/advisories/RUSTSEC-2023-0071
+Severity:  5.9 (medium)
+Solution:  Upgrade to &gt;=0.10.0
+Crate:     bincode
+Version:   1.3.3
+Warning:   unmaintained
+Title:     Bincode is unmaintained
+Date:      2025-12-16
+ID:        RUSTSEC-2025-0141
+URL:       https://rustsec.org/advisories/RUSTSEC-2025-0141
+Crate:     bincode
+Version:   3.0.0
+Warning:   unmaintained
+Title:     Bincode is unmaintained
+Date:      2025-12-16
+ID:        RUSTSEC-2025-0141
+URL:       https://rustsec.org/advisories/RUSTSEC-2025-0141
+Crate:     pin-project-lite
+Version:   0.2.17
+Warning:   yanked
+Crate:     serde
+Version:   1.0.229
+Warning:   yanked
+Crate:     serde_core
+Version:   1.0.229
+Warning:   yanked
+Crate:     serde_derive
+Version:   1.0.229
+Warning:   yanked
+error: 2 vulnerabilities found!
+warning: 6 allowed warnings found
+(exit code 1)
+
+$ cargo tree -i rsa   (Book 15: who brought it in?)
+warning: nothing to print.
+To find dependencies that require specific target platforms, try to use option `--target all` first, and then narrow your search scope accordingly.
+(exit code 0)
+
+$ cargo tree -i libsqlite3-sys   (Book 15: who brought it in?)
+libsqlite3-sys v0.30.1
+├── sqlx-sqlite v0.8.6
+│   └── sqlx v0.8.6
+│       └── server v0.1.0 (notes\book\n1\code\ws\server)
+└── sqlx-sqlite v0.8.6
+    └── sqlx-macros-core v0.8.6
+        └── sqlx-macros v0.8.6 (proc-macro)
+            └── sqlx v0.8.6 (*)
+(exit code 0)</div><p>243 crates and two real advisories. The SQLite inside sqlx has a CVE, fixed in a newer libsqlite3-sys; and rsa has the 'Marvin attack' (key recovery through timing). bincode is now flagged unmaintained, the same story as his memmap screenshot: nobody will fix it if something goes wrong. Exit code 1: in a CI pipeline the build stops here.</p></div><div class="scene"><h3>Who brought them in?</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">
+$ cargo tree -i rsa   (Book 15: who brought it in?)
+warning: nothing to print.
+To find dependencies that require specific target platforms, try to use option `--target all` first, and then narrow your search scope accordingly.
+(exit code 0)
+
+$ cargo tree -i libsqlite3-sys   (Book 15: who brought it in?)
+libsqlite3-sys v0.30.1
+├── sqlx-sqlite v0.8.6
+│   └── sqlx v0.8.6
+│       └── server v0.1.0 (notes\book\n1\code\ws\server)
+└── sqlx-sqlite v0.8.6
+    └── sqlx-macros-core v0.8.6
+        └── sqlx-macros v0.8.6 (proc-macro)
+            └── sqlx v0.8.6 (*)
+(exit code 0)</div><p>libsqlite3-sys comes with sqlx's SQLite driver. rsa is in the lockfile (sqlx lists the drivers it could use) but is never built for this workspace: cargo tree has nothing to print. cargo audit reads the lockfile, so it warns anyway. Worth knowing before a panic.</p></div><p>His own screenshot: he had used <code>memmap</code> where he meant <code>memmap2</code>; the only warning was 'unmaintained', and switching was easy. Now and then it finds something real (he mentions an unsoundness in a tokio version); most of the time <code>cargo update</code> is the fix. Run it periodically, put it in the pipeline: due diligence.</p><div class="mentor"><b>The Old Mechanic:</b> Read every recall notice against every van you have. It costs a minute and saves the customer.</div><div class="mentor"><b>On the PLC panel:</b> The PLC vendor&#x27;s security advisories for firmware and runtime: someone has to read them, and check them against the list of installed controllers.</div><div class="chap"><div class="num">The Inspection Bay · Chapter 7</div><h1>Service dates</h1><div class="video">video 4.1.7 · 1.6 Check for Outdated Dependencies (1:42)</div><p class="story">Every part in the store had a date on it. &#x27;Newer parts are out for half of these,&#x27; said Arun. &#x27;Then we plan a service day,&#x27; said the Old Mechanic. &#x27;Not every morning. A van that is rebuilt every morning never leaves the workshop.&#x27;</p></div><p>The other side of the same coin: updates come out, and you decide whether to take them. <code>cargo install cargo-outdated</code>, then <code>cargo outdated</code> checks the package you are in, <code>cargo outdated -w</code> the whole workspace. Here offline, so it compares with the crate index cached on this PC, not with crates.io today:</p><div class="scene"><h3>Up to date, yay</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">(--offline: compared with the crate index cached on this PC, not with crates.io today)
+$ cargo outdated -w -R
+All dependencies are up to date, yay!
+(exit code 0)</div><p>'A nice and enthusiastic tool.' Otherwise it lists what <code>cargo update</code> can take within your version numbers, and the new versions after a big jump:</p></div><div class="scene"><h3>A shop with old parts</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- old_shop/Cargo.toml [dependencies] ---
+rand = &quot;0.8&quot;
+bincode = &quot;1&quot;
+anyhow = &quot;1.0.100&quot;
+$ cargo outdated -R
+Name     Project  Compat  Latest  Kind    Platform
+----     -------  ------  ------  ----    --------
+bincode  1.3.3    ---     3.0.0   Normal  ---
+rand     0.8.8    ---     0.10.3  Normal  ---
+(exit code 0)</div><p>rand 0.8 against 0.10, and bincode 1 against 3.0.0, the stub from Book 14: the newest is not always the one you want. A big version number jump means your code may need changes (semantic versioning: MAJOR.MINOR.PATCH, the review page adds).</p></div><div class="scene"><h3>And where the cache runs short</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo outdated -R   (Book 15&#x27;s server)
+warning: cannot compare serde crate version found in toml ^1 with crates.io latest 1.0.228
+warning: cannot compare serde crate version found in toml ^1 with crates.io latest 1.0.228
+error: failed to select a version for the requirement `pin-project-lite = &quot;^0.2&quot;`
+  version 0.2.16 is yanked
+  version 0.2.17 is yanked
+location searched: crates.io index
+required by package `adapter v0.1.0 (~\AppData\Local\Temp\cargo-outdatedLb7oyc\adapter)`
+As a reminder, you&#x27;re using offline mode (--offline) which can sometimes cause surprising resolution failures, if this error is too confusing you may wish to retry without `--offline`.
+(exit code 1)</div><p>On Book 15's server the offline check stops: the cached index marks both cached versions of pin-project-lite as yanked, so cargo outdated cannot build its comparison offline. The tool needs the real index; that is a download.</p></div><p>Not in the CI pipeline: crates like tokio seem to bump the minor version every few days. Run it periodically, when you decide you are ready to work on an update; apply the updates gradually, in a controlled way, because they may break things. And it dovetails with the next tool.</p><div class="mentor"><b>The Old Mechanic:</b> Plan the service day. Change one part at a time, test, then the next.</div><div class="mentor"><b>On the PLC panel:</b> Firmware and library updates wait for the planned shutdown, one at a time, with the old version archived. Never in the middle of production.</div><div class="chap"><div class="num">The Inspection Bay · Chapter 8</div><h1>The import papers</h1><div class="video">video 4.1.8 · 1.7 Denying Dependencies by Licensing (5:04)</div><p class="story">At the border every part needed papers. &#x27;This hinge is free,&#x27; said the customs officer, &#x27;but its papers say that any vehicle it is bolted to becomes free too, plans and all.&#x27; The Old Mechanic sent it back. &#x27;The lawyers would have our heads.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="280" y="20" width="8" height="70" fill="#000"/><rect x="412" y="20" width="8" height="70" fill="#000"/><line x1="288" y1="30" x2="412" y2="30" stroke="#000" stroke-width="2"/><line x1="288" y1="42" x2="412" y2="42" stroke="#000" stroke-width="2"/><line x1="288" y1="54" x2="412" y2="54" stroke="#000" stroke-width="2"/><line x1="288" y1="66" x2="412" y2="66" stroke="#000" stroke-width="2"/><line x1="288" y1="78" x2="412" y2="78" stroke="#000" stroke-width="2"/><rect x="60" y="45" width="60" height="36" fill="#fff" stroke="#000" stroke-width="2"/><line x1="60" y1="45" x2="120" y2="81" stroke="#000" stroke-width="1"/><line x1="120" y1="45" x2="60" y2="81" stroke="#000" stroke-width="1"/><text x="90.0" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">MIT</text><rect x="150" y="45" width="60" height="36" fill="#fff" stroke="#000" stroke-width="2"/><line x1="150" y1="45" x2="210" y2="81" stroke="#000" stroke-width="1"/><line x1="210" y1="45" x2="150" y2="81" stroke="#000" stroke-width="1"/><text x="180.0" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">Apache-2.0</text><rect x="470" y="45" width="70" height="36" fill="#fff" stroke="#000" stroke-width="2"/><line x1="470" y1="45" x2="540" y2="81" stroke="#000" stroke-width="1"/><line x1="540" y1="45" x2="470" y2="81" stroke="#000" stroke-width="1"/><text x="505.0" y="94" font-size="10" text-anchor="middle" font-weight="normal" fill="#000">GPL-3.0</text><line x1="493" y1="116" x2="517" y2="140" stroke="#000" stroke-width="4"/><line x1="493" y1="140" x2="517" y2="116" stroke="#000" stroke-width="4"/><path d="M76,128 L85.33333333333333,137.8 L104,116.8" fill="none" stroke="#000" stroke-width="4"/><path d="M166,128 L175.33333333333334,137.8 L194,116.8" fill="none" stroke="#000" stroke-width="4"/><text x="350" y="112" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">cargo deny check licenses</text></svg><p>cargo deny checks many things, CVEs included, but it does not tie into GitHub's automatic security check the way cargo audit does; for that he uses cargo audit. What cargo deny adds is a happy legal department: you say which licenses are OK. The GPL (1, 2, 3) is viral: code that links to it, and static linking counts, becomes GPL too, with the duty to ship the source with the program. Not what a large proprietary system wants; maybe what an open-source one wants. Either way, the tool catches a mismatch early.</p><div class="scene"><h3>A shop with a GPL part</h3><p>A proprietary program that uses a widget licensed GPL-3.0 and rand. First <code>cargo deny init</code>:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- shop/Cargo.toml ---
+[package]
+name = &quot;shop&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2024&quot;
+license = &quot;LicenseRef-Proprietary&quot;
+publish = false
+
+[dependencies]
+gpl_widget = { path = &quot;../gpl_widget&quot; }
+rand = &quot;0.8&quot;
+
+$ cargo deny init
+(exit code 0)
+deny.toml: 239 lines, 181 of them comments</div><p>An enormous deny.toml: 239 lines, 181 of them comments. The part that matters for the lawyers is the <code>[licenses]</code> section.</p></div><div class="scene"><h3>His [licenses] section, as in the video</h3><p>Unlicensed crates allowed (usually the license is stated somewhere and they forgot the field; he often allows them after reading the source), an allow list, the GPLs denied, copyleft as a warning:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- deny.toml [licenses], the video&#x27;s keys ---
+unlicensed = &quot;allow&quot;
+allow = [&quot;MIT&quot;, &quot;Apache-2.0&quot;]
+deny = [&quot;GPL-1.0&quot;, &quot;GPL-2.0&quot;, &quot;GPL-3.0&quot;]
+copyleft = &quot;warn&quot;
+confidence-threshold = 0.8
+$ cargo deny check licenses
+error[deprecated]: this key has been removed, see https://github.com/EmbarkStudios/cargo-deny/pull/611 for migration information
+   ┌─ &lt;temp&gt;\deny\shop\deny.toml:88:1
+   │
+88 │ unlicensed = &quot;allow&quot;
+   │ ━━━━━━━━━━
+error[deprecated]: this key has been removed, see https://github.com/EmbarkStudios/cargo-deny/pull/611 for migration information
+   ┌─ &lt;temp&gt;\deny\shop\deny.toml:91:1
+   │
+91 │ copyleft = &quot;warn&quot;
+   │ ━━━━━━━━
+error[deprecated]: this key has been removed, see https://github.com/EmbarkStudios/cargo-deny/pull/611 for migration information
+   ┌─ &lt;temp&gt;\deny\shop\deny.toml:90:1
+   │
+90 │ deny = [&quot;GPL-1.0&quot;, &quot;GPL-2.0&quot;, &quot;GPL-3.0&quot;]
+   │ ━━━━
+2026-12-09 14:04:20 [ERROR] failed to validate configuration file &lt;temp&gt;\deny\shop\deny.toml
+(exit code 1)</div><p>Today's cargo-deny 0.20 refuses to run with that file: <code>unlicensed</code>, <code>deny</code> and <code>copyleft</code> were removed from the format. The policy now is the allow list alone: whatever is not on it is refused.</p></div><div class="scene"><h3>Today&#x27;s papers, and a banned crate</h3><p>The allow list, an exception for the shop's own license, and a ban list with one entry and its reason:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- deny.toml, today&#x27;s keys ---
+allow = [&quot;MIT&quot;, &quot;Apache-2.0&quot;, &quot;Apache-2.0 WITH LLVM-exception&quot;, &quot;Unicode-3.0&quot;]
+confidence-threshold = 0.8
+
+[[licenses.exceptions]]
+name = &quot;shop&quot;
+allow = [&quot;LicenseRef-Proprietary&quot;]
+
+[bans]
+deny = [{ name = &quot;rand_chacha&quot;, reason = &quot;a bad night with it in 2025&quot; }]
+$ cargo deny check licenses
+error[rejected]: failed to satisfy license requirements
+  ┌─ &lt;temp&gt;\deny\gpl_widget\Cargo.toml:5:12
+  │
+5 │ license = &quot;GPL-3.0-only&quot;
+  │            ━━━━━━━━━━━━
+  │            │
+  │            rejected: license is not explicitly allowed
+  │
+  ├ GPL-3.0-only - GNU General Public License v3.0 only:
+  ├   - OSI approved
+  ├   - FSF Free/Libre
+  ├   - Copyleft
+  ├ gpl_widget v0.1.0
+    └── shop v0.1.0
+warning[license-not-encountered]: license was not encountered
+   ┌─ &lt;temp&gt;\deny\shop\deny.toml:88:66
+   │
+88 │ allow = [&quot;MIT&quot;, &quot;Apache-2.0&quot;, &quot;Apache-2.0 WITH LLVM-exception&quot;, &quot;Unicode-3.0&quot;]
+   │                                                                  ━━━━━━━━━━━ unmatched license allowance
+licenses FAILED
+(exit code 4)
+
+$ cargo deny check bans
+error[banned]: crate &#x27;rand_chacha = 0.3.1&#x27; is explicitly banned
+   ┌─ &lt;temp&gt;\deny\shop\deny.toml:96:19
+   │
+96 │ deny = [{ name = &quot;rand_chacha&quot;, reason = &quot;a bad night with it in 2025&quot; }]
+   │                   ━━━━━━━━━━━             ─────────────────────────── reason
+   │                   │
+   │                   banned here
+   │
+   ├ rand_chacha v0.3.1
+     └── rand v0.8.8
+         └── shop v0.1.0
+bans FAILED
+(exit code 2)</div><p>The GPL widget is rejected, with the path that brought it in and the license's properties (copyleft among them). Unicode-3.0 was allowed but never met: a warning, not an error. And <code>rand_chacha</code>, banned 'after a bad night with it', fails the bans check through rand. In a CI pipeline, either failure stops the build.</p></div><p>The allow list can grow very long (the SPDX list of licenses is huge), which is why he liked naming the few he did not want; today that is no longer a choice. cargo deny can also limit where code may come from (no git dependencies from GitHub, for example). Run <code>cargo deny check licenses</code> before every release and whenever you add a dependency. 'Cargo is as much for your legal department as it is for you': how do we know we have not accidentally open-sourced our program? There is your answer.</p><div class="mentor"><b>The Old Mechanic:</b> Check the papers at the border, not after the van is sold.</div><div class="mentor"><b>On the PLC panel:</b> A bought library, a runtime license, an open-source tool on the HMI panel: read the terms before it goes into the machine you sell.</div><div class="chap"><div class="num">Side page · items 4.1.9 and 4.1.10</div><h1>The Module 1 review and its quiz</h1><p class="story">The review is 8 pages, one per lesson: a two-line summary, four key takeaways, and key concepts. The file is named &#x27;Full Review&#x27;, but it covers Module 1 only. Page 8 (cargo deny) repeats page 7&#x27;s key concepts (cargo outdated) by mistake, so the last lesson has none of its own. The quiz after it was not opened: it is yours.</p></div><table class="t"><tr><th>Lesson</th><th>The review adds</th><th>Ch</th></tr><tr><td>1.0 Formatting</td><td><code>cargo fmt --check</code> verifies without changing anything</td><td>1</td></tr><tr><td>1.1 Clippy</td><td><code>#[allow]</code>, <code>#[warn]</code>, <code>#[deny]</code>; <code>#[allow(clippy::lint_name)]</code></td><td>2</td></tr><tr><td>1.2 Documentation</td><td><code>cargo doc</code> writes target/doc; doc tests run with cargo test</td><td>3</td></tr><tr><td>1.3 Understanding Dependencies</td><td>pin as <code>crate = &quot;=1.2.3&quot;</code>; vendoring for offline, repeatable builds</td><td>4</td></tr><tr><td>1.4 Managing Your Own Dependencies</td><td><code>[patch.crates-io]</code> for a local or git replacement</td><td>5</td></tr><tr><td>1.5 Checking for Vulnerabilities</td><td>the crates of your crates are checked too; put it in CI</td><td>6</td></tr><tr><td>1.6 Check for Outdated Dependencies</td><td>semver; current, compatible and latest version</td><td>7</td></tr><tr><td>1.7 Denying Dependencies by Licensing</td><td>deny.toml; unlisted licenses; ban crates; CI</td><td>8</td></tr></table><div class="chap"><div class="num">Notes from the road</div><h1>Where today's road differs from the video</h1></div><table class="t"><tr><th>In the video</th><th>Today (Rust 1.96, edition 2024, this PC)</th><th>Ch</th></tr><tr><td><code>ignore = [...]</code> in rustfmt.toml</td><td>unstable: refused on stable, the file is formatted anyway; <code>#[rustfmt::skip]</code> on <code>mod generated;</code> works</td><td>1</td></tr><tr><td>'ignore compiles but does not run'</td><td><code>ignore</code> is neither compiled nor run; <code>no_run</code> compiles; <code>skip</code> is not a doc-test word (silently left out)</td><td>3</td></tr><tr><td>a warning without # Safety</td><td>from Clippy (<code>missing_safety_doc</code>), not from the compiler</td><td>3</td></tr><tr><td>tokio with fewer features</td><td>18 crates with full, 7 without; <code>#[tokio::main]</code> needs <code>rt-multi-thread</code></td><td>4</td></tr><tr><td>'once you patch you cannot publish'</td><td>packaging drops the patch section; the uploaded crate would not build</td><td>5</td></tr><tr><td>memmap unmaintained</td><td>bincode unmaintained; SQLite CVE in libsqlite3-sys; rsa in the lockfile but never built</td><td>6</td></tr><tr><td>cargo outdated</td><td>offline it reads the cached index; yanked versions can stop it</td><td>7</td></tr><tr><td><code>unlicensed</code>, <code>deny</code>, <code>copyleft</code> keys</td><td>removed in cargo-deny 0.20: only the allow list</td><td>8</td></tr><tr><td>cargo spellcheck</td><td>not installed here (a download)</td><td>3</td></tr></table><div class="chap"><div class="num">End of the road</div><h1>What the workshop knows now</h1><p class="story">The van rolled out of the bay with every tool back in its outline, the inspector's clipboard signed, a manual in the glove box, a parts list, a crate of spares in the store room, no open recall, a service day on the calendar and its papers in order. 'Eight stations,' said the Old Mechanic, 'and not one of them needed a person to remember. That is the point of tooling.'</p></div><table class="t"><tr><th>rcnc, stage S3 (shop-floor quality)</th><th>From today</th></tr><tr><td>rustfmt on every file and a pre-commit hook in the repo</td><td>ch 1</td></tr><tr><td>Clippy clean; pedantic once per stage; every #[allow] with a reason</td><td>ch 2</td></tr><tr><td><code>#![warn(missing_docs)]</code> in the machine library; <code># Panics</code> on every function that can stop the machine</td><td>ch 3</td></tr><tr><td>tokio with the features it uses; the release pinned and vendored</td><td>ch 4</td></tr><tr><td>cargo audit before each release; cargo outdated on a planned day</td><td>ch 6, 7</td></tr><tr><td>a deny.toml with the licence allow list (the S3 boss)</td><td>ch 8</td></tr></table><div class="wisdom">Tidy the board, listen to the inspector, write the manual, know your parts, read the recalls, plan the service, check the papers.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>rustfmt, <code>cargo fmt</code></td><td>Rust's formatter; formats the whole package</td><td>1</td></tr><tr><td><code>--check</code></td><td>only report what would change; exit code 1 if anything</td><td>1</td></tr><tr><td><code>#[rustfmt::skip]</code></td><td>leave this item exactly as written</td><td>1</td></tr><tr><td>rustfmt.toml</td><td>the formatter's settings file</td><td>1</td></tr><tr><td>git hook, pre-commit</td><td>a script git runs before a commit; it can refuse it</td><td>1</td></tr><tr><td>cargo watch</td><td>runs a cargo command every time a file is saved</td><td>1</td></tr><tr><td>linter, Clippy</td><td>a tool that suggests better code beyond errors and warnings</td><td>2</td></tr><tr><td>pedantic</td><td>Clippy's extra-strict group of lints</td><td>2</td></tr><tr><td><code>#[allow(...)]</code>, <code>#![allow(...)]</code></td><td>silence a warning on one item / the whole module</td><td>2</td></tr><tr><td>rust-analyzer</td><td>the language server behind VS Code's Rust support</td><td>2</td></tr><tr><td><code>//!</code>, <code>///</code></td><td>doc comment for the enclosing scope / the next item</td><td>3</td></tr><tr><td><code>missing_docs</code></td><td>lint: a public item has no documentation</td><td>3</td></tr><tr><td>doc test</td><td>an example in the docs, compiled and run by cargo test</td><td>3</td></tr><tr><td><code>ignore</code>, <code>no_run</code></td><td>doc test not built / built but not run</td><td>3</td></tr><tr><td>intra-doc link</td><td>a link to an item by its name in square brackets</td><td>3</td></tr><tr><td><code>cargo doc</code>, <code>--no-deps</code></td><td>build the HTML docs / only for your own crates</td><td>3</td></tr><tr><td>dependency, transitive dependency</td><td>a crate you use / a crate your crates use</td><td>4</td></tr><tr><td>feature flag</td><td>an optional part of a crate, switched on in Cargo.toml</td><td>4</td></tr><tr><td>pinning, <code>&quot;=1.2.3&quot;</code></td><td>allow exactly one version</td><td>4</td></tr><tr><td><code>cargo vendor</code></td><td>copy every dependency's source into the project</td><td>4</td></tr><tr><td>repeatable build</td><td>the same sources give the same binary, every time</td><td>4</td></tr><tr><td>git dependency, path dependency</td><td>a crate fetched from a repository / from a folder</td><td>5</td></tr><tr><td><code>[patch.crates-io]</code></td><td>replace a crates.io crate with your own copy</td><td>5</td></tr><tr><td>left-pad</td><td>a tiny package pulled from npm that broke thousands of builds</td><td>5</td></tr><tr><td>vulnerability, advisory, CVE</td><td>a security hole; the notice about it; its public number</td><td>6</td></tr><tr><td>RUSTSEC, cargo audit</td><td>Rust's advisory database; the tool that checks a lockfile against it</td><td>6</td></tr><tr><td>yanked</td><td>a version pulled back by its author: no new lockfile will pick it</td><td>6</td></tr><tr><td>unmaintained</td><td>nobody fixes the crate any more</td><td>6</td></tr><tr><td>CI pipeline</td><td>the automatic build and test on every change</td><td>6</td></tr><tr><td>cargo outdated</td><td>lists dependencies with newer versions</td><td>7</td></tr><tr><td>semantic versioning</td><td>MAJOR.MINOR.PATCH: a new major may break your code</td><td>7</td></tr><tr><td>license, SPDX</td><td>the terms of use; the standard list of license names</td><td>8</td></tr><tr><td>copyleft, GPL</td><td>licenses that spread to the program that uses them</td><td>8</td></tr><tr><td>cargo deny, deny.toml</td><td>the policy checker and its settings file</td><td>8</td></tr></table></body></html>
