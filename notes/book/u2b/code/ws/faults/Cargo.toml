@@ -1,0 +1,8 @@
+[package]
+name = "faults"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+puzzles = { path = "../puzzles" }
+thiserror = "2"

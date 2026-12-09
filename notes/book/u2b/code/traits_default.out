@@ -1,0 +1,5 @@
+$ cargo run -q -p fittings --bin default
+Puzzle { num_pieces: 42, name: "Forest Lake" }
+Puzzle { num_pieces: 3000, name: "Forest Lake" }
+derived instead: Derived { num_pieces: 0, name: "", pieces_left: [] }
+(exit code 0)

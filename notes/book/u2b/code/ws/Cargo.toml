@@ -1,0 +1,5 @@
+[workspace]
+resolver = "2"
+members = ["fittings", "faults", "puzzles", "puzzle_game", "hello", "traits_done", "errors_done"]
+# The two exercises do not build as handed out (that is the exercise): ws_run.py builds copies of them elsewhere.
+exclude = ["traits", "errors"]

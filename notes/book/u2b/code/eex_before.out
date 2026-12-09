@@ -1,0 +1,27 @@
+$ cargo build --lib   (as handed out)
+error[E0425]: cannot find type `DolphinError` in this scope
+  --> src\lib.rs:26:51
+   |
+26 |     pub fn say_your_name(&self) -> Result<String, DolphinError> {
+   |                                                   ^^^^^^^^^^^^ not found in this scope
+   |
+help: you might be missing a type parameter
+   |
+25 | impl<DolphinError> Dolphin {
+   |     ++++++++++++++
+error[E0425]: cannot find type `DolphinError` in this scope
+  --> src\lib.rs:33:42
+   |
+33 |     pub fn flip(&self) -> Result<String, DolphinError> {
+   |                                          ^^^^^^^^^^^^ not found in this scope
+   |
+help: you might be missing a type parameter
+   |
+25 | impl<DolphinError> Dolphin {
+   |     ++++++++++++++
+error[E0425]: cannot find type `DolphinError` in this scope
+  --> src\lib.rs:40:49
+   |
+40 |     pub fn shake_hands(&self) -> Result<String, DolphinError> {
+... (24 more lines)
+(exit code 101)

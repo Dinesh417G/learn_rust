@@ -1,0 +1,9 @@
+[package]
+name = "hello"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+# (Book 19 copy: the criterion dev-dependency and [[bench]] are left out; criterion is not in the
+# offline cache and downloads wait for the student's word. Book 20 covers benchmarks.)

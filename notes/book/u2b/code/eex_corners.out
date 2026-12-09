@@ -1,0 +1,41 @@
+$ cargo build   (the ? left off flip())
+error[E0308]: mismatched types
+    --> src\main.rs:21:20
+     |
+  19 |     responses.push(response);
+     |     ---------      -------- this argument has type `String`...
+     |     |
+     |     ... which causes `responses` to have type `Vec<String>`
+  20 |     // 2c. the one-line way
+  21 |     responses.push(dolphin.flip());
+     |               ---- ^^^^^^^^^^^^^^ expected `String`, found `Result<String, DolphinError>`
+     |               |
+     |               arguments to this method are incorrect
+     |
+     = note: expected struct `String`
+                  found enum `Result<String, DolphinError>`
+note: method defined here
+    --> ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\alloc\src\vec\mod.rs:1003:12
+     |
+1003 |     pub fn push(&mut self, value: T) {
+     |            ^^^^
+help: use the `?` operator to extract the `Result<String, DolphinError>` value, propagating a `Result::Err` value to the caller
+     |
+  21 |     responses.push(dolphin.flip()?);
+     |                                  +
+... (2 more lines)
+(exit code 101)
+
+$ cargo build   (one > missing)
+error: expected one of `!`, `+`, `,`, `::`, or `>`, found `{`
+  --> src\main.rs:15:55
+   |
+15 | fn play_time(dolphin: &Dolphin) -> Result<Vec<String> {
+   |                                                       ^ expected one of `!`, `+`, `,`, `::`, or `>`
+   |
+help: you might have meant to end the type parameters here
+   |
+15 | fn play_time(dolphin: &Dolphin) -> Result<Vec<String>> {
+   |                                                      +
+error: could not compile `aquarium_done` (bin "aquarium_done") due to 1 previous error
+(exit code 101)

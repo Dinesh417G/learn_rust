@@ -1,0 +1,5 @@
+$ cargo run -q -p faults --bin derived
+Display: Piece 7 doesn't fit!   Debug: WontFit(7)   source: None
+Display: Missing a piece   Debug: MissingPiece   source: None
+Display: Piece 12 is the wrong colour: blue   Debug: WrongColour { number: 12, colour: "blue" }   source: None
+(exit code 0)

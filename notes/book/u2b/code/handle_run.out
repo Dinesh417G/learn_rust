@@ -1,0 +1,7 @@
+$ handle   (no saved_score.txt, no poem.txt)
+warning: could not load the score: The system cannot find the file specified. (os error 2)
+score with match: 0
+score with unwrap_or: 0
+poem_long: Err(NotFound)
+poem with ?: Err(NotFound)
+(exit code 0)

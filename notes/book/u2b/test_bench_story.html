@@ -1,0 +1,862 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Test Bench - Ultimate Rust 2, Module 2 (part 2)</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><div class="cover"><h1>The Test Bench</h1><h2>Nathan&#x27;s second week in the workshop: the standard fittings every part should carry, the fault report form, what to do when a fault comes in, the test bench and the road test (Ultimate Rust 2: Intermediate Concepts, Module 2 lessons 2.10 to 2.16)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(20,130) scale(0.9)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><rect x="190" y="20" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="265.0" y="37.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">1 the fittings</text><text x="265.0" y="53.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">common traits</text><rect x="350" y="20" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="425.0" y="37.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">2 the fault form</text><text x="425.0" y="53.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">your error type</text><rect x="510" y="20" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="37.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">3 a fault comes in</text><text x="585.0" y="53.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">handle or pass up</text><rect x="190" y="84" width="230" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="305.0" y="101.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">4 the test bench</text><text x="305.0" y="117.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">unit tests, doc tests</text><rect x="430" y="84" width="230" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="545.0" y="101.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">5 the road test</text><text x="545.0" y="117.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">integration tests</text><rect x="190" y="148" width="470" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="425.0" y="165.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">at the back: the two exercise walk-throughs</text><text x="425.0" y="181.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">traits · errors</text><line x1="190" y1="236" x2="660" y2="236" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="425.0" y="226" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">a part that says what it is, reports what went wrong, and is proven</text><text x="420" y="284" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">fit the standard fittings, fill in the form, put it on the bench</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The second of five books for Nathan Stocks' Ultimate Rust 2. Module 2 goes on in pairs, a lecture then an exercise, except the two testing lessons, which have their exercise in the next book. Each exercise is a 'Your road' job in its chapter; Nathan's walk-through is at the back. His examples and the course's exercises were run on this PC; where today's Rust differs from the 2021 videos, a 'Today's road' box says so.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>the standard fittings on every part</td><td>the common traits: <code>Debug</code>, <code>Clone</code>, <code>Copy</code>, <code>Default</code>, <code>PartialEq</code>, <code>Eq</code>, <code>From</code>/<code>Into</code></td><td>standard interfaces every FB offers: monitor view, init values, compare, convert</td></tr><tr><td>the fault report form</td><td>your own error type: an enum, <code>Debug</code> + <code>Display</code> + <code>Error</code></td><td>the machine's alarm list: number, text, class</td></tr><tr><td>a fault comes in</td><td><code>panic!</code>, <code>if let</code>, <code>unwrap_or</code>, <code>?</code>, anyhow</td><td>E-stop, warning, substitute value, pass the alarm up</td></tr><tr><td>the test bench</td><td>unit tests: <code>#[cfg(test)]</code>, <code>#[test]</code>, the assert macros</td><td>testing one FB in the simulator</td></tr><tr><td>the road test</td><td>integration tests in <code>tests/</code></td><td>the factory acceptance test</td></tr></table><div class="chap"><div class="num">The Test Bench · Chapter 1</div><h1>The standard fittings</h1><div class="video">video 5.2.10 · 2.10 Common Traits (13:26)</div><p class="story">Every bolt in the store had a part number on it, came in a standard size, and could be copied on the lathe. &#x27;Your parts should be the same,&#x27; said Nathan. &#x27;In Rust the standard fittings are a handful of traits.&#x27;</p></div><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="10" width="200" height="56" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="33.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">Puzzle</text><text x="350.0" y="51.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">a part on the bench</text><rect x="10" y="100" width="100" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="60.0" y="118.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Debug</text><text x="60.0" y="135.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">{:?}</text><rect x="125" y="100" width="100" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="175.0" y="118.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Clone</text><text x="175.0" y="135.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">.clone()</text><rect x="240" y="100" width="100" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="290.0" y="118.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Copy</text><text x="290.0" y="135.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">marker</text><rect x="355" y="100" width="100" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="405.0" y="118.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Default</text><text x="405.0" y="135.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">::default()</text><rect x="470" y="100" width="100" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="520.0" y="118.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">PartialEq</text><text x="520.0" y="135.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">==   (Eq)</text><rect x="585" y="100" width="105" height="46" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="637.5" y="118.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">From/Into</text><text x="637.5" y="135.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">convert</text><line x1="300" y1="66" x2="60" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="330" y1="66" x2="175" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="350" y1="66" x2="290" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="370" y1="66" x2="405" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="390" y1="66" x2="520" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="420" y1="66" x2="637" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><p>What can implement a trait? Four things: structs, enums, closures and functions. Closures and functions only implement a few advanced traits, so Nathan sticks to structs and enums. Some traits are DERIVABLE: the <code>derive</code> attribute writes the code for you. A trait can be derived if it has a derive macro; its documentation usually says so.</p><p><code>Debug</code> is derivable if everything inside it is Debug, and all the primitive types and most library types are. It powers debug formatting, <code>{:?}</code>, a one-line description that looks a lot like the definition: the struct's name, braces, each field's name, a colon, its value. And pretty debug, <code>{:#?}</code>, the same with lots of whitespace, indentation and newlines. It is not exactly code: pasted back, the text for the name would have to be turned into a String. Still a great representation.</p><p><code>Clone</code> lets a value be cloned with <code>.clone()</code>; derivable if everything inside is Clone, listed with a comma: <code>#[derive(Clone, Debug)]</code>. Unlike Python or Ruby, there is no interpreter looking at objects while the program runs: if something can be cloned in Rust, it implemented Clone at compile time.</p><p><code>Copy</code> is special: a MARKER trait. A Copy type is copied instead of moved, wherever a move would happen. That makes sense for small values that live entirely on the stack, like integers, floats and booleans. A type that uses the heap at all cannot be Copy, so <code>Puzzle</code> cannot: its <code>String</code> is not Copy. The enum <code>PuzzleType</code> has a single unit variant (no data), and unit variants are Copy, so derive Copy... it will not compile.</p><div class="scene"><h3>Copy without Clone</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- copy_no_clone.rs ---
+#[derive(Copy, Debug)]
+enum PuzzleType {
+    Jigsaw,
+}
+fn main() {
+    println!(&quot;{:?}&quot;, PuzzleType::Jigsaw);
+}
+$ rustc copy_no_clone.rs
+error[E0277]: the trait bound `PuzzleType: Clone` is not satisfied
+   --&gt; copy_no_clone.rs:2:6
+  1 | #[derive(Copy, Debug)]
+    |          ---- in this derive macro expansion
+  2 | enum PuzzleType {
+    |      ^^^^^^^^^^ the trait `Clone` is not implemented for `PuzzleType`
+note: required by a bound in `Copy`
+   --&gt; ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\marker.rs:454:17
+454 | pub trait Copy: Clone {
+    |                 ^^^^^ required by this bound in `Copy`
+help: consider annotating `PuzzleType` with `#[derive(Clone)]`
+  2 + #[derive(Clone)]
+  3 | enum PuzzleType {
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0277`.
+(exit code 1)</div><p>Copy is a SUBTRAIT of Clone: to implement a trait you must implement all its parent traits. The compiler even shows the line in the standard library: <code>pub trait Copy: Clone</code>. With <code>#[derive(Clone, Copy)]</code> it works. Good use: tiny structs and enums with trivial data are faster to copy than to deal with references and moves.</p></div><div class="scene"><h3>Debug, pretty Debug, Clone, Copy</h3><div class="lbl">WRITTEN (fittings/src/bin/derive.rs)</div><div class="code">#[derive(Clone, Debug)]
+pub struct Puzzle {
+    pub num_pieces: u32,
+    pub name: String,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub enum PuzzleType {
+    Jigsaw,
+}
+
+fn take(t: PuzzleType) -&gt; PuzzleType {
+    t
+}
+
+fn main() {
+    let puzzle = Puzzle { num_pieces: 500, name: &quot;Forest Lake&quot;.to_string() };
+    println!(&quot;{:?}&quot;, puzzle);
+    println!(&quot;{:#?}&quot;, puzzle);
+    let twin = puzzle.clone();
+    println!(&quot;clone: {} pieces, {}&quot;, twin.num_pieces, twin.name);
+
+    let kind = PuzzleType::Jigsaw;
+    let other = take(kind); // copied, not moved
+    println!(&quot;still have {:?} and {:?}&quot;, kind, other);</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p fittings --bin derive
+Puzzle { num_pieces: 500, name: &quot;Forest Lake&quot; }
+Puzzle {
+    num_pieces: 500,
+    name: &quot;Forest Lake&quot;,
+}
+clone: 500 pieces, Forest Lake
+still have Jigsaw and Jigsaw
+(exit code 0)</div><p><code>take(kind)</code> got a copy; <code>kind</code> is still there afterwards.</p></div><p>Now implementing a trait by hand, in three easy steps. 1. Bring the trait into scope with <code>use</code>. This is a common stumbling block: tutorials and Stack Overflow answers assume you already know. Some standard traits are in scope already through the standard prelude, including all of today's; for others, the trait's doc page has the full path at the top, or the IDE adds the <code>use</code> for you. 2. The boilerplate: let the IDE generate the required functions, or copy them from the example section of the docs. 3. Fill them in.</p><p><code>Default</code> is in the prelude and derivable, but the derived one gives zero for numbers, empty strings and empty collections. Not what Nathan wants for a puzzle, so by hand. rust-analyzer's boilerplate body is <code>todo!()</code>, which panics with 'not yet implemented', so replace it. The default puzzle: <code>PUZZLE_PIECES</code> pieces, named Forest Lake. Why not just a <code>new()</code>? Because Default makes an idiomatic pattern possible: customise some fields, the rest default. <code>..</code> is the range operator, and here it is STRUCT UPDATE SYNTAX: common, and used again in the Rusty Engine projects.</p><div class="scene"><h3>Default by hand, and struct update syntax</h3><div class="lbl">WRITTEN (fittings/src/bin/default.rs)</div><div class="code">const PUZZLE_PIECES: u32 = 42;
+
+#[derive(Debug)]
+pub struct Puzzle {
+    pub num_pieces: u32,
+    pub name: String,
+}
+
+impl Default for Puzzle {
+    fn default() -&gt; Self {
+        Puzzle {
+            num_pieces: PUZZLE_PIECES,
+            name: &quot;Forest Lake&quot;.to_string(),
+        }
+    }
+}
+
+#[derive(Debug, Default)]
+pub struct Derived {
+    pub num_pieces: u32,
+    pub name: String,
+    pub pieces_left: Vec&lt;u32&gt;,
+}
+
+fn main() {
+    println!(&quot;{:?}&quot;, Puzzle::default());
+    let big = Puzzle {
+        num_pieces: 3000,
+        ..Default::default()
+    };
+    println!(&quot;{:?}&quot;, big);
+    println!(&quot;derived instead: {:?}&quot;, Derived::default());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p fittings --bin default
+Puzzle { num_pieces: 42, name: &quot;Forest Lake&quot; }
+Puzzle { num_pieces: 3000, name: &quot;Forest Lake&quot; }
+derived instead: Derived { num_pieces: 0, name: &quot;&quot;, pieces_left: [] }
+(exit code 0)</div><p>The last line is the derived Default on a second struct: 0, an empty string, an empty vector. That is why Nathan wrote his own.</p></div><p><code>PartialEq</code> and <code>Eq</code> (Nathan says 'equal' for Eq, which is what it means in the standard library). PartialEq does the actual equality test. Eq is a marker you may add if equality is reflexive, transitive and symmetric; he skips the formal definitions, one example is enough: if a value is not equal to itself, the type cannot be Eq. Floats have NaN, which is not equal to itself, so floats are PartialEq but not Eq. Both are in the prelude. The boilerplate is <code>fn eq(&amp;self, other: &amp;Self) -&gt; bool</code>.</p><p>Syntactic sugar, again ('repetition is the mother of learning'): <code>&amp;self</code> is short for <code>self: &amp;Self</code>, and <code>Self</code> is <code>Puzzle</code>. Written out, it is clear that <code>eq</code> compares its own puzzle with another one, through immutable references; the short form is the idiomatic one. His first version: equal if both fields are equal. String equality means identical bytes, so that satisfies Eq as well, and <code>impl Eq for Puzzle {}</code> with empty braces adds the marker. What does Eq buy you? Not a lot: a Puzzle can be a HashMap key, and a couple of other edge cases. Most equality checks only use PartialEq. Drop Eq and the comparison can be more flexible: ignore upper and lower case in the name. Flexible ('partial') comparison: just PartialEq. Fully reflexive, transitive, symmetric: add the Eq marker.</p><div class="scene"><h3>Equal, ignoring case; NaN; a HashMap key</h3><div class="lbl">WRITTEN (fittings/src/bin/equal.rs)</div><div class="code">pub struct Puzzle {
+    pub num_pieces: u32,
+    pub name: String,
+}
+
+impl PartialEq for Puzzle {
+    fn eq(&amp;self, other: &amp;Self) -&gt; bool {
+        (self.num_pieces == other.num_pieces)
+            &amp;&amp; (self.name.to_lowercase() == other.name.to_lowercase())
+    }
+}
+
+#[derive(PartialEq, Eq, Hash, Debug)]
+pub struct Key {
+    pub num_pieces: u32,
+    pub name: String,
+}
+
+fn main() {
+    let a = Puzzle { num_pieces: 42, name: &quot;Forest Lake&quot;.into() };
+    let b = Puzzle { num_pieces: 42, name: &quot;FOREST LAKE&quot;.into() };
+    println!(&quot;a == b (partial, ignores case): {}&quot;, a == b);
+
+    let nan = f64::NAN;
+    println!(&quot;NaN == NaN: {}  (so f64 is PartialEq but not Eq)&quot;, nan == nan);
+
+    let mut shelf = HashMap::new();
+    shelf.insert(Key { num_pieces: 42, name: &quot;Forest Lake&quot;.into() }, &quot;shelf 3&quot;);
+    println!(&quot;{:?}&quot;, shelf);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p fittings --bin equal
+a == b (partial, ignores case): true
+NaN == NaN: false  (so f64 is PartialEq but not Eq)
+{Key { num_pieces: 42, name: &quot;Forest Lake&quot; }: &quot;shelf 3&quot;}
+(exit code 0)</div></div><div class="scene"><h3>Asking for Eq on a float</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- eq_float.rs ---
+#[derive(PartialEq, Eq)]
+struct Piece {
+    width_mm: f64,
+}
+fn main() {
+    let a = Piece { width_mm: 1.5 };
+    println!(&quot;{}&quot;, a == a);
+}
+$ rustc eq_float.rs
+error[E0277]: the trait bound `f64: Eq` is not satisfied
+   --&gt; eq_float.rs:3:5
+  1 | #[derive(PartialEq, Eq)]
+    |                     -- in this derive macro expansion
+  2 | struct Piece {
+  3 |     width_mm: f64,
+    |     ^^^^^^^^^^^^^ the trait `Eq` is not implemented for `f64`
+    = help: the following other types implement trait `Eq`:
+              i128
+              i16
+              i32
+              i64
+              i8
+              isize
+              u128
+              u16
+            and 4 others
+note: required by a bound in `std::cmp::AssertParamIsEq`
+   --&gt; ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\cmp.rs:379:31
+379 | pub struct AssertParamIsEq&lt;T: Eq + PointeeSized&gt; {
+    |                               ^^ required by this bound in `AssertParamIsEq`
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0277`.
+(exit code 1)</div><p>The compiler lists the integer types that are Eq; <code>f64</code> is not among them. Book 17's float chapter showed why: counting 5000 layers of 0.04 mm in f32 gave 199.99046, not 200.</p></div><p><code>From</code> and <code>Into</code>: implement From and you get Into for free, so always implement From. It is idiomatic to use Into in generic functions: implement From so that you can use Into. Both are in the prelude. Full forms: <code>From&lt;T&gt; for U</code> and <code>Into&lt;U&gt; for T</code>, the same conversion seen from two sides. Nathan wants Puzzle to be <code>Into&lt;String&gt;</code>, so he implements <code>From&lt;Puzzle&gt; for String</code> ('I know it's already confusing'). rust-analyzer's boilerplate left the parameter as <code>_</code>: rename it <code>puzzle</code>; keep the name, drop the piece count: the body is <code>puzzle.name</code>. Use it as <code>String::from(puzzle)</code> (as with a <code>&amp;str</code>) or <code>puzzle.into()</code>.</p><p>Then a generic function: <code>fn show&lt;T: Into&lt;String&gt;&gt;(s: T)</code> prints anything that can become a String. The drawback: From and Into both CONSUME the puzzle, so you clone it just to show it. Fine today; expensive if the puzzle held a whole image file. So he changes it to <code>From&lt;&amp;Puzzle&gt; for String</code>. A name cannot be moved out of a reference, so <code>puzzle.name.clone()</code>: it still clones a String, but that is far cheaper than cloning a struct with a 10 MB image inside, unless you do it a billion times a second. And <code>show</code> needs no change at all ('systems programmers can have nice things too'): <code>show(&amp;puzzle)</code>. The reference is moved into <code>show</code>, used to make a new String and dropped at the end; the puzzle itself is still usable.</p><div class="scene"><h3>Both versions side by side</h3><div class="lbl">WRITTEN (fittings/src/bin/convert.rs)</div><div class="code">// Nathan&#x27;s first version: consumes the puzzle.
+impl From&lt;Puzzle&gt; for String {
+    fn from(puzzle: Puzzle) -&gt; Self {
+        puzzle.name
+    }
+}
+
+// His second version: borrows it, clones only the name.
+impl From&lt;&amp;Puzzle&gt; for String {
+    fn from(puzzle: &amp;Puzzle) -&gt; Self {
+        puzzle.name.clone()
+    }
+}
+
+pub fn show&lt;T: Into&lt;String&gt;&gt;(s: T) {
+    println!(&quot;{}&quot;, s.into());
+}
+
+fn main() {
+    let puzzle = Puzzle { num_pieces: 42, name: &quot;Forest Lake&quot;.into() };
+
+    let a = String::from(puzzle.clone()); // consuming: needs a clone to keep `puzzle`
+    let b: String = puzzle.clone().into();
+    println!(&quot;consuming From: {a}, consuming into: {b}&quot;);
+
+    show(&amp;puzzle); // by reference: no clone of the puzzle
+    show(&amp;puzzle);
+    println!(&quot;puzzle still here: {} pieces&quot;, puzzle.num_pieces);
+
+    show(puzzle); // the consuming version: `puzzle` is gone after this
+    show(&quot;a &amp;str works too&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p fittings --bin convert
+consuming From: Forest Lake, consuming into: Forest Lake
+Forest Lake
+Forest Lake
+puzzle still here: 42 pieces
+Forest Lake
+a &amp;str works too
+(exit code 0)</div></div><div class="scene"><h3>Without the reference version: the puzzle is gone</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- moved_puzzle.rs ---
+struct Puzzle {
+    name: String,
+}
+impl From&lt;Puzzle&gt; for String {
+    fn from(p: Puzzle) -&gt; Self {
+        p.name
+    }
+}
+fn show&lt;T: Into&lt;String&gt;&gt;(s: T) {
+    println!(&quot;{}&quot;, s.into());
+}
+fn main() {
+    let puzzle = Puzzle { name: &quot;Forest Lake&quot;.into() };
+    show(puzzle);
+    show(puzzle);
+}
+$ rustc moved_puzzle.rs
+error[E0382]: use of moved value: `puzzle`
+  --&gt; moved_puzzle.rs:18:10
+16 |     let puzzle = Puzzle { name: &quot;Forest Lake&quot;.into() };
+   |         ------ move occurs because `puzzle` has type `Puzzle`, which does not implement the `Copy` trait
+17 |     show(puzzle);
+   |          ------ value moved here
+18 |     show(puzzle);
+   |          ^^^^^^ value used here after move
+note: consider changing this parameter type in function `show` to borrow instead if owning the value isn&#x27;t necessary
+  --&gt; moved_puzzle.rs:11:29
+11 | fn show&lt;T: Into&lt;String&gt;&gt;(s: T) {
+   |    ---- in this function    ^ this parameter takes ownership of the value
+note: if `Puzzle` implemented `Clone`, you could clone the value
+  --&gt; moved_puzzle.rs:1:1
+ 1 | struct Puzzle {
+   | ^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+17 |     show(puzzle);
+   |          ------ you could clone this value
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0382`.
+(exit code 1)</div><p>One <code>show(puzzle)</code> moves it; the second has nothing left to show. The compiler's own note suggests borrowing or Clone, the two ways Nathan took.</p></div><p>References to types are types of their own: you can implement traits for <code>&amp;T</code> and <code>&amp;mut T</code>, and a reference can have a different set of traits from the thing it refers to. The course's <code>example/puzzles</code> library holds exactly this code: the Default, the case-insensitive PartialEq, <code>From&lt;&amp;Puzzle&gt; for String</code>, <code>show</code>, and <code>PuzzleType</code> with Clone and Copy.</p><div class="road"><b>Today&#x27;s road: an enum can derive Default now</b><br>In the exercise video Nathan says enums have no default unless you implement it by hand, so Default 'wouldn't even be derivable'. Since Rust 1.62 it is: mark one unit variant <code>#[default]</code>. Without the mark, today's compiler says exactly that (E0665) and offers both variants:<br><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- default_enum.rs ---
+#[derive(Default, Debug)]
+enum Cake {
+    Chocolate,
+    Spice,
+}
+fn main() {
+    println!(&quot;{:?}&quot;, Cake::default());
+}
+$ rustc default_enum.rs
+error[E0665]: `#[derive(Default)]` on enum with no `#[default]`
+ --&gt; default_enum.rs:1:10
+1 |   #[derive(Default, Debug)]
+  |            ^^^^^^^
+2 | / enum Cake {
+3 | |     Chocolate,
+4 | |     Spice,
+5 | | }
+  | |_- this enum needs a unit variant marked with `#[default]`
+help: make this unit variant default by placing `#[default]` on it
+3 |     #[default] Chocolate,
+  |     ++++++++++
+help: make this unit variant default by placing `#[default]` on it
+4 |     #[default] Spice,
+  |     ++++++++++
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0665`.
+(exit code 1)
+--- default_enum_today.rs ---
+#[derive(Default, Debug)]
+enum Cake {
+    #[default]
+    Chocolate,
+    Spice,
+}
+fn main() {
+    println!(&quot;{:?}&quot;, Cake::default());
+    let _ = Cake::Spice;
+}
+$ rustc default_enum_today.rs
+(exit code 0)
+$ default_enum_today
+Chocolate
+(exit code 0)</div></div><div class="road"><b>Your road: the traits exercise (2.11)</b><ol style="margin:1mm 0 1mm 0;"><li>Copy <code>ardan/ultimate_rust2/exercise/traits</code>; it does not build as handed out (the first error below).</li><li>Derive Debug on <code>Cake</code>. Make Cake Copy so the cake is copied into <code>admire_cake</code>.</li><li>Debug on <code>Party</code>; Default by hand (true, 8, Chocolate).</li><li>Struct update syntax: a party with a MapleBacon cake, the rest default.</li><li>PartialEq by hand: two parties are equal if their cakes are.</li><li>Challenge: <code>From&lt;Party&gt; for Cake</code>, then the reference version.</li></ol><p class="small">Try it before you turn the page. The Old Mechanic's walk-through is at the back: Answer A.</p></div><div class="scene"><h3>The exercise as handed out</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run   (the exercise as handed out)
+error[E0277]: `Cake` doesn&#x27;t implement `Debug`
+  --&gt; src\main.rs:92:42
+92 |     println!(&quot;What a nice {:?} cake! 🎂&quot;, cake);
+   |                           ----            ^^^^ `Cake` cannot be formatted using `{:?}` because it doesn&#x27;t implement `Debug`
+   |                           |
+   |                           required by this formatting parameter
+   = help: the trait `Debug` is not implemented for `Cake`
+   = note: add `#[derive(Debug)]` to `Cake` or manually `impl Debug for Cake`
+help: consider annotating `Cake` with `#[derive(Debug)]`
+ 1 + #[derive(Debug)]
+ 2 | pub enum Cake {
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `traits` (bin &quot;traits&quot;) due to 1 previous error
+(exit code 101)</div></div><div class="mentor"><b>The Old Mechanic:</b> A part that cannot be printed, copied, defaulted or compared is a part nobody else can use. Fit the standard fittings; write by hand only the ones whose standard version would lie.</div><div class="scene"><h3>On the PLC panel</h3><p>Every FB in a good library offers the same handful of things: an online monitor view of its data (Debug), initial values in its declaration (Default), a compare function (PartialEq; most PLCs cannot write <code>IF stA = stB</code> on whole structures), and conversion functions like <code>INT_TO_REAL</code> (From). BOOL and INT are copied on assignment, like Copy types.</p></div><div class="chap"><div class="num">The Test Bench · Chapter 2</div><h1>The fault report form</h1><div class="video">video 5.2.12 · 2.12 Creating Errors (8:28)</div><p class="story">A drive tripped and three people wrote three different notes about it. &#x27;That is why every shop has one form,&#x27; said Nathan. &#x27;In a library you write the form once: your error type.&#x27;</p></div><p>Nathan has a lot to say about errors, and recommends hearing other approaches too: after this section, watch Jane Lusby's 2020 RustConf talk 'Error Handling Isn't All About Errors' (the link is in the ultimate_rust2 README, in the exercise section). Herbert's long errors lesson was Book 8's first chapter, the job slips; this one is about the shape of the form itself. Making an error type for a library you mean to publish: five things to remember.</p><svg viewBox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="10" width="330" height="170" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="30" y="54.55" font-size="13" text-anchor="start" font-weight="bold" fill="#000">the fault report form</text><text x="30" y="72.55" font-size="13" text-anchor="start" font-weight="normal" fill="#000">1  an enum</text><text x="30" y="90.55" font-size="13" text-anchor="start" font-weight="normal" fill="#000">2  as few enums as makes sense</text><text x="30" y="108.55" font-size="13" text-anchor="start" font-weight="normal" fill="#000">3  only YOUR errors in the public API</text><text x="30" y="126.55" font-size="13" text-anchor="start" font-weight="normal" fill="#000">4  #[non_exhaustive]</text><text x="30" y="144.55" font-size="13" text-anchor="start" font-weight="normal" fill="#000">5  Debug + Display + Error, in that order</text><rect x="400" y="10" width="280" height="74" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="540.0" y="33.55" font-size="13" text-anchor="middle" font-weight="bold" font-family="Consolas, monospace" xml:space="preserve" fill="#000">PuzzleError</text><text x="540.0" y="51.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">WontFit(u16)</text><text x="540.0" y="69.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">MissingPiece</text><rect x="400" y="106" width="280" height="74" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="540.0" y="130.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">FractalError (someone else&#x27;s)</text><text x="540.0" y="147.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">convert it into a variant</text><text x="540.0" y="164.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">of PuzzleError</text><line x1="540" y1="106" x2="540" y2="84" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><p>1. Errors should be ENUMS. Anything that implements the Error trait can be an error, so an error struct is possible, 'but just don't': the rule saves grief. His example is <code>PuzzleError</code>; 'Error' in the name is optional, but helps when it is not obvious.</p><p>2. Group your errors as variants of AS FEW ENUMS AS MAKES SENSE. His two conditions, <code>WontFit</code> and <code>MissingPiece</code>, go in one enum; add variants as you discover more errors. Something significant should justify a second error type; having many variants is no reason to split. The standard library's <code>std::io::ErrorKind</code> groups file, socket and pipe errors (similar enough), while the integer errors are a separate enum (no sense grouping them with IO). Think hard about grouping, and do not fear a long list.</p><p>3. Only return YOUR errors from your public library. If the puzzle library uses someone's fractal library to draw a pretty picture and it returns a <code>FractalError</code>, do not pass that on to your users: turn it into a new PuzzleError variant. Passing external errors through (a) lets the dependency break your public API and (b) stops you changing your backend without breaking your API. The exception: standard library errors may make sense to pass straight through, such as the <code>io::Error</code> from opening a puzzle file. Or not: judgment.</p><p>4. Make the enum NON-EXHAUSTIVE: <code>#[non_exhaustive]</code> above it. Then users cannot match on it without a wildcard arm: a match without one will not compile. That is good. Otherwise every new variant you add breaks their code; breaking code upsets users and forces a MAJOR version bump, when all you did was add a feature or fix a bug. With the attribute, users always have a default arm, and you can add variants without breaking anyone.</p><div class="scene"><h3>non_exhaustive, seen from another crate</h3><p>A small crate that depends on the course's <code>puzzles</code> library and matches both variants:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- src/main.rs ---
+use puzzles::PuzzleError;
+fn describe(e: &amp;PuzzleError) -&gt; &amp;&#x27;static str {
+    match e {
+        PuzzleError::WontFit(_) =&gt; &quot;wont fit&quot;,
+        PuzzleError::MissingPiece =&gt; &quot;missing&quot;,
+    }
+}
+fn main() {
+    println!(&quot;{}&quot;, describe(&amp;PuzzleError::MissingPiece));
+}
+$ cargo run   (a match in ANOTHER crate, no wildcard)
+error[E0004]: non-exhaustive patterns: `&amp;_` not covered
+   --&gt; src\main.rs:4:11
+  4 |     match e {
+    |           ^ pattern `&amp;_` not covered
+note: `PuzzleError` defined here
+   --&gt; ws\puzzles\src\lib.rs:162:1
+162 | pub enum PuzzleError {
+    | ^^^^^^^^^^^^^^^^^^^^
+    = note: the matched value is of type `&amp;PuzzleError`
+    = note: `PuzzleError` is marked as non-exhaustive, so a wildcard `_` is necessary to match exhaustively
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+  6 ~         PuzzleError::MissingPiece =&gt; &quot;missing&quot;,
+  7 ~         &amp;_ =&gt; todo!(),
+For more information about this error, try `rustc --explain E0004`.
+error: could not compile `downstream` (bin &quot;downstream&quot;) due to 1 previous error
+(exit code 101)
+$ cargo run   (with the wildcard arm)
+missing
+(exit code 0)</div><p>Both variants listed, still E0004: 'marked as non-exhaustive, so a wildcard _ is necessary'. With the wildcard arm it runs. (Inside the puzzles crate itself the attribute changes nothing: it is a promise to other crates.)</p></div><p>5. 'The big one': implement <code>Debug</code>, <code>Display</code> and <code>Error</code>, IN THAT ORDER, because Error is a subtrait of both Debug and Display: you must implement both to implement Error. Debug: derive it ('one down, two to go'). Display is not in the prelude: import <code>Display</code> and the <code>Formatter</code> struct from <code>std::fmt</code>, then <code>impl Display for PuzzleError</code>. It has one method, <code>fmt</code>, taking a mutable reference to a Formatter. Inside, <code>use PuzzleError::*;</code>: bringing all of an enum's variants into local scope is 'one of the three times it is okay to use an asterisk in a use statement'. Then a match, each arm writing a different string into the formatter. Error: import <code>std::error::Error</code> (not in the prelude either), then <code>impl Error for PuzzleError {}</code>: nothing is required. 'You'd think there would be a derive macro... no, there isn't. No idea why not.'</p><div class="scene"><h3>The form filled in by hand</h3><div class="lbl">WRITTEN (faults/src/bin/manual.rs)</div><div class="code">use std::error::Error;
+use std::fmt::{Display, Formatter};
+
+#[derive(Debug)] // #5: Debug
+#[non_exhaustive] // #4: non-exhaustive
+pub enum PuzzleError {
+    // #1: an enum
+    WontFit(u16), // #2: grouped in as few enums as makes sense
+    MissingPiece, // #3: only our own errors
+}
+
+// #5: Display
+impl Display for PuzzleError {
+    fn fmt(&amp;self, f: &amp;mut Formatter) -&gt; std::fmt::Result {
+        use PuzzleError::*;
+        match self {
+            MissingPiece =&gt; write!(f, &quot;Missing a piece&quot;),
+            WontFit(n) =&gt; write!(f, &quot;Piece {} doesn&#x27;t fit!&quot;, n),
+        }
+    }
+}
+
+// #5: Error (nothing required)
+impl Error for PuzzleError {}
+
+fn main() {
+    for e in [PuzzleError::WontFit(7), PuzzleError::MissingPiece] {
+        println!(&quot;Display: {}   Debug: {:?}&quot;, e, e);
+    }
+    let boxed: Box&lt;dyn Error&gt; = Box::new(PuzzleError::WontFit(3));
+    println!(&quot;as Box&lt;dyn Error&gt;: {}&quot;, boxed);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p faults --bin manual
+Display: Piece 7 doesn&#x27;t fit!   Debug: WontFit(7)
+Display: Missing a piece   Debug: MissingPiece
+as Box&lt;dyn Error&gt;: Piece 3 doesn&#x27;t fit!
+(exit code 0)</div><p>Display is the alarm text, Debug the variant's name. Boxed as <code>Box&lt;dyn Error&gt;</code> it still prints its text: it is a real error now.</p></div><p>Nathan's recap of the five on the full code: step 5 is a lot of work; without it the code is short, but it is not a usable error. So step 5b: the <code>thiserror</code> crate. Add it under <code>[dependencies]</code>, <code>use thiserror::Error;</code>, a derive macro that implements Display AND Error: <code>#[derive(Debug, Error)]</code>. Then an <code>#[error(&quot;...&quot;)]</code> line on each variant gives its Display text: <code>#[error(&quot;Piece {0} doesn&#x27;t fit!&quot;)] WontFit(u16)</code>. A number in braces stands for the tuple data at that position; for a variant with named fields, use the field name in the braces. Side by side, 5 and 5b do the same thing. His advice: use 5b unless you have special needs.</p><div class="scene"><h3>The same form, with thiserror</h3><div class="lbl">WRITTEN (faults/src/bin/derived.rs)</div><div class="code">use std::error::Error as _;
+use thiserror::Error;
+
+#[derive(Debug, Error)]
+#[non_exhaustive]
+pub enum PuzzleError {
+    #[error(&quot;Piece {0} doesn&#x27;t fit!&quot;)]
+    WontFit(u16),
+    #[error(&quot;Missing a piece&quot;)]
+    MissingPiece,
+    #[error(&quot;Piece {number} is the wrong colour: {colour}&quot;)]
+    WrongColour { number: u16, colour: String },
+}
+
+fn main() {
+    for e in [
+        PuzzleError::WontFit(7),
+        PuzzleError::MissingPiece,
+        PuzzleError::WrongColour { number: 12, colour: &quot;blue&quot;.into() },
+    ] {
+        println!(&quot;Display: {}   Debug: {:?}   source: {:?}&quot;, e, e, e.source());
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p faults --bin derived
+Display: Piece 7 doesn&#x27;t fit!   Debug: WontFit(7)   source: None
+Display: Missing a piece   Debug: MissingPiece   source: None
+Display: Piece 12 is the wrong colour: blue   Debug: WrongColour { number: 12, colour: &quot;blue&quot; }   source: None
+(exit code 0)</div><p>The third variant is ours: named fields in the braces, as Nathan describes. No variant wraps another error, so <code>source()</code> is <code>None</code> for all three.</p></div><div class="road"><b>Today&#x27;s road: thiserror has a version 2</b><br>The course's <code>puzzles</code> library asks for thiserror 1.0 (1.0.69 here); this book's own crate uses thiserror 2. The derive and the <code>#[error]</code> lines are written the same way in both.</div><div class="mentor"><b>The Old Mechanic:</b> Fill in the form for the faults you know, leave room for the ones you will find, and never staple somebody else&#x27;s form to yours.</div><div class="scene"><h3>On the PLC panel</h3><p>The machine's alarm list is the form: one list (an enum), grouped in classes rather than split into many lists, numbered and with a text (Debug and Display). A drive's own vendor fault code is translated into your alarm before it reaches the HMI (rule 3). And the HMI's CASE on the alarm number keeps an ELSE branch, so a new alarm in the next software version does not break it (rule 4).</p></div><div class="chap"><div class="num">The Test Bench · Chapter 3</div><h1>A fault comes in</h1><div class="video">video 5.2.13 · 2.13 Handling Errors (11:44)</div><p class="story">The form was ready, and then the first real fault arrived on it. &#x27;Now you are the application,&#x27; said Nathan. &#x27;You can crash, you can handle it, or you can pass it up the line.&#x27;</p></div><p>Handling errors in an APPLICATION. A refresher first: <code>enum Result&lt;T, E&gt; { Ok(T), Err(E) }</code>: <code>Ok</code> wraps the value we want, <code>Err</code> some error type, like the one from the last chapter.</p><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="5" width="200" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="29.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">a Result arrives</text><rect x="10" y="85" width="200" height="56" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="110.0" y="108.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">cannot go on sanely</text><text x="110.0" y="125.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">panic! / expect / unwrap</text><rect x="250" y="85" width="200" height="56" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="108.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">handle it</text><text x="350.0" y="125.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">if let · match · unwrap_or</text><rect x="490" y="85" width="200" height="56" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="590.0" y="108.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">return it</text><text x="590.0" y="125.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">?  (the try operator)</text><line x1="300" y1="45" x2="110" y2="85" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="350" y1="45" x2="350" y2="85" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="400" y1="45" x2="590" y2="85" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><p>Non-recoverable: there is no way to go on sanely. The nuclear option, <code>panic!(&quot;message&quot;)</code>, crashes the program. <code>expect</code> on an Err calls it under the hood with your message; <code>unwrap</code> the same without one. Panic only when you are certain there is no other reasonable option ('why are you crashing the program?'). LIBRARY authors should never panic if they can possibly avoid it, nor call expect or unwrap. An application may panic when it is appropriate, still as the last resort. And do not try to catch panics (that defeats their purpose), unless you are doing something exotic like writing a test framework.</p><div class="scene"><h3>The nuclear option, three ways</h3><div class="lbl">WRITTEN (faults/src/bin/crash.rs)</div><div class="code">// Lesson 2.13: the nuclear option, three ways. Run with: panic | expect | unwrap
+fn main() {
+    let how = std::env::args().nth(1).unwrap_or_default();
+    let bad: Result&lt;u32, std::num::ParseIntError&gt; = &quot;seven&quot;.parse();
+    match how.as_str() {
+        &quot;panic&quot; =&gt; panic!(&quot;The reactor is melting down!&quot;),
+        &quot;expect&quot; =&gt; {
+            bad.expect(&quot;the dial should show a number&quot;);
+        }
+        _ =&gt; {
+            bad.unwrap();
+        }
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ crash panic
+thread &#x27;main&#x27; panicked at faults\src\bin\crash.rs:6:20:
+The reactor is melting down!
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)
+$ crash expect
+thread &#x27;main&#x27; panicked at faults\src\bin\crash.rs:8:17:
+the dial should show a number: ParseIntError { kind: InvalidDigit }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)
+$ crash unwrap
+thread &#x27;main&#x27; panicked at faults\src\bin\crash.rs:11:17:
+called `Result::unwrap()` on an `Err` value: ParseIntError { kind: InvalidDigit }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)</div></div><p>Recoverable: handle it or return it. <code>if let Err(e) = ...</code> is super useful when you care more about the error than the success value: if the pattern on the left matches, its variables are bound for the block; here, print a warning and carry on. For a default value on error, a <code>match</code> with both arms giving the same type: the saved score cannot be loaded from disk, we do not care why, score 0. There are many such cases, so Result has helper methods (read Result's docs): this match is <code>unwrap_or(0)</code>.</p><p>If you do not know what to do with it: return it to the caller. <code>fn poem() -&gt; Result&lt;String, io::Error&gt;</code>: every call that can fail goes in a match that unwraps the Ok or returns the Err. That is so common that it has syntax: the QUESTION MARK operator, also called the TRY operator (it began life as the <code>try!</code> macro in Rust 2015). Strip the match and put <code>?</code> after the call: the same thing. Ok gives the value inside; Err is returned from the function.</p><div class="scene"><h3>Handle it, or return it</h3><div class="lbl">WRITTEN (faults/src/bin/handle.rs)</div><div class="code">fn load_score() -&gt; Result&lt;u32, io::Error&gt; {
+    let mut s = String::new();
+    File::open(&quot;saved_score.txt&quot;)?.read_to_string(&amp;mut s)?;
+    Ok(s.trim().parse().unwrap_or(0))
+}
+
+// The long way: a match per call.
+fn poem_long() -&gt; Result&lt;String, io::Error&gt; {
+    let file = match File::open(&quot;poem.txt&quot;) {
+        Ok(f) =&gt; f,
+        Err(e) =&gt; return Err(e),
+    };
+    let mut text = String::new();
+    let mut file = file;
+    match file.read_to_string(&amp;mut text) {
+        Ok(_) =&gt; {}
+        Err(e) =&gt; return Err(e),
+    }
+    Ok(text)
+}
+
+// The same with the question mark (try) operator.
+fn poem() -&gt; Result&lt;String, io::Error&gt; {
+    let mut text = String::new();
+    File::open(&quot;poem.txt&quot;)?.read_to_string(&amp;mut text)?;
+    Ok(text)
+}
+
+fn main() {
+    // if let: we care about the error, not the value
+    if let Err(e) = load_score() {
+        println!(&quot;warning: could not load the score: {}&quot;, e);
+    }
+
+    // match: a default value on error, same type on both arms
+    let score = match load_score() {
+        Ok(s) =&gt; s,
+        Err(_) =&gt; 0,
+    };
+    println!(&quot;score with match: {}&quot;, score);
+
+    // Result&#x27;s helper method does the same
+    println!(&quot;score with unwrap_or: {}&quot;, load_score().unwrap_or(0));
+
+    println!(&quot;poem_long: {:?}&quot;, poem_long().map_err(|e| e.kind()));
+    println!(&quot;poem with ?: {:?}&quot;, poem().map_err(|e| e.kind()));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ handle   (no saved_score.txt, no poem.txt)
+warning: could not load the score: The system cannot find the file specified. (os error 2)
+score with match: 0
+score with unwrap_or: 0
+poem_long: Err(NotFound)
+poem with ?: Err(NotFound)
+(exit code 0)</div><p>No score file and no poem on this PC: a warning, two scores of 0, and the long and the short poem function returning the same NotFound.</p></div><p>It chains nicely. Nathan's made-up example: <code>optimus.stand()?.transform()?.rollout()?.chase()?</code>. On the happy path each call's value gets the next method; on the unhappy path it returns early: any <code>?</code> may return a TransformerError, or the chain gives a Vehicle. Compare the old nesting, <code>try!(try!(try!(try!(optimus.stand()).transform()).rollout()).chase())</code>, 'oof'. The long match form with variables in between is not bad, just long and repetitive. 'Systems programmers can have nice things too.'</p><p>More than one error type. In a library: handle every error that is not yours and turn it into a variant of your own (with your own match), and use <code>?</code> for your own errors up and down your call stack. In an application you are not tied to one type: traits make it possible. Doing it by hand has many pitfalls, so skip that and use the <code>anyhow</code> crate (competitors: eyre and snafu; anyhow is 'the most mainstream choice right now'), with the puzzles library as a second dependency.</p><p><code>use anyhow::Result;</code>: it does the right things with the Error trait and generics, and works with any error. <code>fn get_puzzle(filename: &amp;str) -&gt; Result&lt;Puzzle&gt;</code>: anyhow's Result fixes the error type, so you give only the Ok type. <code>File::open(filename)?</code>: an io::Error implements Error, so anyhow takes it. Then <code>use anyhow::Context;</code>: context methods on Result add context to an error, like <code>expect</code> without the crash, and with better handling. <code>.context(&quot;...&quot;)</code>, or <code>.with_context(|| format!(...))</code>, whose closure runs only on an error, so nothing is allocated or formatted on success. <code>Puzzle::from_file(fh)</code> returns <code>Result&lt;Puzzle, PuzzleError&gt;</code>: two different error types, IO and Puzzle, both passed up with their context.</p><p>And <code>fn main() -&gt; Result&lt;()&gt;</code>: main may return a Result, because Result implements the TERMINATION trait; here anyhow's Result around the unit type. Nobody handles anything: every error is passed out of main.</p><div class="scene"><h3>Every error out of main, with context</h3><div class="lbl">WRITTEN (puzzle_game/src/bin/lecture.rs)</div><div class="code">use anyhow::{Context, Result};
+use puzzles::Puzzle;
+use std::fs::File;
+
+fn get_puzzle(filename: &amp;str) -&gt; Result&lt;Puzzle&gt; {
+    let fh = File::open(filename)
+        .with_context(|| format!(&quot;couldn&#x27;t open the puzzle file {}&quot;, filename))?;
+    let puzzle = Puzzle::from_file(fh).context(&quot;couldn&#x27;t convert data into a puzzle&quot;)?;
+    Ok(puzzle)
+}
+
+fn main() -&gt; Result&lt;()&gt; {
+    let puzzle = get_puzzle(&quot;puzzle.dat&quot;).context(&quot;Couldn&#x27;t get the first puzzle&quot;)?;
+    println!(&quot;Playing puzzle: {}&quot;, puzzle.name);
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ lecture   (no puzzle.dat here)
+Error: Couldn&#x27;t get the first puzzle
+Caused by:
+    0: couldn&#x27;t open the puzzle file puzzle.dat
+    1: The system cannot find the file specified. (os error 2)
+(exit code 1)
+$ lecture   (puzzle.dat present)
+HERE
+Error: Couldn&#x27;t get the first puzzle
+Caused by:
+    0: couldn&#x27;t convert data into a puzzle
+    1: Missing a piece
+(exit code 1)</div></div><p>The first build pulls in more dependencies: that is why some people avoid such crates (a longer first compile, a slightly bigger program), but they are convenient. anyhow printed the error because main returned it: <code>Error:</code> the outermost context, then <code>Caused by:</code> the chain from the highest level to the lowest: our message with the file name put in, then the io::Error's own text. With a puzzle.dat there, no recompile and less output: couldn't convert the data, because 'Missing a piece' ('why is it always that one piece?'). (The <code>HERE</code> line is a leftover <code>println!</code> inside the course's puzzles library.)</p><div class="road"><b>Today&#x27;s road: the backtrace is on stable</b><br>Nathan's bonus: 'nightly Rust plus the right environment variable' gives a backtrace, hard to get otherwise without crashing. Today stable is enough: Rust's <code>std::backtrace</code> has been stable since 1.65, and anyhow 1.0.105 prints the trace with <code>RUST_BACKTRACE=1</code>:<br><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ lecture   (no puzzle.dat, RUST_BACKTRACE=1)
+Error: Couldn&#x27;t get the first puzzle
+Caused by:
+    0: couldn&#x27;t open the puzzle file puzzle.dat
+    1: The system cannot find the file specified. (os error 2)
+Stack backtrace:
+   0: std::backtrace_rs::backtrace::win64::trace
+             at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\std\src\..\..\backtrace\src\backtrace\win64.rs:85
+   1: std::backtrace_rs::backtrace::trace_unsynchronized
+             at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\std\src\..\..\backtrace\src\backtrace\mod.rs:66
+   2: std::backtrace::Backtrace::create
+             at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\std\src\backtrace.rs:331
+   3: std::backtrace::Backtrace::capture
+             at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\std\src\backtrace.rs:296
+   4: anyhow::context::ext::impl$0::ext_context&lt;std::io::error::Error,alloc::string::String&gt;
+             at ~\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anyhow-1.0.105\src\backtrace.rs:10
+   5: anyhow::context::impl$0::with_context&lt;std::fs::File,std::io::error::Error,alloc::string::String,lecture::get_puzzle::closure_env$0&gt;
+... (30 more lines)
+(exit code 1)</div><br>On Windows the io error's text reads 'The system cannot find the file specified. (os error 2)'; the video, on a Mac, showed 'No such file or directory'.</div><div class="road"><b>Your road: the errors exercise (2.14)</b><ol style="margin:1mm 0 1mm 0;"><li>Copy <code>exercise/errors</code> (its package is called <code>aquarium</code>); start in <code>lib.rs</code>.</li><li>Write <code>DolphinError</code>: Hungry, TooYoung, LongName, following the five rules; <code>cargo build --lib</code> must be clean.</li><li>In <code>main.rs</code>: <code>play_time</code> returns anyhow's <code>Result&lt;Vec&lt;String&gt;&gt;</code>; push each trick's answer with <code>?</code>.</li><li>Challenge: main returns a Result and uses <code>?</code>.</li></ol><p class="small">Try it before you turn the page. The Old Mechanic's walk-through is at the back: Answer B.</p></div><div class="scene"><h3>The exercise as handed out</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build --lib   (as handed out)
+error[E0425]: cannot find type `DolphinError` in this scope
+  --&gt; src\lib.rs:26:51
+26 |     pub fn say_your_name(&amp;self) -&gt; Result&lt;String, DolphinError&gt; {
+   |                                                   ^^^^^^^^^^^^ not found in this scope
+help: you might be missing a type parameter
+25 | impl&lt;DolphinError&gt; Dolphin {
+   |     ++++++++++++++</div><p>Three of these, one per method: the type the methods return does not exist yet.</p></div><div class="mentor"><b>The Old Mechanic:</b> Crash only when the machine cannot go on. Otherwise deal with it where you know what to do, and pass it up, with a note of what you were doing, where you do not.</div><div class="scene"><h3>On the PLC panel</h3><p>A panic is the E-stop. <code>if let Err</code> is a warning on the HMI while production goes on. <code>unwrap_or(0)</code> is the substitute value for a broken sensor. <code>?</code> passes the alarm up to the sequence. anyhow's chain is the alarm with its causes: 'Axis Z fault', caused by 'drive fault', caused by 'overcurrent'.</p></div><div class="chap"><div class="num">The Test Bench · Chapter 4</div><h1>The test bench</h1><div class="video">video 5.2.15 · 2.15 Unit Tests (10:40)</div><p class="story">Before a part went into the machine it went on the bench: one part, alone, clamped and measured. &#x27;Rust has the bench built in,&#x27; said Nathan. &#x27;Most compiled languages make you buy it separately.&#x27;</p></div><p>Unit testing is testing small units of code. Say <code>snuggle</code> is in your <code>lib.rs</code> and you want to make sure it works. Where do the tests go? The idiomatic place is their own sub module at the bottom of the same file as the code they test, by convention written inline (curly braces right after <code>mod</code>, not a separate file), and typically called <code>test</code>.</p><p>Left like that, the test module would be compiled into the library. We do not want to ship test code; we only want to compile and run it locally or in CI. So <code>#[cfg(test)]</code> ('config'): the config attribute controls conditional compilation of the item it is on, and with <code>test</code> that item is only compiled when tests run. To reach the things being tested, <code>use super::*;</code>: one of the three places where a wildcard import is idiomatic, so everything above in the file is in scope.</p><div class="scene"><h3>The course&#x27;s hello library, with its tests</h3><div class="lbl">WRITTEN (hello/src/lib.rs)</div><div class="code">/// # Example
+///
+/// ```
+/// # use hello::snuggle;
+/// let bunnies = snuggle(5);
+/// assert_eq!(bunnies, 40);
+/// ```
+pub fn snuggle(bunnies: u128) -&gt; u128 {
+    bunnies &lt;&lt; 3
+}
+</div><div class="lbl">WRITTEN (hello/src/lib.rs, the bottom)</div><div class="code">#[cfg(test)]
+mod test {
+    use std::num::ParseIntError;
+
+    use super::*;
+
+    #[test]
+    fn snuggling_bunnies_multiply() {
+        assert_eq!(snuggle(2), 16);
+    }
+
+    #[should_panic]
+    #[test]
+    fn scared_bunny() {
+        panic!(&quot;Hop hoppity hop!&quot;);
+    }
+
+    #[test]
+    fn bunny_result() -&gt; Result&lt;(), ParseIntError&gt; {
+        let num_bunnies: u64 = &quot;4&quot;.parse()?;
+        assert_eq!(num_bunnies, 4);
+        Ok(())
+    }
+}</div></div><p>The three parts of a test. 1. The <code>#[test]</code> attribute: it tells cargo the test runner should run this function. 2. The signature: it may be private, any name you like, no parameters, and it returns nothing or a Result (later). 3. The body: <code>assert_eq!(snuggle(2), 16);</code>.</p><p>There are only three assert macros. <code>assert_eq!</code> takes two arguments of the same type that implements PartialEq and fails if they are not equal. <code>assert_ne!</code> (ne: not equal) fails if they are equal. <code>assert!</code> covers all the other logical conditions: you do the comparison yourself and give it a bool; true passes, false fails. And panics? A panic fails the test, unless the test is marked <code>#[should_panic]</code>: then panicking passes. Attributes stack, and their order does not matter.</p><p>What runs the tests? Cargo, of course: <code>cargo test</code>. The fact that Rust made testing a first-class part of the language is 'amazing for a mainstream compiled systems language'. Nathan wishes they would work a bit more on the output format, so he reads it line by line.</p><div class="scene"><h3>cargo test on the hello package</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo test
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+     Running unittests src\lib.rs (target\debug\deps\hello-&lt;hash&gt;.exe)
+
+running 3 tests
+test test::bunny_result ... ok
+test test::snuggling_bunnies_multiply ... ok
+test test::scared_bunny - should panic ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\hello-&lt;hash&gt;.exe)
+
+running 1 test
+test test::the_bin_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\anything.rs (target\debug\deps\anything-&lt;hash&gt;.exe)
+
+running 1 test
+test it_works_from_outside ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests hello
+
+running 1 test
+test hello\src\lib.rs - snuggle (line 3) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+(exit code 0)</div></div><p>The first two lines (here only <code>Finished</code>, the compile was done already) say cargo built hello in test mode and how long it took. Then sections. Each begins with one of cargo's bold green words, right-aligned to column 12, which makes the start of each section look indented ('sort of weird'). Its first line names the compiled test program: you can run it on its own, or hook a debugger to it. Next, how many tests will run. Then the important part, one line per test: <code>test</code>, almost the absolute path to the test function (it misses the library crate's name 'for some reason'), <code>...</code>, and the result.</p><div class="scene"><h3>The test programs, by themselves</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo test --no-run
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+  Executable unittests src\lib.rs (target\debug\deps\hello-&lt;hash&gt;.exe)
+  Executable unittests src\main.rs (target\debug\deps\hello-&lt;hash&gt;.exe)
+  Executable tests\anything.rs (target\debug\deps\anything-&lt;hash&gt;.exe)
+(exit code 0)</div><p><code>--no-run</code> builds them and lists the files, ready for a debugger.</p></div><p>All the tests of the library crate are in that one section. Tests in the binary crate are in a SEPARATE section. But aren't the library and the binary in the same crate? There are two definitions of crate. 1. People talking to people: a crate is a PACKAGE, with zero or one library and any number of binaries ('Hey, did you hear about this cool crate?'). 2. The Rust language and cargo: a crate is ONE library or ONE binary; every one is its own crate, even inside one package. The module system, cargo's test output and pretty much all the official documentation use the second meaning. Nathan says 'package' for the first and 'crate' for the second.</p><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="680" height="150" rx="24" fill="#fff" stroke="#000" stroke-width="2"/><text x="350" y="40" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">the package hello   (a &#x27;crate&#x27; when people talk)</text><rect x="40" y="60" width="180" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="130.0" y="87.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">src/lib.rs</text><text x="130.0" y="104.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the library</text><text x="130.0" y="121.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">crate 1 (0 or 1 of these)</text><rect x="250" y="60" width="180" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="340.0" y="87.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">src/main.rs</text><text x="340.0" y="104.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">a binary</text><text x="340.0" y="121.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">crate 2</text><rect x="460" y="60" width="200" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="560.0" y="87.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">src/bin/*.rs</text><text x="560.0" y="104.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">more binaries</text><text x="560.0" y="121.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">a crate each</text></svg><p>Every crate in the second meaning gets its own section: here the library's, then the binary's (<code>src/main.rs</code> has one test), then the integration test file (next chapter). The last line of each section is its summary: <code>test result:</code>, the overall result for that crate (he wishes it said which one), the counts of each status, and the time.</p><p>One special section is left: the doc tests. Cargo finds tests in your LIBRARY's documentation and runs them; 'sorry, binaries, no doc tests for you'. Doc tests are documented examples, so by convention they go in an Examples section, with the code fenced by triple backticks, written as if inside a test function in a program outside the library. Did you catch the <code># </code> (a hash with spaces round it) before the <code>use</code> line? That hides a line the test needs from the documentation. In the doc-test section the line gives the file, the documented item (<code>snuggle</code>) and the line number of the example.</p><div class="scene"><h3>The rendered example has no use line</h3><div class="lbl">THE MACHINE SAYS (real run: cargo doc -p hello --no-deps, the snuggle page)</div><img src="code/tests_doc.png" style="width:85%; border:1.5px solid #000; filter: grayscale(1); margin-bottom:2mm;"><p>The hidden line still ran in the doc test above.</p></div><p>Tests can also return a Result. The success type is ignored, so it is usually <code>()</code>; Nathan uses <code>ParseIntError</code> as the error type, the only error he is concerned with (anyhow's error type would work too). Why? To use <code>?</code> inside the test. Remember the <code>Ok(())</code> at the end. The built-in parsing cannot turn the word 'four' into a number, so that is how he shows a failing test.</p><div class="scene"><h3>One test fails</h3><p>The hello package with <code>&quot;4&quot;</code> changed to <code>&quot;four&quot;</code>:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo test   (&quot;4&quot; changed to &quot;four&quot;)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+     Running unittests src\lib.rs (target\debug\deps\hello-&lt;hash&gt;.exe)
+
+running 3 tests
+test test::bunny_result ... FAILED
+test test::snuggling_bunnies_multiply ... ok
+test test::scared_bunny - should panic ... ok
+
+failures:
+
+---- test::bunny_result stdout ----
+Error: ParseIntError { kind: InvalidDigit }
+
+failures:
+    test::bunny_result
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+(exit code 101)</div></div><p>Much more output: a FAILED on the test's line; a <code>failures:</code> header; the captured output of that test, where the useful line is the error itself; another <code>failures:</code> header listing the failed test again (redundant); the summary. Any failing test fails the whole run. And what is missing? The doc tests, and the other sections too: Rust tests fail fast by default, stopping after the first section with a failure. Last, an odd line: its first half repeats that a test failed, its second suggests how to rerun the failing tests. Nathan's advice instead: give <code>cargo test</code> a test path and run only the test you are working on.</p><div class="scene"><h3>Only the test you are working on</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo test --lib bunny
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+     Running unittests src\lib.rs (target\debug\deps\hello-&lt;hash&gt;.exe)
+
+running 2 tests
+test test::bunny_result ... ok
+test test::scared_bunny - should panic ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+(exit code 0)</div><p>'bunny' matches two test names; the third is counted as filtered out.</p></div><div class="road"><b>Today&#x27;s road: the run can go on after a failure</b><br>Fail-fast is still the default. <code>cargo test --no-fail-fast</code> runs every section anyway and lists the failed targets at the end; here the doc test still runs:<br><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">     Running unittests src\main.rs (target\debug\deps\hello-&lt;hash&gt;.exe)
+
+running 1 test
+test test::the_bin_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\anything.rs (target\debug\deps\anything-&lt;hash&gt;.exe)
+
+running 1 test
+test it_works_from_outside ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests hello
+
+running 1 test
+test src\lib.rs - snuggle (line 3) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `--lib`
+(exit code 101)</div><br>The captured output of the failed test is one line today ('Error: ParseIntError { kind: InvalidDigit }'); the video's run showed several lines around it.<br>In a workspace the doc-test line names the file from the workspace root (<code>hello\src\lib.rs</code>); in the package on its own, <code>src\lib.rs</code>.</div><div class="mentor"><b>The Old Mechanic:</b> Put the part on the bench before it goes in the machine, and keep the bench out of the delivery.</div><div class="scene"><h3>On the PLC panel</h3><p>Testing one FB alone in the simulator with a test harness that sets inputs and checks outputs: that is a unit test. <code>#[cfg(test)]</code> is the simulation code you never download to the real PLC.</p></div><div class="chap"><div class="num">The Test Bench · Chapter 5</div><h1>The road test</h1><div class="video">video 5.2.16 · 2.16 Integration Tests (2:26)</div><p class="story">The parts had passed the bench. &#x27;Now drive the car,&#x27; said Nathan, &#x27;from the outside, like a customer. Way quicker to explain than the bench, because it is mostly the same.&#x27;</p></div><p>First, a <code>tests</code> directory at the root of the project, at the same level as <code>src</code>. Every Rust file in it is searched for tests; Nathan makes one called <code>anything.rs</code>. Then import something from the library, <code>use hello::snuggle;</code>, the only thing there is. Usually an integration test tests a bunch of functions and structs TOGETHER, the integration of several components; with one function it looks a lot like a unit test. The same <code>#[test]</code> attribute, the same signature, the same assert macros.</p><div class="scene"><h3>The road test file</h3><div class="lbl">WRITTEN (hello/tests/anything.rs)</div><div class="code">use hello::snuggle;
+
+#[test]
+fn it_works_from_outside() {
+    assert!(snuggle(4) == 32);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">     Running tests\anything.rs (target\debug\deps\anything-&lt;hash&gt;.exe)
+
+running 1 test
+test it_works_from_outside ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</div><p>'Remember the indentation is backwards.' The section sits between the library's section and the doc tests ('doesn't make a lot of sense to me'). The only new thing: the file's name, hidden in the section's first line, <code>tests\anything.rs</code>.</p></div><p>And a binary? The convention: put the absolute bare minimum in the binary and everything you possibly can in the library, even in a private project you will never publish. The binary maybe handles command-line arguments and calls into the library, so small that it needs no test. If you really want to test it anyway, the typical way is <code>std::process::Command</code>: run the compiled binary in a subprocess and work out whether it worked. That is all for integration tests.</p><div class="scene"><h3>Driving the binary from outside</h3><p>Nathan only describes it. Here it is, run: a copy of hello whose <code>main</code> prints a line, and a test that starts the real program (cargo hands the test its path in <code>CARGO_BIN_EXE_hello</code>).</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- src/main.rs ---
+fn main() {
+    println!(&quot;{} bunnies&quot;, hello::snuggle(5));
+}
+
+--- tests/run_binary.rs ---
+use std::process::Command;
+
+#[test]
+fn the_binary_prints_forty() {
+    let out = Command::new(env!(&quot;CARGO_BIN_EXE_hello&quot;)).output().unwrap();
+    assert!(out.status.success());
+    assert_eq!(String::from_utf8_lossy(&amp;out.stdout), &quot;40 bunnies\n&quot;);
+}
+
+$ cargo test --test run_binary
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+     Running tests\run_binary.rs (target\debug\deps\run_binary-&lt;hash&gt;.exe)
+
+running 1 test
+test the_binary_prints_forty ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+(exit code 0)</div></div><div class="mentor"><b>The Old Mechanic:</b> The bench proves the part. The road test proves the parts work together. Keep the dashboard thin, so the engine is where the testing happens.</div><div class="scene"><h3>On the PLC panel</h3><p>The road test is the factory acceptance test: the whole program, driven from outside, inputs in and outputs checked. A thin binary is the thin main program that only calls well-tested function blocks.</p></div><div class="chap"><div class="num">At the back of the book</div><h1>The walk-throughs</h1><p class="story">Nathan's own way through the two exercises, step by step, after you tried them.</p></div><div class="scene"><h3>Answer A · the traits exercise (video 5.2.11 · 2.11, 10:20)</h3><p>Pause, do it, come back. Step 1: the code fails because <code>Cake</code> does not implement Debug: <code>#[derive(Debug)]</code> on the enum. <code>cargo run</code>: 'What a nice Spice cake!' (<code>admire_cake</code> uses the debug representation). He expected <code>Cake::Spice</code>; it printed just <code>Spice</code>. Do not rely on exact debug representations: there is no guarantee (it might be fully qualified, it might change between editions). If you need something you can count on, implement it by hand (Display).</p></div><p>Step 2: uncomment the match. <code>cake</code> was MOVED into <code>admire_cake</code> (taken by ownership, and Cake is not Copy). Make Cake Copy so the call copies it: derive Copy; the IDE hints that Copy is a subtrait of Clone, so <code>#[derive(Debug, Clone, Copy)]</code>. Run: 'Great, let's spice it up!'</p><p>Step 3: uncomment the println: Party needs Debug and Default. <code>#[derive(Debug)]</code> on Party. Default by hand: deriving would give false and 0, and the enum has no default ('all sorts of wrong'; see chapter 1's road box for today). He copies the given value with column selection, writes <code>impl Default for Party</code>, and uses the IDE's 'implement missing members' (Cmd+. on a Mac) for <code>fn default() -&gt; Self</code>. The generated body is not wanted: paste the value and change <code>Party</code> to <code>Self</code> (more idiomatic inside an impl; sugar for Party). Run: the pretty debug of a Party, true, 8, Chocolate.</p><p>Step 4: struct update syntax, <code>Party { cake: Cake::MapleBacon, ..Default::default() }</code>: the fields you customise first, then <code>..Default::default()</code> with NO trailing comma, 'one place where you can't use it, really annoying'. A list usually allows a trailing comma, but this is not a list.</p><div class="scene"><h3>The comma he warns about</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- update_comma.rs ---
+#[derive(Debug, Default)]
+struct Party {
+    at_restaurant: bool,
+    num_people: u8,
+}
+fn main() {
+    let p = Party {
+        num_people: 35,
+        ..Default::default(),
+    };
+    println!(&quot;{:?}&quot;, p);
+}
+$ rustc update_comma.rs
+error: cannot use a comma after the base struct
+  --&gt; update_comma.rs:10:9
+10 |         ..Default::default(),
+   |         ^^^^^^^^^^^^^^^^^^^^
+   = note: the base struct must always be the last field
+help: remove this comma
+10 -         ..Default::default(),
+10 +         ..Default::default()
+error: aborting due to 1 previous error
+(exit code 1)</div></div><p>Step 5: parties are equal if they have the same cake. He uncomments the code first (the other party: not at a restaurant, 235 people, MapleBacon). <code>impl PartialEq for Party</code> from the IDE's boilerplate (or copied from the docs); restaurant and people do not matter: <code>self.cake == other.cake</code>. <code>cargo run</code>: an error. He missed a step: the cakes themselves cannot be compared.</p><div class="scene"><h3>The step he missed</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- cake_not_eq.rs ---
+enum Cake {
+    Chocolate,
+    MapleBacon,
+}
+struct Party {
+    cake: Cake,
+}
+impl PartialEq for Party {
+    fn eq(&amp;self, other: &amp;Self) -&gt; bool {
+        self.cake == other.cake
+    }
+}
+fn main() {
+    let a = Party { cake: Cake::MapleBacon };
+    let b = Party { cake: Cake::Chocolate };
+    println!(&quot;{}&quot;, a == b);
+}
+$ rustc cake_not_eq.rs
+error[E0369]: binary operation `==` cannot be applied to type `Cake`
+  --&gt; cake_not_eq.rs:12:19
+12 |         self.cake == other.cake
+   |         --------- ^^ ---------- Cake
+   |         |
+   |         Cake
+note: an implementation of `PartialEq` might be missing for `Cake`
+  --&gt; cake_not_eq.rs:1:1
+ 1 | enum Cake {
+   | ^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `Cake` with `#[derive(PartialEq)]`
+ 1 + #[derive(PartialEq)]
+ 2 | enum Cake {
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0369`.
+(exit code 1)</div><p>Derive PartialEq on Cake (the derived one is fine: Chocolate equals Chocolate). Party could not derive it, because only the cake counts.</p></div><div class="scene"><h3>The finished exercise</h3><div class="lbl">WRITTEN (traits_done/src/main.rs)</div><div class="code">#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Cake {
+    Chocolate,
+    MapleBacon,
+    Spice,
+}
+
+#[derive(Debug)]
+pub struct Party {
+    pub at_restaurant: bool,
+    pub num_people: u8,
+    pub cake: Cake,
+}
+
+impl Default for Party {
+    fn default() -&gt; Self {
+        Self {
+            at_restaurant: true,
+            num_people: 8,
+            cake: Cake::Chocolate,
+        }
+    }
+}
+
+impl PartialEq for Party {
+    fn eq(&amp;self, other: &amp;Self) -&gt; bool {
+        self.cake == other.cake
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p traits_done
+What a nice Spice cake! 🎂
+Great, let&#x27;s spice it up!
+The default Party is
+Party {
+    at_restaurant: true,
+    num_people: 8,
+    cake: Chocolate,
+}
+Yes! My party has my favorite MapleBacon cake!
+Your party is just like mine!
+(exit code 0)</div><p>'Your party is just like mine!' The challenge, <code>From&lt;Party&gt; for Cake</code> and then the reference version, is yours.</p></div><div class="scene"><h3>Answer B · the errors exercise (video 5.2.14 · 2.14, 7:50)</h3><p><code>main.rs</code> says to start in <code>lib.rs</code>. Pause, do it as far as you can, come back. Step 1: <code>pub enum DolphinError { Hungry, TooYoung, LongName }</code> against the five rules: an enum; one enum makes sense; no foreign errors to hide; <code>#[non_exhaustive]</code>; and step 5b, thiserror's derive for Display and Error. <code>Cargo.toml</code> already lists thiserror (and anyhow). <code>#[derive(Debug, Error)]</code> (Debug separately); no autocomplete, so he types <code>use thiserror::Error;</code> himself. Display needs a text per variant. <code>cargo build --lib</code> builds only the library, without running main: clean.</p><div class="lbl">WRITTEN (errors_done/src/lib.rs)</div><div class="code">use thiserror::Error;
+
+#[derive(Debug, Error)]
+#[non_exhaustive]
+pub enum DolphinError {
+    #[error(&quot;The dolphin is hungry&quot;)]
+    Hungry,
+    #[error(&quot;The dolphin is too young&quot;)]
+    TooYoung,
+    #[error(&quot;The dolphin&#x27;s name is too long and annoying to say&quot;)]
+    LongName,
+}</div></div><p>Step 2a in <code>main.rs</code>: uncomment <code>play_time</code>, bring in anyhow's Result (the IDE adds <code>use anyhow::Result;</code>), return <code>Result&lt;Vec&lt;String&gt;&gt;</code>: the Strings are the tricks that worked. 2b, the two-line way: <code>let response = dolphin.say_your_name()?;</code> then <code>responses.push(response);</code>. 2c, one line, shorter, the style he keeps: <code>responses.push(dolphin.flip()?);</code>. The <code>?</code> goes on the value, outside the call. 2d: the same for <code>shake_hands</code>.</p><div class="scene"><h3>His two stumbles, run</h3><p>First he forgot a <code>?</code>, then a closing angle bracket:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build   (the ? left off flip())
+error[E0308]: mismatched types
+    --&gt; src\main.rs:21:20
+  19 |     responses.push(response);
+     |     ---------      -------- this argument has type `String`...
+     |     |
+     |     ... which causes `responses` to have type `Vec&lt;String&gt;`
+  20 |     // 2c. the one-line way
+  21 |     responses.push(dolphin.flip());
+     |               ---- ^^^^^^^^^^^^^^ expected `String`, found `Result&lt;String, DolphinError&gt;`
+     |               |
+     |               arguments to this method are incorrect
+     = note: expected struct `String`
+                  found enum `Result&lt;String, DolphinError&gt;`
+note: method defined here
+    --&gt; ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\alloc\src\vec\mod.rs:1003:12
+1003 |     pub fn push(&amp;mut self, value: T) {
+     |            ^^^^
+help: use the `?` operator to extract the `Result&lt;String, DolphinError&gt;` value, propagating a `Result::Err` value to the caller
+  21 |     responses.push(dolphin.flip()?);
+     |                                  +
+... (2 more lines)
+(exit code 101)
+$ cargo build   (one &gt; missing)
+error: expected one of `!`, `+`, `,`, `::`, or `&gt;`, found `{`
+  --&gt; src\main.rs:15:55
+15 | fn play_time(dolphin: &amp;Dolphin) -&gt; Result&lt;Vec&lt;String&gt; {
+   |                                                       ^ expected one of `!`, `+`, `,`, `::`, or `&gt;`
+help: you might have meant to end the type parameters here
+15 | fn play_time(dolphin: &amp;Dolphin) -&gt; Result&lt;Vec&lt;String&gt;&gt; {
+   |                                                      +
+error: could not compile `aquarium_done` (bin &quot;aquarium_done&quot;) due to 1 previous error
+(exit code 101)</div><p>Pushing a Result onto a Vec of Strings: 'expected String, found Result', and today's compiler offers the <code>?</code> itself. The missing <code>&gt;</code> is a plain syntax error.</p></div><div class="scene"><h3>The finished exercise</h3><div class="lbl">WRITTEN (errors_done/src/main.rs)</div><div class="code">fn play_time(dolphin: &amp;Dolphin) -&gt; Result&lt;Vec&lt;String&gt;&gt; {
+    let mut responses = vec![];
+    // 2b. the two-line way
+    let response = dolphin.say_your_name()?;
+    responses.push(response);
+    // 2c. the one-line way
+    responses.push(dolphin.flip()?);
+    // 2d.
+    responses.push(dolphin.shake_hands()?);
+    Ok(responses)
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build --lib   (DolphinError written)
+(exit code 0)
+$ cargo run -q -p aquarium_done
+Augustinius can&#x27;t perform today: The dolphin&#x27;s name is too long and annoying to say
+Bitty can&#x27;t perform today: The dolphin is too young
+Carson can&#x27;t perform today: The dolphin is hungry
+Devin did a FABULOUS PERFORMANCE!
+  Hi, my name is Devin and I&#x27;m a Dolphin!
+  Yippee, I&#x27;m doing a flip!
+  Nice to meet you, let&#x27;s shake hands!
+(exit code 0)</div><p>Most dolphins cannot perform (name too long, too young, too hungry). Devin is old enough, has a short name and is not hungry: he says his name, flips and shakes hands ('he doesn't have hands... whatever, dolphins'). The challenge, main returning a Result with <code>?</code>, is yours.</p></div><div class="chap"><div class="num">Today's road</div><h1>Where the road has changed</h1><p class="story">Every place where a run on this PC (Rust 1.96; edition 2024 for this book's crates, 2021 for the course's own) differs from the 2021 videos.</p></div><table class="t"><tr><th>In the video</th><th>Today, on this PC</th><th>Ch</th></tr><tr><td>enums: Default 'not even derivable'</td><td><code>#[derive(Default)]</code> with <code>#[default]</code> on one unit variant (Rust 1.62); without it E0665</td><td>1, A</td></tr><tr><td>thiserror 1.0</td><td>1.0.69 for the course's library, 2.x for this book's crate; same syntax</td><td>2</td></tr><tr><td>anyhow backtrace: 'nightly Rust plus an environment variable'</td><td>stable: <code>RUST_BACKTRACE=1</code> with anyhow 1.0.105</td><td>3</td></tr><tr><td>'No such file or directory' (macOS)</td><td>'The system cannot find the file specified. (os error 2)' (Windows)</td><td>3</td></tr><tr><td>the failed test's captured output: several lines</td><td>one line: the error</td><td>4</td></tr><tr><td>fail fast: no doc tests after a failure</td><td>still the default; <code>--no-fail-fast</code> runs every section</td><td>4</td></tr><tr><td>'expected String, found Result'</td><td>the same, plus a help line offering the <code>?</code></td><td>B</td></tr><tr><td>testing a binary with <code>std::process::Command</code> (described)</td><td>run here, with <code>CARGO_BIN_EXE_hello</code></td><td>5</td></tr></table><div class="chap"><div class="num">End of the second week</div><h1>What Arun keeps</h1><p class="story">Arun's parts now carried the standard fittings, his faults came on one form, and nothing left the workshop without the bench and the road test. 'Next week,' said Nathan, 'the stopwatch on the dyno, the logbook, and mechanics passing parts through a hatch.'</p></div><table class="t"><tr><th>rcnc, stage S3 (shop-floor quality)</th><th>From today</th></tr><tr><td><code>Debug</code>, <code>Clone</code>, <code>PartialEq</code> derived on <code>Axis</code> and <code>Position</code>; <code>Copy</code> on the small ones</td><td>1</td></tr><tr><td><code>Default</code> by hand for <code>Axis</code> (limits from the machine, not zero)</td><td>1, A</td></tr><tr><td><code>From</code> to turn a command line into a <code>Command</code></td><td>1</td></tr><tr><td><code>MachineError</code>: LimitExceeded, NotHomed, DriveFault, OxygenHigh; <code>#[non_exhaustive]</code>, thiserror</td><td>2, B</td></tr><tr><td>no <code>unwrap()</code> in the machine library; <code>?</code> up to the console, anyhow with context there</td><td>3</td></tr><tr><td>a unit test per command at the bottom of each file; a doc test on <code>move_to</code></td><td>4</td></tr><tr><td>a road test in <code>tests/</code> that runs a 5-layer build; the console binary kept thin</td><td>5</td></tr></table><div class="wisdom">Fit the standard fittings, fill in the form, crash only at the E-stop, pass the rest up with a note, and prove every part on the bench and on the road.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the week</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>derivable, derive macro</td><td>a trait whose code <code>#[derive(...)]</code> can write for you</td><td>1</td></tr><tr><td><code>Debug</code>, <code>{:?}</code>, <code>{:#?}</code></td><td>debug formatting / pretty debug</td><td>1</td></tr><tr><td><code>Clone</code>, <code>Copy</code></td><td>an explicit copy / copied instead of moved (a marker, needs Clone)</td><td>1</td></tr><tr><td>marker trait</td><td>a trait with nothing to implement; it only promises something</td><td>1</td></tr><tr><td>subtrait, parent trait</td><td>a trait that requires another one first</td><td>1</td></tr><tr><td>prelude</td><td>the names every Rust file has in scope without a <code>use</code></td><td>1</td></tr><tr><td><code>Default</code>, struct update syntax</td><td>the default value / <code>..Default::default()</code> for the rest</td><td>1</td></tr><tr><td><code>todo!()</code></td><td>a placeholder that panics 'not yet implemented'</td><td>1</td></tr><tr><td><code>PartialEq</code>, <code>Eq</code></td><td><code>==</code> / the marker: equality is reflexive, symmetric, transitive</td><td>1</td></tr><tr><td>NaN</td><td>not a number: the float not equal to itself</td><td>1</td></tr><tr><td><code>From</code>, <code>Into</code></td><td>conversion; implement From, get Into</td><td>1</td></tr><tr><td>error type</td><td>your own enum describing what can go wrong</td><td>2</td></tr><tr><td><code>#[non_exhaustive]</code></td><td>users must keep a wildcard arm; you may add variants</td><td>2</td></tr><tr><td><code>Display</code>, <code>Formatter</code>, <code>fmt</code></td><td>the user-facing text of a value</td><td>2</td></tr><tr><td><code>Error</code> trait</td><td>marks a type as an error; needs Debug and Display</td><td>2</td></tr><tr><td>thiserror</td><td>derives Display and Error from <code>#[error(&quot;...&quot;)]</code> lines</td><td>2</td></tr><tr><td><code>panic!</code>, <code>expect</code>, <code>unwrap</code></td><td>crash / crash with your message / crash without</td><td>3</td></tr><tr><td><code>unwrap_or</code></td><td>the value, or this default on an error</td><td>3</td></tr><tr><td><code>?</code>, try operator</td><td>the value, or return the error now</td><td>3</td></tr><tr><td>anyhow, <code>context</code>, <code>with_context</code></td><td>any-error Result for applications / add a note to an error</td><td>3</td></tr><tr><td>Termination</td><td>the trait that lets <code>main</code> return a Result</td><td>3</td></tr><tr><td>backtrace</td><td>the list of function calls that led to a point</td><td>3</td></tr><tr><td>unit test</td><td>a test of one small piece, in a <code>test</code> module in the same file</td><td>4</td></tr><tr><td><code>#[cfg(test)]</code></td><td>compile this only when testing</td><td>4</td></tr><tr><td><code>#[test]</code>, <code>#[should_panic]</code></td><td>a test function / one that must panic</td><td>4</td></tr><tr><td><code>assert!</code>, <code>assert_eq!</code>, <code>assert_ne!</code></td><td>the three assert macros</td><td>4</td></tr><tr><td>package, crate</td><td>a cargo project / one library or one binary</td><td>4</td></tr><tr><td>doc test</td><td>an example in the docs that cargo runs</td><td>4</td></tr><tr><td>fail fast</td><td>stop after the first section with a failure</td><td>4</td></tr><tr><td>integration test</td><td>a test in <code>tests/</code> that uses the library from outside</td><td>5</td></tr><tr><td><code>std::process::Command</code></td><td>start another program and read its output</td><td>5</td></tr></table></body></html>

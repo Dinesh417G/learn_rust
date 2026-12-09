@@ -1,0 +1,21 @@
+$ cargo test   ("4" changed to "four")
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+     Running unittests src\lib.rs (target\debug\deps\hello-<hash>.exe)
+
+running 3 tests
+test test::bunny_result ... FAILED
+test test::snuggling_bunnies_multiply ... ok
+test test::scared_bunny - should panic ... ok
+
+failures:
+
+---- test::bunny_result stdout ----
+Error: ParseIntError { kind: InvalidDigit }
+
+failures:
+    test::bunny_result
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+(exit code 101)

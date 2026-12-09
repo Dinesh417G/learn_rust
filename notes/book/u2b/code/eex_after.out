@@ -1,0 +1,12 @@
+$ cargo build --lib   (DolphinError written)
+(exit code 0)
+
+$ cargo run -q -p aquarium_done
+Augustinius can't perform today: The dolphin's name is too long and annoying to say
+Bitty can't perform today: The dolphin is too young
+Carson can't perform today: The dolphin is hungry
+Devin did a FABULOUS PERFORMANCE!
+  Hi, my name is Devin and I'm a Dolphin!
+  Yippee, I'm doing a flip!
+  Nice to meet you, let's shake hands!
+(exit code 0)

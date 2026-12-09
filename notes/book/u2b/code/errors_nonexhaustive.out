@@ -1,0 +1,40 @@
+--- src/main.rs ---
+use puzzles::PuzzleError;
+
+fn describe(e: &PuzzleError) -> &'static str {
+    match e {
+        PuzzleError::WontFit(_) => "wont fit",
+        PuzzleError::MissingPiece => "missing",
+    }
+}
+
+fn main() {
+    println!("{}", describe(&PuzzleError::MissingPiece));
+}
+
+$ cargo run   (a match in ANOTHER crate, no wildcard)
+error[E0004]: non-exhaustive patterns: `&_` not covered
+   --> src\main.rs:4:11
+    |
+  4 |     match e {
+    |           ^ pattern `&_` not covered
+    |
+note: `PuzzleError` defined here
+   --> ws\puzzles\src\lib.rs:162:1
+    |
+162 | pub enum PuzzleError {
+    | ^^^^^^^^^^^^^^^^^^^^
+    = note: the matched value is of type `&PuzzleError`
+    = note: `PuzzleError` is marked as non-exhaustive, so a wildcard `_` is necessary to match exhaustively
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+  6 ~         PuzzleError::MissingPiece => "missing",
+  7 ~         &_ => todo!(),
+    |
+For more information about this error, try `rustc --explain E0004`.
+error: could not compile `downstream` (bin "downstream") due to 1 previous error
+(exit code 101)
+
+$ cargo run   (with the wildcard arm)
+missing
+(exit code 0)

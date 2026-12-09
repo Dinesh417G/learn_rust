@@ -1,0 +1,6 @@
+$ cargo test --no-run
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+  Executable unittests src\lib.rs (target\debug\deps\hello-<hash>.exe)
+  Executable unittests src\main.rs (target\debug\deps\hello-<hash>.exe)
+  Executable tests\anything.rs (target\debug\deps\anything-<hash>.exe)
+(exit code 0)

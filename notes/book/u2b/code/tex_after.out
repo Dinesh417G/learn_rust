@@ -1,0 +1,12 @@
+$ cargo run -q -p traits_done
+What a nice Spice cake! 🎂
+Great, let's spice it up!
+The default Party is
+Party {
+    at_restaurant: true,
+    num_people: 8,
+    cake: Chocolate,
+}
+Yes! My party has my favorite MapleBacon cake!
+Your party is just like mine!
+(exit code 0)

@@ -1,0 +1,33 @@
+$ cargo test
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+     Running unittests src\lib.rs (target\debug\deps\hello-<hash>.exe)
+
+running 3 tests
+test test::bunny_result ... ok
+test test::snuggling_bunnies_multiply ... ok
+test test::scared_bunny - should panic ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\hello-<hash>.exe)
+
+running 1 test
+test test::the_bin_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\anything.rs (target\debug\deps\anything-<hash>.exe)
+
+running 1 test
+test it_works_from_outside ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests hello
+
+running 1 test
+test hello\src\lib.rs - snuggle (line 3) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+(exit code 0)

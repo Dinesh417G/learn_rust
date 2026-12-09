@@ -1,0 +1,5 @@
+$ cargo run -q -p faults --bin manual
+Display: Piece 7 doesn't fit!   Debug: WontFit(7)
+Display: Missing a piece   Debug: MissingPiece
+as Box<dyn Error>: Piece 3 doesn't fit!
+(exit code 0)

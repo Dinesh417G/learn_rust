@@ -1,0 +1,9 @@
+$ cargo run -q -p fittings --bin derive
+Puzzle { num_pieces: 500, name: "Forest Lake" }
+Puzzle {
+    num_pieces: 500,
+    name: "Forest Lake",
+}
+clone: 500 pieces, Forest Lake
+still have Jigsaw and Jigsaw
+(exit code 0)

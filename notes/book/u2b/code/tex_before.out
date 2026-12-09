@@ -1,0 +1,19 @@
+$ cargo run   (the exercise as handed out)
+error[E0277]: `Cake` doesn't implement `Debug`
+  --> src\main.rs:92:42
+   |
+92 |     println!("What a nice {:?} cake! 🎂", cake);
+   |                           ----            ^^^^ `Cake` cannot be formatted using `{:?}` because it doesn't implement `Debug`
+   |                           |
+   |                           required by this formatting parameter
+   |
+   = help: the trait `Debug` is not implemented for `Cake`
+   = note: add `#[derive(Debug)]` to `Cake` or manually `impl Debug for Cake`
+help: consider annotating `Cake` with `#[derive(Debug)]`
+   |
+ 1 + #[derive(Debug)]
+ 2 | pub enum Cake {
+   |
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `traits` (bin "traits") due to 1 previous error
+(exit code 101)

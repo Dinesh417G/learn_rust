@@ -40,3 +40,9 @@ Five books, 18-22. Characters as before: Arun and the Old Mechanic.
   (iter_cloned_collect), count() is needless_collect in nursery; the pi error comes in the first Clippy run;
   disallowed_names; crates.io allows deletion within 72 h or for small single-owner crates; namespaces RFC 3243
   accepted, not shipped; the exercise's own `#[allow(unused_mut)]` trips empty_line_after_outer_attr. No ticks.
+- Book 19 DONE 2026-12-09: `books/19_ultimate_rust_2_test_bench.pdf` (31 pages, 5 chapters + two walk-throughs at the
+  back, The Test Bench: common traits = the standard fittings, error type = the fault report form, unit tests = the
+  bench, integration tests = the road test). Notes `notes/book/u2b/notes.md`, real runs `notes/book/u2b/code`
+  (ws_run.py). Finds: enums derive Default with `#[default]` (E0665 without); anyhow's backtrace works on stable with
+  RUST_BACKTRACE=1 (video: nightly); `#[non_exhaustive]` E0004 seen from a downstream crate; `--no-fail-fast` runs the
+  doc tests after a failure; a binary tested through `std::process::Command` + `CARGO_BIN_EXE_hello`. No ticks.

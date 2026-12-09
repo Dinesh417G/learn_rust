@@ -1,0 +1,35 @@
+$ crash panic
+thread 'main' panicked at faults\src\bin\crash.rs:6:20:
+The reactor is melting down!
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)
+
+$ crash expect
+thread 'main' panicked at faults\src\bin\crash.rs:8:17:
+the dial should show a number: ParseIntError { kind: InvalidDigit }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)
+
+$ crash unwrap
+thread 'main' panicked at faults\src\bin\crash.rs:11:17:
+called `Result::unwrap()` on an `Err` value: ParseIntError { kind: InvalidDigit }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)
+
+$ crash expect   (RUST_BACKTRACE=1)
+thread 'main' panicked at faults\src\bin\crash.rs:8:17:
+the dial should show a number: ParseIntError { kind: InvalidDigit }
+stack backtrace:
+   0: std::panicking::panic_handler
+             at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\std\src\panicking.rs:689
+   1: core::panicking::panic_fmt
+             at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\panicking.rs:80
+   2: core::result::unwrap_failed
+             at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\result.rs:1867
+   3: enum2$<core::result::Result<u32,core::num::error::ParseIntError> >::expect<u32,core::num::error::ParseIntError>
+             at ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\core\src\result.rs:1185
+   4: crash::main
+             at ws\faults\src\bin\crash.rs:8
+   5: core::ops::function::FnOnce::call_once<void (*)(),tuple$<> >
+... (2 more lines)
+(exit code 101)

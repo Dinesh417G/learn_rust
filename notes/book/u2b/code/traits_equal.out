@@ -1,0 +1,5 @@
+$ cargo run -q -p fittings --bin equal
+a == b (partial, ignores case): true
+NaN == NaN: false  (so f64 is PartialEq but not Eq)
+{Key { num_pieces: 42, name: "Forest Lake" }: "shelf 3"}
+(exit code 0)
