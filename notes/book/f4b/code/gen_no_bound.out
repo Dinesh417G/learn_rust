@@ -1,0 +1,10 @@
+$ cargo run -p corners --bin bucket_no_bound
+error[E0599]: the method `entry` exists for struct `HashMap<K, Vec<V>>`, but its trait bounds were not satisfied
+  --> bucket_no_bound.rs:10:31
+   |
+10 |         let values = self.map.entry(key).or_insert(Vec::new());
+   |                               ^^^^^ method cannot be called on `HashMap<K, Vec<V>>` due to unsatisfied trait bounds
+   |
+   = note: the following trait bounds were not satisfied:
+           `K: Eq`
+   ... (rest of the message cut)

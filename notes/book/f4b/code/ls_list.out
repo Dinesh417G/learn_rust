@@ -1,0 +1,4 @@
+$ cargo run -p lists_demo
+head = Node { value: 2, next: RefCell { value: Some(Node { value: 1, next: RefCell { value: None } }) } }
+Dropping node with value 2
+Dropping node with value 1

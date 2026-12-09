@@ -1,0 +1,6 @@
+$ cargo run -p corners --bin cat_only
+error[E0599]: no method named `purr` found for reference `&impl Animal` in the current scope
+  --> cat_only.rs:16:12
+   |
+16 |     animal.purr();
+   |            ^^^^ method not found in `&impl Animal`

@@ -1,0 +1,5 @@
+$ cargo run -p generics_demo --bin angles
+Radians(3.1415927)
+Degrees(180.0)
+sin(90 degrees) = 1
+sin(PI/2 radians) = 1

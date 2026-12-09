@@ -1,0 +1,11 @@
+$ cargo run -p corners --bin no_tostring
+error[E0277]: the trait bound `Rhino: ToString` is not satisfied
+ --> no_tostring.rs:9:19
+  |
+9 |     just_print_it(Rhino);
+  |     ------------- ^^^^^ unsatisfied trait bound
+  |     |
+  |     required by a bound introduced by this call
+  |
+help: the trait `std::fmt::Display` is not implemented for `Rhino`
+   ... (rest of the message cut)

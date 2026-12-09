@@ -1,0 +1,4 @@
+$ cargo run -p iter_demo --bin bucket_iter
+goodbye: 3
+hello: 1
+hello: 2

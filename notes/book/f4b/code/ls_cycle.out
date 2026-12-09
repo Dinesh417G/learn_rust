@@ -1,0 +1,4 @@
+$ cargo run -p lists_demo --bin cycle
+owners: head 2, tail 2
+end of main
+(exit code 0)

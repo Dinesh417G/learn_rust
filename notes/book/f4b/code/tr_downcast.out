@@ -1,0 +1,5 @@
+$ cargo run -p traits_demo --bin downcast
+Meow
+not a tortoise
+No idea
+I'm a tortoise

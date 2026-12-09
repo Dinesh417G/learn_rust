@@ -1,0 +1,9 @@
+$ cargo run -p corners --bin impl_in_let
+error[E0562]: `impl Trait` is not allowed in the type of variable bindings
+  --> impl_in_let.rs:15:22
+   |
+15 |     let animals: Vec<impl Animal> = vec![Cat, Dog];
+   |                      ^^^^^^^^^^^
+   |
+   = note: `impl Trait` is only allowed in arguments and return types of functions and methods
+   ... (rest of the message cut)

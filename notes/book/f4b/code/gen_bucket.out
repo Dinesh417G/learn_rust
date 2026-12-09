@@ -1,0 +1,12 @@
+$ cargo run -p generics_demo --bin bucket
+HashMapBucket {
+    map: {
+        "hello": [
+            1,
+            2,
+        ],
+        "goodbye": [
+            3,
+        ],
+    },
+}

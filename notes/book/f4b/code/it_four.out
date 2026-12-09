@@ -1,0 +1,5 @@
+$ cargo run -p iter_demo
+1 2 3 <- iter
+[10, 20, 30] <- after iter_mut
+[10, 20, 30] drained, v is now [], still usable: len 0
+7 8 9 <- into_iter

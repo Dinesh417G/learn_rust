@@ -1,0 +1,14 @@
+$ cargo run -p corners --bin len_no_exact
+error[E0599]: no method named `len` found for struct `Counter` in the current scope
+    --> len_no_exact.rs:21:22
+     |
+   2 | struct Counter {
+     | -------------- method `len` not found for this struct
+...
+  21 |     println!("{}", c.len());
+     |                      ^^^
+     |
+     = help: items from traits can only be used if the trait is implemented and in scope
+     = note: the following trait defines an item `len`, perhaps you need to implement it:
+             candidate #1: `ExactSizeIterator`
+   ... (rest of the message cut)

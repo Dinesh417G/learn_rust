@@ -1,0 +1,10 @@
+$ cargo run -p corners --bin one_t_two_types
+error[E0308]: mismatched types
+ --> one_t_two_types.rs:7:24
+  |
+7 |     print_two("Hello", 5);
+  |     --------- -------  ^ expected `&str`, found integer
+  |     |         |
+  |     |         expected all arguments to be this `&str` type because they need to match the type of this parameter
+  |     arguments to this function are incorrect
+   ... (rest of the message cut)

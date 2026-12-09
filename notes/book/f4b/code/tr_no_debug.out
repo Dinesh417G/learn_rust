@@ -1,0 +1,9 @@
+$ cargo run -p corners --bin no_debug
+error[E0277]: `Cat` doesn't implement `Debug`
+ --> no_debug.rs:9:17
+  |
+9 | impl Animal for Cat {
+  |                 ^^^ the trait `Debug` is not implemented for `Cat`
+  |
+  = note: add `#[derive(Debug)]` to `Cat` or manually `impl Debug for Cat`
+   ... (rest of the message cut)

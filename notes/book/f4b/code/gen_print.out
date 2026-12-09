@@ -1,0 +1,8 @@
+$ cargo run -p generics_demo
+Hello
+5
+3.5 / 3.5
+Hello and 5
+this copy is for &str
+this copy is for i32
+this copy is for f64

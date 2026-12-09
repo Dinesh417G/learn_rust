@@ -1,0 +1,530 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Road Train - Foundations 4.6-4.9</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; } .scene { break-inside: avoid; }</style><div class="cover"><h1>The Road Train</h1><h2>Button panels, one jig for every vehicle, the inspection line, and the trucks that were coupled nose to tail (Ultimate Rust Foundations, Module 4, lessons 4.6 to 4.9)</h2><svg viewBox="0 0 700 290" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(20,60) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><rect x="115" y="82" width="30" height="6" fill="#000"/><g transform="translate(145,60) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><rect x="240" y="82" width="30" height="6" fill="#000"/><g transform="translate(270,60) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><text x="200" y="40" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">the road train: each truck holds the next</text><rect x="430" y="20" width="200" height="150" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="452" cy="48" r="9" fill="#fff" stroke="#000" stroke-width="2"/><text x="470" y="53" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">speak()</text><circle cx="452" cy="78" r="9" fill="#fff" stroke="#000" stroke-width="2"/><text x="470" y="83" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">fmt()</text><circle cx="452" cy="108" r="9" fill="#fff" stroke="#000" stroke-width="2"/><text x="470" y="113" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">add()</text><circle cx="452" cy="138" r="9" fill="#fff" stroke="#000" stroke-width="2"/><text x="470" y="143" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">next()</text><text x="530" y="180" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">the button panel (a trait)</text><g transform="translate(40,190) scale(0.45)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><line x1="110" y1="205" x2="170" y2="205" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><g transform="translate(175,190) scale(0.45)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><line x1="245" y1="205" x2="305" y2="205" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="200" y="255" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the inspection line: one at a time (next)</text><text x="350" y="282" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the yard learns the shape of things, and why a chain of trucks is so hard to build</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the gate opens</div><h1>How to read this story</h1><p class="story">The lot was walked; every bay cleared itself. 'Today,' said the Old Mechanic, 'not where things are kept, but what shape they have. The button panel every vehicle of a kind must carry, the one jig that fits every vehicle, the inspection line they roll down one at a time, and the road train: trucks coupled together, and what happens when you couple the last one to the first.' This story is lessons 4.6 to 4.9 of the memory module.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>the button panel a vehicle of a kind must carry</td><td>a trait</td><td>the 4-20 mA rule every transmitter keeps</td></tr><tr><td>the wiring behind the buttons (your own words)</td><td><code>impl Trait for Type</code></td><td>the wiring of one transmitter</td></tr><tr><td>a factory default wiring</td><td>a default method in the trait</td><td>a default parameter value</td></tr><tr><td>the inspection bay that takes any vehicle with the panel</td><td><code>&amp;impl Animal</code> / <code>&lt;T: Animal&gt;</code></td><td>a function block with an interface input</td></tr><tr><td>a trailer where any vehicle may ride, each in its own crate</td><td><code>Vec&lt;Box&lt;dyn Animal&gt;&gt;</code></td><td>(no PLC match: fixed types only)</td></tr><tr><td>the wiring chart looked up at run time</td><td>the vtable</td><td>an indirect call through a pointer table</td></tr><tr><td>one jig, a copy cut for each vehicle type</td><td>generics, monomorphization</td><td>a template copied for each data type</td></tr><tr><td>the unit converter on the bench</td><td><code>From</code> / <code>Into</code></td><td>SCALE / a unit conversion FB</td></tr><tr><td>parts bins that keep every part</td><td>a generic struct <code>HashMapBucket&lt;K, V&gt;</code></td><td>an array of arrays</td></tr><tr><td>the inspection line: next, next, next</td><td>an iterator, <code>next()</code></td><td>a FOR loop with an index</td></tr><tr><td>the road train: each truck holds the next</td><td>a linked list with <code>Rc</code></td><td>a chain of POINTER TOs</td></tr><tr><td>a thin tow line that holds nothing</td><td><code>Weak</code></td><td>(none: a PLC never frees)</td></tr></table><div class="chap"><div class="num">The Road Train · Chapter 1</div><h1>The button panel</h1><div class="video">video 2.4.7 · 4.6 Traits (25:07), first half</div><p class="story">Arun had used traits for ten books and never been told what one was. &#x27;Coming from another language, you would call it an interface,&#x27; said the Old Mechanic. &#x27;A promise. Every vehicle with this panel has these buttons. The yard cannot check that the horn really honks. It can check that the button is there.&#x27;</p></div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="50" width="160" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="42" cy="78" r="9" fill="#fff" stroke="#000" stroke-width="2"/><text x="60" y="83" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">speak()</text><text x="100" y="135" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the panel: trait Animal</text><line x1="182" y1="70" x2="290" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="236" y="30" font-size="11" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">impl Animal for Cat</text><rect x="295" y="20" width="150" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="370.0" y="49.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">wiring: Meow</text><line x1="182" y1="90" x2="290" y2="120" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="236" y="150" font-size="11" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">impl Animal for Dog</text><rect x="295" y="95" width="150" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="370.0" y="124.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">wiring: Woof</text><rect x="480" y="50" width="200" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="580.0" y="80.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the inspection bay</text><text x="580.0" y="97.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">&amp;impl Animal</text><line x1="442" y1="45" x2="478" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="442" y1="120" x2="478" y2="95" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><p>Even the debug print is a panel. <code>#[derive(Debug)]</code> is a machine that writes the wiring for you. The video writes it out by hand once, to see what the machine saves:</p><div class="scene"><h3>Debug, wired by hand</h3><div class="lbl">WRITTEN (traits_demo/src/main.rs)</div><div class="code">struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl fmt::Debug for Point {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;&#x27;_&gt;) -&gt; fmt::Result {
+        f.debug_struct(&quot;Point&quot;).field(&quot;x&quot;, &amp;self.x).field(&quot;y&quot;, &amp;self.y).finish()
+    }
+}
+
+fn main() {
+    let p = Point { x: 1, y: 2 };
+    println!(&quot;{p:?}&quot;);
+    println!(&quot;{p:#?}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p traits_demo
+Point { x: 1, y: 2 }
+Point {
+    x: 1,
+    y: 2,
+}</div><p><code>debug_struct</code> handles the layout, even the pretty <code>{:#?}</code> form. <code>f</code> is a formatter you keep writing into: usually the screen, maybe somewhere else.</p></div><div class="scene"><h3>Your own panel</h3><p>Cat and Dog are empty structs: no data, they just exist. Each wires the one button.</p><div class="lbl">WRITTEN (traits_demo/src/bin/animals.rs)</div><div class="code">trait Animal: Debug {
+    fn speak(&amp;self);
+}
+
+#[derive(Debug)]
+struct Cat;
+
+#[derive(Debug)]
+struct Dog;
+
+impl Animal for Cat {
+    fn speak(&amp;self) {
+        println!(&quot;Meow&quot;);
+    }
+}
+
+impl Animal for Dog {
+    fn speak(&amp;self) {
+        println!(&quot;Woof&quot;);
+    }
+}
+
+// a parameter: anything that keeps the Animal promise
+fn speak_twice(animal: &amp;impl Animal) {
+    animal.speak();
+    animal.speak();
+    println!(&quot;{animal:?}&quot;);
+}
+
+// a return type: some Animal, the caller does not learn which
+fn make_animal() -&gt; impl Animal {
+    Cat
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p traits_demo --bin animals
+Meow
+Woof
+Meow
+Meow
+Cat
+Meow
+Meow
+Woof</div></div><p><code>cat.speak()</code> works although Cat has no method of its own: it keeps the Animal promise. 'So far,' said the Old Mechanic, 'you probably think you are reading the Java tutorial.'</p><div class="scene"><h3>A panel with a button missing</h3><p>Not in the video: Cat promises Animal and wires nothing.</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin missing_speak
+error[E0046]: not all trait items implemented, missing: `speak`
+ --&gt; missing_speak.rs:8:1
+  |
+3 |     fn speak(&amp;self);
+  |     ---------------- `speak` from trait
+...
+8 | impl Animal for Cat {}
+  | ^^^^^^^^^^^^^^^^^^^ missing `speak` in implementation</div><p>No default, no build. Every button on the panel is wired, or the vehicle does not leave the shop.</p></div><p>The inspection bay <code>speak_twice(animal: &amp;impl Animal)</code> does not know whether a cat or a dog came in. It sees the panel and nothing else:</p><div class="scene"><h3>Only the panel is visible in the bay</h3><p>Not in the video: the bay presses a Cat-only button.</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin cat_only
+error[E0599]: no method named `purr` found for reference `&amp;impl Animal` in the current scope
+  --&gt; cat_only.rs:16:12
+   |
+16 |     animal.purr();
+   |            ^^^^ method not found in `&amp;impl Animal`</div></div><p>A panel may demand another panel. <code>trait Animal: Debug</code> says: to be an Animal you must also be debug-printable. That is why <code>speak_twice</code> may print <code>{animal:?}</code>: every Animal is Debug. Leave the derive off a Cat and the gate refuses it:</p><div class="scene"><h3>The demanded panel is missing</h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin no_debug
+error[E0277]: `Cat` doesn&#x27;t implement `Debug`
+ --&gt; no_debug.rs:9:17
+  |
+9 | impl Animal for Cat {
+  |                 ^^^ the trait `Debug` is not implemented for `Cat`
+  |
+  = note: add `#[derive(Debug)]` to `Cat` or manually `impl Debug for Cat`
+   ... (rest of the message cut)</div></div><p>A panel can also be what you hand back. <code>fn make_animal() -&gt; impl Animal</code> returns some Animal; the caller can press its buttons, has no easy way to learn it is a Cat, and mostly does not need to. Axum did that in Book 9.</p><div class="mentor"><b>The Old Mechanic:</b> Small panels, combined. One for speaking, one for printing, one for adding. Not one giant panel.</div><div class="mentor"><b>On the PLC panel:</b> A trait is the 4-20 mA rule: every transmitter keeps it, and the card reads any of them. The impl is the wiring inside one transmitter.</div><div class="chap"><div class="num">The Road Train · Chapter 2</div><h1>Many vehicles, one trailer</h1><div class="video">video 2.4.7 · 4.6 Traits (25:07), second half</div><p class="story">A trailer was to carry cats and dogs together. Arun wrote what he wanted, and the gate said no twice.</p></div><div class="scene"><h3>A panel is not a vehicle</h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin impl_in_let
+error[E0562]: `impl Trait` is not allowed in the type of variable bindings
+  --&gt; impl_in_let.rs:15:22
+   |
+15 |     let animals: Vec&lt;impl Animal&gt; = vec![Cat, Dog];
+   |                      ^^^^^^^^^^^
+   |
+   = note: `impl Trait` is only allowed in arguments and return types of functions and methods
+   ... (rest of the message cut)</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin dyn_no_box
+error[E0277]: the size for values of type `dyn Animal` cannot be known at compilation time
+   --&gt; dyn_no_box.rs:12:18
+    |
+ 12 |     let animals: Vec&lt;dyn Animal&gt; = Vec::new();
+    |                  ^^^^^^^^^^^^^^^ doesn&#x27;t have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `dyn Animal`
+   ... (rest of the message cut)</div><p>'Not a particularly helpful message,' says the video. The reason: a Vec parks its items side by side and must know how big each one is. A panel has no size: a cat, a dog or an elephant may come in.</p></div><svg viewBox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="300" height="150" rx="4" fill="#fff" stroke="#000" stroke-width="2"/><text x="170" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the trailer (Vec): equal slots, side by side</text><rect x="35" y="40" width="80" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="75.0" y="64.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">Box</text><rect x="125" y="40" width="80" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="165.0" y="64.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">Box</text><rect x="215" y="40" width="80" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="255.0" y="64.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">Box</text><text x="170" y="110" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">each slot: one pointer, same size</text><line x1="75" y1="82" x2="420" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><line x1="165" y1="82" x2="420" y2="130" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><g transform="translate(430,30) scale(0.5)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><text x="560" y="55" font-size="12" text-anchor="start" font-weight="normal" fill="#000">a cat-sized crate</text><g transform="translate(430,100) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><text x="560" y="125" font-size="12" text-anchor="start" font-weight="normal" fill="#000">an elephant-sized crate</text><text x="350" y="182" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the lot (heap) holds the vehicles; the trailer holds the tickets</text></svg><p>So each animal rides in its own crate on the lot, and the trailer holds the tickets: <code>Vec&lt;Box&lt;dyn Animal&gt;&gt;</code>. <code>dyn</code> means: look it up while driving. Same trick as <code>Box&lt;dyn Error&gt;</code> in Book 8, where errors came in every size. The left side is fixed; the right side still needs every vehicle crated:</p><div class="scene"><h3>Every vehicle in its own crate</h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin box_no_wrap
+error[E0308]: mismatched types
+  --&gt; box_no_wrap.rs:15:46
+   |
+15 |     let animals: Vec&lt;Box&lt;dyn Animal&gt;&gt; = vec![Cat, Dog];
+   |                                              ^^^ expected `Box&lt;dyn Animal&gt;`, found `Cat`
+   |
+   = note: expected struct `Box&lt;dyn Animal&gt;`
+              found struct `Cat`
+   ... (rest of the message cut)</div><p>With <code>vec![Box::new(Cat), Box::new(Dog)]</code> it runs: the last two lines of the run above, Meow and Woof. 'The syntax starts to get a little messy.'</p></div><p>At run time each call goes through the vtable: a chart of where <code>speak</code> is wired for each type. Wired like C++, tuned for years, and still slower than knowing every type when you compile. A crate can go down a channel if it may be sent: <code>Box&lt;dyn Animal + Send&gt;</code>.</p><table class="t"><tr><th>Other languages</th><th>Rust</th></tr><tr><td>a class tree: person, person with address, person with a house</td><td>no inheritance, now or ever (so the Rust developers told him)</td></tr><tr><td>a child class adds fields</td><td>compose: a person with a house field (an Option if maybe none)</td></tr><tr><td>override a method in a subclass</td><td>a trait on the part whose behaviour you want to swap</td></tr></table><p>Which animal is it? The easy way: an enum of the kinds and a button that returns it. Then ask: why two types at all? If you must (other people add types to your panel), there is <code>Any</code>, a type that stands for anything, and a guessing game:</p><div class="scene"><h3>Are you a tortoise?</h3><p>The Tortoise keeps the factory default: nobody knows its noise.</p><div class="lbl">WRITTEN (traits_demo/src/bin/downcast.rs)</div><div class="code">trait DowncastableAnimal {
+    fn speak(&amp;self) {
+        println!(&quot;No idea&quot;); // a default: types may keep it
+    }
+    fn as_any(&amp;self) -&gt; &amp;dyn Any;
+}
+
+struct Cat;
+struct Tortoise;
+
+impl DowncastableAnimal for Cat {
+    fn speak(&amp;self) {
+        println!(&quot;Meow&quot;);
+    }
+    fn as_any(&amp;self) -&gt; &amp;dyn Any {
+        self
+    }
+}
+
+impl DowncastableAnimal for Tortoise {
+    fn as_any(&amp;self) -&gt; &amp;dyn Any {
+        self
+    }
+}
+
+fn main() {
+    let more_animals: Vec&lt;Box&lt;dyn DowncastableAnimal&gt;&gt; = vec![Box::new(Cat), Box::new(Tortoise)];
+    for animal in more_animals.iter() {
+        animal.speak();
+        if let Some(_t) = animal.as_any().downcast_ref::&lt;Tortoise&gt;() {
+            println!(&quot;I&#x27;m a tortoise&quot;);
+        } else {
+            println!(&quot;not a tortoise&quot;);
+        }
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p traits_demo --bin downcast
+Meow
+not a tortoise
+No idea
+I&#x27;m a tortoise</div><p><code>as_any</code> is wired the same way for every type: return <code>self</code>. <code>downcast_ref::&lt;Tortoise&gt;()</code> (the turbofish) answers Some or None; <code>downcast_mut</code> for read-write. Not scalable; generics do it better, when you compile.</p></div><div class="scene"><h3>Even + is a panel</h3><div class="lbl">WRITTEN (traits_demo/src/bin/add_points.rs)</div><div class="code">impl Add for Point {
+    type Output = Point;
+
+    fn add(self, rhs: Self) -&gt; Self::Output {
+        Point { x: self.x + rhs.x, y: self.y + rhs.y }
+    }
+}
+
+fn main() {
+    let a = Point { x: 1.0, y: 2.0 };
+    let b = Point { x: 3.0, y: 4.0 };
+    let c = a + b;
+    println!(&quot;{c:?}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p traits_demo --bin add_points
+Point { x: 4.0, y: 6.0 }</div><p><code>type Output</code> may be another type; <code>self</code> comes by value; the right-hand side defaults to the same type. Subtract, multiply, divide, <code>+=</code>: all panels.</p></div><div class="mentor"><b>The Old Mechanic:</b> Do not go trait-crazy: thirty panels on one type is a tangle. And make + add. Nothing stops you wiring + to multiply, but the next mechanic will press it.</div><div class="mentor"><b>On the PLC panel:</b> CODESYS has an INTERFACE too, and a POINTER TO an FB that implements it is the same run-time lookup. Most PLC code never needs it: the types are fixed at download.</div><div class="chap"><div class="num">The Road Train · Chapter 3</div><h1>One jig for every vehicle</h1><div class="video">video 2.4.8 · 4.7 Generics (19:29)</div><p class="story">The workshop had a jig for cars, one for trucks, one for buses, all the same shape. &#x27;Make one jig,&#x27; said the Old Mechanic, &#x27;with a rule for what may be clamped in it. The shop will cut a copy for each vehicle that comes. That is a generic: a template the compiler cooks into real code.&#x27;</p></div><div class="scene"><h3>A jig for anything that can become a String</h3><div class="lbl">WRITTEN (generics_demo/src/main.rs)</div><div class="code">// 2.4.8: a generic function: any T that can become a String. No more .to_string() at every call.
+use std::fmt::Debug;
+
+fn just_print_it&lt;T: ToString&gt;(x: T) {
+    println!(&quot;{}&quot;, x.to_string());
+}
+
+// the same rule written with where; two rules joined with +
+fn print_and_debug&lt;T&gt;(x: T)
+where
+    T: ToString + Debug,
+{
+    println!(&quot;{} / {:?}&quot;, x.to_string(), x);
+}
+
+// two parameters that may be different types: one letter each
+fn print_two&lt;T, U&gt;(x: T, y: U)
+where
+    T: ToString,
+    U: ToString,
+{
+    println!(&quot;{} and {}&quot;, x.to_string(), y.to_string());
+}
+
+// note: the compiler makes one copy of a generic fn for every type it is used with
+fn which_copy&lt;T&gt;(_x: T) {
+    println!(&quot;this copy is for {}&quot;, std::any::type_name::&lt;T&gt;());
+}
+
+fn main() {
+    just_print_it(&quot;Hello&quot;);
+    just_print_it(5);
+    print_and_debug(3.5);
+    print_two(&quot;Hello&quot;, 5);
+    which_copy(&quot;Hello&quot;);
+    which_copy(5);
+    which_copy(3.5);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p generics_demo
+Hello
+5
+3.5 / 3.5
+Hello and 5
+this copy is for &amp;str
+this copy is for i32
+this copy is for f64</div><p><code>&lt;T: ToString&gt;</code>: angle brackets = a type to be filled in, after the colon = the panel it must carry. Inside, all you know is that it can become a String. <code>where</code> writes the same rule after the signature, easier to read when rules pile up; <code>+</code> adds rules.</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="250" y="10" width="200" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="39.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">fn which_copy&lt;T&gt;</text><text x="460" y="40" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#000">one jig in the source</text><line x1="300" y1="62" x2="110" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="350" y1="62" x2="350" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="400" y1="62" x2="590" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="30" y="100" width="160" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="110.0" y="124.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">copy for &amp;str</text><rect x="270" y="100" width="160" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="124.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">copy for i32</text><rect x="510" y="100" width="160" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="590.0" y="124.2" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">copy for f64</text></svg><p>The last three lines of the run are that cut: one compiled copy per type. Five types, five copies. Generics can slow the build and grow the program a little; usually not worth a worry.</p><div class="scene"><h3>Once T is chosen, T stays</h3><p>Not in the video: the same letter for two different vehicles.</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin one_t_two_types
+error[E0308]: mismatched types
+ --&gt; one_t_two_types.rs:7:24
+  |
+7 |     print_two(&quot;Hello&quot;, 5);
+  |     --------- -------  ^ expected `&amp;str`, found integer
+  |     |         |
+  |     |         expected all arguments to be this `&amp;str` type because they need to match the type of this parameter
+  |     arguments to this function are incorrect
+   ... (rest of the message cut)</div><p>Give the second one its own letter and its own rule, as <code>print_two</code> does.</p></div><div class="scene"><h3>Clamping a vehicle without the panel</h3><p>Not in the video: a Rhino that cannot be printed.</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin no_tostring
+error[E0277]: the trait bound `Rhino: ToString` is not satisfied
+ --&gt; no_tostring.rs:9:19
+  |
+9 |     just_print_it(Rhino);
+  |     ------------- ^^^^^ unsatisfied trait bound
+  |     |
+  |     required by a bound introduced by this call
+  |
+help: the trait `std::fmt::Display` is not implemented for `Rhino`
+   ... (rest of the message cut)</div></div><p>The video's favourite: units. He mixes up degrees and radians, so he makes each its own type, a new type, and teaches them to convert. <code>From</code> is one of the few panels that gives more than you wire: wire <code>From</code> and <code>into()</code> comes free.</p><div class="scene"><h3>The unit converter</h3><div class="lbl">WRITTEN (generics_demo/src/bin/angles.rs)</div><div class="code">#[derive(Debug)]
+struct Degrees(f32);
+
+#[derive(Debug)]
+struct Radians(f32);
+
+impl From&lt;Radians&gt; for Degrees {
+    fn from(rad: Radians) -&gt; Self {
+        Degrees(rad.0 * 180.0 / std::f32::consts::PI)
+    }
+}
+
+impl From&lt;Degrees&gt; for Radians {
+    fn from(deg: Degrees) -&gt; Self {
+        Radians(deg.0 * std::f32::consts::PI / 180.0)
+    }
+}
+
+// takes degrees or radians: anything that can become Radians
+fn sin(angle: impl Into&lt;Radians&gt;) -&gt; f32 {
+    let angle: Radians = angle.into();
+    angle.0.sin()
+}
+
+fn main() {
+    let behind_you = Degrees(180.0);
+    let behind_you_radians = Radians::from(behind_you);
+    println!(&quot;{behind_you_radians:?}&quot;);
+    let back_again: Degrees = behind_you_radians.into();
+    println!(&quot;{back_again:?}&quot;);
+    println!(&quot;sin(90 degrees) = {}&quot;, sin(Degrees(90.0)));
+    println!(&quot;sin(PI/2 radians) = {}&quot;, sin(Radians(std::f32::consts::FRAC_PI_2)));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p generics_demo --bin angles
+Radians(3.1415927)
+Degrees(180.0)
+sin(90 degrees) = 1
+sin(PI/2 radians) = 1</div><p><code>sin(angle: impl Into&lt;Radians&gt;)</code> takes degrees or radians and converts first. The same for time, distance, weight; millimetres for one customer, inches for another. Or keep one base unit inside (whole nanometres) and convert out: fewer float errors.</p></div><p>Then something bigger: a HashMap that keeps every part for a key instead of replacing it. Bins of parts.</p><div class="scene"><h3>Parts bins that keep every part</h3><div class="lbl">WRITTEN (generics_demo/src/bin/bucket.rs)</div><div class="code">#[derive(Debug)]
+struct HashMapBucket&lt;K, V&gt; {
+    map: HashMap&lt;K, Vec&lt;V&gt;&gt;,
+}
+
+impl&lt;K, V&gt; HashMapBucket&lt;K, V&gt;
+where
+    K: PartialEq + Eq + std::hash::Hash,
+{
+    fn new() -&gt; Self {
+        HashMapBucket { map: HashMap::new() }
+    }
+
+    fn insert(&amp;mut self, key: K, value: V) {
+        let values = self.map.entry(key).or_insert(Vec::new());
+        values.push(value);
+    }
+}
+
+fn main() {
+    let mut my_buckets = HashMapBucket::new();
+    my_buckets.insert(&quot;hello&quot;, 1);
+    my_buckets.insert(&quot;hello&quot;, 2);
+    my_buckets.insert(&quot;goodbye&quot;, 3);
+    println!(&quot;{:#?}&quot;, my_buckets);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p generics_demo --bin bucket
+HashMapBucket {
+    map: {
+        &quot;hello&quot;: [
+            1,
+            2,
+        ],
+        &quot;goodbye&quot;: [
+            3,
+        ],
+    },
+}</div><p>Generics passed on to generics: fill in the bucket's K and V and the HashMap inside is filled in too. <code>entry(key).or_insert(Vec::new())</code> gives the bin, or a new empty one. <code>#[derive(Debug)]</code> works because HashMap is Debug.</p></div><div class="scene"><h3>Without the key rule</h3><p>Not in the video: the where clause taken away.</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin bucket_no_bound
+error[E0599]: the method `entry` exists for struct `HashMap&lt;K, Vec&lt;V&gt;&gt;`, but its trait bounds were not satisfied
+  --&gt; bucket_no_bound.rs:10:31
+   |
+10 |         let values = self.map.entry(key).or_insert(Vec::new());
+   |                               ^^^^^ method cannot be called on `HashMap&lt;K, Vec&lt;V&gt;&gt;` due to unsatisfied trait bounds
+   |
+   = note: the following trait bounds were not satisfied:
+           `K: Eq`
+   ... (rest of the message cut)</div><p>A key must be comparable (<code>Eq</code>) and hashable (<code>Hash</code>). With the rule, the bucket only exists for key types that can be keys.</p></div><p>Generics go much further: defaults, constants inside generics, whole state machines checked when you compile. Axum's handlers, which take a pool or a path in any order, are generics with an impl for every extractor. The compiler does the work up front; you get something easy to use and hard to misuse.</p><div class="mentor"><b>The Old Mechanic:</b> Start simple. Whole books are written on generics, and you can read them later.</div><div class="mentor"><b>On the PLC panel:</b> One function block, many instances. But a CODESYS FB has fixed input types; a generic is the FB written once and cut again for every data type you feed it.</div><div class="chap"><div class="num">The Road Train · Chapter 4</div><h1>The inspection line</h1><div class="video">video 2.4.9 · 4.8 Iterators (15:04)</div><p class="story">The vehicles roll down the inspection line one at a time. The inspector says &#x27;next&#x27; and the next one comes, until there is none. That is all an iterator is: a thing you can ask for next.</p></div><div class="scene"><h3>Four ways down the line</h3><div class="lbl">WRITTEN (iter_demo/src/main.rs)</div><div class="code">fn main() {
+    let mut v = vec![1, 2, 3];
+
+    for n in v.iter() {
+        print!(&quot;{n} &quot;); // look: &amp;i32, the Vec stays
+    }
+    println!(&quot;&lt;- iter&quot;);
+
+    for n in v.iter_mut() {
+        *n *= 10; // change in place: &amp;mut i32
+    }
+    println!(&quot;{v:?} &lt;- after iter_mut&quot;);
+
+    let drained: Vec&lt;i32&gt; = v.drain(..).collect(); // takes them out, the Vec stays usable
+    println!(&quot;{drained:?} drained, v is now {v:?}, still usable: len {}&quot;, v.len());
+
+    let w = vec![7, 8, 9];
+    for n in w.into_iter() {
+        print!(&quot;{n} &quot;); // owns each i32; w is used up
+    }
+    println!(&quot;&lt;- into_iter&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p iter_demo
+1 2 3 &lt;- iter
+[10, 20, 30] &lt;- after iter_mut
+[10, 20, 30] drained, v is now [], still usable: len 0
+7 8 9 &lt;- into_iter</div></div><table class="t"><tr><th>Call</th><th>What you get</th><th>The fleet afterwards</th><th>In the yard</th></tr><tr><td><code>iter()</code></td><td>a reference to each</td><td>still there</td><td>look at each vehicle</td></tr><tr><td><code>iter_mut()</code></td><td>a mutable reference to each</td><td>still there, changed</td><td>service each one in its bay</td></tr><tr><td><code>into_iter()</code></td><td>each item itself, moved to you</td><td>gone</td><td>hand the whole fleet over</td></tr><tr><td><code>drain(..)</code></td><td>each item itself, moved to you</td><td>empty and still usable</td><td>unload the truck, keep the truck</td></tr></table><div class="scene"><h3>Using the fleet after handing it over</h3><p>Not in the video:</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin into_iter_used
+error[E0382]: borrow of moved value: `w`
+   --&gt; into_iter_used.rs:7:16
+    |
+  3 |     let w = vec![7, 8, 9];
+    |         - move occurs because `w` has type `Vec&lt;i32&gt;`, which does not implement the `Copy` trait
+  4 |     for n in w.into_iter() {
+    |                ----------- `w` moved due to this method call
+...
+  7 |     println!(&quot;{w:?}&quot;);
+    |                ^ value borrowed here after move
+   ... (rest of the message cut)</div></div><p>Iterating costs little: it works on references, and a list of pointers is one pointer (64 bits) per item, usually smaller than the items. Iterators are often a bit faster than the same for loop (not promised), and they open the door to Rayon's parallel iterators from Book 6.</p><div class="scene"><h3>Your own line</h3><p>Iterator is a panel with one button you wire, <code>next</code>, and a type for what comes out.</p><div class="lbl">WRITTEN (iter_demo/src/bin/counter.rs)</div><div class="code">impl Iterator for Counter {
+    type Item = u32;
+
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt; {
+        if self.count &lt; self.max {
+            self.count += 1; // count first, then hand it out: 1 to 10
+            Some(self.count)
+        } else {
+            None
+        }
+    }
+}
+
+// we know exactly how many: a hint for the compiler, and .len() for us
+impl ExactSizeIterator for Counter {
+    fn len(&amp;self) -&gt; usize {
+        self.max as usize
+    }
+}
+
+fn main() {
+    let numbers: Vec&lt;u32&gt; = Counter::new(10).collect();
+    println!(&quot;{numbers:?}&quot;);
+    println!(&quot;len {}&quot;, Counter::new(10).len());
+    let total: u32 = Counter::new(10).filter(|n| n % 2 == 0).sum();
+    println!(&quot;even ones add up to {total}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p iter_demo --bin counter
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+len 10
+even ones add up to 30</div><p>He expected 0 to 9; counting first hands out 1 to 10. <code>ExactSizeIterator</code> says how many will come: a hint, so the compiler may unroll the loop. The last line is not in the video: wire <code>next</code> and <code>filter</code>, <code>sum</code> and every other button come free.</p></div><div class="scene"><h3>Asking for the count without the promise</h3><p>Not in the video: the ExactSizeIterator impl taken out.</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin len_no_exact
+error[E0599]: no method named `len` found for struct `Counter` in the current scope
+    --&gt; len_no_exact.rs:21:22
+     |
+   2 | struct Counter {
+     | -------------- method `len` not found for this struct
+...
+  21 |     println!(&quot;{}&quot;, c.len());
+     |                      ^^^
+     |
+     = help: items from traits can only be used if the trait is implemented and in scope
+     = note: the following trait defines an item `len`, perhaps you need to implement it:
+             candidate #1: `ExactSizeIterator`
+   ... (rest of the message cut)</div></div><p>Last, an inspection line for the parts bins of chapter 3. First decide what to walk: here every key with every value. The walker keeps three things: a walker over the keys, the bin it is at, and the slot in that bin.</p><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="160" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="100.0" y="56.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">bin &#x27;hello&#x27;</text><text x="100.0" y="74.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000"></text><text x="100.0" y="92.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">[1, 2]</text><rect x="200" y="20" width="160" height="100" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="280.0" y="56.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">bin &#x27;goodbye&#x27;</text><text x="280.0" y="74.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000"></text><text x="280.0" y="92.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">[3]</text><circle cx="430" cy="40" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="419" y="51" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="430" y="92" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">the walker</text><text x="470" y="40" font-size="11" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">key_iter</text><text x="470" y="55" font-size="11" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">current_map_entry</text><text x="470" y="70" font-size="11" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">current_vec_index</text><line x1="412" y1="60" x2="365" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><text x="190" y="145" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">slot 0, slot 1, then the next bin, until no key is left</text></svg><div class="scene"><h3>Walking every bin</h3><div class="lbl">WRITTEN (iter_demo/src/bin/bucket_iter.rs)</div><div class="code">    fn iter(&amp;self) -&gt; HashMapBucketIter&lt;&#x27;_, K, V&gt; {
+        let mut key_iter = self.map.iter();
+        let current_map_entry = key_iter.next();
+        HashMapBucketIter { key_iter, current_map_entry, current_vec_index: 0 }
+    }
+}
+
+// where the walk has got to: which key, and which slot in that key&#x27;s Vec
+struct HashMapBucketIter&lt;&#x27;a, K, V&gt; {
+    key_iter: std::collections::hash_map::Iter&lt;&#x27;a, K, Vec&lt;V&gt;&gt;,
+    current_map_entry: Option&lt;(&amp;&#x27;a K, &amp;&#x27;a Vec&lt;V&gt;)&gt;,
+    current_vec_index: usize,
+}
+
+impl&lt;&#x27;a, K, V&gt; Iterator for HashMapBucketIter&lt;&#x27;a, K, V&gt; {
+    type Item = (&amp;&#x27;a K, &amp;&#x27;a V);
+
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt; {
+        loop {
+            // no key left: the walk is over
+            let (key, values) = self.current_map_entry?;
+            // still values in this bucket: hand out the next one
+            if self.current_vec_index &lt; values.len() {
+                let value = &amp;values[self.current_vec_index];
+                self.current_vec_index += 1;
+                return Some((key, value));
+            }
+            // bucket empty: move to the next key, back to slot 0
+            self.current_map_entry = self.key_iter.next();
+            self.current_vec_index = 0;
+        }
+    }
+}
+
+fn main() {
+    let mut my_buckets = HashMapBucket::new();
+    my_buckets.insert(&quot;hello&quot;, 1);
+    my_buckets.insert(&quot;hello&quot;, 2);
+    my_buckets.insert(&quot;goodbye&quot;, 3);
+    for (key, value) in my_buckets.iter() {
+        println!(&quot;{key}: {value}&quot;);
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p iter_demo --bin bucket_iter
+goodbye: 3
+hello: 1
+hello: 2</div><p>The walker borrows the bins, so it carries a lifetime <code>&#x27;a</code>: the bins must outlive the walk (Book 10). <code>self.current_map_entry?</code> ends the walk when no key is left. 'Mildly terrifying code,' he says: see the process now, write it reliably later. A HashMap keeps no order: his run also came out goodbye first.</p></div><div class="mentor"><b>The Old Mechanic:</b> A complicated inside, an easy front. Eighty lines in the library; main just says for each.</div><div class="mentor"><b>On the PLC panel:</b> FOR i := 1 TO n DO ... with an index is the loop you know. An iterator is the same walk without the index to get wrong.</div><div class="chap"><div class="num">The Road Train · Chapter 5</div><h1>The road train that never leaves</h1><div class="video">video 2.4.10 · 4.9 Cycles and the Difficulty of Linked Lists (6:52)</div><p class="story">A road train: each truck is coupled to the next by a bar, and each bar holds its truck. A linked list. &#x27;Read Learning Rust With Entirely Too Many Linked Lists one day,&#x27; said the Old Mechanic. &#x27;At the end it tells you the standard library already has one, and that a Vec is usually faster. Mostly you do not want a road train.&#x27;</p></div><div class="scene"><h3>Two trucks, coupled</h3><p>RefCell so a coupling can be changed; Drop prints so we see the trucks leave.</p><div class="lbl">WRITTEN (lists_demo/src/main.rs)</div><div class="code">#[derive(Debug)]
+struct Node {
+    value: i32,
+    next: RefCell&lt;Option&lt;Rc&lt;Node&gt;&gt;&gt;,
+}
+
+impl Drop for Node {
+    fn drop(&amp;mut self) {
+        println!(&quot;Dropping node with value {}&quot;, self.value);
+    }
+}
+
+fn main() {
+    let tail = Rc::new(Node { value: 1, next: RefCell::new(None) });
+    let head = Rc::new(Node { value: 2, next: RefCell::new(Some(tail.clone())) });
+    println!(&quot;head = {head:?}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p lists_demo
+head = Node { value: 2, next: RefCell { value: Some(Node { value: 1, next: RefCell { value: None } }) } }
+Dropping node with value 2
+Dropping node with value 1</div><p>A little messy, but every truck left the yard.</p></div><svg viewBox="0 0 700 180" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(60,20) scale(0.5)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><text x="102" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">head (2)</text><rect x="150" y="42" width="30" height="6" fill="#000"/><g transform="translate(185,20) scale(0.5)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><text x="227" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">tail (1)</text><path d="M270,45 Q330,45 330,95 Q330,140 120,140 Q40,140 45,60" fill="none" stroke="#000" stroke-width="5"/><text x="190" y="168" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the tail coupled back to the head</text><g transform="translate(430,20) scale(0.5)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><rect x="520" y="42" width="30" height="6" fill="#000"/><g transform="translate(555,20) scale(0.5)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><path d="M640,45 Q690,45 690,95 Q690,140 500,140 Q420,140 425,60" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="4,4"/><text x="560" y="168" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the same, with a thin tow line (Weak)</text></svg><p>The classic way to annoy a Rustacean: couple the tail back to the head. Now try to print the train:</p><div class="scene"><h3>Printing a circle</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p lists_demo --bin cycle_print
+head = Node { value: 2, next: RefCell { value: Some(Node { value: 1, next: RefCell { value: Some(Node { value: 2, next ...
+   ... (33,772 characters of the same, around and around) ...
+thread &#x27;main&#x27; has overflowed its stack
+(exit code 3221225725 = 0xC00000FD)</div><p>Debug walks the couplings: head, tail, head, tail, until the stack runs out. 0xC00000FD is Windows for stack overflow.</p></div><div class="scene"><h3>Not printing it is worse</h3><div class="lbl">WRITTEN (lists_demo/src/bin/cycle.rs)</div><div class="code">fn main() {
+    let tail = Rc::new(Node { value: 1, next: RefCell::new(None) });
+    let head = Rc::new(Node { value: 2, next: RefCell::new(Some(tail.clone())) });
+    *tail.next.borrow_mut() = Some(head.clone()); // the tail now points back at the head
+    println!(&quot;owners: head {}, tail {}&quot;, Rc::strong_count(&amp;head), Rc::strong_count(&amp;tail));
+    println!(&quot;end of main&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p lists_demo --bin cycle
+owners: head 2, tail 2
+end of main
+(exit code 0)</div><p>Not one 'Dropping'. The head holds the tail, the tail holds the head; both counts stay at 1 after main's own handles go, and the train never leaves the yard. A leak, in safe Rust.</p></div><p>Advice one: do not make circles. 'It hurts when I do this.' 'Then don't do that.' If one appears, it was probably a mistake. Advice two, when you really need the link back: a thin tow line that does not hold the truck.</p><div class="scene"><h3>The thin tow line</h3><div class="lbl">WRITTEN (lists_demo/src/bin/weak.rs)</div><div class="code">#[derive(Debug)]
+#[allow(dead_code)] // the links are only read by Debug here
+enum NextNode {
+    None,
+    Strong(Rc&lt;Node&gt;),
+    Weak(Weak&lt;Node&gt;),
+}
+
+#[derive(Debug)]
+struct Node {
+    value: i32,
+    next: RefCell&lt;NextNode&gt;,
+}
+
+impl Drop for Node {
+    fn drop(&amp;mut self) {
+        println!(&quot;Dropping node with value {}&quot;, self.value);
+    }
+}
+
+fn main() {
+    let tail = Rc::new(Node { value: 1, next: RefCell::new(NextNode::None) });
+    let head = Rc::new(Node { value: 2, next: RefCell::new(NextNode::Strong(tail.clone())) });
+    *tail.next.borrow_mut() = NextNode::Weak(Rc::downgrade(&amp;head)); // back link: weak
+    println!(&quot;head = {head:?}&quot;);
+    println!(&quot;owners: head {} (+{} weak), tail {}&quot;, Rc::strong_count(&amp;head), Rc::weak_count(&amp;head), Rc::strong_count(&amp;tail));
+
+    // using a weak link: upgrade first, it may be gone
+    let back = Rc::downgrade(&amp;head);
+    println!(&quot;upgrade while head lives: {:?}&quot;, back.upgrade().map(|n| n.value));
+    drop(head);
+    println!(&quot;upgrade after head is dropped: {:?}&quot;, back.upgrade().map(|n| n.value));
+    println!(&quot;end of main&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p lists_demo --bin weak
+head = Node { value: 2, next: RefCell { value: Strong(Node { value: 1, next: RefCell { value: Weak((Weak)) } }) } }
+owners: head 1 (+1 weak), tail 2
+upgrade while head lives: Some(2)
+Dropping node with value 2
+upgrade after head is dropped: None
+end of main
+Dropping node with value 1</div><p><code>Rc::downgrade</code> gives a <code>Weak</code>: it does not count as an owner (head 1, plus 1 weak), so every truck leaves. The last lines are not in the video: before you use a weak line, <code>upgrade()</code> checks the truck is still there: Some while it lives, None after.</p></div><p>The price: a tow line keeps nothing alive. Something else must hold the trucks, often a Vec of them, and then you store indices ('why use pointers at all?', which is what many solutions do). Or strong couplings forward, thin lines back: a doubly linked list with no circle in it.</p><div class="mentor"><b>The Old Mechanic:</b> Rare, and other languages have it too. Mostly: avoid it. If you need weak pointers, they are there.</div><div class="mentor"><b>On the PLC panel:</b> A PLC never frees memory, so it never leaks it. The day you build a chain at run time, you inherit both problems: who holds it, and who lets it go.</div><div class="chap"><div class="num">Notes from the road</div><h1>Where today's road differs from the video</h1></div><table class="t"><tr><th>In the video</th><th>Today (Rust 1.96, edition 2024, this PC)</th><th>Ch</th></tr><tr><td>impl Trait in a let: 'only allowed in function and inherent method return types'</td><td>E0562: 'not allowed in the type of variable bindings', note: only arguments and return types</td><td>2</td></tr><tr><td>(error not read out)</td><td>Vec<dyn Animal>: E0277, 'the size ... cannot be known at compilation time'</td><td>2</td></tr><tr><td>(not typed)</td><td>a missing method: E0046; a missing Debug: E0277 with the derive suggested</td><td>1</td></tr><tr><td>(not typed)</td><td>one T, two types: E0308 'expected all arguments to be this &str type'</td><td>3</td></tr><tr><td>(not typed)</td><td>bucket without the key rule: E0599, the trait bounds K: Eq and K: Hash were not satisfied</td><td>3</td></tr><tr><td>(not typed)</td><td>w used after into_iter: E0382, note: into_iter takes ownership of the receiver</td><td>4</td></tr><tr><td>(not typed)</td><td>.len() without ExactSizeIterator: E0599, the help names ExactSizeIterator</td><td>4</td></tr><tr><td>his bucket iterator: a long if / else ladder</td><td>the same steps as a loop with ? (shorter)</td><td>4</td></tr><tr><td>printing the circle crashes</td><td>33,772 characters, then 'has overflowed its stack', 0xC00000FD</td><td>5</td></tr><tr><td>(not typed)</td><td>Weak::upgrade: Some(2) while the head lives, None after drop(head)</td><td>5</td></tr></table><div class="chap"><div class="num">Closing time</div><h1>What the yard knows now</h1><p class="story">At closing time Arun counted the trucks out. The road train left, bar by bar; the circle he had built that afternoon was taken apart by hand before anyone printed it. 'Panels for what a vehicle can do, one jig for every vehicle, a line they roll down one at a time,' he said. 'And no circles.' 'Tomorrow,' said the Old Mechanic, 'the last of the lot: arenas, packing bytes, and talking to other languages.'</p></div><table class="t"><tr><th>rcnc, stage S7 (bits on the wire)</th><th>From today</th></tr><tr><td>trait Drive: the simulated drive and the EtherCAT drive carry the same panel</td><td>ch 1</td></tr><tr><td>Axis<D: Drive>: one axis jig, a copy cut for each drive type, no vtable in the 1 ms cycle</td><td>ch 3</td></tr><tr><td>Millimetres and Micrometres as new types with From, so 0.04 mm never meets 40 µm by accident</td><td>ch 3</td></tr><tr><td>the layer loop walks the hatch lines with an iterator, no index to get wrong</td><td>ch 4</td></tr><tr><td>no Rc circles between controller and axes: the controller owns, the axes do not point back</td><td>ch 5</td></tr></table><div class="wisdom">Say what a thing can do, not what it is. The compiler will cut the rest to fit.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>trait</td><td>a promise: types that implement it offer these functions</td><td>1</td></tr><tr><td>interface</td><td>the other languages' word for a trait</td><td>1</td></tr><tr><td><code>impl Trait for Type</code></td><td>the wiring of one type for one trait</td><td>1</td></tr><tr><td><code>derive</code></td><td>a macro that writes a trait impl for you</td><td>1</td></tr><tr><td><code>fmt::Formatter</code>, <code>debug_struct</code></td><td>the writer behind {:?}, and its struct helper</td><td>1</td></tr><tr><td><code>&amp;impl Trait</code></td><td>a parameter: any type that keeps the promise</td><td>1</td></tr><tr><td>supertrait, <code>trait A: B</code></td><td>to implement A you must also implement B</td><td>1</td></tr><tr><td><code>-&gt; impl Trait</code></td><td>return some type that keeps the promise, unnamed</td><td>1</td></tr><tr><td>default method</td><td>a trait function with a body; types may keep it</td><td>2</td></tr><tr><td><code>dyn Trait</code></td><td>a trait object: the type is found at run time</td><td>2</td></tr><tr><td><code>Box&lt;dyn Trait&gt;</code></td><td>a trait object on the heap, fixed-size pointer</td><td>2</td></tr><tr><td>Sized</td><td>a type whose size is known when you compile</td><td>2</td></tr><tr><td>vtable</td><td>the table of function pointers behind a dyn call</td><td>2</td></tr><tr><td>polymorphism</td><td>one call, different behaviour per type</td><td>2</td></tr><tr><td>inheritance</td><td>class trees; Rust has none: compose instead</td><td>2</td></tr><tr><td><code>Any</code>, <code>downcast_ref</code></td><td>a type for anything / try to get the concrete type back</td><td>2</td></tr><tr><td>turbofish <code>::&lt;T&gt;</code></td><td>naming a type parameter at the call</td><td>2</td></tr><tr><td><code>std::ops::Add</code>, <code>type Output</code></td><td>the + operator as a trait / its result type</td><td>2</td></tr><tr><td>generic, <code>&lt;T&gt;</code></td><td>a type to be filled in when the code is used</td><td>3</td></tr><tr><td>trait bound, <code>T: ToString</code></td><td>the rule a generic type must keep</td><td>3</td></tr><tr><td><code>where</code></td><td>trait bounds written after the signature</td><td>3</td></tr><tr><td>monomorphization</td><td>one compiled copy of a generic per type used</td><td>3</td></tr><tr><td>new type</td><td>a one-field struct that gives a value its own type (Degrees)</td><td>3</td></tr><tr><td><code>From</code> / <code>Into</code></td><td>convert one type into another; Into comes free</td><td>3</td></tr><tr><td>generic struct</td><td>a struct with type parameters, <code>HashMapBucket&lt;K, V&gt;</code></td><td>3</td></tr><tr><td><code>entry</code>, <code>or_insert</code></td><td>find a key's slot in a HashMap, or create it</td><td>3</td></tr><tr><td><code>Eq</code>, <code>Hash</code></td><td>what a HashMap key must be: comparable, hashable</td><td>3</td></tr><tr><td>iterator, <code>next()</code></td><td>something you can ask for the next item, until None</td><td>4</td></tr><tr><td><code>iter</code>, <code>iter_mut</code>, <code>into_iter</code>, <code>drain</code></td><td>look / change / take and consume / take and keep the Vec</td><td>4</td></tr><tr><td><code>type Item</code></td><td>what an iterator hands out</td><td>4</td></tr><tr><td><code>ExactSizeIterator</code></td><td>an iterator that knows its length</td><td>4</td></tr><tr><td>loop unrolling</td><td>the compiler writing a loop out step by step</td><td>4</td></tr><tr><td>linked list</td><td>items that each point at the next</td><td>5</td></tr><tr><td>reference cycle</td><td>Rc pointing round in a circle: never freed</td><td>5</td></tr><tr><td>stack overflow</td><td>the stack runs out (endless recursion)</td><td>5</td></tr><tr><td><code>Weak</code>, <code>Rc::downgrade</code>, <code>upgrade</code></td><td>a pointer that does not own / make one / check it still exists</td><td>5</td></tr><tr><td>doubly linked list</td><td>links forward and back (back links weak)</td><td>5</td></tr></table></body></html>

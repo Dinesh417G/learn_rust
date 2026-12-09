@@ -1,0 +1,9 @@
+$ cargo run -p corners --bin missing_speak
+error[E0046]: not all trait items implemented, missing: `speak`
+ --> missing_speak.rs:8:1
+  |
+3 |     fn speak(&self);
+  |     ---------------- `speak` from trait
+...
+8 | impl Animal for Cat {}
+  | ^^^^^^^^^^^^^^^^^^^ missing `speak` in implementation

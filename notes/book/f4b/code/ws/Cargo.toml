@@ -1,0 +1,3 @@
+[workspace]
+members = ["corners", "traits_demo", "generics_demo", "iter_demo", "lists_demo"]
+resolver = "3"

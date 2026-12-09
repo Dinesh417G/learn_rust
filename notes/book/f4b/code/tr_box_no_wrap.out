@@ -1,0 +1,10 @@
+$ cargo run -p corners --bin box_no_wrap
+error[E0308]: mismatched types
+  --> box_no_wrap.rs:15:46
+   |
+15 |     let animals: Vec<Box<dyn Animal>> = vec![Cat, Dog];
+   |                                              ^^^ expected `Box<dyn Animal>`, found `Cat`
+   |
+   = note: expected struct `Box<dyn Animal>`
+              found struct `Cat`
+   ... (rest of the message cut)

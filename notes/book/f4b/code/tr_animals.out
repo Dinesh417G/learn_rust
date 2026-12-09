@@ -1,0 +1,9 @@
+$ cargo run -p traits_demo --bin animals
+Meow
+Woof
+Meow
+Meow
+Cat
+Meow
+Meow
+Woof

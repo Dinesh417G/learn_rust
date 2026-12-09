@@ -1,0 +1,9 @@
+$ cargo run -p corners --bin dyn_no_box
+error[E0277]: the size for values of type `dyn Animal` cannot be known at compilation time
+   --> dyn_no_box.rs:12:18
+    |
+ 12 |     let animals: Vec<dyn Animal> = Vec::new();
+    |                  ^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `dyn Animal`
+   ... (rest of the message cut)

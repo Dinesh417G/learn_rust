@@ -1,0 +1,8 @@
+$ cargo run -p lists_demo --bin weak
+head = Node { value: 2, next: RefCell { value: Strong(Node { value: 1, next: RefCell { value: Weak((Weak)) } }) } }
+owners: head 1 (+1 weak), tail 2
+upgrade while head lives: Some(2)
+Dropping node with value 2
+upgrade after head is dropped: None
+end of main
+Dropping node with value 1
