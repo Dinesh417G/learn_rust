@@ -1,0 +1,8 @@
+$ cargo run -p corners --bin cats_not_mut
+error[E0596]: cannot borrow `cats` as mutable, as it is not declared as mutable
+ --> cats_not_mut.rs:6:16
+  |
+6 |     for cat in cats.iter_mut() {
+  |                ^^^^ cannot borrow as mutable
+  |
+   ... (rest of the message cut)

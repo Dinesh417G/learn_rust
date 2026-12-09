@@ -1,0 +1,2 @@
+$ cargo run -p rc_demo --bin arc_mutex
+Hello 0 4 6 9 1 2 5 7 3 8

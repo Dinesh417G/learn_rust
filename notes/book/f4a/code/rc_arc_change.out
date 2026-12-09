@@ -1,0 +1,8 @@
+$ cargo run -p corners --bin arc_change
+error[E0596]: cannot borrow data in an `Arc` as mutable
+ --> arc_change.rs:7:32
+  |
+7 |     std::thread::spawn(move || c.push_str(" World")).join().unwrap();
+  |                                ^ cannot borrow as mutable
+  |
+  = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<String>`

@@ -1,0 +1,547 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Parking Lot - Foundations 4.0-4.5</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; } .scene { break-inside: avoid; }</style><div class="cover"><h1>The Parking Lot</h1><h2>Where the yard keeps its vehicles, who clears the bays, and how long a ticket is good for (Ultimate Rust Foundations, Module 4, lessons 4.0 to 4.5)</h2><svg viewBox="0 0 700 290" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="150" width="170" height="12" fill="#000"/><rect x="28" y="162" width="8" height="46" fill="#000"/><rect x="174" y="162" width="8" height="46" fill="#000"/><rect x="40" y="124" width="130" height="22" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="105.0" y="138.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">i32</text><rect x="40" y="100" width="130" height="22" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="105.0" y="114.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">bool</text><rect x="40" y="76" width="130" height="22" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="105.0" y="90.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">u8</text><text x="105" y="235" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">the workbench (stack)</text><rect x="250" y="40" width="70" height="80" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="285.0" y="135" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">bay 1</text><rect x="320" y="40" width="70" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="355.0" y="135" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">bay 2</text><rect x="390" y="40" width="70" height="80" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="425.0" y="135" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">bay 3</text><rect x="460" y="40" width="70" height="80" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="495.0" y="135" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">bay 4</text><rect x="530" y="40" width="70" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="565.0" y="135" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">bay 5</text><rect x="600" y="40" width="70" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="635.0" y="135" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">bay 6</text><text x="460" y="30" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">the lot (heap)</text><g transform="translate(255,55) scale(0.36)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(395,62) scale(0.45)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><g transform="translate(465,60) scale(0.36)"><rect x="0" y="0" width="175" height="54" rx="7" fill="#fff" stroke="#000" stroke-width="2.4"/><rect x="12" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="38" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="64" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="90" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="116" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="142" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="12" y="30" width="16" height="22" fill="none" stroke="#000" stroke-width="1.3"/><circle cx="36" cy="56" r="11" fill="#000"/><circle cx="36" cy="56" r="4.18" fill="#fff"/><circle cx="144" cy="56" r="11" fill="#000"/><circle cx="144" cy="56" r="4.18" fill="#fff"/></g><rect x="260" y="170" width="90" height="34" rx="4" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="4,2"/><circle cx="270" cy="187" r="4" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="311.0" y="192" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">bay 3</text><line x1="330" y1="168" x2="395" y2="125" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><circle cx="480" cy="175" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="469" y="186" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="480" y="227" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">the lot office</text><text x="350" y="275" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the yard has used its land for nine books; today we look at the ground under it</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the gate opens</div><h1>How to read this story</h1><p class="story">For nine books the yard parked trucks, cars and buses wherever it needed them and never once asked who cleared the bays afterwards. 'Today,' said the Old Mechanic, 'we walk the lot. Where things are kept, who hands out the bays, the key that lets you reach past the guard rail, the checkout that clears a bay by itself, the sign-out board for the one crane everybody needs, and the date on every parking ticket.' This story is lessons 4.0 to 4.5, the first half of the memory module.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>the workbench next to the mechanic: small, in order</td><td>the stack</td><td>the local variables of a function block</td></tr><tr><td>the big parking lot</td><td>the heap</td><td>(a PLC has none: every DB is fixed at download)</td></tr><tr><td>the lot office that hands out bays</td><td>the allocator: <code>alloc</code> / <code>dealloc</code>, libc <code>malloc</code> / <code>free</code></td><td>the memory manager of the runtime</td></tr><tr><td>a bay ticket with the bay number</td><td>a pointer <code>*mut T</code></td><td>POINTER TO / an address</td></tr><tr><td>the override key: 'I know what I am doing'</td><td><code>unsafe</code></td><td>the key switch that bypasses an interlock</td></tr><tr><td>check-in and checkout of a vehicle</td><td>constructor <code>new</code> and the <code>Drop</code> trait</td><td>the entry and exit actions of a step</td></tr><tr><td>the valet ticket that returns the car itself</td><td>a smart pointer, <code>Box</code></td><td>(the runtime frees it for you)</td></tr><tr><td>the sign-out board of the one crane</td><td><code>Rc</code> (and <code>Arc</code> for many bays at once)</td><td>a shared resource with a user counter</td></tr><tr><td>the crane's key box</td><td><code>Mutex</code> inside an <code>Arc</code></td><td>a semaphore / lock bit</td></tr><tr><td>the sign-out sheet checked on the spot</td><td><code>RefCell</code></td><td>a runtime plausibility check</td></tr><tr><td>the date on a parking ticket</td><td>a lifetime <code>&#x27;a</code></td><td>a REFERENCE TO that must not outlive its target</td></tr></table><div class="chap"><div class="num">The Parking Lot · Chapter 1</div><h1>Nobody has paid for the land yet</h1><div class="video">video 2.4.1 · 4.0 Why Haven&#x27;t We Manually Managed Any Memory Yet? (3:41)</div><p class="story">Ask people about Rust and they say two things: the syntax is scary, and &#x27;a systems language, so you must manage the memory yourself&#x27;. Arun looked back over nine books. Trucks had come and gone, files had been opened and closed, locks taken and given back. &#x27;I never once cleared a bay,&#x27; he said. &#x27;Then who did?&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="200" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="70.4" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">What the yard used</text><text x="120.0" y="89.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">without thinking</text><line x1="222" y1="75" x2="300" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="305" y="10" width="380" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="320" y="34" font-size="12" text-anchor="start" font-weight="normal" fill="#000">&#x27;static: a lifetime that never ends (&#x27;immortal&#x27;)</text><text x="320" y="54" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Box&lt;dyn Error&gt;: any error in a box (then anyhow)</text><text x="320" y="74" font-size="12" text-anchor="start" font-weight="normal" fill="#000">pinning: Box::pin and helper crates</text><text x="320" y="94" font-size="12" text-anchor="start" font-weight="normal" fill="#000">impl Trait: &#x27;something that can do this&#x27;</text><text x="320" y="114" font-size="12" text-anchor="start" font-weight="normal" fill="#000">unsafe: once, as how NOT to do it</text><text x="320" y="134" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Drop: closed every lock, file and channel</text></svg><p>And yet there is no garbage collector. The first half of this module looks under the ground: what really happens, why Rust can let you write friendly code without the allocation details, and that you can still go down to C level, even to assembly, when you need it.</p><div class="mentor"><b>The Old Mechanic:</b> Web servers, command-line tools, a GUI app, a game: you never manage memory for those. The defaults are good and fast. The hard part lives in the low-level libraries; Rust hides it from you, but never locks you out.</div><div class="mentor"><b>On the PLC panel:</b> A PLC programmer never thinks about memory either: every data block is sized at download and never moves. Rust gives you the same calm with a heap that grows and shrinks.</div><div class="chap"><div class="num">The Parking Lot · Chapter 2</div><h1>The override key</h1><div class="video">video 2.4.2 · 4.1 The unsafe Keyword (9:05)</div><p class="story">Every bay in the lot has a guard rail with a number board. Ask for bay 20 in a row of five and the rail stops you with a sign: there is no bay 20. Behind the office hangs a key that opens the rail without checking. &#x27;Using it means: I know what I am doing,&#x27; said the Old Mechanic. &#x27;And the next inspector will look there first.&#x27;</p></div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="56" height="60" fill="#fff" stroke="#000" stroke-width="2"/><text x="48.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">0</text><rect x="76" y="20" width="56" height="60" fill="#fff" stroke="#000" stroke-width="2"/><text x="104.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">1</text><rect x="132" y="20" width="56" height="60" fill="#fff" stroke="#000" stroke-width="2"/><text x="160.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">2</text><rect x="188" y="20" width="56" height="60" fill="#fff" stroke="#000" stroke-width="2"/><text x="216.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">3</text><rect x="244" y="20" width="56" height="60" fill="#fff" stroke="#000" stroke-width="2"/><text x="272.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">4</text><text x="160" y="125" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">my_vec: five bays, numbered 0 to 4</text><rect x="340" y="10" width="160" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="420.0" y="34.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">my_vec[20]</text><line x1="500" y1="30" x2="560" y2="30" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="565" y="10" width="125" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="627.5" y="34.55" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">STOP: panic</text><rect x="340" y="62" width="160" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="420.0" y="86.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">my_vec.get(20)</text><line x1="500" y1="82" x2="560" y2="82" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="565" y="62" width="125" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="627.5" y="86.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">None</text><rect x="340" y="114" width="160" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="420.0" y="138.55" font-size="13" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">get_unchecked(20)</text><line x1="500" y1="134" x2="560" y2="134" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="565" y="114" width="125" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="627.5" y="138.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">anything at all</text><g transform="translate(280,120) scale(0.8)"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M22,12 L60,12 M50,12 L50,22 M58,12 L58,20" stroke="#000" stroke-width="2.4" fill="none"/></g></svg><div class="scene"><h3>The rail checks the number</h3><div class="lbl">WRITTEN (unsafe_demo/src/main.rs)</div><div class="code">// 2.4.2: indexing a vector. Rust checks the index first.
+fn main() {
+    let my_vec = vec![1, 2, 3, 4, 5];
+    println!(&quot;my_vec[2] = {}&quot;, my_vec[2]);
+    println!(&quot;my_vec[20] = {}&quot;, my_vec[20]); // past the end: Rust stops the program
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p unsafe_demo
+my_vec[2] = 3
+
+thread &#x27;main&#x27; panicked at unsafe_demo\src\main.rs:5:39:
+index out of bounds: the len is 5 but the index is 20
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)</div><p>Rust put a quick check before the read. Out of range is a clean stop with a message, not a read past the end of the row. In C or C++ the default is a crash in a fireball, undefined behaviour, maybe a security hole; the safe check exists there too, but you must ask for it. Rust is safe by default.</p></div><div class="scene"><h3>Ask first</h3><div class="lbl">WRITTEN (unsafe_demo/src/bin/get.rs)</div><div class="code">fn main() {
+    let my_vec = vec![1, 2, 3, 4, 5];
+    println!(&quot;get(2)  = {:?}&quot;, my_vec.get(2));
+    println!(&quot;get(20) = {:?}&quot;, my_vec.get(20));
+    if let Some(value) = my_vec.get(2) {
+        println!(&quot;slot 2 holds {value}&quot;);
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p unsafe_demo --bin get
+get(2)  = Some(3)
+get(20) = None
+slot 2 holds 3</div><p>The video says get returns an error when the slot is not there; it hands back an Option: <code>Some</code> with a reference, or <code>None</code>.</p></div><div class="scene"><h3>The key: no check at all</h3><div class="lbl">WRITTEN (unsafe_demo/src/bin/unchecked.rs)</div><div class="code">fn main() {
+    let mut my_vec = vec![1, 2, 3, 4, 5];
+    unsafe {
+        let value = my_vec.get_unchecked(2);
+        println!(&quot;get_unchecked(2) = {value}&quot;);
+        *my_vec.get_unchecked_mut(2) = 30;
+    }
+    println!(&quot;my_vec = {my_vec:?}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p unsafe_demo --bin unchecked
+get_unchecked(2) = 3
+my_vec = [1, 2, 30, 4, 5]</div><p>Saves the tiny cost of the check. Only for when you really, really need the speed and are sure the slot exists.</p></div><div class="scene"><h3>No key, no entry</h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin no_unsafe_block
+error[E0133]: call to unsafe function `core::slice::&lt;impl [T]&gt;::get_unchecked` is unsafe and requires unsafe block
+ --&gt; no_unsafe_block.rs:4:17
+  |
+4 |     let value = my_vec.get_unchecked(2);
+  |                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+  |
+  = note: consult the function&#x27;s documentation for information on how to avoid undefined behavior</div><p>Unsafe code runs only inside an <code>unsafe { }</code> block or an <code>unsafe fn</code>. That is the point: anyone reading the code sees exactly where the dragons are.</p></div><div class="scene"><h3>Even inside an unsafe fn</h3><p>Edition 2024, not in the video:</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin unsafe_fn_body
+warning[E0133]: call to unsafe function `core::slice::&lt;impl [T]&gt;::get_unchecked` is unsafe and requires unsafe block
+ --&gt; unsafe_fn_body.rs:3:6
+  |
+3 |     *v.get_unchecked(2)
+  |      ^^^^^^^^^^^^^^^^^^ call to unsafe function
+  |
+  = note: consult the function&#x27;s documentation for information on how to avoid undefined behavior
+note: an unsafe function restricts its caller, but its body is safe by default
+ --&gt; unsafe_fn_body.rs:2:1
+   ... (rest of the message cut)</div><p>An <code>unsafe fn</code> warns its callers. Its own body is safe by default again: each unsafe call still gets its own block, so the dangerous line stays visible.</p></div><div class="scene"><h3>Write down why</h3><p>A public unsafe function in a library:</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo clippy -p safety_doc
+warning: unsafe function&#x27;s docs are missing a `# Safety` section
+ --&gt; lib.rs:2:1
+  |
+2 | pub unsafe fn my_fn(v: &amp;[i32]) -&gt; i32 {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+   ... (rest of the message cut)</div><div class="lbl">WRITTEN (safety_doc_ok/src/lib.rs)</div><div class="code">/// Returns the third number of the slice.
+///
+/// # Safety
+///
+/// The slice must hold at least 3 numbers: this reads slot 2 without checking.
+pub unsafe fn my_fn(v: &amp;[i32]) -&gt; i32 {
+    unsafe { *v.get_unchecked(2) }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo clippy -p safety_doc_ok
+(no warnings: clippy is happy)</div><p>The video says clippy warns about an unsafe fn; the warning it really gives is this one: the doc comment needs a <code># Safety</code> heading. Say why: you talk to C (Rust cannot prove outside code safe), or you do something clever for speed. Then reviewers can accept it, or ask for the benchmark.</p></div><table class="t"><tr><th>When you meet unsafe</th><th>What to do</th></tr><tr><td>in a library you read</td><td>normal: every program calls the operating system, which Rust cannot prove safe</td></tr><tr><td>in a colleague's code</td><td>no fire alarm: it is a claim to know what they do, and the spot for an expert review</td></tr><tr><td>when you think you need it</td><td>first look for a well-respected crate that already did it (more eyes on it)</td></tr><tr><td>when you really need it</td><td>keep it small and local, write # Safety, test hard, wrap it in a safe interface</td></tr></table><div class="mentor"><b>The Old Mechanic:</b> Premature optimisation is the root of most security vulnerabilities. Benchmark, test, profile, find the one hot spot. Use the key there, and nowhere else.</div><div class="mentor"><b>On the PLC panel:</b> The key switch that bypasses a door interlock: allowed, logged, and the first place the inspector looks after an accident. A forced output in the PLC carries the same warning sign.</div><div class="chap"><div class="num">The Parking Lot · Chapter 3</div><h1>The workbench and the lot</h1><div class="video">video 2.4.3 · 4.2 Low-Level Memory Management (7:14)</div><p class="story">Next to every mechanic stands a small workbench: things go on top and come off the top, in order, and it fills up fast. Behind the yard lies the big lot. To park there you go to the lot office and ask for a bay; you get a ticket with the bay number. &#x27;When you leave,&#x27; said the Old Mechanic, &#x27;you hand the ticket back. Forget it, and one day the lot is full of bays that nobody uses.&#x27;</p></div><svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="120" width="190" height="12" fill="#000"/><rect x="28" y="132" width="8" height="46" fill="#000"/><rect x="194" y="132" width="8" height="46" fill="#000"/><rect x="40" y="94" width="150" height="22" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="108.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">n: i32 = 5</text><rect x="40" y="70" width="150" height="22" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="84.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">flag: bool</text><rect x="40" y="46" width="150" height="22" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="60.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">main&#x27;s frame</text><text x="115" y="200" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">stack: small, in order</text><circle cx="330" cy="110" r="9" fill="#fff" stroke="#000" stroke-width="2"/><rect x="319" y="121" width="22" height="26" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><text x="330" y="162" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">lot office</text><text x="330" y="182" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">(the allocator)</text><line x1="230" y1="125" x2="315" y2="125" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="270" y="115" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">ask: 4 bytes</text><line x1="345" y1="125" x2="420" y2="90" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><rect x="420" y="50" width="64" height="70" fill="#fff" stroke="#000" stroke-width="2"/><text x="452.0" y="135" font-size="11" text-anchor="middle" font-weight="normal" fill="#000"></text><rect x="484" y="50" width="64" height="70" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="516.0" y="135" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">0x...eb0</text><rect x="548" y="50" width="64" height="70" fill="#fff" stroke="#000" stroke-width="2"/><text x="580.0" y="135" font-size="11" text-anchor="middle" font-weight="normal" fill="#000"></text><rect x="612" y="50" width="64" height="70" fill="#fff" stroke="#000" stroke-width="2"/><text x="644.0" y="135" font-size="11" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="548" y="40" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">heap: big, any order</text><rect x="420" y="150" width="90" height="34" rx="4" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="4,2"/><circle cx="430" cy="167" r="4" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="471.0" y="172" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">*mut i32</text><line x1="512" y1="165" x2="548" y2="122" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><text x="600" y="190" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">free / dealloc = hand the ticket back</text></svg><div class="scene"><h3>Too much for the workbench</h3><p>Not in the video. Two programs, the same 2 MB:</p><div class="lbl">WRITTEN (memory/src/bin/stack_full.rs)</div><div class="code">fn main() {
+    println!(&quot;asking the stack for 2 MB&quot;);
+    let big = [1u8; 2_000_000];
+    println!(&quot;got it: {}&quot;, big[1_999_999]);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p memory --bin stack_full
+
+thread &#x27;main&#x27; has overflowed its stack
+(exit code 3221225725 = 0xC00000FD)</div><div class="lbl">WRITTEN (memory/src/bin/heap_fine.rs)</div><div class="code">fn main() {
+    let big = vec![1u8; 2_000_000];
+    println!(&quot;heap holds {} bytes, last one is {}&quot;, big.len(), big[1_999_999]);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p memory --bin heap_fine
+heap holds 2000000 bytes, last one is 1</div><p>The first program died before its first line printed: main's whole workbench space is taken when main starts. The video says the stack is 64K on Linux; the real size depends on the system (about 1 MB for main on Windows, 8 MB on Linux, 2 MB for a thread Rust spawns). Big things belong in the lot: a Vec.</p></div><p>When would you ask the lot office yourself? Hardware that writes into memory, an embedded board where you do it the hard way. 'Not code I expect you to write,' says the video: only to see what happens underneath.</p><div class="scene"><h3>Renting a bay the C way, then the Rust way</h3><div class="lbl">WRITTEN (memory/src/main.rs)</div><div class="code">fn allocate_memory_with_libc() {
+    unsafe {
+        // ask the C allocator for 4 bytes (one i32)
+        let my_num: *mut i32 = libc::malloc(std::mem::size_of::&lt;i32&gt;()) as *mut i32;
+        if my_num.is_null() {
+            panic!(&quot;failed to allocate memory&quot;);
+        }
+        *my_num = 42; // write through the pointer
+        assert_eq!(42, *my_num);
+        println!(&quot;libc: {} bytes at {:p} hold {}&quot;, std::mem::size_of::&lt;i32&gt;(), my_num, *my_num);
+        libc::free(my_num as *mut libc::c_void); // forget this and the memory leaks
+    }
+}
+
+// 2.4.3: the same with Rust&#x27;s own allocator (std::alloc). Layout = size + alignment.
+fn allocate_memory_with_rust() {
+    use std::alloc::{alloc, dealloc, Layout};
+    unsafe {
+        let layout = Layout::new::&lt;u16&gt;();
+        let ptr = alloc(layout); // a *mut u8: raw bytes
+        *ptr = 42;
+        assert_eq!(42, *ptr);
+        println!(&quot;rust: layout size {} align {}, {:p} holds {}&quot;, layout.size(), layout.align(), ptr, *ptr);
+        dealloc(ptr, layout); // forget this and the memory leaks
+    }
+}
+
+fn main() {
+    allocate_memory_with_libc();
+    allocate_memory_with_rust();
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p memory
+libc: 4 bytes at 0x13a91fda980 hold 42
+rust: layout size 2 align 2, 0x13a91fda980 holds 42</div><p>libc is the C standard library nearly every platform has; <code>malloc</code> returns a pointer or null (the dreaded null pointer: safe Rust has none, code talking to C cannot avoid it). Rust's own <code>alloc</code> needs a <code>Layout</code>: the size and the alignment, like a bay's size and where its lines are painted (a 16-bit value often sits on a 32- or 64-bit boundary). It hands back raw bytes, <code>*mut u8</code>. Look at the two addresses: the same bay. The ticket <code>free</code> handed back was given out again.</p></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="200" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="64.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">forget free / dealloc</text><line x1="222" y1="60" x2="290" y2="60" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="295" y="20" width="50" height="60" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="320.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000"></text><rect x="345" y="20" width="50" height="60" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="370.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000"></text><rect x="395" y="20" width="50" height="60" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="420.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000"></text><rect x="445" y="20" width="50" height="60" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="470.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000"></text><rect x="495" y="20" width="50" height="60" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="520.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000"></text><rect x="545" y="20" width="50" height="60" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="570.0" y="95" font-size="11" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="445" y="108" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">every bay taken, none in use: a memory leak, the program slows to a crawl</text></svg><div class="mentor"><b>The Old Mechanic:</b> Rust does no magic. A Vec holds a pointer and asks the same office, all the way down to the operating system. What Rust adds is the next chapter: a checkout you cannot forget.</div><div class="mentor"><b>On the PLC panel:</b> A PLC has no lot office: every DB has its size at download. That is why a PLC never leaks, and why it cannot grow a list at run time.</div><div class="chap"><div class="num">The Parking Lot · Chapter 4</div><h1>Check-in and checkout</h1><div class="video">video 2.4.4 · 4.3 The Drop Trait &amp; RAII (17:08)</div><p class="story">Every vehicle that enters the yard is checked in at the gate: same form, same steps. And when it leaves, the bay is cleared by itself, whether the driver remembers or not. &#x27;The check-in is the constructor,&#x27; said the Old Mechanic. &#x27;The checkout is Drop. Together they have a long name from C++: resource acquisition is initialisation. RAII.&#x27;</p></div><div class="scene"><h3>Watch the gate log</h3><div class="lbl">WRITTEN (drop_demo/src/main.rs)</div><div class="code">struct MyStruct {
+    n: i32,
+}
+
+impl MyStruct {
+    fn new(n: i32) -&gt; Self {
+        println!(&quot;Constructing {n}&quot;);
+        Self { n }
+    }
+}
+
+impl Drop for MyStruct {
+    fn drop(&amp;mut self) {
+        println!(&quot;Dropping {}&quot;, self.n);
+    }
+}
+
+struct HasDroppables {
+    _x: MyStruct,
+}
+
+fn move_me(_x: MyStruct) {
+    // takes ownership and does nothing: x ends here
+}
+
+fn borrow_me(_x: &amp;MyStruct) {
+    // only borrows: nothing is dropped here
+}
+
+fn main() {
+    let x = MyStruct::new(1);
+    {
+        let _y = MyStruct::new(2);
+    }
+    borrow_me(&amp;x);
+    println!(&quot;Back from borrow_me&quot;);
+    move_me(x);
+    println!(&quot;Back from move_me&quot;);
+    let _has_drop = HasDroppables { _x: MyStruct::new(4) };
+    println!(&quot;Ending the main function&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p drop_demo
+Constructing 1
+Constructing 2
+Dropping 2
+Back from borrow_me
+Dropping 1
+Back from move_me
+Constructing 4
+Ending the main function
+Dropping 4</div></div><svg viewBox="0 0 700 210" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><text x="20" y="20" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#000">time -&gt;</text><rect x="20" y="30" width="660" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="30" y="50" font-size="12" text-anchor="start" font-weight="bold" fill="#000">main</text><rect x="90" y="70" width="110" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="145.0" y="88.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">{ y = 2 }</text><text x="145" y="116" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">scope ends: Dropping 2</text><rect x="230" y="70" width="110" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="285.0" y="88.85" font-size="11" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">borrow_me(&amp;x)</text><text x="285" y="116" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">nothing dropped</text><rect x="370" y="70" width="110" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="425.0" y="88.85" font-size="11" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">move_me(x)</text><text x="425" y="116" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">x ends inside: Dropping 1</text><rect x="510" y="70" width="160" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="590.0" y="88.85" font-size="11" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">HasDroppables(4)</text><text x="590" y="116" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">main ends: Dropping 4</text><g transform="translate(40,135) scale(0.4)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><text x="70" y="190" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">1</text><g transform="translate(370,135) scale(0.35)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><line x1="388" y1="138" x2="412" y2="162" stroke="#000" stroke-width="4"/><line x1="388" y1="162" x2="412" y2="138" stroke="#000" stroke-width="4"/><text x="350" y="205" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">moving hands the vehicle over: it is now move_me&#x27;s to clear</text></svg><p>A struct with no Drop of its own (<code>HasDroppables</code>) still drops what it holds: dropping is transitive. A Vec drops every item, a Vec of Vecs every one of them. C++ needs four or five constructors (default, copy, copy-assign, move, move-assign); Rust needs one, and the drop. Only Ctrl+C or kill -9 skip it.</p><div class="scene"><h3>Close it early, never call drop yourself</h3><p>Not in the video:</p><div class="lbl">WRITTEN (drop_demo/src/bin/early_drop.rs)</div><div class="code">fn main() {
+    let a = Valve(&quot;valve A&quot;);
+    let _b = Valve(&quot;valve B&quot;);
+    drop(a); // std::mem::drop, in the prelude
+    println!(&quot;end of main&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p drop_demo --bin early_drop
+valve A closed
+end of main
+valve B closed</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin call_drop
+error[E0040]: explicit use of destructor method
+  --&gt; call_drop.rs:12:7
+   |
+12 |     a.drop();
+   |       ^^^^ explicit destructor calls not allowed
+   |
+help: consider using `drop` function
+   |
+12 -     a.drop();
+12 +     drop(a);
+   |</div><p><code>drop(a)</code> is <code>std::mem::drop</code>: it takes the value and ends it. The method itself is only for Rust to call, once.</p></div><div class="scene"><h3>A bad day and a hard stop</h3><p>Not in the video:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p drop_demo --bin panic_drops
+
+thread &#x27;main&#x27; panicked at drop_demo\src\bin\panic_drops.rs:12:5:
+pressure too high
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+valve A closed
+(exit code 101)</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p drop_demo --bin exit_skips
+calling std::process::exit(0)
+(exit code 0)</div><p>A panic still clears the bays while it unwinds. <code>std::process::exit</code> walks out of the yard at once: no checkout runs. That is the same hole as kill -9.</p></div><p>Then the video does what nobody needs to do, to see it once: a smart pointer of its own, built on the lot office of chapter 3.</p><div class="scene"><h3>A valet ticket that returns the car itself</h3><div class="lbl">WRITTEN (drop_demo/src/bin/smart_pointer.rs)</div><div class="code">use std::alloc::{alloc, dealloc, Layout};
+
+struct SmartPointer&lt;T&gt; {
+    ptr: *mut u8,
+    data: *mut T,
+    layout: Layout,
+}
+
+impl&lt;T&gt; SmartPointer&lt;T&gt; {
+    fn new() -&gt; SmartPointer&lt;T&gt; {
+        println!(&quot;Allocating memory for SmartPointer&quot;);
+        unsafe {
+            let layout = Layout::new::&lt;T&gt;();
+            let ptr = alloc(layout);
+            SmartPointer { ptr, data: ptr as *mut T, layout }
+        }
+    }
+
+    fn set(&amp;mut self, val: T) {
+        unsafe {
+            *self.data = val;
+        }
+    }
+
+    fn get(&amp;self) -&gt; &amp;T {
+        unsafe { self.data.as_ref().unwrap() }
+    }
+}
+
+impl&lt;T&gt; Drop for SmartPointer&lt;T&gt; {
+    fn drop(&amp;mut self) {
+        println!(&quot;Deallocating memory from SmartPointer&quot;);
+        unsafe {
+            dealloc(self.ptr, self.layout);
+        }
+    }
+}
+
+fn main() {
+    let mut my_num = SmartPointer::&lt;i32&gt;::new();
+    my_num.set(12);
+    println!(&quot;my_num = {}&quot;, my_num.get());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p drop_demo --bin smart_pointer
+Allocating memory for SmartPointer
+my_num = 12
+Deallocating memory from SmartPointer</div><p><code>&lt;T&gt;</code> is a placeholder: any type fits (generics come in Book 11). <code>new</code> asks for a bay the size of T, <code>set</code> writes through the pointer, <code>get</code> turns it into a normal reference. The user never wrote a line of cleanup, and the bay was still cleared.</p></div><div class="scene"><h3>Rust already wrote it: Box</h3><div class="lbl">WRITTEN (drop_demo/src/bin/boxed.rs)</div><div class="code">fn main() {
+    let my_num = Box::new(12);
+    println!(&quot;my_num = {my_num}&quot;);
+    let v = vec![1, 2, 3];
+    println!(&quot;vec: len {} capacity {}&quot;, v.len(), v.capacity());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p drop_demo --bin boxed
+my_num = 12
+vec: len 3 capacity 3</div><p><code>Box::new(12)</code> is the same valet ticket, written by better experts. Now you also know a Vec: a pointer to a row of bays up to its capacity, and how many are used. A String is a Vec of bytes. A HashMap and a VecDeque sit on the same kind of buffer. Boxes all the way down.</p></div><table class="t"><tr><th>Resource</th><th>What its Drop does</th></tr><tr><td>a mutex guard</td><td>unlocks the mutex</td></tr><tr><td>a File</td><td>closes the file handle</td></tr><tr><td>a network connection</td><td>closes the connection</td></tr><tr><td>a channel sender</td><td>closes the channel when the last one goes</td></tr><tr><td>Box, Vec, String</td><td>hands the bays back to the lot office</td></tr></table><div class="scene"><h3>Moved means gone</h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin use_after_move
+error[E0382]: borrow of moved value: `x`
+  --&gt; use_after_move.rs:11:20
+   |
+ 9 |     let x = MyStruct { n: 1 };
+   |         - move occurs because `x` has type `MyStruct`, which does not implement the `Copy` trait
+10 |     move_me(x);
+   |             - value moved here
+11 |     println!(&quot;{}&quot;, x.n);
+   |                    ^^^ value borrowed here after move
+   ... (rest of the message cut)</div><p>Ownership tells Rust exactly when to clear the bay, so a moved value cannot be touched again. A Box can never be null either: a pointer that may be missing becomes an <code>Option</code>.</p></div><div class="mentor"><b>The Old Mechanic:</b> Most of the benefit of a garbage collector, without one: track the owner, and the cleanup comes on its own.</div><div class="mentor"><b>On the PLC panel:</b> The exit action of a step: when SFC leaves a step, its outputs reset no matter why it left. Drop is that exit action, written once for the type.</div><div class="chap"><div class="num">The Parking Lot · Chapter 5</div><h1>The crane sign-out board</h1><div class="video">video 2.4.5 · 4.4 Reference Counting (18:29)</div><p class="story">The yard has one crane and every bay needs it. Nobody owns it alone, and nobody knows who will be the last to use it. So the crane gets a board: each user adds a mark, each one who is done rubs a mark out. When the last mark goes, the crane is put away. &#x27;A garbage collector,&#x27; said the Old Mechanic, &#x27;but the smallest one there is: no sweeping, no pauses. Just a number.&#x27;</p></div><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="150" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="95.0" y="60.9" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">CRANE</text><text x="95.0" y="79.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000"></text><text x="95.0" y="98.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">users: 4</text><line x1="172" y1="60" x2="260" y2="30" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="210" y="34" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">clone()</text><line x1="172" y1="75" x2="260" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="172" y1="90" x2="260" y2="120" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><g transform="translate(265,5) scale(0.3)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(265,58) scale(0.35)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><g transform="translate(265,105) scale(0.3)"><rect x="0" y="0" width="175" height="54" rx="7" fill="#fff" stroke="#000" stroke-width="2.4"/><rect x="12" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="38" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="64" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="90" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="116" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="142" y="9" width="20" height="16" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="12" y="30" width="16" height="22" fill="none" stroke="#000" stroke-width="1.3"/><circle cx="36" cy="56" r="11" fill="#000"/><circle cx="36" cy="56" r="4.18" fill="#fff"/><circle cx="144" cy="56" r="11" fill="#000"/><circle cx="144" cy="56" r="4.18" fill="#fff"/></g><rect x="430" y="20" width="250" height="110" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="445" y="45" font-size="12" text-anchor="start" font-weight="normal" fill="#000">clone: users + 1</text><text x="445" y="67" font-size="12" text-anchor="start" font-weight="normal" fill="#000">a user is dropped: users - 1</text><text x="445" y="89" font-size="12" text-anchor="start" font-weight="normal" fill="#000">users = 0: the crane is put away</text><text x="445" y="111" font-size="12" text-anchor="start" font-weight="normal" fill="#000">(one crane, never copied)</text></svg><div class="scene"><h3>Count the marks</h3><div class="lbl">WRITTEN (rc_demo/src/main.rs)</div><div class="code">fn move_me(x: Rc&lt;Droppable&gt;) {
+    println!(&quot;Moved {} (owners now {})&quot;, x.0, Rc::strong_count(&amp;x));
+}
+
+fn main() {
+    let my_shared = Rc::new(Droppable::new(1));
+    println!(&quot;owners: {}&quot;, Rc::strong_count(&amp;my_shared));
+    {
+        let _x = my_shared.clone();
+        let _y = my_shared.clone();
+        let _z = my_shared.clone();
+        println!(&quot;owners in the scope: {}&quot;, Rc::strong_count(&amp;my_shared));
+    }
+    println!(&quot;owners after the scope: {}&quot;, Rc::strong_count(&amp;my_shared));
+    move_me(my_shared.clone());
+    println!(&quot;{my_shared:?}&quot;);
+    println!(&quot;Application exit&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p rc_demo
+Constructing 1
+owners: 1
+owners in the scope: 4
+owners after the scope: 1
+Moved 1 (owners now 2)
+Droppable(1)
+Application exit
+Dropping 1</div><p>Constructed once, dropped once, at the very end. <code>Rc::strong_count</code> (added here) shows the board. The video calls it a tuple of the count and the data; the real Rc also keeps a second count for weak references, which come later.</p></div><p>Two limits, says the video: Rc is not for threads, and it has no lock, so you cannot change the crane through it.</p><div class="scene"><h3>Rc across threads</h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin rc_thread
+error[E0277]: `Rc&lt;i32&gt;` cannot be sent between threads safely
+   --&gt; rc_thread.rs:7:24
+    |
+  7 |     std::thread::spawn(move || println!(&quot;{c}&quot;)).join().unwrap();
+    |     ------------------ -------^^^^^^^^^^^^^^^^
+    |     |                  |
+    |     |                  `Rc&lt;i32&gt;` cannot be sent between threads safely
+    |     |                  within this `{closure@corners\src\bin\rc_thread.rs:7:24: 7:31}`
+   ... (rest of the message cut)</div><p>For many bays at once: <code>Arc</code>, the atomic reference count. The number on the board becomes an atomic (Book 5): changed in one step nobody can interrupt. Very slightly slower; far more common.</p></div><div class="scene"><h3>Arc in ten bays</h3><div class="lbl">WRITTEN (rc_demo/src/bin/arc_threads.rs)</div><div class="code">fn main() {
+    let my_shared = Arc::new(Droppable(1));
+    let mut threads = Vec::new();
+    for _ in 0..10 {
+        let my_clone = my_shared.clone();
+        threads.push(std::thread::spawn(move || {
+            println!(&quot;{my_clone:?}&quot;);
+        }));
+    }
+    for t in threads {
+        t.join().unwrap();
+    }
+    println!(&quot;owners left: {}&quot;, Arc::strong_count(&amp;my_shared));
+    println!(&quot;Application exit&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p rc_demo --bin arc_threads
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+owners left: 1
+Application exit
+Dropping 1</div><p>The count is a 64-bit number: you will not run out.</p></div><div class="scene"><h3>Changing the crane through Arc alone</h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin arc_change
+error[E0596]: cannot borrow data in an `Arc` as mutable
+ --&gt; arc_change.rs:7:32
+  |
+7 |     std::thread::spawn(move || c.push_str(&quot; World&quot;)).join().unwrap();
+  |                                ^ cannot borrow as mutable
+  |
+  = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc&lt;String&gt;`</div><p>Arc shares; it does not lock. To change shared data, put a key box inside: a Mutex.</p></div><div class="scene"><h3>Arc, then Mutex, then the data</h3><div class="lbl">WRITTEN (rc_demo/src/bin/arc_mutex.rs)</div><div class="code">fn main() {
+    let my_shared = Arc::new(Mutex::new(SharedData(&quot;Hello&quot;.to_string())));
+    let mut threads = Vec::new();
+    for i in 0..10 {
+        let my_shared = my_shared.clone();
+        threads.push(std::thread::spawn(move || {
+            let mut data = my_shared.lock().unwrap();
+            data.0.push_str(&amp;format!(&quot; {i}&quot;));
+        }));
+    }
+    for t in threads {
+        t.join().unwrap();
+    }
+    let data = my_shared.lock().unwrap();
+    println!(&quot;{}&quot;, data.0);</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p rc_demo --bin arc_mutex
+Hello 0 4 6 9 1 2 5 7 3 8</div><p>Each run comes in a different order. <code>Arc&lt;Mutex&lt;SharedData&gt;&gt;</code> is a mouthful, and with many threads on one big structure they start queueing for the key.</p></div><div class="scene"><h3>Put the key box inside the crane</h3><p>Interior mutability: the type locks itself; users hold only an Arc.</p><div class="lbl">WRITTEN (rc_demo/src/bin/interior.rs)</div><div class="code">struct SharedData {
+    data: Mutex&lt;String&gt;,
+}
+
+impl SharedData {
+    fn new(s: &amp;str) -&gt; Self {
+        Self { data: Mutex::new(s.to_string()) }
+    }
+
+    fn add(&amp;self, i: i32) {
+        // &amp;self, not &amp;mut self: the lock is inside
+        let mut lock = self.data.lock().unwrap();
+        lock.push_str(&amp;format!(&quot; {i}&quot;));
+    }
+}
+
+fn main() {
+    let my_shared = Arc::new(SharedData::new(&quot;Hello&quot;));
+    let mut threads = Vec::new();
+    for i in 0..10 {
+        let my_shared = my_shared.clone();
+        threads.push(std::thread::spawn(move || my_shared.add(i)));
+    }
+    for t in threads {
+        t.join().unwrap();
+    }
+    println!(&quot;{}&quot;, my_shared.data.lock().unwrap());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p rc_demo --bin interior
+Hello 0 1 8 3 5 6 2 9 7 4</div><p>Same result, kinder to whoever uses the type: <code>add</code> takes <code>&amp;self</code>, the lock is the type's own business. DashMap (Book 5) works this way.</p></div><table class="t"><tr><th>Marker trait</th><th>Means</th><th>When the compiler says it is missing</th></tr><tr><td><code>Send</code></td><td>may be moved to another thread</td><td>check your logic, or use Arc instead of Rc</td></tr><tr><td><code>Sync</code></td><td>may be used from several threads at once</td><td>check your logic, or add a Mutex / RwLock</td></tr></table><div class="scene"><h3>Sync, in a real message</h3><p>The video says Arc is Send but not Sync. The real rule: an <code>Arc&lt;T&gt;</code> is Send and Sync when T is. Here T is a RefCell, which is not Sync:</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin arc_refcell_thread
+error[E0277]: `RefCell&lt;String&gt;` cannot be shared between threads safely
+   --&gt; arc_refcell_thread.rs:8:24
+    |
+  8 |     std::thread::spawn(move || c.borrow_mut().push_str(&quot; World&quot;)).join().unwrap();
+    |     ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `RefCell&lt;String&gt;` cannot be shared between threads safely
+    |     |
+    |     required by a bound introduced by this call
+    |
+    = help: the trait `Sync` is not implemented for `RefCell&lt;String&gt;`
+   ... (rest of the message cut)</div><p>The compiler works out Send and Sync for every type. You can force them with unsafe; do not.</p></div><p>No threads at all, and no wish to pay for a Mutex: <code>RefCell</code>. Instead of a lock you borrow it, and the borrow check happens while the program runs.</p><div class="scene"><h3>RefCell: the sign-out sheet checked on the spot</h3><div class="lbl">WRITTEN (rc_demo/src/bin/refcell.rs)</div><div class="code">use std::cell::RefCell;
+use std::rc::Rc;
+
+struct MyData {
+    data: RefCell&lt;String&gt;,
+}
+
+fn move_data(data: Rc&lt;MyData&gt;) {
+    let mut d = data.data.borrow_mut();
+    d.push_str(&quot; World&quot;);
+}
+
+fn main() {
+    let shared = Rc::new(MyData { data: RefCell::new(&quot;Hello&quot;.to_string()) });
+    move_data(shared.clone());
+    let d = shared.data.borrow();
+    println!(&quot;{d}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p rc_demo --bin refcell
+Hello World</div></div><div class="scene"><h3>Two at the sheet at once</h3><div class="lbl">WRITTEN (rc_demo/src/bin/refcell_twice.rs)</div><div class="code">fn main() {
+    let data = RefCell::new(&quot;Hello&quot;.to_string());
+    let mut first = data.borrow_mut();
+    first.push_str(&quot; World&quot;);
+    println!(&quot;first borrow holds: {first}&quot;);
+    let mut second = data.borrow_mut(); // the first one is still alive
+    second.push_str(&quot;!&quot;);
+    println!(&quot;never printed&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p rc_demo --bin refcell_twice
+first borrow holds: Hello World
+
+thread &#x27;main&#x27; panicked at rc_demo\src\bin\refcell_twice.rs:9:27:
+RefCell already borrowed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)</div><p>It compiled. It stopped at run time: not unsafe (nothing was corrupted), but a crash. Today's message is 'RefCell already borrowed'.</p></div><table class="t"><tr><th>Tool</th><th>Threads</th><th>Change the data</th><th>Speed</th></tr><tr><td><code>Rc&lt;T&gt;</code></td><td>no</td><td>no</td><td>really fast</td></tr><tr><td><code>Arc&lt;T&gt;</code></td><td>yes</td><td>no</td><td>really fast, slightly slower</td></tr><tr><td><code>Arc&lt;Mutex&lt;T&gt;&gt;</code></td><td>yes</td><td>yes, lock first</td><td>waits for the key</td></tr><tr><td><code>Rc&lt;RefCell&lt;T&gt;&gt;</code></td><td>no</td><td>yes, checked at run time</td><td>extremely fast</td></tr></table><div class="mentor"><b>The Old Mechanic:</b> Nine times out of ten I want the check when I compile, not when the program crashes. RefCell only when you are sure.</div><div class="mentor"><b>On the PLC panel:</b> A shared resource with a user counter: each request sets a bit, each release clears it, the drive is only switched off when the count reaches zero.</div><div class="chap"><div class="num">The Parking Lot · Chapter 6</div><h1>The date on the ticket</h1><div class="video">video 2.4.6 · 4.5 Lifetimes (17:05)</div><p class="story">Two cats live in the yard, Frodo and Bilbo (cats and hobbits are similar creatures, says the video). Each has a feeder, a little machine that knows which cat it feeds. &#x27;A feeder that points at a cat,&#x27; said the Old Mechanic, &#x27;is a ticket with a date on it. It is only good while the cat is there.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><ellipse cx="80" cy="62" rx="16" ry="18" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="80" cy="40" r="11" fill="#fff" stroke="#000" stroke-width="2"/><path d="M70,35 L72,23 L78,30 M90,35 L88,23 L82,30" fill="#fff" stroke="#000" stroke-width="2"/><path d="M95,72 Q112,70 108,50" fill="none" stroke="#000" stroke-width="2"/><text x="80" y="96" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Frodo</text><ellipse cx="220" cy="62" rx="16" ry="18" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="220" cy="40" r="11" fill="#fff" stroke="#000" stroke-width="2"/><path d="M210,35 L212,23 L218,30 M230,35 L228,23 L222,30" fill="#fff" stroke="#000" stroke-width="2"/><path d="M235,72 Q252,70 248,50" fill="none" stroke="#000" stroke-width="2"/><text x="220" y="96" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">Bilbo</text><rect x="380" y="20" width="140" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="450.0" y="44.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">feeder 1</text><line x1="380" y1="40" x2="105" y2="55" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><text x="260" y="30" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">&amp;&#x27;a mut Cat</text><rect x="380" y="85" width="140" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="450.0" y="109.55" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">feeder 2</text><line x1="380" y1="105" x2="245" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6,4"/><rect x="545" y="40" width="140" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="615.0" y="62.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">&#x27;a: as long as</text><text x="615.0" y="79.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the cats are</text><text x="615.0" y="96.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">there</text></svg><div class="scene"><h3>One borrow: nothing to write</h3><div class="lbl">WRITTEN (lifetimes/src/main.rs)</div><div class="code">fn borrow(i: &amp;i32) -&gt; &amp;i32 {
+    i
+}
+
+fn borrow_two&lt;&#x27;a&gt;(i: &amp;&#x27;a i32, j: &amp;&#x27;a i32) -&gt; &amp;&#x27;a i32 {
+    if i &gt; j { i } else { j }
+}
+
+fn main() {
+    let n: i32 = 12;
+    let m: i32 = 15;
+    println!(&quot;borrow: {}&quot;, borrow(&amp;n));
+    println!(&quot;borrow_two: {}&quot;, borrow_two(&amp;n, &amp;m));</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p lifetimes
+borrow: 12
+borrow_two: 15</div><p>Years ago every borrow carried a lifetime and the code looked ugly. Today, when it is obvious, the compiler writes it for you: one borrow in, one out, there is only one place the answer can come from.</p></div><div class="scene"><h3>Two borrows in, one out</h3><p>Without <code>&#x27;a</code>:</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin two_borrows
+error[E0106]: missing lifetime specifier
+ --&gt; two_borrows.rs:2:36
+  |
+2 | fn borrow_two(i: &amp;i32, j: &amp;i32) -&gt; &amp;i32 {
+  |                  ----     ----     ^ expected named lifetime parameter
+  |
+  = help: this function&#x27;s return type contains a borrowed value, but the signature does not say whether it is borrowed from `i` or `j`
+help: consider introducing a named lifetime parameter
+  |
+2 | fn borrow_two&lt;&#x27;a&gt;(i: &amp;&#x27;a i32, j: &amp;&#x27;a i32) -&gt; &amp;&#x27;a i32 {
+  |              ++++     ++          ++          ++</div><p>Rust must prove the number you get back still exists. Tie both inputs and the answer to the same <code>&#x27;a</code>: the answer lives no longer than the shorter of the two. Inputs that really live differently get <code>&#x27;a</code> and <code>&#x27;b</code>. The names are free; longer names are easier to debug.</p></div><div class="scene"><h3>A feeder must say how long it is good for</h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin struct_no_lifetime
+error[E0106]: missing lifetime specifier
+ --&gt; struct_no_lifetime.rs:5:10
+  |
+5 |     cat: &amp;mut Cat,
+  |          ^ expected named lifetime parameter
+  |
+   ... (rest of the message cut)</div><p>A struct that keeps a reference carries a lifetime: <code>CatFeeder&lt;&#x27;a&gt;</code>. No Schrodinger's cat feeder.</p></div><div class="scene"><h3>Feeding the cats</h3><div class="lbl">WRITTEN (lifetimes/src/bin/cats.rs)</div><div class="code">struct Cat(String);
+
+impl Cat {
+    fn feed(&amp;mut self) {
+        self.0 = format!(&quot;{} (purring)&quot;, self.0);
+    }
+}
+
+struct CatFeeder&lt;&#x27;a&gt; {
+    cat: &amp;&#x27;a mut Cat,
+}
+
+impl&lt;&#x27;a&gt; CatFeeder&lt;&#x27;a&gt; {
+    fn feed(&amp;mut self) {
+        self.cat.feed();
+    }
+}
+
+fn main() {
+    let mut cats = vec![Cat(&quot;Frodo&quot;.to_string()), Cat(&quot;Bilbo&quot;.to_string())];
+
+    let mut feeders = Vec::new();
+    for cat in cats.iter_mut() {
+        feeders.push(CatFeeder { cat });
+    }
+
+    for feeder in feeders.iter_mut() {
+        feeder.feed();
+    }
+
+    for cat in cats.iter() {
+        println!(&quot;{}&quot;, cat.0);
+    }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p lifetimes --bin cats
+Frodo (purring)
+Bilbo (purring)</div></div><div class="scene"><h3>On the way there, two stops</h3><p>The feeder first held <code>&amp;&#x27;a Cat</code> from <code>iter()</code>:</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin cats_iter
+error[E0596]: cannot borrow `*self.cat` as mutable, as it is behind a `&amp;` reference
+  --&gt; cats_iter.rs:16:9
+   |
+16 |         self.cat.feed();
+   |         ^^^^^^^^ cannot borrow as mutable
+   |
+   ... (rest of the message cut)</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin cats_not_mut
+error[E0596]: cannot borrow `cats` as mutable, as it is not declared as mutable
+ --&gt; cats_not_mut.rs:6:16
+  |
+6 |     for cat in cats.iter_mut() {
+  |                ^^^^ cannot borrow as mutable
+  |
+   ... (rest of the message cut)</div><p>To feed it needs <code>&amp;&#x27;a mut Cat</code>, so <code>iter_mut()</code>, so the list itself must be <code>let mut</code>. The borrow checker ties you in knots, but each knot is real.</p></div><div class="scene"><h3>Take a cat away while the feeders point at the cats</h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin cats_remove
+error[E0499]: cannot borrow `cats` as mutable more than once at a time
+  --&gt; cats_remove.rs:14:5
+   |
+11 |     for cat in cats.iter_mut() {
+   |                ---- first mutable borrow occurs here
+...
+14 |     cats.remove(0);
+   |     ^^^^ second mutable borrow occurs here
+15 |     println!(&quot;{}&quot;, feeders[0].cat.0);
+   |                    ------- first borrow later used here</div><p>While a feeder holds a cat, the list cannot change. You would have to drop the feeders before any cat.</p></div><div class="scene"><h3>The cat is gone, the feeder is not</h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin cat_dies
+error[E0597]: `cat` does not live long enough
+  --&gt; cat_dies.rs:12:35
+   |
+11 |         let cat = Cat(&quot;Frodo&quot;.to_string());
+   |             --- binding `cat` declared here
+12 |         feeder = CatFeeder { cat: &amp;cat };
+   |                                   ^^^^ borrowed value does not live long enough
+13 |     }
+   |     - `cat` dropped here while still borrowed
+14 |     println!(&quot;{}&quot;, feeder.cat.0);
+   |                    ------------ borrow later used here</div><p>'Borrowed value does not live long enough': the message everybody dreads when they come from an object-oriented language. It is the dangling pointer and use-after-free of C and C++, caught before the program runs. The Mozilla team pulled their hair out over it, then found those exact bugs in their C code.</p></div><div class="scene"><h3>His advice: share the cats instead</h3><p>Not typed in the video: the Rc way he recommends.</p><div class="lbl">WRITTEN (lifetimes/src/bin/cats_rc.rs)</div><div class="code">    let mut cats = vec![
+        Rc::new(RefCell::new(Cat(&quot;Frodo&quot;.to_string()))),
+        Rc::new(RefCell::new(Cat(&quot;Bilbo&quot;.to_string()))),
+    ];
+    let feeders: Vec&lt;CatFeeder&gt; = cats.iter().map(|c| CatFeeder { cat: c.clone() }).collect();
+
+    cats.remove(0); // take Frodo off the list: the feeder still holds him
+    for feeder in feeders.iter() {
+        feeder.feed();
+    }
+    for feeder in feeders.iter() {
+        println!(&quot;{} (owners {})&quot;, feeder.cat.borrow().0, Rc::strong_count(&amp;feeder.cat));
+    }
+    println!(&quot;cats left on the list: {}&quot;, cats.len());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p lifetimes --bin cats_rc
+Frodo (purring) (owners 1)
+Bilbo (purring) (owners 2)
+cats left on the list: 1</div><p>Frodo left the list and was still fed: his feeder holds a share of him. No lifetimes at all. Weak references (coming later) even let a feeder check whether the cat is still around.</p></div><table class="t"><tr><th>When</th><th>Lifetime to write</th></tr><tr><td>one borrow in, maybe one out</td><td>none: the compiler fills it in</td></tr><tr><td>several borrows in, one out</td><td><code>&#x27;a</code> (or <code>&#x27;a</code> and <code>&#x27;b</code>) to say which</td></tr><tr><td>a struct that keeps a reference</td><td><code>struct CatFeeder&lt;&#x27;a&gt;</code></td></tr><tr><td>a value that lives for the whole program</td><td><code>&#x27;static</code>, and you must prove it</td></tr></table><div class="mentor"><b>The Old Mechanic:</b> Avoid structs that keep references, except a parent pointing at its children: you are responsible for them. Otherwise Rc or Arc. And go top-down: one place creates the cats and knows when they are let go; everything else borrows.</div><div class="mentor"><b>On the PLC panel:</b> A REFERENCE TO in CODESYS can point at a variable that is gone after an online change, and nothing stops you. Rust&#x27;s date on the ticket is that check, done before download.</div><div class="chap"><div class="num">Notes from the road</div><h1>Where today's road differs from the video</h1></div><table class="t"><tr><th>In the video</th><th>Today (Rust 1.96, edition 2024, this PC)</th><th>Ch</th></tr><tr><td>get returns an error when the slot is empty</td><td>it returns None (an Option)</td><td>2</td></tr><tr><td>clippy warns about an unsafe fn that does nothing unsafe</td><td>clippy warns: docs missing a # Safety section</td><td>2</td></tr><tr><td>(not in the video)</td><td>inside an unsafe fn each unsafe call needs its own unsafe block (warning E0133)</td><td>2</td></tr><tr><td>the stack is 64K on Linux</td><td>2 MB on the stack: overflow before main's first line; about 1 MB on Windows</td><td>3</td></tr><tr><td>(not in the video)</td><td>free, then alloc: the same address came back</td><td>3</td></tr><tr><td>(not in the video)</td><td>a.drop() is refused (E0040); a panic runs Drop, process::exit does not</td><td>4</td></tr><tr><td>Rc is a tuple: count and data</td><td>plus a weak count</td><td>5</td></tr><tr><td>Arc is Send but not Sync</td><td>Arc<T> is Send + Sync when T is; RefCell is the part that is not Sync</td><td>5</td></tr><tr><td>(message not shown)</td><td>two borrow_mut at once: 'RefCell already borrowed', exit code 101</td><td>5</td></tr><tr><td>(not typed)</td><td>the Rc<RefCell<Cat>> feeders: a cat removed from the list is still fed</td><td>6</td></tr></table><div class="chap"><div class="num">Closing time</div><h1>What the yard knows now</h1><p class="story">That evening Arun walked the lot once more. The workbench was clear, every ticket had come back, the crane's board read zero and the crane was put away, the cats were fed. 'So that is why I never cleared a bay,' he said. 'Every vehicle clears its own.' 'Tomorrow,' said the Old Mechanic, 'the shapes of things: traits and generics, iterators, and why a chain of trucks is so hard to build.'</p></div><table class="t"><tr><th>rcnc, stage S7 (bits on the wire)</th><th>From today</th></tr><tr><td>unsafe only at the EtherCAT / C boundary, wrapped and documented with # Safety</td><td>ch 2</td></tr><tr><td>no heap allocation inside the 1 ms cycle: fixed buffers, sized at start-up</td><td>ch 3</td></tr><tr><td>laser off and drives disabled in Drop when the controller goes away (but not on process::exit)</td><td>ch 4</td></tr><tr><td>machine status shared with the HMI thread as Arc<Mutex<Status>>, the lock inside the type</td><td>ch 5</td></tr><tr><td>the controller owns the axes; everything else borrows them (top-down)</td><td>ch 6</td></tr></table><div class="wisdom">Know who owns each thing and when it goes. Rust will then clear every bay for you, and refuse every ticket that has run out.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>garbage collector</td><td>a runtime that finds and frees unused memory (Rust has none)</td><td>1</td></tr><tr><td><code>&#x27;static</code></td><td>a lifetime that lasts the whole program</td><td>1, 6</td></tr><tr><td><code>unsafe</code></td><td>a block or fn where you take responsibility for what Rust cannot check</td><td>2</td></tr><tr><td>undefined behaviour</td><td>anything may happen: the C/C++ result of a bad read</td><td>2</td></tr><tr><td><code>get_unchecked</code></td><td>read a slot with no index check (unsafe)</td><td>2</td></tr><tr><td>clippy</td><td>Rust's extra lint tool: cargo clippy</td><td>2</td></tr><tr><td><code># Safety</code></td><td>the doc heading that explains why an unsafe fn is safe to call</td><td>2</td></tr><tr><td>safe interface</td><td>a normal function that hides the unsafe part inside</td><td>2</td></tr><tr><td>stack</td><td>small, ordered memory for a function's local values</td><td>3</td></tr><tr><td>heap</td><td>big memory you ask for at run time</td><td>3</td></tr><tr><td>allocator</td><td>the code that hands out and takes back heap memory</td><td>3</td></tr><tr><td>libc, <code>malloc</code>, <code>free</code></td><td>the C library / ask for memory / give it back</td><td>3</td></tr><tr><td>null pointer</td><td>a pointer to nothing; safe Rust has none</td><td>3</td></tr><tr><td>pointer <code>*mut T</code></td><td>a raw address in memory</td><td>3</td></tr><tr><td><code>Layout</code>, alignment</td><td>size and boundary of a value in memory</td><td>3</td></tr><tr><td>memory leak</td><td>memory taken and never given back</td><td>3</td></tr><tr><td>constructor</td><td>the function that builds a value, by habit <code>new</code></td><td>4</td></tr><tr><td>destructor, <code>Drop</code></td><td>the code that runs when a value goes away</td><td>4</td></tr><tr><td>RAII</td><td>resource acquisition is initialisation: the value owns the resource and frees it</td><td>4</td></tr><tr><td>scope</td><td>the { } block a variable lives in</td><td>4</td></tr><tr><td>move</td><td>hand ownership to someone else</td><td>4</td></tr><tr><td>smart pointer</td><td>a pointer that cleans up after itself</td><td>4</td></tr><tr><td><code>Box</code></td><td>Rust's smart pointer to one value on the heap</td><td>4</td></tr><tr><td>capacity</td><td>how many items a Vec has room for</td><td>4</td></tr><tr><td>unwinding</td><td>a panic walking back up the stack, running Drop</td><td>4</td></tr><tr><td>reference counting, <code>Rc</code></td><td>shared ownership: free when the count is 0</td><td>5</td></tr><tr><td><code>Arc</code></td><td>atomic reference count: Rc across threads</td><td>5</td></tr><tr><td>interior mutability</td><td>a type that changes itself through &self (Mutex or RefCell inside)</td><td>5</td></tr><tr><td><code>Send</code> / <code>Sync</code></td><td>may move to a thread / may be shared between threads</td><td>5</td></tr><tr><td><code>RefCell</code>, <code>borrow</code>, <code>borrow_mut</code></td><td>borrow rules checked at run time</td><td>5</td></tr><tr><td>lifetime, <code>&#x27;a</code></td><td>how long a reference is valid</td><td>6</td></tr><tr><td>dangling pointer</td><td>a pointer to something that is gone</td><td>6</td></tr><tr><td>use after free</td><td>using memory after it was given back</td><td>6</td></tr><tr><td>E0106, E0597, E0499</td><td>missing lifetime / does not live long enough / two mutable borrows</td><td>6</td></tr></table></body></html>

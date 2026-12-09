@@ -1,0 +1,7 @@
+$ cargo run -p drop_demo --bin panic_drops
+
+thread 'main' panicked at drop_demo\src\bin\panic_drops.rs:12:5:
+pressure too high
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+valve A closed
+(exit code 101)

@@ -1,0 +1,4 @@
+$ cargo run -p drop_demo --bin smart_pointer
+Allocating memory for SmartPointer
+my_num = 12
+Deallocating memory from SmartPointer

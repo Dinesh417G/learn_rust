@@ -1,0 +1,3 @@
+$ cargo run -p memory
+libc: 4 bytes at 0x13a91fda980 hold 42
+rust: layout size 2 align 2, 0x13a91fda980 holds 42

@@ -1,0 +1,9 @@
+$ cargo run -p rc_demo
+Constructing 1
+owners: 1
+owners in the scope: 4
+owners after the scope: 1
+Moved 1 (owners now 2)
+Droppable(1)
+Application exit
+Dropping 1

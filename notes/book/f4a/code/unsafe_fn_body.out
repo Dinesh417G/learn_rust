@@ -1,0 +1,11 @@
+$ cargo run -p corners --bin unsafe_fn_body
+warning[E0133]: call to unsafe function `core::slice::<impl [T]>::get_unchecked` is unsafe and requires unsafe block
+ --> unsafe_fn_body.rs:3:6
+  |
+3 |     *v.get_unchecked(2)
+  |      ^^^^^^^^^^^^^^^^^^ call to unsafe function
+  |
+  = note: consult the function's documentation for information on how to avoid undefined behavior
+note: an unsafe function restricts its caller, but its body is safe by default
+ --> unsafe_fn_body.rs:2:1
+   ... (rest of the message cut)

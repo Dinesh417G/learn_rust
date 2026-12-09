@@ -1,0 +1,2 @@
+$ cargo run -p rc_demo --bin refcell
+Hello World

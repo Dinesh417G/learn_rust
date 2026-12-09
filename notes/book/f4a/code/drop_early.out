@@ -1,0 +1,4 @@
+$ cargo run -p drop_demo --bin early_drop
+valve A closed
+end of main
+valve B closed

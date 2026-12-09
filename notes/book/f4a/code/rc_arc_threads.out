@@ -1,0 +1,14 @@
+$ cargo run -p rc_demo --bin arc_threads
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+Droppable(1)
+owners left: 1
+Application exit
+Dropping 1

@@ -1,0 +1,10 @@
+$ cargo run -p corners --bin rc_thread
+error[E0277]: `Rc<i32>` cannot be sent between threads safely
+   --> rc_thread.rs:7:24
+    |
+  7 |     std::thread::spawn(move || println!("{c}")).join().unwrap();
+    |     ------------------ -------^^^^^^^^^^^^^^^^
+    |     |                  |
+    |     |                  `Rc<i32>` cannot be sent between threads safely
+    |     |                  within this `{closure@corners\src\bin\rc_thread.rs:7:24: 7:31}`
+   ... (rest of the message cut)

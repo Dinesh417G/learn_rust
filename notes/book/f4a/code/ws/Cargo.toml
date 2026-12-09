@@ -1,0 +1,3 @@
+[workspace]
+members = ["unsafe_demo", "memory", "safety_doc", "corners", "drop_demo", "rc_demo", "lifetimes", "safety_doc_ok"]
+resolver = "3"

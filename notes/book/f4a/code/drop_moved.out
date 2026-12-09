@@ -1,0 +1,11 @@
+$ cargo run -p corners --bin use_after_move
+error[E0382]: borrow of moved value: `x`
+  --> use_after_move.rs:11:20
+   |
+ 9 |     let x = MyStruct { n: 1 };
+   |         - move occurs because `x` has type `MyStruct`, which does not implement the `Copy` trait
+10 |     move_me(x);
+   |             - value moved here
+11 |     println!("{}", x.n);
+   |                    ^^^ value borrowed here after move
+   ... (rest of the message cut)

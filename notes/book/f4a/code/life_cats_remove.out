@@ -1,0 +1,11 @@
+$ cargo run -p corners --bin cats_remove
+error[E0499]: cannot borrow `cats` as mutable more than once at a time
+  --> cats_remove.rs:14:5
+   |
+11 |     for cat in cats.iter_mut() {
+   |                ---- first mutable borrow occurs here
+...
+14 |     cats.remove(0);
+   |     ^^^^ second mutable borrow occurs here
+15 |     println!("{}", feeders[0].cat.0);
+   |                    ------- first borrow later used here

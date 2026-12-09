@@ -1,0 +1,7 @@
+$ cargo run -p rc_demo --bin refcell_twice
+first borrow holds: Hello World
+
+thread 'main' panicked at rc_demo\src\bin\refcell_twice.rs:9:27:
+RefCell already borrowed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)

@@ -1,0 +1,2 @@
+$ cargo run -p memory --bin heap_fine
+heap holds 2000000 bytes, last one is 1

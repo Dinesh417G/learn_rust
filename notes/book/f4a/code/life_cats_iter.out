@@ -1,0 +1,8 @@
+$ cargo run -p corners --bin cats_iter
+error[E0596]: cannot borrow `*self.cat` as mutable, as it is behind a `&` reference
+  --> cats_iter.rs:16:9
+   |
+16 |         self.cat.feed();
+   |         ^^^^^^^^ cannot borrow as mutable
+   |
+   ... (rest of the message cut)

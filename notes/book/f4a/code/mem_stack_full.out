@@ -1,0 +1,4 @@
+$ cargo run -p memory --bin stack_full
+
+thread 'main' has overflowed its stack
+(exit code 3221225725 = 0xC00000FD)

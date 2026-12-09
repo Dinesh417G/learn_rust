@@ -1,0 +1,8 @@
+$ cargo clippy -p safety_doc
+warning: unsafe function's docs are missing a `# Safety` section
+ --> lib.rs:2:1
+  |
+2 | pub unsafe fn my_fn(v: &[i32]) -> i32 {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+   ... (rest of the message cut)

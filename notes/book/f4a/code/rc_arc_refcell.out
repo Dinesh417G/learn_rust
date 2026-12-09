@@ -1,0 +1,11 @@
+$ cargo run -p corners --bin arc_refcell_thread
+error[E0277]: `RefCell<String>` cannot be shared between threads safely
+   --> arc_refcell_thread.rs:8:24
+    |
+  8 |     std::thread::spawn(move || c.borrow_mut().push_str(" World")).join().unwrap();
+    |     ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `RefCell<String>` cannot be shared between threads safely
+    |     |
+    |     required by a bound introduced by this call
+    |
+    = help: the trait `Sync` is not implemented for `RefCell<String>`
+   ... (rest of the message cut)

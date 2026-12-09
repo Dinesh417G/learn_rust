@@ -1,0 +1,2 @@
+$ cargo clippy -p safety_doc_ok
+(no warnings: clippy is happy)

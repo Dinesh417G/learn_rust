@@ -1,0 +1,8 @@
+$ cargo run -p corners --bin no_unsafe_block
+error[E0133]: call to unsafe function `core::slice::<impl [T]>::get_unchecked` is unsafe and requires unsafe block
+ --> no_unsafe_block.rs:4:17
+  |
+4 |     let value = my_vec.get_unchecked(2);
+  |                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+  |
+  = note: consult the function's documentation for information on how to avoid undefined behavior

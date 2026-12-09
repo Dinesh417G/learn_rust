@@ -1,0 +1,4 @@
+$ cargo run -p lifetimes --bin cats_rc
+Frodo (purring) (owners 1)
+Bilbo (purring) (owners 2)
+cats left on the list: 1

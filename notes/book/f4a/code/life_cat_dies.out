@@ -1,0 +1,12 @@
+$ cargo run -p corners --bin cat_dies
+error[E0597]: `cat` does not live long enough
+  --> cat_dies.rs:12:35
+   |
+11 |         let cat = Cat("Frodo".to_string());
+   |             --- binding `cat` declared here
+12 |         feeder = CatFeeder { cat: &cat };
+   |                                   ^^^^ borrowed value does not live long enough
+13 |     }
+   |     - `cat` dropped here while still borrowed
+14 |     println!("{}", feeder.cat.0);
+   |                    ------------ borrow later used here

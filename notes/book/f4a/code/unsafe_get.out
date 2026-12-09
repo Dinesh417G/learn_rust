@@ -1,0 +1,4 @@
+$ cargo run -p unsafe_demo --bin get
+get(2)  = Some(3)
+get(20) = None
+slot 2 holds 3

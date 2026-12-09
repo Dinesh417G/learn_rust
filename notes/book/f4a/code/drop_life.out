@@ -1,0 +1,10 @@
+$ cargo run -p drop_demo
+Constructing 1
+Constructing 2
+Dropping 2
+Back from borrow_me
+Dropping 1
+Back from move_me
+Constructing 4
+Ending the main function
+Dropping 4

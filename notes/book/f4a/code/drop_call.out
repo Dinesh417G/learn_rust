@@ -1,0 +1,12 @@
+$ cargo run -p corners --bin call_drop
+error[E0040]: explicit use of destructor method
+  --> call_drop.rs:12:7
+   |
+12 |     a.drop();
+   |       ^^^^ explicit destructor calls not allowed
+   |
+help: consider using `drop` function
+   |
+12 -     a.drop();
+12 +     drop(a);
+   |
