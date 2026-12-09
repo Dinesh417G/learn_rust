@@ -1,0 +1,11 @@
+$ cargo run -p corners --bin no_mangle_plain
+error: unsafe attribute used without unsafe
+ --> no_mangle_plain.rs:2:3
+  |
+2 | #[no_mangle]
+  |   ^^^^^^^^^ usage of unsafe attribute
+  |
+help: wrap the attribute in `unsafe(...)`
+  |
+2 | #[unsafe(no_mangle)]
+   ... (rest of the message cut)

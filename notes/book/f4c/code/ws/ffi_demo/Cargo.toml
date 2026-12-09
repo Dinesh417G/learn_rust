@@ -1,0 +1,9 @@
+[package]
+name = "ffi_demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[build-dependencies]
+cc = "1" # compiles the C files in build.rs (here with the MSVC compiler the Rust toolchain already needs)

@@ -1,0 +1,12 @@
+$ cargo run -p corners --bin no_debug_print
+error[E0277]: `OurData` doesn't implement `Debug`
+ --> no_debug_print.rs:9:15
+  |
+9 |     println!("{a:?}");
+  |               ^^^^^ `OurData` cannot be formatted using `{:?}` because it doesn't implement `Debug`
+  |
+  = help: the trait `Debug` is not implemented for `OurData`
+  = note: add `#[derive(Debug)]` to `OurData` or manually `impl Debug for OurData`
+help: consider annotating `OurData` with `#[derive(Debug)]`
+  |
+   ... (rest of the message cut)

@@ -1,0 +1,3 @@
+[workspace]
+members = ["arena_demo", "packing_demo", "bytes_demo", "ffi_demo", "rust_c", "corners"]
+resolver = "3"

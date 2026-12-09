@@ -1,0 +1,10 @@
+[package]
+name = "rust_c"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["staticlib"] # a .lib / .a that a C (or Go) program links in; "cdylib" for a .dll / .so
+
+[dependencies]
+libc = "0.2"

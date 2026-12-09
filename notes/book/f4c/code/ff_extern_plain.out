@@ -1,0 +1,8 @@
+$ cargo run -p corners --bin extern_plain
+error: extern blocks must be unsafe
+ --> extern_plain.rs:2:1
+  |
+2 | / extern "C" {
+3 | |     fn double_it(x: i32) -> i32;
+4 | | }
+  | |_^

@@ -1,0 +1,8 @@
+$ cargo run -p corners --bin overflow_const
+error: this arithmetic operation will overflow
+ --> overflow_const.rs:7:32
+  |
+7 |     println!("plain Rust: {}", big * 2);
+  |                                ^^^^^^^ attempt to compute `1073741824_i32 * 2_i32`, which would overflow
+  |
+  = note: `#[deny(arithmetic_overflow)]` on by default

@@ -1,0 +1,9 @@
+$ cargo run -p corners --bin packed_ref
+error[E0793]: reference to field of packed struct is unaligned
+  --> packed_ref.rs:10:13
+   |
+10 |     let r = &t.a;
+   |             ^^^^
+   |
+   = note: this struct is 1-byte aligned, but the type of this field may require higher alignment
+   = note: creating a misaligned reference is undefined behavior (even if that reference is never dereferenced)

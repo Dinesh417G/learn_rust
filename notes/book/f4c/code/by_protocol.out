@@ -1,0 +1,5 @@
+$ cargo run -p bytes_demo --bin protocol
+bytes.bin is 21 bytes: [12, 0, 11, 0, 0, 0, 0, 0, 0, 0, 72, 101, 108, 108, 111, 32, 87, 111, 114, 108, 100]
+OurData { number: 12, tag: "Hello World" }
+12 little-endian [12, 0], big-endian [0, 12], native [12, 0]
+as JSON it would be 33 bytes

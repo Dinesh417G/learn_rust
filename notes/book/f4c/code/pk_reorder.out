@@ -1,0 +1,3 @@
+$ cargo run -p packing_demo --bin reorder
+Rust order: size  8, a at 4, b at 0, c at 5
+repr(C):    size 12, a at 0, b at 4, c at 8

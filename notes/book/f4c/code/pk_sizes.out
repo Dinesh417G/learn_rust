@@ -1,0 +1,6 @@
+$ cargo run -p packing_demo
+OneByte          1
+TwoBytes         2
+ThreeBytes       4
+FourBytes        4
+ThreeBytesPacked 3

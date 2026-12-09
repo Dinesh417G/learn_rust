@@ -1,0 +1,6 @@
+$ cargo run -p arena_demo --bin slab
+keys: x 0, z 1, laser 2
+removed z: 2 in use, slot 1 vacant
+recoater got key 1: the vacant slot, nothing moved
+x is still axis X at key 0
+5 in use, capacity now 8

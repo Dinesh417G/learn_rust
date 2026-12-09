@@ -1,0 +1,6 @@
+$ cargo rustc -p packing_demo --bin names -- --emit=asm   (then: the labels in names.s)
+_ZN5names9say_hello17hc352ac691b0149a1E:
+say_hello_c:
+$ cargo run -p packing_demo --bin names
+hello from a mangled name
+hello from a kept name

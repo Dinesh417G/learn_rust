@@ -1,0 +1,365 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Freight Dock - Foundations 4.10-4.13</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; } .scene { break-inside: avoid; }</style><div class="cover"><h1>The Freight Dock</h1><h2>Rented blocks of bays, the gaps between crates, the weighbridge ticket, and the trucks that cross the border (Ultimate Rust Foundations, Module 4, lessons 4.10 to 4.13, and the module review)</h2><svg viewBox="0 0 700 290" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1.5"/></pattern></defs><text x="170" y="30" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">a pallet: u16, u8 ... and a gap</text><rect x="70" y="45" width="50" height="46" fill="#fff" stroke="#000" stroke-width="2"/><text x="95.0" y="73.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">u16</text><rect x="120" y="45" width="50" height="46" fill="#fff" stroke="#000" stroke-width="2"/><text x="145.0" y="73.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">u16</text><rect x="170" y="45" width="50" height="46" fill="#fff" stroke="#000" stroke-width="2"/><text x="195.0" y="73.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">u8</text><rect x="220" y="45" width="50" height="46" fill="url(#hatch)" stroke="#000" stroke-width="2"/><g transform="translate(400,40) scale(0.8)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><text x="470" y="30" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">freight in, freight out</text><rect x="40" y="150" width="250" height="70" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="165.0" y="180.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">weighbridge ticket</text><text x="165.0" y="197.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">[12, 0, 11, 0, 0, 0, ...]</text><line x1="430" y1="140" x2="430" y2="240" stroke="#000" stroke-width="4"/><rect x="430" y="150" width="200" height="10" fill="#000"/><text x="530" y="185" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the border post: C on the other side</text><text x="350" y="275" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the last of the memory module: the edges of the lot, and the roads out of it</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the gate opens</div><h1>How to read this story</h1><p class="story">The road train had left; no circles remained. 'Last day of the memory module,' said the Old Mechanic. 'The edges. A lot that has been open for years and has holes everywhere, a block of bays you rent up front, the gaps the loader leaves between crates, the ticket the weighbridge prints, and the border post where the trucks from other countries come in. And at the very end, a surprise about abandoned vehicles.' This story is lessons 4.10 to 4.13, the last four of Module 4, and a side page on the module review.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>a lot open for years, full of holes no truck fits</td><td>memory fragmentation</td><td>(none: memory fixed at download)</td></tr><tr><td>a different lot office</td><td>a global allocator, jemalloc</td><td>(none)</td></tr><tr><td>a block of bays rented up front, cleared all at once</td><td>a bump arena (bumpalo)</td><td>a DB of fixed size, all of it at once</td></tr><tr><td>numbered bays with a VACANT sign</td><td>a slab (crate slab)</td><td>a table of slots with a free flag</td></tr><tr><td>the gap the loader leaves so crates line up</td><td>padding, alignment</td><td>the byte the PLC adds to align a WORD</td></tr><tr><td>the loader stacks crates his own way</td><td>field reordering</td><td>(a PLC keeps the declared order)</td></tr><tr><td>the customer's loading plan, kept exactly</td><td><code>#[repr(C)]</code>, <code>#[repr(packed)]</code></td><td>{attribute 'pack_mode' := '1'}</td></tr><tr><td>the yard's job code vs the name on the door</td><td>name mangling, <code>#[unsafe(no_mangle)]</code></td><td>(none)</td></tr><tr><td>the weighbridge ticket: just numbers</td><td>raw bytes, <code>bytemuck</code>, <code>to_le_bytes</code></td><td>a byte array sent over Modbus</td></tr><tr><td>which end of the truck unloads first</td><td>endianness</td><td>the byte swap of a Modbus register</td></tr><tr><td>the border post, papers checked by hand</td><td>FFI, <code>unsafe extern &quot;C&quot;</code></td><td>calling a C library from CODESYS</td></tr><tr><td>a vehicle left in the lot, legally</td><td><code>std::mem::forget</code>, <code>Box::leak</code></td><td>(none)</td></tr></table><div class="chap"><div class="num">The Freight Dock · Chapter 1</div><h1>The rented block</h1><div class="video">video 2.4.11 · 4.10 Memory Fragmentation, Allocators and Arenas (7:38)</div><p class="story">Some yards never close. Servers run for years. Arun looked at a lot that had been open since before he was born: big trucks had come and gone, and now the free bays were everywhere and nowhere. &#x27;Plenty of room,&#x27; he said, &#x27;and still no bay for a bus.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1.5"/></pattern></defs><rect x="20" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><text x="40.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">A</text><rect x="60" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><text x="80.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">A</text><rect x="100" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">A</text><rect x="140" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><text x="160.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">B</text><rect x="180" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><text x="200.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">B</text><rect x="220" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="260" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="300" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><text x="320.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">C</text><rect x="340" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="380" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><text x="400.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">D</text><rect x="420" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><text x="440.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">D</text><rect x="460" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="500" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><text x="520.0" y="55.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">E</text><rect x="540" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="580" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="620" y="30" width="40" height="40" fill="#fff" stroke="#000" stroke-width="2"/><text x="20" y="22" font-size="12" text-anchor="start" font-weight="normal" fill="#000">letters = taken, blank = free</text><text x="260" y="90" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">hole: 2</text><text x="360" y="90" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">1</text><text x="480" y="90" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">1</text><text x="600" y="90" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">3</text><rect x="20" y="112" width="200" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="131.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">a bus needs 4 bays in a row</text><text x="470" y="135" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">7 bays free, no room for the bus: fragmentation</text></svg><p>A good lot office fits new vehicles into the holes, like the old Windows defrag. Over years it can still lose: the program seems to use more memory than it does. Two ways out, says the video, for the rare day you need them.</p><table class="t"><tr><th>Way out</th><th>What it is</th><th>Here</th></tr><tr><td>a different lot office</td><td>jemalloc as the global allocator: one dependency and a <code>#[global_allocator]</code> line. Rust's default once; it and Windows do not always get along, so Rust now uses the platform's. On LibreQoS (Linux queues read about every millisecond) it gave a big improvement.</td><td>not run: the crate is not on this PC</td></tr><tr><td>an arena</td><td>ask once for one big block and do everything inside it. Embedded boards live like this.</td><td>run below</td></tr></table><div class="scene"><h3>A block of bays, rented up front</h3><p>bumpalo: the limit is 8K, as for a small board; with the collections feature even a String and a Vec live inside.</p><div class="lbl">WRITTEN (arena_demo/src/main.rs)</div><div class="code">fn main() {
+    let arena = Bump::new();
+    arena.set_allocation_limit(Some(8 * 1024)); // 8K, as for a small embedded board
+
+    let x = arena.alloc(42u64);
+    let name = BumpString::from_str_in(&quot;laser&quot;, &amp;arena); // needs the &quot;collections&quot; feature
+    let mut layers = BumpVec::new_in(&amp;arena);
+    for n in 1..=5 {
+        layers.push(n);
+    }
+    println!(&quot;x = {x}, name = {name}, layers = {layers:?}&quot;);
+    println!(&quot;arena holds {} bytes&quot;, arena.allocated_bytes());
+
+    // ask for more than the limit allows
+    match arena.try_alloc_slice_fill_copy(10_000, 0u8) {
+        Ok(_) =&gt; println!(&quot;10,000 bytes more: ok&quot;),
+        Err(e) =&gt; println!(&quot;10,000 bytes more: refused ({e})&quot;),
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p arena_demo
+x = 42, name = laser, layers = [1, 2, 3, 4, 5]
+arena holds 448 bytes
+10,000 bytes more: refused (memory allocation failed)</div><p>Nothing is freed one by one: the whole block goes when the arena goes. That also ends the circles of Book 11: inside the block anything may point at anything.</p></div><div class="scene"><h3>Nobody checks out of a rented block</h3><div class="lbl">WRITTEN (arena_demo/src/bin/no_drop.rs)</div><div class="code">fn main() {
+    {
+        let _boxed = Box::new(Loud(&quot;the boxed one&quot;));
+        let arena = Bump::new();
+        let _in_arena = arena.alloc(Loud(&quot;the one in the arena&quot;));
+        println!(&quot;end of the block: the arena goes away&quot;);
+    }
+    println!(&quot;end of main&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p arena_demo --bin no_drop
+end of the block: the arena goes away
+Dropping the boxed one
+end of main</div><p>The big downside: Drop never runs for what lives in a bump arena. Never park a file handle there.</p></div><div class="scene"><h3>Numbered bays with a VACANT sign</h3><p>A slab: like a HashMap with numbered slots. Libraries you already used keep one inside.</p><div class="lbl">WRITTEN (arena_demo/src/bin/slab.rs)</div><div class="code">fn main() {
+    let mut devices = Slab::with_capacity(4);
+    let x = devices.insert(&quot;axis X&quot;);
+    let z = devices.insert(&quot;axis Z&quot;);
+    let laser = devices.insert(&quot;laser&quot;);
+    println!(&quot;keys: x {x}, z {z}, laser {laser}&quot;);
+
+    devices.remove(z);
+    println!(&quot;removed z: {} in use, slot {z} vacant&quot;, devices.len());
+
+    let recoater = devices.insert(&quot;recoater&quot;);
+    println!(&quot;recoater got key {recoater}: the vacant slot, nothing moved&quot;);
+    println!(&quot;x is still {} at key {x}&quot;, devices[x]);
+
+    // past the capacity asked for
+    devices.insert(&quot;plate&quot;);
+    devices.insert(&quot;gas flow&quot;);
+    println!(&quot;{} in use, capacity now {}&quot;, devices.len(), devices.capacity());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p arena_demo --bin slab
+keys: x 0, z 1, laser 2
+removed z: 2 in use, slot 1 vacant
+recoater got key 1: the vacant slot, nothing moved
+x is still axis X at key 0
+5 in use, capacity now 8</div><p>Removing z did not shift anything: slot 1 just got the sign, and the recoater took it. The last line is not in the video: this slab grows past the capacity asked for.</p></div><div class="mentor"><b>The Old Mechanic:</b> A whirlwind tour on purpose. Know they are there; Rust scales down to the smallest board.</div><div class="mentor"><b>On the PLC panel:</b> A PLC is an arena all its life: every data block sized at download, nothing freed one by one. That is why a PLC never fragments.</div><div class="chap"><div class="num">The Freight Dock · Chapter 2</div><h1>Gaps on the pallet</h1><div class="video">video 2.4.12 · 4.11 Packing, Reordering &amp; Mangling (5:26)</div><p class="story">Three crates, three bytes, said the delivery note. The pallet came back four bytes long. &#x27;The loader leaves a gap,&#x27; said the Old Mechanic, &#x27;so the next pallet starts on a line the forklift can reach fast.&#x27;</p></div><div class="scene"><h3>How big is it really?</h3><p>From his book Rust Brain Teasers:</p><div class="lbl">WRITTEN (packing_demo/src/main.rs)</div><div class="code">struct ThreeBytes {
+    a: u16,
+    b: u8,
+}
+
+struct FourBytes {
+    a: u32,
+}
+
+#[repr(packed)]
+struct ThreeBytesPacked {
+    a: u16,
+    b: u8,
+}
+
+fn main() {
+    println!(&quot;OneByte          {}&quot;, size_of::&lt;OneByte&gt;());
+    println!(&quot;TwoBytes         {}&quot;, size_of::&lt;TwoBytes&gt;());
+    println!(&quot;ThreeBytes       {}&quot;, size_of::&lt;ThreeBytes&gt;());
+    println!(&quot;FourBytes        {}&quot;, size_of::&lt;FourBytes&gt;());
+    println!(&quot;ThreeBytesPacked {}&quot;, size_of::&lt;ThreeBytesPacked&gt;());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p packing_demo
+OneByte          1
+TwoBytes         2
+ThreeBytes       4
+FourBytes        4
+ThreeBytesPacked 3</div></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1.5"/></pattern></defs><text x="20" y="25" font-size="13" text-anchor="start" font-weight="bold" fill="#000">ThreeBytes</text><rect x="140" y="5" width="50" height="34" fill="#fff" stroke="#000" stroke-width="2"/><text x="165.0" y="27.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">a</text><rect x="190" y="5" width="50" height="34" fill="#fff" stroke="#000" stroke-width="2"/><text x="215.0" y="27.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">a</text><rect x="240" y="5" width="50" height="34" fill="#fff" stroke="#000" stroke-width="2"/><text x="265.0" y="27.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">b</text><rect x="290" y="5" width="50" height="34" fill="url(#hatch)" stroke="#000" stroke-width="2"/><text x="370" y="27" font-size="12" text-anchor="start" font-weight="normal" fill="#000">4: one padding byte (hatched)</text><text x="20" y="85" font-size="13" text-anchor="start" font-weight="bold" fill="#000">packed</text><rect x="140" y="65" width="50" height="34" fill="#fff" stroke="#000" stroke-width="2"/><text x="165.0" y="87.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">a</text><rect x="190" y="65" width="50" height="34" fill="#fff" stroke="#000" stroke-width="2"/><text x="215.0" y="87.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">a</text><rect x="240" y="65" width="50" height="34" fill="#fff" stroke="#000" stroke-width="2"/><text x="265.0" y="87.0" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">b</text><text x="370" y="87" font-size="12" text-anchor="start" font-weight="normal" fill="#000">3: no gap, slower to reach</text></svg><p>Today's CPUs read aligned data much faster, so Rust quietly wastes a byte. Harmless, unless memory is tight, or the other end of a cable expects exactly three bytes. <code>#[repr(packed)]</code> removes the gap. For ordinary use, do not: at best slower, at worst things stop compiling the way you expect:</p><div class="scene"><h3>A reference into a packed pallet</h3><p>Not in the video:</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin packed_ref
+error[E0793]: reference to field of packed struct is unaligned
+  --&gt; packed_ref.rs:10:13
+   |
+10 |     let r = &amp;t.a;
+   |             ^^^^
+   |
+   = note: this struct is 1-byte aligned, but the type of this field may require higher alignment
+   = note: creating a misaligned reference is undefined behavior (even if that reference is never dereferenced)</div></div><p>The loader may also stack the crates in his own order. Usually you never notice; when the data comes from C or a cable, it must match theirs. <code>#[repr(C)]</code> keeps the order you wrote:</p><div class="scene"><h3>Who decides the order</h3><p>Not in the video:</p><div class="lbl">WRITTEN (packing_demo/src/bin/reorder.rs)</div><div class="code">struct RustOrder {
+    a: u8,
+    b: u32,
+    c: u8,
+}
+
+#[repr(C)]
+struct COrder {
+    a: u8,
+    b: u32,
+    c: u8,
+}
+
+fn main() {
+    println!(&quot;Rust order: size {:2}, a at {}, b at {}, c at {}&quot;, size_of::&lt;RustOrder&gt;(),
+             offset_of!(RustOrder, a), offset_of!(RustOrder, b), offset_of!(RustOrder, c));
+    println!(&quot;repr(C):    size {:2}, a at {}, b at {}, c at {}&quot;, size_of::&lt;COrder&gt;(),
+             offset_of!(COrder, a), offset_of!(COrder, b), offset_of!(COrder, c));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p packing_demo --bin reorder
+Rust order: size  8, a at 4, b at 0, c at 5
+repr(C):    size 12, a at 0, b at 4, c at 8</div><p>Rust put the u32 first and saved four bytes. repr(C) kept a, b, c and padded twice.</p></div><p>And the names. Inside the compiled file your function names are not your names: the yard writes its own job codes. Another language calling in must find the name on the door, so it is kept with no_mangle:</p><div class="scene"><h3>The job code and the name on the door</h3><p>Not in the video:</p><div class="lbl">WRITTEN (packing_demo/src/bin/names.rs)</div><div class="code">pub fn say_hello() {
+    println!(&quot;hello from a mangled name&quot;);
+}
+
+#[unsafe(no_mangle)] // edition 2024 spells it unsafe(...): you promise the name clashes with nothing
+pub extern &quot;C&quot; fn say_hello_c() {
+    println!(&quot;hello from a kept name&quot;);
+}
+
+fn main() {
+    say_hello();
+    say_hello_c();
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo rustc -p packing_demo --bin names -- --emit=asm   (then: the labels in names.s)
+_ZN5names9say_hello17hc352ac691b0149a1E:
+say_hello_c:
+$ cargo run -p packing_demo --bin names
+hello from a mangled name
+hello from a kept name</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin no_mangle_plain
+error: unsafe attribute used without unsafe
+ --&gt; no_mangle_plain.rs:2:3
+  |
+2 | #[no_mangle]
+  |   ^^^^^^^^^ usage of unsafe attribute
+  |
+help: wrap the attribute in `unsafe(...)`
+  |
+2 | #[unsafe(no_mangle)]
+   ... (rest of the message cut)</div><p>Edition 2024 writes <code>#[unsafe(no_mangle)]</code>: two functions with one kept name would clash, and that is your promise to keep.</p></div><div class="mentor"><b>The Old Mechanic:</b> Let the compiler pad, reorder and mangle. It knows better than I do. Turn them off on the boundaries only.</div><div class="mentor"><b>On the PLC panel:</b> CODESYS has the same switch: {attribute &#x27;pack_mode&#x27; := &#x27;1&#x27;} on a STRUCT that must match a fieldbus frame byte for byte.</div><div class="chap"><div class="num">The Freight Dock · Chapter 3</div><h1>The weighbridge ticket</h1><div class="video">video 2.4.13 · 4.12 From Bytes to Types (12:03)</div><p class="story">The weighbridge does not print sentences. It prints numbers, in a fixed order, on a narrow strip. &#x27;Bytes in, a type out,&#x27; said the Old Mechanic. &#x27;And a type in, bytes out, when the ticket goes to head office.&#x27;</p></div><p>Serde with a binary format (bincode) packs tightly. Sometimes you want even less: the data exactly as it sits in memory, straight to disk. The crate bytemuck does that, quickly, but not portably: Intel to ARM may differ (endianness is not handled).</p><div class="scene"><h3>Plain old data, straight to disk</h3><p>The video derives <code>Zeroable</code> and <code>Pod</code>; the derive crate is not on this PC, so here the two impls are written by hand: what the derive writes after checking there is no padding (chapter 2).</p><div class="lbl">WRITTEN (bytes_demo/src/main.rs)</div><div class="code">#[repr(C)] // fixed field order, no surprises (Book 12, chapter 2)
+#[derive(Clone, Copy, Debug)]
+struct OurData {
+    number: u16,
+    tag: [u8; 8],
+}
+
+// What #[derive(Zeroable, Pod)] would write (the derive also checks there is no padding).
+// SAFETY: all fields are plain numbers, any bit pattern is valid, u16 + [u8; 8] = 10 bytes with no padding.
+unsafe impl Zeroable for OurData {}
+unsafe impl Pod for OurData {}
+
+fn tag(s: &amp;[u8]) -&gt; [u8; 8] {
+    let mut t = [0u8; 8];
+    t[..s.len()].copy_from_slice(s);
+    t
+}
+
+fn main() {
+    let some_data = vec![
+        OurData { number: 1, tag: tag(b&quot;hello&quot;) },
+        OurData { number: 2, tag: tag(b&quot;world&quot;) },
+    ];
+
+    let bytes: &amp;[u8] = bytemuck::cast_slice(&amp;some_data); // no copy: the same memory, seen as bytes
+    std::fs::write(&quot;data.bin&quot;, bytes).unwrap();
+    println!(&quot;wrote {} bytes: {:?}&quot;, bytes.len(), bytes);
+
+    let bytes = std::fs::read(&quot;data.bin&quot;).unwrap();
+    let back: &amp;[OurData] = bytemuck::cast_slice(&amp;bytes);
+    println!(&quot;{back:?}&quot;);
+    println!(&quot;tag 1 as text: {}&quot;, String::from_utf8_lossy(&amp;back[0].tag).trim_end_matches(&#x27;\0&#x27;));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p bytes_demo
+wrote 20 bytes: [1, 0, 104, 101, 108, 108, 111, 0, 0, 0, 2, 0, 119, 111, 114, 108, 100, 0, 0, 0]
+[OurData { number: 1, tag: [104, 101, 108, 108, 111, 0, 0, 0] }, OurData { number: 2, tag: [119, 111, 114, 108, 100, 0, 0, 0] }]
+tag 1 as text: hello</div><p><code>cast_slice</code> copies nothing: the same memory, seen as bytes. 104 101 108 108 111 is 'hello' in ASCII; 32 would be a space. Pod = plain old data: a promise that any bit pattern is a valid value.</p></div><p>Or write the ticket's layout yourself, a protocol: the number as two bytes, little-endian; then the text the way a String keeps it, its length first (8 bytes), then the characters.</p><div class="scene"><h3>Our own ticket format</h3><div class="lbl">WRITTEN (bytes_demo/src/bin/protocol.rs)</div><div class="code">fn main() {
+    let a = OurData { number: 12, tag: &quot;Hello World&quot;.to_string() };
+
+    // write it
+    let mut file = File::create(&quot;bytes.bin&quot;).unwrap();
+    let written = file.write(&amp;a.number.to_le_bytes()).unwrap();
+    assert_eq!(written, 2);
+    let len = a.tag.len() as u64;
+    let written = file.write(&amp;len.to_le_bytes()).unwrap();
+    assert_eq!(written, 8);
+    let written = file.write(a.tag.as_bytes()).unwrap();
+    assert_eq!(written, a.tag.len());
+    drop(file);
+
+    // read it back
+    let bytes = std::fs::read(&quot;bytes.bin&quot;).unwrap();
+    println!(&quot;bytes.bin is {} bytes: {:?}&quot;, bytes.len(), bytes);
+    let number = u16::from_le_bytes(bytes[0..2].try_into().unwrap());
+    let length = u64::from_le_bytes(bytes[2..10].try_into().unwrap());
+    let tag = std::str::from_utf8(&amp;bytes[10..(10 + length as usize)]).unwrap();
+    let back = OurData { number, tag: tag.to_string() };
+    println!(&quot;{back:?}&quot;);
+
+    // note: the same number in the other byte orders
+    println!(&quot;12 little-endian {:?}, big-endian {:?}, native {:?}&quot;, 12u16.to_le_bytes(), 12u16.to_be_bytes(), 12u16.to_ne_bytes());
+    println!(&quot;as JSON it would be {} bytes&quot;, r#&quot;{&quot;number&quot;:12,&quot;tag&quot;:&quot;Hello World&quot;}&quot;#.len());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p bytes_demo --bin protocol
+bytes.bin is 21 bytes: [12, 0, 11, 0, 0, 0, 0, 0, 0, 0, 72, 101, 108, 108, 111, 32, 87, 111, 114, 108, 100]
+OurData { number: 12, tag: &quot;Hello World&quot; }
+12 little-endian [12, 0], big-endian [0, 12], native [12, 0]
+as JSON it would be 33 bytes</div><p>The last two lines are not in the video: the byte orders side by side, and what the same record costs as JSON. <code>try_into().unwrap()</code> panics if the slice is the wrong size; <code>?</code> would hand the error up.</p></div><div class="scene"><h3>He forgot Debug</h3><p>The video: the right message, a long detour, then the right answer again.</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin no_debug_print
+error[E0277]: `OurData` doesn&#x27;t implement `Debug`
+ --&gt; no_debug_print.rs:9:15
+  |
+9 |     println!(&quot;{a:?}&quot;);
+  |               ^^^^^ `OurData` cannot be formatted using `{:?}` because it doesn&#x27;t implement `Debug`
+  |
+  = help: the trait `Debug` is not implemented for `OurData`
+  = note: add `#[derive(Debug)]` to `OurData` or manually `impl Debug for OurData`
+help: consider annotating `OurData` with `#[derive(Debug)]`
+  |
+   ... (rest of the message cut)</div></div><svg viewBox="0 0 700 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="15" width="330" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="185.0" y="42.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">JSON</text><text x="185.0" y="59.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">{&quot;number&quot;:12,&quot;tag&quot;:&quot;Hello World&quot;}</text><text x="185.0" y="76.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">33 bytes</text><rect x="370" y="15" width="310" height="80" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="525.0" y="42.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">our ticket</text><text x="525.0" y="59.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">[12, 0, 11, 0 x7, H e l l o ...]</text><text x="525.0" y="76.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">21 bytes</text></svg><p>The price: you write the reader and the writer. The reward: no wasted space. When you control both ends, a one-byte record type and 123 in one byte beat thirty or forty bytes of JSON. For devices that report over thin links, save the bandwidth. Module 5 builds exactly that.</p><div class="mentor"><b>The Old Mechanic:</b> Big-endian, little-endian, native: decide on paper which end of the truck unloads first, then write it down in the protocol.</div><div class="mentor"><b>On the PLC panel:</b> Modbus registers are big-endian 16-bit words, and every PLC programmer has swapped bytes at least once. to_be_bytes and from_be_bytes are that swap, named.</div><div class="chap"><div class="num">The Freight Dock · Chapter 4</div><h1>The border post</h1><div class="video">video 2.4.14 · 4.13 Safely Interacting with Other Languages &amp; Surprise: Memory Leaks are Safe! (17:09)</div><p class="story">Trucks from other countries arrive every day. Their papers are in another language and the yard&#x27;s inspectors cannot check what is inside. &#x27;So we let them in,&#x27; said the Old Mechanic, &#x27;through the border post, with the papers checked by hand, and we sign for it.&#x27;</p></div><p>FFI, the foreign function interface. C is the common road language: almost every language can compile to a C-style library with a header. The video's c_rust project: a one-line C library, <code>double_it</code>.</p><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="190" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="40.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">build.rs</text><text x="115.0" y="57.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">runs before the build</text><line x1="212" y1="45" x2="270" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="241.0" y="35" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">cc</text><rect x="275" y="20" width="170" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="360.0" y="40.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">crust.c, greet.c</text><text x="360.0" y="57.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">compiled, linked in</text><line x1="447" y1="45" x2="505" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="510" y="20" width="170" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="595.0" y="40.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">ffi_demo.exe</text><text x="595.0" y="57.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Rust + C in one</text><text x="350" y="110" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">build dependencies exist only while building; cc brings a C compiler driver</text><text x="350" y="132" font-size="11" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">(here it found the MSVC compiler the Rust toolchain already needs)</text></svg><div class="scene"><h3>Both ways across the border</h3><p>The C side, in <code>crust.c</code> and <code>greet.c</code>:</p><div class="lbl">WRITTEN (ffi_demo/src/crust.c)</div><div class="code">// a tiny C library: one function
+int double_it(int x) {
+    return x * 2;
+}</div><div class="lbl">WRITTEN (ffi_demo/src/greet.c)</div><div class="code">// C that calls back into Rust: hello() is written in Rust (main.rs)
+void hello(const char *name);
+
+void c_says_hello(void) {
+    hello(&quot;from C&quot;);
+}</div><div class="lbl">WRITTEN (ffi_demo/src/main.rs)</div><div class="code">// 2.4.14: calling C from Rust, and C calling Rust, in one program.
+use std::ffi::{CStr, c_char};
+
+// the C functions, declared by hand (bindgen could write this from the C header)
+unsafe extern &quot;C&quot; {
+    fn double_it(x: i32) -&gt; i32;
+    fn c_says_hello();
+}
+
+// the same function ported to Rust, to test one against the other
+mod rust {
+    pub fn double_it(x: i32) -&gt; i32 {
+        x * 2
+    }
+}
+
+/// Called from C.
+///
+/// # Safety
+///
+/// `name` must point to a valid, zero-terminated C string.
+#[unsafe(no_mangle)]
+pub unsafe extern &quot;C&quot; fn hello(name: *const c_char) {
+    let name_cstr = unsafe { CStr::from_ptr(name) }; // the C part: trust the pointer
+    let name = name_cstr.to_str().unwrap(); // from here on: safe Rust
+    println!(&quot;Hello {name}&quot;);
+}
+
+fn main() {
+    let from_c = unsafe { double_it(21) };
+    println!(&quot;C says {from_c}, Rust says {}&quot;, rust::double_it(21));
+    unsafe { c_says_hello() };
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn same_answer() {
+        for x in [0, 1, -7, 1000] {
+            assert_eq!(unsafe { double_it(x) }, rust::double_it(x));
+        }
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p ffi_demo
+C says 42, Rust says 42
+Hello from C</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo test -p ffi_demo --bin ffi_demo
+running 1 test
+test test::same_answer ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</div><p>Every call into C is unsafe: not Rust being snarky about C, just that Rust cannot check a language without its rules. A C string is memory up to the first zero; <code>CStr::from_ptr</code> trusts the pointer (the unsafe part), <code>to_str</code> brings you back into safe Rust. The video calls Rust from a separate C program; here C and Rust share one program, the same crossing in both directions.</p></div><div class="scene"><h3>The border post&#x27;s new rules (edition 2024)</h3><p>Not in the video:</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin extern_plain
+error: extern blocks must be unsafe
+ --&gt; extern_plain.rs:2:1
+  |
+2 | / extern &quot;C&quot; {
+3 | |     fn double_it(x: i32) -&gt; i32;
+4 | | }
+  | |_^</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin call_no_unsafe
+error[E0133]: call to unsafe function `double_it` is unsafe and requires unsafe block
+ --&gt; call_no_unsafe.rs:7:20
+  |
+7 |     println!(&quot;{}&quot;, double_it(21));
+  |                    ^^^^^^^^^^^^^ call to unsafe function
+  |
+  = note: consult the function&#x27;s documentation for information on how to avoid undefined behavior</div></div><div class="scene"><h3>More than half an i32</h3><div class="lbl">WRITTEN (ffi_demo/src/bin/overflow.rs)</div><div class="code">fn main() {
+    let big = std::hint::black_box(i32::MAX / 2 + 1); // 1073741824, hidden from the compiler
+    println!(&quot;C:          {}&quot;, unsafe { double_it(big) });
+    println!(&quot;checked:    {:?}&quot;, big.checked_mul(2));
+    println!(&quot;wrapping:   {}&quot;, big.wrapping_mul(2));
+    println!(&quot;plain Rust: {}&quot;, big * 2);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p ffi_demo --bin overflow
+C:          -2147483648
+checked:    None
+wrapping:   -2147483648
+
+thread &#x27;main&#x27; panicked at ffi_demo\src\bin\overflow.rs:11:32:
+attempt to multiply with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)</div><p>C wraps and gives a wrong answer without a word; Rust in a debug build stops. <code>checked_mul</code> and <code>wrapping_mul</code> say what you want. <code>black_box</code> is not in the video: with the number in plain sight, the gate refuses to build at all:</p></div><div class="scene"><h3></h3><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin overflow_const
+error: this arithmetic operation will overflow
+ --&gt; overflow_const.rs:7:32
+  |
+7 |     println!(&quot;plain Rust: {}&quot;, big * 2);
+  |                                ^^^^^^^ attempt to compute `1073741824_i32 * 2_i32`, which would overflow
+  |
+  = note: `#[deny(arithmetic_overflow)]` on by default</div></div><p>Writing the declarations by hand is fine for one line. bindgen reads a C header and writes them for you (it needs the LLVM tools; not run here). Many crates on crates.io are exactly that: a wrapper around a library in another language, sometimes with a friendlier face.</p><div class="scene"><h3>Rust for a C or Go program</h3><p>The other direction: a library crate built as a static library.</p><div class="lbl">WRITTEN (rust_c/Cargo.toml)</div><div class="code">[package]
+name = &quot;rust_c&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2024&quot;
+
+[lib]
+crate-type = [&quot;staticlib&quot;] # a .lib / .a that a C (or Go) program links in; &quot;cdylib&quot; for a .dll / .so
+
+[dependencies]
+libc = &quot;0.2&quot;</div><div class="lbl">WRITTEN (rust_c/src/lib.rs)</div><div class="code">// 2.4.14: Rust for a C program to call. The header is one line: void hello(char *name);
+use std::ffi::CStr;
+
+/// # Safety
+///
+/// Use a valid C string.
+#[unsafe(no_mangle)]
+pub unsafe extern &quot;C&quot; fn hello(name: *const libc::c_char) {
+    let name_cstr = unsafe { CStr::from_ptr(name) };
+    let name = name_cstr.to_str().unwrap();
+    println!(&quot;Hello {name}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build -p rust_c
+target/debug/rust_c.lib  12,065,490 bytes</div><p>The header is one line, <code>void hello(char *name);</code>. A C program links rust_c.lib (.a on Linux); Go does it through cgo, a few microseconds per call. A Rust speed-up inside a Go codebase: no shame. cbindgen writes the header for you. (Go and cbindgen not run here.)</p></div><p>And the surprise the video ends on: a memory leak is not unsafe. Rust never promised there would be none.</p><div class="scene"><h3>Abandoned, legally</h3><p>No unsafe anywhere in this file:</p><div class="lbl">WRITTEN (ffi_demo/src/bin/leak.rs)</div><div class="code">fn main() {
+    let _kept = Loud(&quot;the normal one&quot;);
+    std::mem::forget(Loud(&quot;the forgotten one&quot;)); // never dropped, never freed
+    let forever: &amp;&#x27;static mut Loud = Box::leak(Box::new(Loud(&quot;the leaked box&quot;)));
+    forever.0 = &quot;the leaked box, changed&quot;; // a &#x27;static reference, good till the program ends
+    println!(&quot;end of main&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p ffi_demo --bin leak
+end of main
+Dropping the normal one</div><p><code>std::mem::forget</code> and <code>Box::leak</code> are safe functions: sometimes you hand ownership to someone who will never give it back. He thinks forget should be unsafe; it was decided otherwise. With Drop and reference counting you only leak with effort, or a circle.</p></div><div class="mentor"><b>The Old Mechanic:</b> Rewrite in Rust only for a reason: nobody maintains the C, you want to extend it, or you are afraid of what it does. Otherwise call it, and test the two against each other.</div><div class="mentor"><b>On the PLC panel:</b> A CODESYS library written in C (a SysLib, an external function) is the same border post: the runtime trusts the papers.</div><div class="chap"><div class="num">Side page</div><h1>The review sheet and the quiz</h1><p class="story">At the end of the module a clipboard hung by the door: one sheet per lesson, a few lines each, and a test at the bottom.</p></div><table class="t"><tr><th>Item</th><th>What it is</th><th>In this book series</th></tr><tr><td>2.4.15 Module 4 Review (PDF, 14 pages)</td><td>one page per lesson 4.0 to 4.13: a summary, takeaways, key words</td><td>Books 10, 11 and 12</td></tr><tr><td>2.4.16 Module 4 Quiz</td><td>the module's questions</td><td>not opened: yours</td></tr></table><p>Two slips on the sheet: it spells jemalloc 'Gem Allocator' (that is how it sounds in the video), and for lesson 4.12 it guesses the crate was really 'bytes'. It was not: the video adds bytemuck, and that is what ran in chapter 3 here.</p><div class="chap"><div class="num">Notes from the road</div><h1>Where today's road differs from the video</h1></div><table class="t"><tr><th>In the video</th><th>Today (Rust 1.96, edition 2024, this PC)</th><th>Ch</th></tr><tr><td>jemallocator as the global allocator</td><td>not in this PC's crate cache: not run</td><td>1</td></tr><tr><td>the slab complains past its capacity</td><td>slab 0.4 grew: 5 in use, capacity 8</td><td>1</td></tr><tr><td>(not shown)</td><td>over the bump limit: try_alloc gives 'memory allocation failed', no crash</td><td>1</td></tr><tr><td>#[repr(packed)] may stop things compiling</td><td>a reference to a packed field: E0793</td><td>2</td></tr><tr><td>(not shown)</td><td>u8, u32, u8: 8 bytes in Rust's order (u32 first), 12 with repr(C)</td><td>2</td></tr><tr><td>#[no_mangle]</td><td>edition 2024 wants #[unsafe(no_mangle)]</td><td>2, 4</td></tr><tr><td>bytemuck with features = ["derive"]</td><td>bytemuck_derive not cached: unsafe impl Zeroable / Pod by hand</td><td>3</td></tr><tr><td>extern "C" { ... }</td><td>edition 2024 wants unsafe extern "C" { ... }</td><td>4</td></tr><tr><td>the Rust version crashes past half an i32</td><td>with a constant the build fails (deny arithmetic_overflow); hidden, it panics</td><td>4</td></tr><tr><td>a C program and a Go program call Rust</td><td>C calls Rust inside one program; the staticlib builds (12 MB debug); Go not run</td><td>4</td></tr></table><div class="chap"><div class="num">Closing time</div><h1>What the yard knows now</h1><p class="story">Three books on one lot. Arun walked it a last time: the workbench, the bays, the crane's board, the road train gone, the rented block cleared at once, a pallet with its one gap, a ticket of numbers, and the border post. 'Your foundations are in place,' said the Old Mechanic. 'Next we build one thing that uses all of it.' That is Module 5.</p></div><table class="t"><tr><th>rcnc, stage S7 (bits on the wire)</th><th>From today</th></tr><tr><td>the 1 ms cycle allocates nothing: buffers set up at start, an arena if needed</td><td>ch 1</td></tr><tr><td>CiA 402 controlword 0x6040 and statusword 0x6041 as #[repr(C)] structs that match the frame</td><td>ch 2</td></tr><tr><td>telemetry frames as our own little-endian ticket, not JSON</td><td>ch 3</td></tr><tr><td>one extern "C" function for the LinuxCNC side, # Safety written, tested against the Rust port</td><td>ch 4</td></tr></table><div class="wisdom">Inside the yard, let Rust decide. At the border, decide everything yourself, and write it down.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>memory fragmentation</td><td>free memory in many small holes that big requests do not fit</td><td>1</td></tr><tr><td>global allocator, <code>#[global_allocator]</code></td><td>the one allocator the whole program uses</td><td>1</td></tr><tr><td>jemalloc</td><td>an allocator built for long-running programs</td><td>1</td></tr><tr><td>arena</td><td>one big block asked for once; allocations happen inside it</td><td>1</td></tr><tr><td>bump arena, bumpalo</td><td>an arena that only moves forward; freed all at once</td><td>1</td></tr><tr><td>allocation limit</td><td>the most an arena may grow to</td><td>1</td></tr><tr><td>slab</td><td>numbered slots; a removed one is vacant and reused</td><td>1</td></tr><tr><td>alignment</td><td>data placed on addresses the CPU reads fastest</td><td>2</td></tr><tr><td>padding</td><td>bytes the compiler adds to keep fields aligned</td><td>2</td></tr><tr><td><code>size_of</code></td><td>how many bytes a type takes</td><td>2</td></tr><tr><td><code>#[repr(packed)]</code></td><td>no padding</td><td>2</td></tr><tr><td><code>#[repr(C)]</code></td><td>fields in the written order, laid out like C</td><td>2</td></tr><tr><td>field reordering</td><td>the compiler choosing the order of fields</td><td>2</td></tr><tr><td><code>offset_of!</code></td><td>where a field starts inside a struct</td><td>2</td></tr><tr><td>name mangling</td><td>the compiler's own names for functions in the binary</td><td>2</td></tr><tr><td><code>#[unsafe(no_mangle)]</code></td><td>keep a function's name as written</td><td>2, 4</td></tr><tr><td>serialisation</td><td>turning data into bytes and back</td><td>3</td></tr><tr><td>bincode</td><td>a tight binary format for serde</td><td>3</td></tr><tr><td>bytemuck</td><td>a crate that views plain data as bytes and back</td><td>3</td></tr><tr><td><code>Pod</code>, <code>Zeroable</code></td><td>plain old data / may be all zeros</td><td>3</td></tr><tr><td><code>cast_slice</code></td><td>the same memory as a slice of another type, no copy</td><td>3</td></tr><tr><td>endianness</td><td>the order of bytes in a number: big, little, native</td><td>3</td></tr><tr><td><code>to_le_bytes</code>, <code>from_le_bytes</code></td><td>a number to little-endian bytes and back</td><td>3</td></tr><tr><td>protocol</td><td>an agreed layout of bytes</td><td>3</td></tr><tr><td>FFI</td><td>the foreign function interface: calls between languages</td><td>4</td></tr><tr><td><code>unsafe extern &quot;C&quot;</code></td><td>declare functions that live in C</td><td>4</td></tr><tr><td>build.rs</td><td>a script cargo compiles and runs before the build</td><td>4</td></tr><tr><td>build dependency</td><td>a crate used only while building, like cc</td><td>4</td></tr><tr><td>bindgen / cbindgen</td><td>C header to Rust declarations / Rust to a C header</td><td>4</td></tr><tr><td><code>CStr</code>, <code>CString</code>, <code>c_char</code></td><td>C strings: zero-terminated text</td><td>4</td></tr><tr><td><code>crate-type</code>: staticlib, cdylib</td><td>build a library other languages link</td><td>4</td></tr><tr><td>overflow</td><td>a result too big for its type: Rust panics in debug, C wraps</td><td>4</td></tr><tr><td><code>checked_mul</code>, <code>wrapping_mul</code></td><td>say what happens on overflow</td><td>4</td></tr><tr><td><code>std::mem::forget</code>, <code>Box::leak</code></td><td>safe ways to leak on purpose</td><td>4</td></tr></table></body></html>

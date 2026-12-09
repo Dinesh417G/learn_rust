@@ -1,0 +1,2 @@
+$ cargo build -p rust_c
+target/debug/rust_c.lib  12,065,490 bytes

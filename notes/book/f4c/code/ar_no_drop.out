@@ -1,0 +1,4 @@
+$ cargo run -p arena_demo --bin no_drop
+end of the block: the arena goes away
+Dropping the boxed one
+end of main

@@ -1,0 +1,8 @@
+$ cargo run -p corners --bin call_no_unsafe
+error[E0133]: call to unsafe function `double_it` is unsafe and requires unsafe block
+ --> call_no_unsafe.rs:7:20
+  |
+7 |     println!("{}", double_it(21));
+  |                    ^^^^^^^^^^^^^ call to unsafe function
+  |
+  = note: consult the function's documentation for information on how to avoid undefined behavior
