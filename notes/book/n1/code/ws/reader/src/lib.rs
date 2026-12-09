@@ -1,4 +1,4 @@
-//! 3.1.4: four ways to count the lines of a file. Each returns the count; the bins time them.
+//! 3.1.4: ways to count the lines of a file (three from the video, two not). Each returns the count; main times them.
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 

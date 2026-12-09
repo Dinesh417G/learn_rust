@@ -24,3 +24,8 @@ Steps:
 5. Book 15: one chapter per lesson (1.1 folds into 1.0), Review side page, road-today table, rcnc S7 mapping,
    word garage. Rendered to `books/15_foundations_next_steps_<name>.pdf`, checked, sent.
 6. Bookkeeping (INDEX.md, this plan, memory, PROGRESS Hook + log), commit, push. No ticks.
+
+DONE 2026-12-09 (evening, on the student's "okay finish it ... finish the book 15"): captures 3.1.2-3.1.5 (+ a patch
+for 3.1.1), Review PDF read, notes `n1/notes.md`, real runs `n1/code` (ws_run.py: proto, ack, queue, diet, read,
+adapter), book `books/15_foundations_next_steps_return_road.pdf` (22 pages, The Return Road). Not run: the nightly
+build-std step and cargo bloat (neither installed; downloads wait for the student's word). No ticks.

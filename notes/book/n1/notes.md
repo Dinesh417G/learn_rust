@@ -100,6 +100,19 @@ what I checked on today's Rust that the video does not say, or says differently.
   procedural macros).
 - The recap: s minimal, z smallish, strip (good anyway) 506, LTO 400-something, codegen 424, panic abort 335, and
   rebuilding std 175. Then look for bloat and trim what you use.
+- (note, real runs `diet.out`, this book's collector (with the ACK code), each step keeping the ones above:
+  default release 359,424 bytes; s 337,408; z 334,336; strip 334,848 (512 bytes BIGGER: on Windows the debug info
+  lives in a separate .pdb file, so there is little to strip from the .exe); LTO 281,600; codegen-units 1 276,480;
+  panic abort 242,688. Already smaller than his 510K start: sysinfo has had its default features (rayon) off since
+  Book 13. First builds took 11-15 s each on 12 cores.)
+- (note, `panic.out`: with `panic = "abort"` the panic message is STILL printed (the panic hook runs before the
+  abort); what is gone is the unwinding: the `Drop` that prints "laser off" never runs, and the exit code is
+  0xC0000409 instead of 101. Only the nightly std rebuilt with panic-immediate-abort removes the message.)
+- (note, `diet_tree.out`: there is no rand_chacha today. uuid 1.26 pulls rand 0.10, which pulls chacha20: the same
+  culprit under a new name. rayon is not in the tree at all. `collector_noid` (the same collector without the uuid
+  crate) weighs 9-12K less at every step (233,472 at the end): today's rand is smaller than his "another 50K".)
+- (note, `diet_tools.out`: cargo-bloat and the nightly toolchain are not installed on this PC: the 175K step and the
+  bloat report were not run. Installing them is a download: the student's word first.)
 
 ## 3.1.4 1.3 Optimizing File Reading (6:56)
 - One of Rust's claims to fame: ripgrep, by BurntSushi: like grep, but blazingly fast; Microsoft (VS Code's search),
@@ -120,6 +133,13 @@ what I checked on today's Rust that the video does not say, or says differently.
   while inefficiently splitting into lines. A needle-in-a-haystack search over the mapped bytes, split into threads
   and iterated in parallel, came close to 300 ms in his tests (no exact number: it varies widely). mmap opens the door
   to every optimization of the Ultimate Rust series.
+- (note, real runs `read.out`, `read_mem.out`: no War and Peace download; `make_text` writes made-up words: 66,000
+  lines, 2.9 MB, and 10 million lines, 1.04 GB, both in 3 s. Small file: everything 1-11 ms, debug or release. Big
+  file, release, three runs: read_to_string 540-583 ms, BufReader 935-969, mmap + BufReader 944-973, mmap counting
+  bytes on one core 567-577, mmap + rayon on 12 cores 115-133. His order does not hold here: the file was just
+  written, so it sits in Windows' file cache, and this PC has the RAM. What decides the time is making a String for
+  every line (BufReader.lines() does, str.lines() only borrows). What decides the server question is memory: peak
+  private memory 1,043 MB for read_to_string, 0.8 MB for BufReader, 2.7-3.5 MB for the mmap ways.)
 
 ## 3.1.5 1.4 Adapting Files In Flight (14:09)
 - Foundations opened files as streams in async: marginally slower (it yields, a good citizen) but self-pacing: each
@@ -153,3 +173,23 @@ what I checked on today's Rust that the video does not say, or says differently.
   client's link is usually the slow part (unless on localhost). Each time the client is ready for a chunk, a read
   happens, the chunk passes the chain and is sent; when the client's TCP ACK comes back, everything waits for the next
   chunk. Thousands of these cost the server almost nothing: self-paced. Need full speed: hand it to a worker thread.
+- (note, real runs `adapter.out`: axum 0.8 has no StreamBody: `Body::from_stream(upper)`, as found in Book 9;
+  tokio-stream 0.1.19 needs its `io-util` feature for LinesStream. GET answers 200, content-type text/toml,
+  content-disposition attachment, transfer-encoding chunked, no content-length (the size is not known in advance): the
+  file in capitals, 241 bytes in, 241 out. Started in an empty folder: HTTP 404 "File not found: The system cannot
+  find the file specified. (os error 2)".)
+- (note, corners: without pin-project-lite, `self.stream.poll_next(cx)` on a pinned self is E0599 "no method named
+  poll_next found for struct LinesStream" with the advice "consider pinning the expression"; typing that advice in
+  gives E0507 "cannot move out of dereference of Pin<&mut ToUpper>". The macro's `project()` is the way through.)
+
+## 3.1.6 Review PDF (5 pages), 3.1.7 Quiz
+- One page per lesson: key concepts and takeaways. Nothing beyond the five videos. Its numbering skips 1.2: the
+  pages for the videos 1.2, 1.3, 1.4 say Lesson 1.3, 1.4, 1.5. It spells Tokio "Tokyo" and rand_chacha "round
+  cha-cha-cha", as the transcript heard it.
+- Page 1 (1.0): ACK = confirm receipt, retransmit if needed; TCP over UDP for two-way (NAT, firewalls), TCP a little
+  heavier; a binary protocol. Page 2 (1.1): commands back are bonus content in an attached text document. Page 3
+  (1.2): opt-level s/z, LTO, panic abort, cargo bloat (rand chacha, rayon), rebuilding std for size, a Pi Zero.
+  Page 4 (1.3): BufReader vs read-all, mmap = file mapped into virtual memory, zero copy, ripgrep is fast because of
+  mmap. Page 5 (1.4): stream adapters (uppercase in transit), pinning, pin-project-lite, the Stream trait names the
+  item type per poll, async is slower but self-pacing.
+- The quiz 3.1.7 was not opened: it is the student's.
