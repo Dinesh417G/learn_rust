@@ -1,0 +1,37 @@
+$ cargo run   (cafeteria, run 1)
+ORDER: polish dog
+zack receives an order for polish dog
+ORDER: caesar salad
+ORDER: onion soup
+ORDER: reuben sandwich
+alice receives an order for caesar salad
+zack sends a HotDog
+zack receives an order for onion soup
+Order Up! -> HotDog
+alice sends a Salad
+alice receives an order for reuben sandwich
+Order Up! -> Salad
+zack sends a Soup
+Order Up! -> Soup
+alice sends a Sandwich
+Order Up! -> Sandwich
+(exit code 0)
+
+$ cargo run   (cafeteria, run 2)
+ORDER: polish dog
+alice receives an order for polish dog
+ORDER: caesar salad
+ORDER: onion soup
+ORDER: reuben sandwich
+zack receives an order for caesar salad
+alice sends a HotDog
+alice receives an order for onion soup
+Order Up! -> HotDog
+zack sends a Salad
+zack receives an order for reuben sandwich
+Order Up! -> Salad
+alice sends a Soup
+Order Up! -> Soup
+zack sends a Sandwich
+Order Up! -> Sandwich
+(exit code 0)

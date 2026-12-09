@@ -1,0 +1,3 @@
+$ RUST_LOG=info puzzle_game   (the two streams read separately)
+standard output: 1 line(s): HERE
+standard error : 3 line(s)

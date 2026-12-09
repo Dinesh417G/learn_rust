@@ -1,0 +1,5 @@
+$ cargo run -q -p threads --bin spawn
+main: running on ThreadId(1)
+child: running on ThreadId(2)
+main: the child returned 42
+(exit code 0)

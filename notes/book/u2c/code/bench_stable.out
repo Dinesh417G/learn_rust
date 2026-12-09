@@ -1,0 +1,10 @@
+$ cargo bench -p snuggle_bench   (stable)
+error[E0554]: `#![feature]` may not be used on the stable release channel
+ --> snuggle_bench\benches\builtin.rs:2:1
+  |
+2 | #![feature(test)]
+  | ^^^^^^^^^^^^^^^^^
+For more information about this error, try `rustc --explain E0554`.
+error: could not compile `snuggle_bench` (bench "builtin") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+(exit code 101)

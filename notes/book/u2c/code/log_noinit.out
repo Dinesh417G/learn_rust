@@ -1,0 +1,3 @@
+$ RUST_LOG=info cargo run   (env_logger::init() removed)
+HERE
+(exit code 0)

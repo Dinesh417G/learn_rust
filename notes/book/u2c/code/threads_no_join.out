@@ -1,0 +1,6 @@
+$ cargo run -q -p threads --bin no_join
+child: tick 1
+child: tick 2
+child: tick 3
+main: leaving without join
+(exit code 0)

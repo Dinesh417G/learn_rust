@@ -1,0 +1,9 @@
+$ cargo run -q -p threads_channels
+Main thread: Processing the letter 'a'
+Main thread: Processing the letter 'b'
+Main thread: Processing the letter 'c'
+Main thread: Processing the letter 'd'
+Main thread: Processing the letter 'e'
+Main thread: Processing the letter 'f'
+Main thread: Exiting.
+(exit code 0)

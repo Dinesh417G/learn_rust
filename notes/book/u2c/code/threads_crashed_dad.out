@@ -1,0 +1,7 @@
+$ cargo run -q -p threads --bin crashed_dad
+thread '<unnamed>' (13116) panicked at threads\src\bin\crashed_dad.rs:5:5:
+the pot boiled over
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+join returned an error: true
+Dad messed up the spaghetti. Order pizza instead?
+(exit code 0)

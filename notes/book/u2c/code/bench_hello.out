@@ -1,0 +1,12 @@
+$ cargo bench -p hello   (the course's file, no criterion here)
+error[E0432]: unresolved import `criterion`
+ --> hello\benches\snuggle_speed.rs:1:5
+  |
+1 | use criterion::{black_box, criterion_group, criterion_main, Criterion};
+  |     ^^^^^^^^^ use of unresolved module or unlinked crate `criterion`
+  |
+  = help: if you wanted to use a crate named `criterion`, use `cargo add criterion` to add it to your `Cargo.toml`
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `hello` (bench "snuggle_speed") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+(exit code 101)

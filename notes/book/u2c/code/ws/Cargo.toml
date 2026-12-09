@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["testing", "logging", "threads_channels", "kitchen", "cafeteria", "hello", "puzzles", "puzzle_game", "snuggle_bench", "threads", "channels"]
+# The walk-through answers keep the course's package names (testing, frogger, threads_channels), so they
+# are standalone packages next to the workspace, built by ws_run.py.
+exclude = ["testing_done", "logging_done", "threads_channels_done"]

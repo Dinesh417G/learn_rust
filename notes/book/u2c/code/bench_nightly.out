@@ -1,0 +1,9 @@
+$ cargo +nightly bench -p snuggle_bench
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 3 tests
+test snuggle_2_loop     ... bench:           0.74 ns/iter (+/- 0.01)
+test snuggle_2_multiply ... bench:           0.74 ns/iter (+/- 0.02)
+test snuggle_2_shift    ... bench:           0.73 ns/iter (+/- 0.03)
+test result: ok. 0 passed; 0 failed; 0 ignored; 3 measured; 0 filtered out; finished in 0.64s
+(exit code 0)

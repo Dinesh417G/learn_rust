@@ -1,0 +1,13 @@
+$ cargo run -q -p channels --bin bounded
+   0 ms  cook: plate 1 ready, putting it on the pass
+   0 ms  cook: plate 2 ready, putting it on the pass
+   0 ms  cook: plate 3 ready, putting it on the pass
+   0 ms  cook: plate 4 ready, putting it on the pass
+ 300 ms  waiter: served plate 1
+ 300 ms  cook: plate 5 ready, putting it on the pass
+ 600 ms  waiter: served plate 2
+ 600 ms  cook: done
+ 901 ms  waiter: served plate 3
+1201 ms  waiter: served plate 4
+1501 ms  waiter: served plate 5
+(exit code 0)

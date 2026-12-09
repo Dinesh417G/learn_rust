@@ -1,0 +1,3 @@
+$ cargo run -q -p channels --bin std_mpsc
+["from A", "from B"]
+(exit code 0)

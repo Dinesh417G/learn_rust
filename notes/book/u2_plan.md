@@ -46,3 +46,11 @@ Five books, 18-22. Characters as before: Arun and the Old Mechanic.
   (ws_run.py). Finds: enums derive Default with `#[default]` (E0665 without); anyhow's backtrace works on stable with
   RUST_BACKTRACE=1 (video: nightly); `#[non_exhaustive]` E0004 seen from a downstream crate; `--no-fail-fast` runs the
   doc tests after a failure; a binary tested through `std::process::Command` + `CARGO_BIN_EXE_hello`. No ticks.
+- Book 20 DONE 2026-12-09: `books/20_ultimate_rust_2_hatch.pdf` (37 pages, 4 chapters + three walk-throughs at the
+  back + the Module 2 review side page, The Hatch: benchmark = the stopwatch on the dyno, log/env_logger = the
+  logbook (plumbing and tap), threads = two cooks in one kitchen, channel = the hatch between the bays). Notes
+  `notes/book/u2c/notes.md`, real runs `notes/book/u2c/code` (ws_run.py). Finds: criterion not run (not cached);
+  nightly `#[bench]` gives multiply/loop/shift the same ~0.74 ns (optimiser folds them alike); `#![feature]` E0554 on
+  stable; env_logger 0.11 timestamps in UTC; the course's puzzles lib still prints `HERE` on stdout; panic names the
+  thread's OS id; two threads 0.11 s vs 0.23 s; bounded(2) back pressure and a bounded(1) circle deadlock shown;
+  std mpsc Receiver has no clone (E0599); drop is a const fn with a Destruct bound. Review PDF slips listed. No ticks.

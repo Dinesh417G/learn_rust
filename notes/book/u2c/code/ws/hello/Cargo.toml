@@ -1,0 +1,10 @@
+[package]
+name = "hello"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+# (Book 20 copy: the course asks for criterion 0.3 as a dev-dependency with a [[bench]] for
+# benches/snuggle_speed.rs. criterion is not in this PC's offline cache and downloads wait for the
+# student's word, so those lines are left out here; the nightly built-in benchmark runs instead.)

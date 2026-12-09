@@ -1,0 +1,7 @@
+$ cargo run -q -p channels --bin deadlock
+alice: sending 1
+zack: sending 1
+zack: sending 2
+alice: sending 2
+main: nobody finished in 2 s - deadlock; both are blocked in send()
+(exit code 0, 2.4 s wall clock)

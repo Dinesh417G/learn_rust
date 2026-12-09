@@ -1,0 +1,16 @@
+--- library/core/src/mem/mod.rs (this PC's Rust source) ---
+ 941 | /// This function is not magic; it is literally defined as
+ 942 | ///
+ 943 | /// ```
+ 944 | /// pub fn drop<T>(_x: T) {}
+ 945 | /// ```
+     ...
+ 995 | #[inline]
+ 996 | #[stable(feature = "rust1", since = "1.0.0")]
+ 997 | #[rustc_const_unstable(feature = "const_destruct", issue = "133214")]
+ 998 | #[rustc_diagnostic_item = "mem_drop"]
+ 999 | pub const fn drop<T>(_x: T)
+1000 | where
+1001 |     T: [const] Destruct,
+1002 | {
+1003 | }

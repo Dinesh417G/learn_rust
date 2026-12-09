@@ -1,0 +1,28 @@
+$ cargo run
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+(exit code 0)
+
+$ RUST_LOG=info cargo run
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 4 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 3 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 2 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 1 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 0 energy left
+[2026-12-09T18:07:08Z WARN  frogger] The Frog will go to sleep, he ran out of energy
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+(exit code 0)
+
+$ RUST_LOG=trace cargo run
+[2026-12-09T18:07:08Z DEBUG frogger] A new Frog has been created
+[2026-12-09T18:07:08Z TRACE frogger] A default value of Frog was generated: Frog { energy: 5, sleeping: false }
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 4 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 3 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 2 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 1 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 0 energy left
+[2026-12-09T18:07:08Z WARN  frogger] The Frog will go to sleep, he ran out of energy
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+(exit code 0)

@@ -1,0 +1,783 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Hatch - Ultimate Rust 2, Module 2 (part 3)</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><div class="cover"><h1>The Hatch</h1><h2>Nathan&#x27;s third week in the workshop: the stopwatch on the dyno, the logbook, two cooks in one kitchen and the hatch between the bays (Ultimate Rust 2: Intermediate Concepts, Module 2 lessons 2.17 to 2.23, and the Module 2 review)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(20,130) scale(0.9)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><rect x="190" y="20" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="265.0" y="37.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">1 the stopwatch</text><text x="265.0" y="53.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">benchmarks</text><rect x="350" y="20" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="425.0" y="37.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">2 the logbook</text><text x="425.0" y="53.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">log + env_logger</text><rect x="510" y="20" width="150" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="37.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">3 two cooks</text><text x="585.0" y="53.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">threads</text><rect x="190" y="84" width="470" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="425.0" y="101.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">4 the hatch</text><text x="425.0" y="117.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">channels: one way, one kind of part</text><rect x="190" y="148" width="470" height="44" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="425.0" y="165.85" font-size="11" text-anchor="middle" font-weight="bold" fill="#000">at the back: three exercise walk-throughs, the review side page</text><text x="425.0" y="181.85" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">testing · logging · threads and channels</text><line x1="190" y1="236" x2="660" y2="236" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="425.0" y="226" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">measured, written down, and shared between the bays</text><text x="420" y="284" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">time it, log it, split the work, pass it through the hatch</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The third of five books for Nathan Stocks' Ultimate Rust 2, and the end of its Module 2. The testing exercise that belongs to the last book's test bench comes first here, then logging, threads and channels, each with its exercise. Each exercise is a 'Your road' job in its chapter; Nathan's walk-through is at the back. His examples and the course's exercises were run on this PC; where today's Rust differs from the 2021 videos, a 'Today's road' box says so. One part was not run: Criterion, the benchmark library the video uses, is not on this PC, and downloads wait for your word. Rust's own built-in stopwatch ran instead.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>the stopwatch on the dyno</td><td>benchmarks: Criterion, or the nightly <code>#[bench]</code></td><td>the cycle-time monitor</td></tr><tr><td>the logbook</td><td><code>log</code> (the plumbing) + <code>env_logger</code> (the tap)</td><td>the alarm and event log on the HMI</td></tr><tr><td>two cooks in one kitchen</td><td><code>thread::spawn</code>, <code>join</code></td><td>a second task in the task configuration</td></tr><tr><td>the hatch between the bays</td><td>a channel: <code>crossbeam::channel</code>, <code>Sender</code>, <code>Receiver</code></td><td>a FIFO buffer between two tasks</td></tr></table><div class="chap"><div class="num">The Hatch · Chapter 1</div><h1>The stopwatch on the dyno</h1><div class="video">video 5.2.17 · 2.17 Benchmarks (6:29)</div><p class="story">On the dyno the car runs on rollers and a stopwatch says how fast it really is. &#x27;Guessing is cheap,&#x27; said Nathan. &#x27;Measure. And measure on the same kind of road the customer drives.&#x27;</p></div><svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><g transform="translate(20,40) scale(0.8)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/><text x="70.0" y="82" font-size="15" text-anchor="middle" font-weight="bold" fill="#000">snuggle</text></g><rect x="200" y="20" width="150" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="275.0" y="40.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">warm-up 3 s</text><text x="275.0" y="57.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Criterion</text><rect x="370" y="20" width="150" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="445.0" y="40.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">measure 5 s</text><text x="445.0" y="57.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">many runs</text><rect x="540" y="20" width="150" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="615.0" y="40.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the report</text><text x="615.0" y="57.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">faster or slower?</text><line x1="150" y1="45" x2="200" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="350" y1="45" x2="370" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="520" y1="45" x2="540" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="350" y="110" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">black_box(2): the compiler may not fold the call away</text><text x="350" y="136" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">nightly Rust has its own stopwatch: #[bench]</text></svg><p>A short introduction to a more advanced topic. Rust has a built-in way to benchmark, but it is not really finished: it is only in the nightly compiler, and folks don't use it a whole lot yet. So Nathan uses <b>Criterion</b>, 'how everybody does their benchmarking right now': really powerful, more involved than testing; he hand-waves some of it and points to Criterion's documentation.</p><p>In <code>Cargo.toml</code> a <code>[dev-dependencies]</code> section: development dependencies are compiled only for development commands like <code>cargo test</code> and <code>cargo bench</code>, so tests and benchmarks can use extra libraries that never reach your release product. Instead of a bare version, Criterion gets a list of features: <code>criterion = { version = &quot;0.3&quot;, features = [&quot;html_reports&quot;] }</code>, the one feature being HTML reports. Then a <code>[[bench]]</code> section: two square brackets is TOML for a section you can have more than one of, one per benchmark file. <code>name</code> is the Rust file holding those benchmarks; <code>harness = false</code> switches off the built-in benchmarking so Criterion can do it.</p><p>A <code>benches</code> directory at the root of the project, like the integration tests' <code>tests</code>, holds <code>snuggle_speed.rs</code> (the file name must match the bench name). Import everything; a benchmark function with any name, taking a mutable reference to a <code>Criterion</code>; on it <code>bench_function</code> with a name (shown in the output, the key for the stored statistics) and a closure taking a bencher; inside, the bencher's <code>iter</code> with a closure that calls <code>snuggle</code>. Literals go inside <code>black_box</code>, so the compiler cannot be clever and fold the call away. Then Criterion's macros <code>criterion_group!</code> and <code>criterion_main!</code> write the rest.</p><div class="scene"><h3>The course&#x27;s benchmark file (not run: no Criterion on this PC)</h3><div class="lbl">WRITTEN (hello/benches/snuggle_speed.rs, Nathan&#x27;s file)</div><div class="code">use criterion::{black_box, criterion_group, criterion_main, Criterion};
+use hello::snuggle;
+
+pub fn snuggle_benchmark(c: &amp;mut Criterion) {
+    c.bench_function(&quot;snuggle 2&quot;, |b| b.iter(|| snuggle(black_box(2))));
+}
+
+criterion_group!(benches, snuggle_benchmark);
+criterion_main!(benches);</div><div class="lbl">THE MACHINE SAYS (real run, without the criterion line in Cargo.toml)</div><div class="out">$ cargo bench -p hello   (the course&#x27;s file, no criterion here)
+error[E0432]: unresolved import `criterion`
+ --&gt; hello\benches\snuggle_speed.rs:1:5
+1 | use criterion::{black_box, criterion_group, criterion_main, Criterion};
+  |     ^^^^^^^^^ use of unresolved module or unlinked crate `criterion`
+  = help: if you wanted to use a crate named `criterion`, use `cargo add criterion` to add it to your `Cargo.toml`
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `hello` (bench &quot;snuggle_speed&quot;) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+(exit code 101)</div></div><p>Why all the trouble? Pretty reports that say whether you are making things faster or slower: the whole point. <code>cargo bench</code>, 'naturally'. Slow in real time: besides compiling Criterion's dependencies, every benchmark gets 3 seconds of warm-up and 5 seconds of measurement. Again a section starts with an indented <code>Running</code> line naming the exact binary; then the statistics, the bold one the important one: snuggle(2) takes about two nanoseconds. Outliers are sorted and listed: the fewer other things run on the computer the better, and many outliers usually means too much in the background ('like maybe you're streaming video for an online course'). Never benchmark on public CI servers: super noisy. For benchmarks in CI, a custom runner on dedicated hardware, one benchmark job at a time.</p><p>Results are kept in <code>target</code>, so a change shows its effect. First run: multiplication. Then addition in a loop, which he expected to be slower: 'almost 10% faster'. Then a bit shift (the same as times 8), which he expected to be fastest: faster than multiplication but still slower than the loop. 'Who knew?' That was macOS on an Intel CPU with his Rust version; another OS, CPU or Rust version can give a completely different answer. If speed matters, measure on hardware, OS and Rust version as close to production as you can. Start with idiomatic code, find something slow, write the benchmark, then optimise and measure. The HTML report, rebuilt on every run, lives in <code>target/criterion/report/index.html</code>: statistics, graphs, and this run against the last (red the loop, blue the shift).</p><div class="scene"><h3>Arun&#x27;s dyno: the three versions on Rust&#x27;s own stopwatch</h3><p>Without Criterion, the three snuggles went on the built-in harness Nathan mentions, which needs nightly Rust (<code>1.102.0-nightly</code> here).</p><div class="lbl">WRITTEN (snuggle_bench/src/lib.rs)</div><div class="code">/// The typical, multiplication approach
+pub fn snuggle_multiply(bunnies: u128) -&gt; u128 {
+    bunnies * 8
+}
+
+/// The loop approach
+pub fn snuggle_loop(bunnies: u128) -&gt; u128 {
+    let mut result = 0;
+    for _ in 0..8 {
+        result += bunnies
+    }
+    result
+}
+
+/// The bit-shift approach
+pub fn snuggle_shift(bunnies: u128) -&gt; u128 {
+    bunnies &lt;&lt; 3
+}</div><div class="lbl">WRITTEN (snuggle_bench/benches/builtin.rs)</div><div class="code">// Rust&#x27;s own benchmark harness: nightly only (`cargo +nightly bench`), as Nathan says.
+#![feature(test)]
+extern crate test;
+
+use snuggle_bench::{snuggle_loop, snuggle_multiply, snuggle_shift};
+use test::{black_box, Bencher};
+
+#[bench]
+fn snuggle_2_multiply(b: &amp;mut Bencher) {
+    b.iter(|| snuggle_multiply(black_box(2)));
+}
+
+#[bench]
+fn snuggle_2_loop(b: &amp;mut Bencher) {
+    b.iter(|| snuggle_loop(black_box(2)));
+}
+
+#[bench]
+fn snuggle_2_shift(b: &amp;mut Bencher) {
+    b.iter(|| snuggle_shift(black_box(2)));
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo +nightly bench -p snuggle_bench
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 3 tests
+test snuggle_2_loop     ... bench:           0.74 ns/iter (+/- 0.01)
+test snuggle_2_multiply ... bench:           0.74 ns/iter (+/- 0.02)
+test snuggle_2_shift    ... bench:           0.73 ns/iter (+/- 0.03)
+test result: ok. 0 passed; 0 failed; 0 ignored; 3 measured; 0 filtered out; finished in 0.64s
+(exit code 0)</div><p>All three take the same time here: multiply 0.74 ns, loop 0.74 ns, shift 0.73 ns. On this PC's compiler the optimiser turned all three into the same machine code, which is Nathan's lesson in its strongest form: you never know what the compiler does until you measure. On stable Rust the same file is refused:</p></div><div class="scene"><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo bench -p snuggle_bench   (stable)
+error[E0554]: `#![feature]` may not be used on the stable release channel
+ --&gt; snuggle_bench\benches\builtin.rs:2:1
+2 | #![feature(test)]
+  | ^^^^^^^^^^^^^^^^^
+For more information about this error, try `rustc --explain E0554`.
+error: could not compile `snuggle_bench` (bench &quot;builtin&quot;) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+(exit code 101)</div></div><div class="road"><b>Today&#x27;s road: black_box is in the standard library</b><br>Criterion brought its own <code>black_box</code> in 2021. Since Rust 1.66 the same tool is stable as <code>std::hint::black_box</code>, for any code, no library needed. The built-in <code>#[bench]</code> harness is still nightly-only, as Nathan says.</div><div class="mentor"><b>The Old Mechanic:</b> A guess about speed is worth nothing until the stopwatch has seen it. Time it on the road the customer drives, with nothing else running.</div><div class="scene"><h3>On the PLC panel</h3><p>The cycle-time monitor in the PLC's task configuration: the last, minimum and maximum time of a task. Nobody trusts a guess about scan time; you read the monitor, on the real CPU, with the real program loaded.</p></div><div class="road"><b>Your road: the testing exercise (2.18)</b><ol style="margin:1mm 0 1mm 0;"><li>Copy <code>ardan/ultimate_rust2/exercise/testing</code> (a library only: <code>sploosh</code> and <code>splish</code>). As handed out it has no tests at all (the run below).</li><li>Mark a test module with the config attribute; bring the library's items into scope.</li><li><code>test_the_conditions</code>: sploosh(1, 2, 3) is 4; sploosh(5, 6, 7) is not 4; sploosh(-100, 1, 2) is 99.</li><li><code>second_test</code> with <code>assert!</code>: splish(100, 10) negative, splish(40, 20) positive, splish(9, 3) zero.</li><li>An integration test in <code>tests/more_tests.rs</code>: sploosh(splish(-1, 0), splish(1, 1), splish(3, 2)) is 4.</li><li>Challenge: a Criterion benchmark of sploosh(8, 9, 10), then make it faster.</li></ol><p class="small">Try it before you turn the page. The Old Mechanic's walk-through is at the back: Answer A.</p></div><div class="scene"><h3>The exercise as handed out</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo test   (the exercise as handed out)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+     Running unittests src\lib.rs (target\debug\deps\testing-&lt;hash&gt;.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests testing
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+(exit code 0)</div></div><div class="chap"><div class="num">The Hatch · Chapter 2</div><h1>The logbook</h1><div class="video">video 5.2.19 · 2.19 Logging (7:21)</div><p class="story">Every workshop keeps a logbook: what came in, what went wrong, what was done. &#x27;Pipes in the wall are not enough,&#x27; said Nathan. &#x27;Somebody has to put a tap on the end.&#x27;</p></div><svg viewBox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="190" height="54" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="105.0" y="42.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">puzzles (library)</text><text x="105.0" y="59.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">error! info!</text><rect x="10" y="110" width="190" height="54" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="105.0" y="132.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">puzzle_game (app)</text><text x="105.0" y="149.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">info!</text><rect x="260" y="55" width="180" height="74" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="79.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">log</text><text x="350.0" y="96.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the plumbing</text><text x="350.0" y="113.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">(traits, macros)</text><rect x="500" y="55" width="190" height="74" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="595.0" y="79.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">env_logger</text><text x="595.0" y="96.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the tap: RUST_LOG</text><text x="595.0" y="113.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">-&gt; standard error</text><line x1="200" y1="47" x2="260" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="200" y1="137" x2="260" y2="105" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="440" y1="92" x2="500" y2="92" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="470.0" y="84" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">init()</text><text x="350" y="180" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">libraries use only log; the application also picks where it goes</text></svg><p>Logging is not in the standard library: Rust supports its standard library forever, so they add nothing before they are sure the API will last a long, long time. But there is an official library, <code>log</code>, the foundation of all Rust logging; every library should use it for simple logging. It is on the 0.4 series. Five levels, each with its own macro, in falling priority: <code>error</code>, <code>warn</code>, <code>info</code>, <code>debug</code>, <code>trace</code>. The <code>!</code> is not part of a macro's name, it is how you call it: import <code>info</code>, call <code>info!</code>.</p><p>At run time the level is one of the five: everything of equal or higher priority goes out, everything lower is skipped. Level error: only errors. Level debug: debug and above. Each macro needs a message and may take a first <b>target</b> argument, written <code>target: value</code>: a macro can invent its own syntax, because it receives a stream of tokens and can parse anything; a function call could not. Without a target it is the name of the module you are in, 'which is nice'. The message works like <code>println!</code>: a template if arguments follow.</p><p>In the puzzles library, <code>new</code> now takes a puzzle from Default, logs its debug form with <code>info!</code> and returns it; <code>from_file</code> gets an <code>error!</code> saying what goes wrong: the puzzle is always missing a piece. The puzzle game from the errors lesson gets <code>log</code> too; its <code>println!</code> becomes <code>info!</code>, so the message goes through the logging system instead of straight to standard out. The <code>?</code> on the hard-coded failing <code>get_puzzle</code> is opened back into a match that ignores the error and calls <code>Puzzle::new()</code>, to trigger its logging.</p><p>'So we're all set, right? Wrong!' Run it over and over: never any output. The <code>log</code> library is a common interface, traits every basic logger conforms to, so logging from different libraries and applications fits together: the plumbing. But pipes in the wall are not enough; the output needs somewhere to go. Libraries use only <code>log</code>. An application uses <code>log</code> too, but must also pick a logging library that routes the output somewhere: standard out, syslog, a file, Splunk, a cloud service, your own program. 'The most important concept I can teach you about logging in Rust. Lots of people get confused about this.'</p><div class="scene"><h3>The plumbing with no tap: env_logger::init() taken out</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ RUST_LOG=info cargo run   (env_logger::init() removed)
+HERE
+(exit code 0)</div><p>The <code>HERE</code> is not a log line: the course's own puzzles library still holds a leftover <code>println!(&quot;HERE&quot;);</code> in <code>from_file</code>, and <code>println!</code> always prints.</p></div><p>One of the simplest taps is <code>env_logger</code>: it reads an environment variable for the level and writes to standard <b>error</b>. Add it to the game (Nathan: version 0.9), and one call sets it up: <code>env_logger::init()</code>. The default level is error, so only the error shows. The variable is <code>RUST_LOG</code>; at <code>info</code> all three entries appear.</p><div class="scene"><h3>The puzzle game with the tap on</h3><div class="lbl">WRITTEN (puzzle_game/src/main.rs)</div><div class="code">fn main() -&gt; Result&lt;()&gt; {
+    env_logger::init();
+    // This gets the absolute path to the puzzle.dat file in examples/puzzle_game no matter what
+    // directory you are in when you run the `cargo run` command.
+    let puzzle_file_path = &amp;format!(&quot;{}/{}&quot;, env!(&quot;CARGO_MANIFEST_DIR&quot;), &quot;puzzle.dat&quot;);
+    let puzzle = match get_puzzle(puzzle_file_path).context(&quot;Couldn&#x27;t get the first puzzle&quot;) {
+        Ok(p) =&gt; p,
+        Err(_) =&gt; Puzzle::new(),
+    };
+    info!(&quot;Playing puzzle: {}&quot;, puzzle.name);
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run   (RUST_LOG not set)
+HERE
+[2026-12-09T18:07:00Z ERROR puzzles] This file is missing a piece!
+(exit code 0)
+$ RUST_LOG=info cargo run
+HERE
+[2026-12-09T18:07:00Z ERROR puzzles] This file is missing a piece!
+[2026-12-09T18:07:00Z INFO  puzzles] Created a puzzle with new(): Puzzle { num_pieces: 42, name: &quot;Forest Lake&quot; }
+[2026-12-09T18:07:00Z INFO  puzzle_game] Playing puzzle: Forest Lake
+(exit code 0)</div><p>In the square brackets: a timestamp added by env_logger, the level (in colour on a terminal), and the <b>target</b>: not set, so the module the entry came from, <code>puzzles</code> for the two from the library's lib.rs, <code>puzzle_game</code> for the one from the binary's root. Then the message: the one-line debug form of the puzzle reads well in a log line.</p></div><div class="scene"><h3>Which pipe? The same run with the two streams read apart</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ RUST_LOG=info puzzle_game   (the two streams read separately)
+standard output: 1 line(s): HERE
+standard error : 3 line(s)</div><p>Only <code>HERE</code> came out on standard output; the three log lines went to standard error.</p></div><p>Ubiquitous, well designed, simple and basic. 'Systems programmers can have nice things too.' For structured logging, context, spans, following requests through async code or across threads, look at the <code>tracing</code> framework; 'if you don't know what I'm talking about, then don't worry, you probably don't need it.'</p><div class="road"><b>Today&#x27;s road: env_logger 0.11</b><br>The video adds env_logger 0.9; this PC has 0.11 and the code is the same. The timestamp now ends in <code>Z</code> (UTC): the log above was written at 23:37 in India as <code>18:07:00Z</code>.</div><div class="road"><b>Your road: the logging exercise (2.20)</b><ol style="margin:1mm 0 1mm 0;"><li>Copy <code>ardan/ultimate_rust2/exercise/logging</code> (the package is called <code>frogger</code>). As handed out it prints nothing (the run below).</li><li>Bring <code>error, warn, info, debug, trace</code> into scope from <code>log</code> (add log to Cargo.toml first); <code>cargo build --lib</code> after each step.</li><li><code>debug!</code> that a new Frog was created; <code>info!</code> that it hopped and how much energy is left.</li><li><code>warn!</code> that it will go to sleep; <code>error!</code> that it is already asleep.</li><li><code>trace!</code> the debug form of a default Frog.</li><li>In main.rs: env_logger in Cargo.toml, <code>env_logger::init()</code>, then run at the default level, at <code>RUST_LOG=info</code> and at <code>trace</code>.</li><li>Challenge: give every call a <code>target:</code> naming its function, e.g. <code>Frog::new</code>.</li></ol><p class="small">Try it before you turn the page. The Old Mechanic's walk-through is at the back: Answer B.</p></div><div class="scene"><h3>The exercise as handed out</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run   (the exercise as handed out)
+(exit code 0)</div></div><div class="mentor"><b>The Old Mechanic:</b> The library lays the pipes; the application fits the tap. If nothing comes out, look for the tap before you look at the pipes.</div><div class="scene"><h3>On the PLC panel</h3><p>The alarm and event log of an HMI: every FB raises its events in one standard way, and the HMI project decides where they go (the alarm screen, a CSV file, an SQL server) and from which class up they are kept. An FB that raises events into a project with no alarm view configured shows nothing, like a library without a logger.</p></div><div class="chap"><div class="num">The Hatch · Chapter 3</div><h1>Two cooks in one kitchen</h1><div class="video">video 5.2.21 · 2.21 Multithreading (8:40)</div><p class="story">Dinner for the night shift: spaghetti, sauce, and a table to set. &#x27;One cook does it in order,&#x27; said Nathan. &#x27;Two cooks do it at the same time, if you tell them when to meet.&#x27;</p></div><svg viewBox="0 0 700 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="20" width="160" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="40.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">main thread</text><text x="90.0" y="57.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">mom: sauce, table</text><rect x="10" y="100" width="160" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="120.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">child thread</text><text x="90.0" y="137.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">dad: spaghetti</text><line x1="170" y1="45" x2="560" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="365.0" y="37" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">cooking the sauce, setting the table</text><line x1="170" y1="125" x2="500" y2="125" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="335.0" y="117" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">cooking the spaghetti (4 s)</text><rect x="560" y="20" width="130" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="625.0" y="63.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">join()</text><text x="625.0" y="80.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">main waits</text><text x="625.0" y="97.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">for dad</text><text x="625.0" y="114.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">then dinner</text><line x1="500" y1="125" x2="560" y2="110" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="350" y="166" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">spawn starts the child; join waits for it and hands back what it returned</text></svg><p>Rust has a portable API over the operating system's own threads, so this code works on any major platform that has them: macOS, Linux, Windows. Some systems (smaller embedded ones) have no native threads; there it simply won't compile. A refresher: every process starts with one thread, the <b>main thread</b>, and can launch more. Why threads and not another process? Threads are cheaper, and threads in one process can share memory. Then multi-core CPUs came: each logical core runs one thread at a time (switching fast enough to look like several), so two threads on two cores can in theory run twice as fast, minus the overhead of talking to each other. Spending time on several CPUs at once is <b>parallel processing</b>.</p><p>The smallest example: <code>use std::thread;</code>, then <code>thread::spawn</code> starts the native thread. It takes a closure with no arguments, which is the thread's main function; common practice is to call a function from it rather than write a lot inline. Whatever the closure returns goes to whoever joins it. <code>spawn</code> returns a <b>handle</b>; <code>join</code> on the handle pauses the current thread until that thread has finished, and returns a Result: the value, or an error if the thread panicked.</p><div class="scene"><h3>Arun&#x27;s first two cooks</h3><div class="lbl">WRITTEN (threads/src/bin/spawn.rs)</div><div class="code">// Lesson 2.21: spawn a thread, join it, get its return value.
+use std::thread;
+
+fn main() {
+    let handle = thread::spawn(|| {
+        println!(&quot;child: running on {:?}&quot;, thread::current().id());
+        6 * 7 // whatever the closure returns comes back through join
+    });
+    println!(&quot;main: running on {:?}&quot;, thread::current().id());
+    let answer = handle.join().unwrap();
+    println!(&quot;main: the child returned {answer}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p threads --bin spawn
+main: running on ThreadId(1)
+child: running on ThreadId(2)
+main: the child returned 42
+(exit code 0)</div></div><p>Threads aren't free. Each new one gets its own stack in RAM, usually a couple of megabytes. Moving a CPU from one thread to another is an expensive <b>context switch</b>: the more threads share a core, the more overhead. Threads are for using CPU and memory in parallel. If you only want to keep working while you wait for the disk or the network, the tool is async/await, much more efficient for waiting on many things on one thread (an advanced topic outside this course).</p><div class="scene"><h3>Two cores, one job: is it really twice as fast? (12 logical CPUs here)</h3><div class="lbl">WRITTEN (threads/src/bin/two_cores.rs)</div><div class="code">// Lesson 2.21: &quot;if you split your program into two threads running on two CPU cores, theoretically,
+// it can run twice as fast&quot;. A CPU-bound job done once on one thread, then split over two.
+use std::hint::black_box;
+use std::thread;
+use std::time::Instant;
+
+fn busy(from: u64, to: u64) -&gt; u64 {
+    (from..to).map(|n| black_box(n % 7)).sum()
+}
+
+fn main() {
+    const N: u64 = 400_000_000;
+    println!(&quot;logical CPUs here: {}&quot;, thread::available_parallelism().unwrap());
+
+    let t = Instant::now();
+    let one = busy(0, N);
+    println!(&quot;one thread : sum {one} in {:.2} s&quot;, t.elapsed().as_secs_f64());
+
+    let t = Instant::now();
+    let a = thread::spawn(|| busy(0, N / 2));
+    let b = thread::spawn(|| busy(N / 2, N));
+    let two = a.join().unwrap() + b.join().unwrap();
+    println!(&quot;two threads: sum {two} in {:.2} s&quot;, t.elapsed().as_secs_f64());
+}</div><div class="lbl">THE MACHINE SAYS (real run, release build)</div><div class="out">$ cargo run -q --release -p threads --bin two_cores
+logical CPUs here: 12
+one thread : sum 1199999997 in 0.23 s
+two threads: sum 1199999997 in 0.11 s
+(exit code 0)</div><p>The same sum, 0.23 s on one thread and 0.11 s split over two: twice as fast, because the two halves never need to talk to each other.</p></div><p>Now something realistic: cooking spaghetti (with sauce, naturally). Three tasks: cook the spaghetti, cook the sauce, set the table. The <code>kitchen</code> project uses <code>log</code> and <code>env_logger</code> for output with timestamps and module names. A helper <code>sleep(seconds: f32)</code> hands a Duration to <code>thread::sleep</code> (less typing). An inline module <code>dad</code> brings <code>info</code> and <code>sleep</code> into scope; <code>cook_spaghetti() -&gt; bool</code> cooks for 4 seconds (the thread is blocked), reports, and returns true for success. It runs on the child thread, so the bool comes back inside a Result. What can a thread return? Anything that implements the <b>Send</b> trait (more in the next chapter). Module <code>mom</code> has <code>cook_sauce_and_set_table()</code>, a series of steps with no return value, run on the main thread.</p><div class="scene"><h3>The kitchen</h3><div class="lbl">WRITTEN (kitchen/src/main.rs, Nathan&#x27;s file)</div><div class="code">use log::{error, info};
+use std::{thread, time::Duration};
+
+fn sleep(seconds: f32) {
+    thread::sleep(Duration::from_secs_f32(seconds));
+}
+
+pub mod dad {
+    use super::{info, sleep};
+
+    pub fn cook_spaghetti() -&gt; bool {
+        info!(&quot;Cooking the spaghetti...&quot;);
+        sleep(4.0);
+        info!(&quot;Spaghetti is ready!&quot;);
+        true
+    }
+}
+
+pub mod mom {
+    use super::{info, sleep};
+
+    pub fn cook_sauce_and_set_table() {
+        sleep(1.0);
+        info!(&quot;Cooking the sauce...&quot;);
+        sleep(2.0);
+        info!(&quot;Sauce is ready! Setting the table...&quot;);
+        sleep(2.0);
+        info!(&quot;Table is set!&quot;);
+    }
+}
+
+fn main() {
+    env_logger::init();
+    let handle = thread::spawn(|| dad::cook_spaghetti());
+
+    mom::cook_sauce_and_set_table();
+
+    if handle.join().unwrap_or(false) {
+        info!(&quot;Spaghetti time! Yum!&quot;)
+    } else {
+        error!(&quot;Dad messed up the spaghetti. Order pizza instead?&quot;);
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ RUST_LOG=info cargo run   (kitchen)
+[2026-12-09T18:07:19Z INFO  kitchen::dad] Cooking the spaghetti...
+[2026-12-09T18:07:20Z INFO  kitchen::mom] Cooking the sauce...
+[2026-12-09T18:07:22Z INFO  kitchen::mom] Sauce is ready! Setting the table...
+[2026-12-09T18:07:23Z INFO  kitchen::dad] Spaghetti is ready!
+[2026-12-09T18:07:24Z INFO  kitchen::mom] Table is set!
+[2026-12-09T18:07:24Z INFO  kitchen] Spaghetti time! Yum!
+(exit code 0, 5.1 s wall clock)</div><p>main starts env_logger, spawns a thread for dad, keeps the handle, and while the OS builds and launches the child in the background goes on with mom's work: both at once. When mom is done, main reaches <code>join</code> and waits for dad if he is not finished. <code>unwrap_or(false)</code> gives dad's true, or false if the child crashed. The seconds in the timestamps show real time passing; the target shows who wrote each line: <code>kitchen::dad</code>, <code>kitchen::mom</code>, or <code>kitchen</code> itself. Dinner in 5.1 s. 'Man, if it only took five seconds in real life.'</p></div><p>Sleeping is a cheat: real work would be something CPU-hungry, 'like compute a fractal or actually cook spaghetti', but sleep saves typing a long algorithm 'or hooking up a hot plate'. The error branch only runs if the child crashes, 'pretty unlikely'. Arun made it happen:</p><div class="scene"><h3>When dad drops the pot</h3><div class="lbl">WRITTEN (threads/src/bin/crashed_dad.rs)</div><div class="code">// Lesson 2.21: the kitchen&#x27;s error branch, reached the only way it can be: the child crashes.
+use std::thread;
+
+fn cook_spaghetti() -&gt; bool {
+    panic!(&quot;the pot boiled over&quot;);
+}
+
+fn main() {
+    let handle = thread::spawn(cook_spaghetti);
+    let result = handle.join();
+    println!(&quot;join returned an error: {}&quot;, result.is_err());
+    if result.unwrap_or(false) {
+        println!(&quot;Spaghetti time! Yum!&quot;);
+    } else {
+        println!(&quot;Dad messed up the spaghetti. Order pizza instead?&quot;);
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p threads --bin crashed_dad
+thread &#x27;&lt;unnamed&gt;&#x27; (13116) panicked at threads\src\bin\crashed_dad.rs:5:5:
+the pot boiled over
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+join returned an error: true
+Dad messed up the spaghetti. Order pizza instead?
+(exit code 0)</div><p>The child's panic is printed, but the program goes on: <code>join</code> hands the panic to main as an <code>Err</code>, and <code>unwrap_or(false)</code> turns it into the pizza message.</p></div><p>If you don't join a child thread, it is killed when the main thread exits: bad hygiene. Always join your threads and exit cleanly when you can.</p><div class="scene"><h3>What &#x27;killed&#x27; looks like</h3><div class="lbl">WRITTEN (threads/src/bin/no_join.rs)</div><div class="code">// Lesson 2.21: &quot;If we don&#x27;t remember to join child threads, they&#x27;ll be terminated when the main
+// thread exits.&quot;
+use std::{thread, time::Duration};
+
+fn main() {
+    let _handle = thread::spawn(|| {
+        for tick in 1..=5 {
+            println!(&quot;child: tick {tick}&quot;);
+            thread::sleep(Duration::from_millis(100));
+        }
+        println!(&quot;child: finished all 5 ticks&quot;);
+    });
+    thread::sleep(Duration::from_millis(250));
+    println!(&quot;main: leaving without join&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p threads --bin no_join
+child: tick 1
+child: tick 2
+child: tick 3
+main: leaving without join
+(exit code 0)</div><p>Five ticks were planned; main left after 250 ms and took the child with it after three.</p></div><div class="road"><b>Today&#x27;s road: the panic names the thread</b><br>A panic on a child thread now prints the thread's OS id next to its name: <code>thread &#x27;&lt;unnamed&gt;&#x27; (13116)</code>.</div><div class="mentor"><b>The Old Mechanic:</b> Hand each cook a job, let them work at the same time, and wait at the table until everyone is done. A cook you never wait for is sent home in the middle of the job.</div><div class="scene"><h3>On the PLC panel</h3><p>A second task in the task configuration: its own cycle, running beside the main task. The difference is the join: a PLC task never ends, while a Rust thread runs its function once and hands back a result to whoever waits for it.</p></div><div class="chap"><div class="num">The Hatch · Chapter 4</div><h1>The hatch</h1><div class="video">video 5.2.22 · 2.22 Channels (10:55)</div><p class="story">Between the kitchen and the counter there is a hatch. Plates go one way, one kind of thing, in order. &#x27;If you want something back,&#x27; said Nathan, &#x27;build a second hatch, and think hard before you do.&#x27;</p></div><svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="60" width="130" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="75.0" y="85.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">main</text><text x="75.0" y="102.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">the counter</text><rect x="290" y="10" width="130" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="355.0" y="30.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">alice</text><text x="355.0" y="47.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">worker thread</text><rect x="290" y="120" width="130" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="355.0" y="140.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">zack</text><text x="355.0" y="157.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">worker thread</text><rect x="560" y="60" width="130" height="60" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="625.0" y="85.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">main</text><text x="625.0" y="102.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Order Up!</text><line x1="140" y1="75" x2="290" y2="35" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="215.0" y="46" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">orders (&amp;str)</text><line x1="140" y1="105" x2="290" y2="145" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="420" y1="35" x2="560" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="490.0" y="46" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">lunches (Lunch)</text><line x1="420" y1="145" x2="560" y2="105" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="350" y="196" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">one-way, one type; cloned receivers share the work, cloned senders share the hatch</text></svg><p>So far a thread gets information moved into its closure at the start and gives a value back when joined. <b>Channels</b> let threads talk while they run. The standard library has one in <code>std::sync::mpsc</code>, made by the Rust core developers for Servo, a part of Firefox. Nathan doesn't recommend it: a great first try, but once it was in std they found design choices they could not fix without breaking compatibility, and the core team won't break the standard library. So they re-implemented channels from scratch, better, in the <code>crossbeam</code> library: faster, more efficient, way more features. Use crossbeam.</p><p>A channel is a one-way queue that threads use to send <b>one type</b> of value to another thread. The value must be <b>Send</b>: a marker trait like Copy or Eq, but the compiler implements it by itself for anything safe to send between threads. All primitives are Send, and most standard library types. 'If you're the type of genius who implements his own inter-thread communication primitives', there is a way to implement Send by hand; for 'us mere mortals', if the compiler says your thing isn't Send, rethink the design.</p><div class="scene"><h3>Something that is not Send</h3><p>Rc counts its owners without locking, so it may never cross to another thread:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ rustc not_send.rs
+error[E0277]: `Rc&lt;String&gt;` cannot be sent between threads safely
+   --&gt; not_send.rs:6:32
+  6 |     let handle = thread::spawn(move || println!(&quot;cooking {recipe}&quot;));
+    |                  ------------- -------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                  |             |
+    |                  |             `Rc&lt;String&gt;` cannot be sent between threads safely
+    |                  |             within this `{closure@not_send.rs:6:32: 6:39}`
+    |                  required by a bound introduced by this call
+    = help: within `{closure@not_send.rs:6:32: 6:39}`, the trait `Send` is not implemented for `Rc&lt;String&gt;`
+note: required because it&#x27;s used within this closure
+   --&gt; not_send.rs:6:32
+  6 |     let handle = thread::spawn(move || println!(&quot;cooking {recipe}&quot;));
+    |                                ^^^^^^^
+note: required by a bound in `spawn`
+   --&gt; ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\std\src\thread\functions.rs:128:8
+125 | pub fn spawn&lt;F, T&gt;(f: F) -&gt; JoinHandle&lt;T&gt;
+    |        ----- required by a bound in this function
+...
+128 |     F: Send + &#x27;static,
+    |        ^^^^ required by this bound in `spawn`
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0277`.
+(exit code 1)</div></div><p>Two flavours. <b>Bounded</b>: a fixed capacity; when full, the sender <b>blocks</b> on send until a receiver takes something off: a great way to apply <b>back pressure</b>, so one thread cannot make more work than the others can handle. <b>Unbounded</b>: grows without end ('well, until you run out of memory and crash anyway'), good for bursty loads you are sure will never use up the memory.</p><div class="scene"><h3>Back pressure: a fast cook, a slow waiter, a pass with room for two</h3><div class="lbl">WRITTEN (channels/src/bin/bounded.rs)</div><div class="code">// Lesson 2.22: a bounded channel applies back pressure. Capacity 2, a fast cook, a slow waiter.
+use crossbeam::channel;
+use std::{thread, time::{Duration, Instant}};
+
+fn main() {
+    let start = Instant::now();
+    let ms = move || start.elapsed().as_millis();
+    let (tx, rx) = channel::bounded(2);
+    let cook = thread::spawn(move || {
+        for plate in 1..=5 {
+            println!(&quot;{:&gt;4} ms  cook: plate {plate} ready, putting it on the pass&quot;, ms());
+            tx.send(plate).unwrap(); // blocks while the pass holds 2 plates
+        }
+        println!(&quot;{:&gt;4} ms  cook: done&quot;, ms());
+    });
+    for plate in rx {
+        thread::sleep(Duration::from_millis(300)); // the waiter is slow
+        println!(&quot;{:&gt;4} ms  waiter: served plate {plate}&quot;, ms());
+    }
+    cook.join().unwrap();
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p channels --bin bounded
+   0 ms  cook: plate 1 ready, putting it on the pass
+   0 ms  cook: plate 2 ready, putting it on the pass
+   0 ms  cook: plate 3 ready, putting it on the pass
+   0 ms  cook: plate 4 ready, putting it on the pass
+ 300 ms  waiter: served plate 1
+ 300 ms  cook: plate 5 ready, putting it on the pass
+ 600 ms  waiter: served plate 2
+ 600 ms  cook: done
+ 901 ms  waiter: served plate 3
+1201 ms  waiter: served plate 4
+1501 ms  waiter: served plate 5
+(exit code 0)</div><p>Plate 1 went straight into the waiter's hands, plates 2 and 3 filled the pass, and the cook stood with plate 4 until 300 ms, when the waiter took plate 2 and made room. From then on the cook works at the waiter's pace.</p></div><p>Both flavours can have several receivers: only one of them gets each value, and which one is undefined. Several senders: whoever sends first is first in. Several of both at once. But the flow is always one way: for answers back you need a second channel, carefully. A <b>cyclical</b> flow can <b>deadlock</b>: two threads each fill the other's bounded channel, block waiting for room, and neither can get free to receive. Keep channels flowing in a <b>directed acyclic graph</b>.</p><div class="scene"><h3>Two hatches in a circle</h3><div class="lbl">WRITTEN (channels/src/bin/deadlock.rs)</div><div class="code">fn worker(name: &amp;&#x27;static str, to_other: channel::Sender&lt;u32&gt;, from_other: channel::Receiver&lt;u32&gt;,
+          done: channel::Sender&lt;&amp;&#x27;static str&gt;) {
+    for n in 1..=3 {
+        println!(&quot;{name}: sending {n}&quot;);
+        to_other.send(n).unwrap();
+    }
+    for n in from_other.iter().take(3) {
+        println!(&quot;{name}: received {n}&quot;);
+    }
+    done.send(name).unwrap();
+}
+
+fn main() {
+    let (a_tx, a_rx) = channel::bounded(1); // to Alice
+    let (z_tx, z_rx) = channel::bounded(1); // to Zack
+    let (done_tx, done_rx) = channel::unbounded();
+    let d2 = done_tx.clone();
+    thread::spawn(move || worker(&quot;alice&quot;, z_tx, a_rx, done_tx));
+    thread::spawn(move || worker(&quot;zack&quot;, a_tx, z_rx, d2));
+    for _ in 0..2 {
+        match done_rx.recv_timeout(Duration::from_secs(2)) {
+            Ok(name) =&gt; println!(&quot;main: {name} finished&quot;),
+            Err(RecvTimeoutError::Timeout) =&gt; {
+                println!(&quot;main: nobody finished in 2 s - deadlock; both are blocked in send()&quot;);
+                return;
+            }
+            Err(e) =&gt; println!(&quot;main: {e}&quot;),
+        }
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p channels --bin deadlock
+alice: sending 1
+zack: sending 1
+zack: sending 2
+alice: sending 2
+main: nobody finished in 2 s - deadlock; both are blocked in send()
+(exit code 0, 2.4 s wall clock)</div><p>Each put one number through the other's hatch (capacity 1), then both stood holding the second, each waiting for the other to take one. Nobody ever reached the receiving loop; main gave up after 2 s (2.4 s on the clock).</p></div><p>The <code>cafeteria</code>: crossbeam in the dependencies, a cafeteria worker per thread turning lunch orders into lunches. Only unbounded channels here ('confident we won't produce enough lunches to run out of memory'); a realistic program would usually use a bounded one with a sensible size. The worker's signature uses <code>Receiver</code> and <code>Sender</code> (Nathan calls them traits; they are crossbeam's structs). <code>enum Lunch { Soup, Salad, Sandwich, HotDog }</code>: orders travel as string slices, lunches come back as Lunch variants.</p><div class="scene"><h3>The cafeteria</h3><div class="lbl">WRITTEN (cafeteria/src/main.rs, Nathan&#x27;s file)</div><div class="code">use crossbeam::channel::{self, Receiver, Sender};
+use std::{thread, time::Duration};
+
+#[derive(Debug)]
+enum Lunch {
+    Soup,
+    Salad,
+    Sandwich,
+    HotDog,
+}
+
+fn cafeteria_worker(name: &amp;str, orders: Receiver&lt;&amp;str&gt;, lunches: Sender&lt;Lunch&gt;) {
+    for order in orders {
+        println!(&quot;{} receives an order for {}&quot;, name, order);
+        let lunch = match &amp;order {
+            x if x.contains(&quot;soup&quot;) =&gt; Lunch::Soup,
+            x if x.contains(&quot;salad&quot;) =&gt; Lunch::Salad,
+            x if x.contains(&quot;sandwich&quot;) =&gt; Lunch::Sandwich,
+            _ =&gt; Lunch::HotDog,
+        };
+        for _ in 0..order.len() {
+            thread::sleep(Duration::from_secs_f32(0.1))
+        }
+        println!(&quot;{} sends a {:?}&quot;, name, lunch);
+        if lunches.send(lunch).is_err() {
+            break;
+        }
+    }
+}
+
+fn main() {
+    let (orders_tx, orders_rx) = channel::unbounded();
+    let orders_rx2 = orders_rx.clone();
+    let (lunches_tx, lunches_rx) = channel::unbounded();
+    let lunches_tx2 = lunches_tx.clone();
+
+    let alice_handle = thread::spawn(|| cafeteria_worker(&quot;alice&quot;, orders_rx2, lunches_tx2));
+    let zack_handle = thread::spawn(|| cafeteria_worker(&quot;zack&quot;, orders_rx, lunches_tx));
+
+    for order in vec![
+        &quot;polish dog&quot;,
+        &quot;caesar salad&quot;,
+        &quot;onion soup&quot;,
+        &quot;reuben sandwich&quot;,
+    ] {
+        println!(&quot;ORDER: {}&quot;, order);
+        let _ = orders_tx.send(order);
+    }
+    drop(orders_tx);
+
+    for lunch in lunches_rx {
+        println!(&quot;Order Up! -&gt; {:?}&quot;, lunch);
+    }
+
+    let _ = alice_handle.join();
+    let _ = zack_handle.join();
+}</div></div><p><code>cafeteria_worker(name, orders, lunches)</code> runs on each child: a name to recognise the worker, the receiving end of the orders channel, the sending end of the lunches channel. Its body is a for loop: a receiver implements IntoIterator and <b>pauses</b> until something arrives; when the channel is closed the loop ends, the function falls off its end, and the thread terminates. So main ends its children cleanly by closing the channels.</p><p>Two new things in the match. It matches <code>&amp;order</code>, a reference, not <code>order</code>: this match would move the value into itself, and he wants <code>order</code> again afterwards. And <b>match guards</b>: a mini if, <code>if</code> plus a boolean that can use the pattern's bound names, between the pattern and <code>=&gt;</code>. A plain name like <code>x</code> is a pattern that matches anything and binds all of it. Soup if the order contains 'soup', and so on; the wildcard gives a hot dog, so if you order cake, you get a hot dog. Cooking sleeps 0.1 s per character, so long orders take longer. <code>lunches.send(lunch)</code> would block on a full bounded channel; unbounded returns at once. It returns a Result, an error if the channel is closed, so <code>is_err()</code> breaks out of the loop: 'better safe than sorry'.</p><p>main: <code>channel::unbounded()</code> returns a tuple, <code>tx</code> for the transmitting (sending) side, <code>rx</code> for the receiving side. A turbofish could name the type, but the worker's signature lets the compiler work it out. Clone the receiver: two workers, two receivers on one channel. For lunches, clone the sender instead. Spawn Alice and Zack; send four orders in quick succession (polish dog, caesar salad, onion soup, reuben sandwich), printing each and ignoring send errors. Then <code>drop(orders_tx)</code> at once: it does not touch what is already in the channel, but an empty channel with no sender closes, and the workers' loops end. Then receive all lunches, print their debug form, join, exit cleanly. 'Easy peasy.'</p><div class="scene"><h3>The cafeteria, run twice</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run   (cafeteria, run 1)
+ORDER: polish dog
+zack receives an order for polish dog
+ORDER: caesar salad
+ORDER: onion soup
+ORDER: reuben sandwich
+alice receives an order for caesar salad
+zack sends a HotDog
+zack receives an order for onion soup
+Order Up! -&gt; HotDog
+alice sends a Salad
+alice receives an order for reuben sandwich
+Order Up! -&gt; Salad
+zack sends a Soup
+Order Up! -&gt; Soup
+alice sends a Sandwich
+Order Up! -&gt; Sandwich
+(exit code 0)
+$ cargo run   (cafeteria, run 2)
+ORDER: polish dog
+alice receives an order for polish dog
+ORDER: caesar salad
+ORDER: onion soup
+ORDER: reuben sandwich
+zack receives an order for caesar salad
+alice sends a HotDog
+alice receives an order for onion soup
+Order Up! -&gt; HotDog
+zack sends a Salad
+zack receives an order for reuben sandwich
+Order Up! -&gt; Salad
+alice sends a Soup
+Order Up! -&gt; Soup
+zack sends a Sandwich
+Order Up! -&gt; Sandwich
+(exit code 0)</div><p>The output can differ between runs, depending on timing. In Nathan's run main sent all four orders before either worker started; here a worker took the first order before main sent the second, and the two runs gave the polish dog to different workers.</p></div><p>'Fun fact': <code>drop</code> does exactly what it says. Its implementation takes ownership of a value of type <code>T</code> (literally any type), names it with an underscore (no unused warning), and does nothing with it; at the end of the empty block the value goes out of scope and the compiler drops it. 'Fun stuff, huh?'</p><div class="scene"><h3>drop, in this PC&#x27;s copy of the Rust source</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">--- library/core/src/mem/mod.rs (this PC&#x27;s Rust source) ---
+ 941 | /// This function is not magic; it is literally defined as
+ 942 | ///
+ 943 | /// ```
+ 944 | /// pub fn drop&lt;T&gt;(_x: T) {}
+ 945 | /// ```
+     ...
+ 995 | #[inline]
+ 996 | #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]
+ 997 | #[rustc_const_unstable(feature = &quot;const_destruct&quot;, issue = &quot;133214&quot;)]
+ 998 | #[rustc_diagnostic_item = &quot;mem_drop&quot;]
+ 999 | pub const fn drop&lt;T&gt;(_x: T)
+1000 | where
+1001 |     T: [const] Destruct,
+1002 | {
+1003 | }</div><p>The comment still shows the one-liner Nathan shows. The real function is now a <code>const fn</code> with a <code>Destruct</code> bound, so it can one day be used in constants; it still does nothing.</p></div><div class="scene"><h3>Why Nathan prefers crossbeam: std&#x27;s receiver cannot be cloned</h3><div class="lbl">WRITTEN (channels/src/bin/std_mpsc.rs)</div><div class="code">// Lesson 2.22: the standard library&#x27;s channel still exists. Since Rust 1.67 it runs on code from
+// crossbeam-channel, with the same API as before: one receiver only (mpsc = multi-producer,
+// single-consumer).
+use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    let tx2 = tx.clone();
+    let a = thread::spawn(move || tx.send(&quot;from A&quot;).unwrap());
+    let b = thread::spawn(move || tx2.send(&quot;from B&quot;).unwrap());
+    a.join().unwrap();
+    b.join().unwrap();
+    let mut got: Vec&lt;&amp;str&gt; = rx.iter().collect();
+    got.sort();
+    println!(&quot;{got:?}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p channels --bin std_mpsc
+[&quot;from A&quot;, &quot;from B&quot;]
+(exit code 0)</div><div class="lbl">AND (real run: a second receiver)</div><div class="out">$ rustc mpsc_clone.rs
+error[E0599]: no method named `clone` found for struct `std::sync::mpsc::Receiver&lt;T&gt;` in the current scope
+ --&gt; mpsc_clone.rs:5:18
+5 |     let rx2 = rx.clone();
+  |                  ^^^^^ method not found in `std::sync::mpsc::Receiver&lt;&amp;str&gt;`
+error: aborting due to 1 previous error
+For more information about this error, try `rustc --explain E0599`.
+(exit code 1)</div><p>std's mpsc is multi-producer, single-consumer: senders clone, the receiver does not. The cafeteria's two workers on one order channel need crossbeam (or a newer std type, below).</p></div><div class="road"><b>Today&#x27;s road: std&#x27;s channel is crossbeam inside</b><br>Since Rust 1.67 the implementation of <code>std::sync::mpsc</code> is based on crossbeam-channel, with no API changes: the speed problem is gone, the API is the same (one receiver). For many receivers, crossbeam is still the tool.<br><code>drop</code> is a <code>const fn</code> now (above).</div><div class="mentor"><b>The Old Mechanic:</b> A hatch goes one way and carries one kind of part. Make it small enough that the kitchen cannot bury the counter, and never build two hatches that wait on each other.</div><div class="scene"><h3>On the PLC panel</h3><p>A FIFO buffer between two tasks: the producer task writes, the consumer task reads, one data type, one direction. A full FIFO makes the producer wait or drop: that is the bounded channel. Two tasks each waiting for the other's FIFO to empty is the classic deadlock of handshakes in a circle.</p></div><div class="road"><b>Your road: the threads and channels exercise (2.23)</b><ol style="margin:1mm 0 1mm 0;"><li>Copy <code>ardan/ultimate_rust2/exercise/threads_channels</code> (crossbeam 0.8). As handed out, only main prints (the run below).</li><li>Spawn a thread that computes <code>expensive_sum(my_vector)</code> and keep the handle.</li><li>Join it, get the sum out of the Result, print it.</li><li>Remove the block comment around the channel part: make <code>(tx, rx)</code> with <code>channel::unbounded()</code>, clone <code>tx</code> for a second thread.</li><li>Read threads A and B; change A's first sleep so both of B's messages come first.</li><li>Join A and B at the end of main.</li><li>Challenge: two child threads each with a receiving end; main sends values, drops <code>tx</code>, joins.</li></ol><p class="small">Try it before you turn the page. The Old Mechanic's walk-through is at the back: Answer C.</p></div><div class="scene"><h3>The exercise as handed out</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -q -p threads_channels
+Main thread: Processing the letter &#x27;a&#x27;
+Main thread: Processing the letter &#x27;b&#x27;
+Main thread: Processing the letter &#x27;c&#x27;
+Main thread: Processing the letter &#x27;d&#x27;
+Main thread: Processing the letter &#x27;e&#x27;
+Main thread: Processing the letter &#x27;f&#x27;
+Main thread: Exiting.
+(exit code 0)</div></div><div class="chap"><div class="num">Side page · the Module 2 review (5.2.24)</div><h1>The review sheet on the notice board</h1><p class="story">A study guide for all of Module 2, lessons 2.1 to 2.23, one page per lesson: a summary, the key takeaways, the key concepts. There is no page for 2.6, the publishing placeholder. The quiz (5.2.25) is yours.</p></div><p>What it says in its own words: <code>cargo publish</code> verifies the package (uncommitted changes, a rebuild), checks that the version is new, then uploads; crates.io is a single global namespace 'at the time of recording'; <code>Eq</code> is needed, for example, for a HashMap key; Send is a marker trait the compiler implements itself; black_box 'tricks the compiler into believing a value is used in an unpredictable way'; bounded channels give back pressure, unbounded ones use heap memory until it runs out; channels should flow 'directed acyclic'; and 'proper thread hygiene requires calling .join() on all handles, even if the result is unused (<code>let _ = handle.join()</code>)'.</p><table class="t"><tr><th>The review sheet says</th><th>The videos and this PC say</th></tr><tr><td>cargo format</td><td><code>cargo fmt</code></td></tr><tr><td>cargo doc noDeps open</td><td><code>cargo doc --no-deps --open</code></td></tr><tr><td>nvlogger, nvlogger::init()</td><td><code>env_logger</code>, <code>env_logger::init()</code> (the spoken name, written down by ear)</td></tr><tr><td>2.11 Traits: a summary about errors</td><td>a copy of the 2.12 summary; the takeaways under it are right</td></tr><tr><td>the unit test module is 'typically named tests'</td><td>Nathan names it <code>test</code>; either works</td></tr><tr><td><code>use testing::{splish, splush}</code></td><td><code>use testing::{splish, sploosh}</code></td></tr><tr><td>2.22's last takeaway: '... until a value arrives or the channel'</td><td>cut off; it means: or the channel is closed</td></tr></table><div class="chap"><div class="num">At the back of the book</div><h1>The walk-throughs</h1><p class="story">Nathan's own way through the three exercises, step by step, after you tried them.</p></div><div class="scene"><h3>Answer A · the testing exercise (video 5.2.18 · 2.18, 8:49)</h3><p>No main.rs: straight to lib.rs. Pause, do it, come back. Step 1: the config attribute <code>#[cfg(test)]</code> on the test module. Without it the test code is compiled into your library and shipped ('I don't think anyone's gonna call your private test code... there's no way to'). Step 2: <code>use super::*;</code>. This is one of the three times a <code>*</code> in a use statement is fine. At the library root <code>crate::*</code> would also work, but most test modules sit at the bottom of some other file, and <code>super::*</code> always works. Now sploosh and splish are in scope inside the test module, which has its own namespace.</p></div><p>Step 3: <code>fn test_the_conditions()</code> (no parameters; it could return a Result, he chooses not to): <code>assert_eq!(sploosh(1, 2, 3), 4);</code> <code>assert_ne!(sploosh(5, 6, 7), 4);</code> <code>assert_eq!(sploosh(-100, 1, 2), 99);</code> (-100 is negative; the others don't matter). <code>cargo test</code>... 'did we forget something?' The <code>#[test]</code> attribute: the runner skips a function without it. Then an error, 'missing tokens in macro arguments': he forgot the 99.</p><div class="scene"><h3>Both slips, on this PC</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo test --lib   (the 99 left out)
+error: unexpected end of macro invocation
+  --&gt; src\lib.rs:33:39
+33 |         assert_eq!(sploosh(-100, 1, 2));
+   |                                       ^ missing tokens in macro arguments
+note: while trying to match `,`
+  --&gt; ~\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\library\core\src\macros\mod.rs:43:16
+43 |     ($left:expr, $right:expr $(,)?) =&gt; {
+   |                ^
+error: could not compile `testing` (lib test) due to 1 previous error
+(exit code 101)
+$ cargo test --lib   (#[test] forgotten on the first function)
+warning: function `test_the_conditions` is never used
+  --&gt; src\lib.rs:29:8
+29 |     fn test_the_conditions() {
+   |        ^^^^^^^^^^^^^^^^^^^
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+warning: `testing` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+     Running unittests src\lib.rs (target\debug\deps\testing-&lt;hash&gt;.exe)
+running 1 test
+test test::second_test ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+(exit code 0)</div><p>Without the 99 the macro cannot even be expanded. Without <code>#[test]</code> the run passes with one test fewer, and only a dead-code warning gives it away.</p></div><p>Step 4: <code>#[test] fn second_test()</code> with <code>assert!</code>, where you write the boolean: <code>assert!(splish(100, 10) &lt; 0);</code> <code>assert!(splish(40, 20) &gt; 0);</code> <code>assert!(splish(9, 3) == 0);</code>. Remember the <code>!</code>. Two tests, both ok. (He notes the next comment's number should say 5: 'I'll go fix that in the repo'.)</p><p>Step 5: a <code>tests</code> directory with <code>more_tests.rs</code> (more files are possible). Like unit tests without the module: <code>#[test] fn integration_test()</code> with the given expression. An integration test is a separate binary that uses the code as a library, by the <b>library's</b> name, which is not necessarily the directory's: Cargo.toml says <code>testing</code>, so <code>use testing::{sploosh, splish};</code> (braces for several).</p><div class="scene"><h3>Imported by the folder&#x27;s name instead</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo test --test more_tests   (imported by the folder&#x27;s name)
+error[E0432]: unresolved import `testing_done`
+ --&gt; tests\more_tests.rs:1:5
+1 | use testing_done::{splish, sploosh};
+  |     ^^^^^^^^^^^^ use of unresolved module or unlinked crate `testing_done`
+  = help: if you wanted to use a crate named `testing_done`, use `cargo add testing_done` to add it to your `Cargo.toml`
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `testing` (test &quot;more_tests&quot;) due to 1 previous error
+(exit code 101)</div></div><div class="scene"><h3>The finished exercise</h3><div class="lbl">WRITTEN (testing/src/lib.rs, the end)</div><div class="code">#[cfg(test)]
+mod test {
+    // 2. Bring all the library items into scope with a `use` statement
+    // Hint: It&#x27;s okay to use `*` here.
+    use super::*;
+
+    // 3. Write a test function that verifies the following condition using the `assert_eq!` or
+    // `assert_ne!` macros
+    // - sploosh(1, 2, 3) returns 4
+    // - sploosh(5, 6, 7) does not return 4
+    // - If you pass sploosh a negative number for the first argument, 99 is returned
+    //
+    // `cargo test` should run your tests and pass
+    // Hint: Don&#x27;t forget the `#[test]` attribute for your test function!
+    #[test]
+    fn test_the_conditions() {
+        assert_eq!(sploosh(1, 2, 3), 4);
+        assert_ne!(sploosh(5, 6, 7), 4);
+        assert_eq!(sploosh(-100, 1, 2), 99);
+    }
+
+    // 4. Write a test function that verifies the following conditions using the `assert!` macro
+    // - splish(100, 10) is negative
+    // - splish(40, 20) is positive
+    // - splish(9, 3) is 0
+    #[test]
+    fn second_test() {
+        assert!(splish(100, 10) &lt; 0);
+        assert!(splish(40, 20) &gt; 0);
+        assert!(splish(9, 3) == 0);
+    }
+}
+
+// 5. Create a `tests/` directory and an integration test file `tests/more_tests.rs`
+// Inside that file, create a test function that verifies:
+// - that `sploosh(splish(-1, 0), splish(1, 1), splish(3, 2))` returns the value `4`
+//
+// `cargo test` should run your `more_tests.rs` file and pass
+
+// Challenge: Create a benchmark that measures the speed of sploosh(8, 9, 10)
+// - Speed up the implementation of sploosh(8, 9, 10) without breaking the other tests.
+// - Hint: See Cargo.toml to get you started</div><div class="lbl">WRITTEN (testing/tests/more_tests.rs)</div><div class="code">use testing::{splish, sploosh};
+
+#[test]
+fn integration_test() {
+    assert_eq!(sploosh(splish(-1, 0), splish(1, 1), splish(3, 2)), 4);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo test   (walk-through done)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.5s
+     Running unittests src\lib.rs (target\debug\deps\testing-&lt;hash&gt;.exe)
+running 2 tests
+test test::second_test ... ok
+test test::test_the_conditions ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\more_tests.rs (target\debug\deps\more_tests-&lt;hash&gt;.exe)
+running 1 test
+test integration_test ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests testing
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+(exit code 0)</div><p>The more_tests section with its exact binary: <code>integration_test ... ok</code>. The challenge, a Criterion benchmark of sploosh(8, 9, 10), is yours.</p></div><div class="scene"><h3>Answer B · the logging exercise (video 5.2.20 · 2.20, 7:17)</h3><p><code>main.rs</code> says start in <code>lib.rs</code>. Pause, do it, come back. Step 1: log is not in the standard library, so Cargo.toml first: 'doop doop, it's all ready for us' (a commented line to uncomment). <code>use log::{debug, error, info, trace, warn};</code> (copy-paste). rust-analyzer thinks <code>error</code> is something else; it is the macro ('maybe they'll fix that by the time you're going through this'). <code>cargo build --lib</code> builds only the library: fine, with warnings that the imports are unused.</p></div><p>Step 2: <code>debug!(&quot;A new Frog has been created&quot;);</code>, 'probably one of the easiest exercises'. Step 3: <code>info!(&quot;A Frog hopped, it has {} energy left&quot;, self.energy);</code>. Build after every step: still warnings, fewer. Step 4: <code>warn!</code> the frog will go to sleep, out of energy. Step 5: <code>error!</code>, a non-fatal error: the frog is already asleep.</p><p>Step 6: <code>trace!</code> the debug form of a default Frog. He believes the macros don't pass their values through, so an intermediate variable: <code>let frog = Frog { ... };</code> (now with a semicolon), the trace line with <code>{:?}</code> (it takes a reference, like println!), and <code>frog</code> as the tail. 'Sometimes you have to refactor things just a little bit to log things about them.' No warnings left.</p><p>main.rs. Step 7: env_logger in Cargo.toml, 'all ready and waiting' (0.9). Step 8: <code>env_logger::init();</code>, no use statement: the idiomatic way to call a library function is through its parent module, and init is in the root. Step 9: <code>cargo run</code>: only 'the Frog is already asleep', the default level is error. <code>RUST_LOG=info</code>: infos, the warn, the error. <code>RUST_LOG=trace</code>: 'a veritable rainbow': the one-line debug form of the frog, the energy values, the hops, the sleep.</p><div class="scene"><h3>The finished library and its three runs</h3><div class="lbl">WRITTEN (logging/src/lib.rs)</div><div class="code">// 1. Bring the macros `error, warn, info, debug, trace` into scope from the log package with a
+// `use` statement.
+//
+// You should be able to run `cargo build --lib` successfully after this step (and each step in this
+// file)
+//
+// Hint: You need to update Cargo.toml to add the `log` dependency, first.
+use log::{debug, error, info, trace, warn};
+
+#[derive(Debug)]
+pub struct Frog {
+    energy: u8,
+    sleeping: bool,
+}
+
+impl Frog {
+    pub fn new() -&gt; Self {
+        // 2. Use debug!() to log &quot;A new Frog has been created&quot;
+        debug!(&quot;A new Frog has been created&quot;);
+        Default::default()
+    }
+    pub fn hop(&amp;mut self) {
+        self.energy -= 1;
+        // 3. Use info!() to log that a Frog hopped, and how much energy is left
+        info!(&quot;A Frog hopped, it has {} energy left&quot;, self.energy);
+        if self.energy == 0 {
+            // 4. Use warn!() to warn that the frog will go to sleep since he ran out of energy
+            warn!(&quot;The Frog will go to sleep, he ran out of energy&quot;);
+            self.sleep();
+        }
+    }
+    pub fn sleep(&amp;mut self) {
+        if self.sleeping {
+            // 5. Use error!() to log a (non-fatal) error stating that the Frog is already asleep
+            error!(&quot;The Frog is already asleep&quot;);
+        } else {
+            self.sleeping = true;
+        }
+    }
+}
+
+impl Default for Frog {
+    fn default() -&gt; Self {
+        // 6. Use trace!() to log that a default value was generated, with the debug representation
+        let frog = Frog {
+            energy: 5,
+            sleeping: false,
+        };
+        trace!(&quot;A default value of Frog was generated: {:?}&quot;, frog);
+        frog
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+(exit code 0)
+$ RUST_LOG=info cargo run
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 4 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 3 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 2 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 1 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 0 energy left
+[2026-12-09T18:07:08Z WARN  frogger] The Frog will go to sleep, he ran out of energy
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+(exit code 0)
+$ RUST_LOG=trace cargo run
+[2026-12-09T18:07:08Z DEBUG frogger] A new Frog has been created
+[2026-12-09T18:07:08Z TRACE frogger] A default value of Frog was generated: Frog { energy: 5, sleeping: false }
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 4 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 3 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 2 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 1 energy left
+[2026-12-09T18:07:08Z INFO  frogger] A Frog hopped, it has 0 energy left
+[2026-12-09T18:07:08Z WARN  frogger] The Frog will go to sleep, he ran out of energy
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+[2026-12-09T18:07:08Z ERROR frogger] The Frog is already asleep
+(exit code 0)</div><p>The challenge, a <code>target:</code> on every call naming its function, is yours.</p></div><div class="scene"><h3>Answer C · the threads and channels exercise (video 5.2.23 · 2.23, 13:52)</h3><p>Pause, do it, come back. Two helpers: <code>sleep_ms</code> (shorter to call; Nathan says it takes a float, the code says <code>u64</code>) and <code>expensive_sum</code>. Step 1: <code>let handle = thread::spawn(move || expensive_sum(my_vector));</code> A closure that captures nothing needn't be <code>move</code>; he always writes it, so he never has to come back after a tweak (and this one captures my_vector). It returns a JoinHandle. main prints a to f every 200 ms; the sum sleeps 500 ms, so 'just about finished' lands between c and d.</p></div><p>Step 2: <code>let result = handle.join();</code>, the whole Result. main does not return a Result, so no <code>?</code>; the old-fashioned way, <code>let sum = result.unwrap();</code>: it only crashes if the thread crashed (pretty much out of memory, and then you have other problems). 'The child thread's expensive sum is 20': information in at the start, out at the end, the easy part.</p><p>Step 3: channels pass values while the threads run. Remove the <code>/*</code> and <code>*/</code>; format on save tidies it. <code>tx</code>/<code>rx</code>: transmit (another word for send) and receive. <code>let (tx, rx) = channel::unbounded();</code> destructures the tuple. <code>let tx2 = tx.clone();</code> showed an error at first, not enough information for the channel's type; the file was just not saved. Once saved, the compiler sees <code>&amp;str</code> being sent.</p><p>Step 4: thread A sleeps 0, sends 'Thread A: 1', sleeps 200, sends 'Thread A: 2', and ends. main sleeps 100 before spawning B, which does the same. Expected A1, B1, A2, B2, and so it was. For both B's first, A's first sleep must be at least 300 (100 + 200); to be safe even on a busy CPU, 1000. ('Sometimes I hit this error': every once in a while his <code>cargo run</code> just crashed, VS Code, the Mac or that Rust version, he was not sure.) The receiver as an iterator is convenient until the channel closes, which it does by itself once all senders are gone (both threads end, their senders go out of scope); then the loop finishes. That is IntoIterator. Other methods look at the channel once without looping forever: see the docs.</p><div class="scene"><h3>Step 4 before the change</h3><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run   (step 4 before the change: Thread A sleeps 0)
+Main thread: Processing the letter &#x27;a&#x27;
+Main thread: Processing the letter &#x27;b&#x27;
+Main thread: Processing the letter &#x27;c&#x27;
+Child thread: just about finished
+Main thread: Processing the letter &#x27;d&#x27;
+Main thread: Processing the letter &#x27;e&#x27;
+Main thread: Processing the letter &#x27;f&#x27;
+The child thread&#x27;s expensive sum is 20
+Main thread: Received Thread A: 1
+Main thread: Received Thread B: 1
+Main thread: Received Thread A: 2
+Main thread: Received Thread B: 2
+Main thread: Exiting.
+(exit code 0)</div></div><p>Step 5: he forgot to join A and B: bad hygiene. At the end of main the children are simply killed; here they had already finished, but any returned values would be lost. <code>handle_a.join()</code> alone gives a warning:</p><div class="scene"><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build   (handle_a.join(); with nothing done to its Result)
+warning: unused `Result` that must be used
+  --&gt; src\main.rs:90:5
+90 |     handle_a.join();
+   |     ^^^^^^^^^^^^^^^
+   = note: this `Result` may be an `Err` variant, which should be handled
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+90 |     let _ = handle_a.join();
+   |     +++++++
+warning: `threads_channels` (bin &quot;threads_channels&quot;) generated 1 warning
+(exit code 0)</div><p>Option 1: <code>.unwrap()</code> (crash on an error; the value is the unit type, nothing). Option 2, his: <code>let _ = handle_a.join();</code>. An underscore says 'I am ignoring this'. Any name starting with one works (<code>_ignored_result</code>), but then you usually write just <code>_</code>.</p></div><div class="scene"><h3>The finished exercise</h3><div class="lbl">WRITTEN (threads_channels/src/main.rs, from step 1)</div><div class="code">fn main() {
+    let my_vector = vec![2, 5, 1, 0, 4, 3];
+
+    // 1. Spawn a child thread and have it call `expensive_sum(my_vector)`. Store the returned
+    // join handle in a variable called `handle`. Once you&#x27;ve done this you should be able to run
+    // the code and see the output from the child thread&#x27;s expensive sum in the middle of the main
+    // thread&#x27;s processing of letters.
+    //
+    let handle = thread::spawn(move || expensive_sum(my_vector));
+
+    // While the child thread is running, the main thread will also do some work
+    for letter in vec![&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;e&quot;, &quot;f&quot;] {
+        println!(&quot;Main thread: Processing the letter &#x27;{}&#x27;&quot;, letter);
+        sleep_ms(200);
+    }
+
+    // 2. Let&#x27;s retrieve the value returned by the child thread once it has exited.
+    // - Uncomment and complete the code below.
+    // - Call the .join() method on `handle` from #1 and assign the `Result&lt;i32, Err&gt;` it returns
+    // to a variable named `result`
+    // - Get the i32 out of `result` and store it in a `sum` variable.
+
+    let result = handle.join();
+    let sum = result.unwrap();
+    println!(&quot;The child thread&#x27;s expensive sum is {}&quot;, sum);
+
+    // 3. Time for some fun with channels!
+    // - Uncomment the block comment below (Find and remove the `/*` and `*/`).
+    // - Create variables `tx` and `rx` and assign them to the sending and receiving ends of an
+    // unbounded channel. Hint: An unbounded channel can be created with `channel::unbounded()`
+
+    let (tx, rx) = channel::unbounded();
+
+    // Cloning a channel makes another variable connected to that end of the channel so that you can
+    // send it to another thread. We want another variable that can be used for sending...
+    let tx2 = tx.clone();
+
+    // 4. Examine the flow of execution of &quot;Thread A&quot; and &quot;Thread B&quot; below. Do you see how their
+    // output will mix with each other?
+    // - Run this code. Notice the order of output from Thread A and Thread B.
+    // - Increase the value passed to the first `sleep_ms()` call in Thread A so that both the
+    // Thread B outputs occur *before* Thread A outputs anything.
+    // - Run the code again and make sure the output comes in a different order.
+
+    // Thread A
+    let handle_a = thread::spawn(move || {
+        sleep_ms(1000);
+        tx2.send(&quot;Thread A: 1&quot;).unwrap();
+        sleep_ms(200);
+        tx2.send(&quot;Thread A: 2&quot;).unwrap();
+    });
+
+    sleep_ms(100); // Make sure Thread A has time to get going before we spawn Thread B
+
+    // Thread B
+    let handle_b = thread::spawn(move || {
+        sleep_ms(0);
+        tx.send(&quot;Thread B: 1&quot;).unwrap();
+        sleep_ms(200);
+        tx.send(&quot;Thread B: 2&quot;).unwrap();
+    });
+
+    // Using a Receiver channel as an iterator is a convenient way to get values until the channel
+    // gets closed. A Receiver channel is automatically closed once all Sender channels have been
+    // closed. Both our threads automatically close their Sender channels when they exit and the
+    // destructors for the channels get automatically called.
+    for msg in rx {
+        println!(&quot;Main thread: Received {}&quot;, msg);
+    }
+
+    // 5. Oops, we forgot to join &quot;Thread A&quot; and &quot;Thread B&quot;. That&#x27;s bad hygiene!
+    // - Use the thread handles to join both threads without getting any compiler warnings.
+    let _ = handle_a.join();
+    let _ = handle_b.join();
+
+    // Challenge: Make two child threads and give them each a receiving end to a channel. From the
+    // main thread loop through several values and print each out and then send it to the channel.
+    // On the child threads print out the values you receive. Close the sending side in the main
+    // thread by calling `drop(tx)` (assuming you named your sender channel variable `tx`). Join
+    // the child threads.
+    println!(&quot;Main thread: Exiting.&quot;)
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run   (walk-through done)
+Main thread: Processing the letter &#x27;a&#x27;
+Main thread: Processing the letter &#x27;b&#x27;
+Main thread: Processing the letter &#x27;c&#x27;
+Child thread: just about finished
+Main thread: Processing the letter &#x27;d&#x27;
+Main thread: Processing the letter &#x27;e&#x27;
+Main thread: Processing the letter &#x27;f&#x27;
+The child thread&#x27;s expensive sum is 20
+Main thread: Received Thread B: 1
+Main thread: Received Thread B: 2
+Main thread: Received Thread A: 1
+Main thread: Received Thread A: 2
+Main thread: Exiting.
+(exit code 0)</div><p>B1, B2, then A1, A2. The challenge, two child threads each with a receiving end, main sending, dropping <code>tx</code> and joining, is yours ('So I'll go do the challenge', he says; he means you).</p></div><div class="chap"><div class="num">Today's road</div><h1>Where the road has changed</h1><p class="story">Every place where a run on this PC (Rust 1.96 stable, 1.102.0-nightly for the built-in benchmark; edition 2024 for this book's own crates, 2021 for the course's) differs from the 2021 videos.</p></div><table class="t"><tr><th>In the video</th><th>Today, on this PC</th><th>Ch</th></tr><tr><td>Criterion 0.3 with <code>html_reports</code></td><td>not run: not on this PC (download waits for your word); the built-in <code>#[bench]</code> on nightly ran instead</td><td>1</td></tr><tr><td>multiply, loop, shift: three different times</td><td>0.74, 0.74, 0.73 ns: the optimiser made them the same</td><td>1</td></tr><tr><td><code>black_box</code> from Criterion</td><td><code>std::hint::black_box</code>, stable since Rust 1.66</td><td>1</td></tr><tr><td>env_logger 0.9</td><td>0.11, same code; timestamps in UTC with a <code>Z</code></td><td>2, B</td></tr><tr><td>the puzzle game prints only log lines</td><td>a leftover <code>println!(&quot;HERE&quot;)</code> in the course's puzzles library prints too, on standard output</td><td>2</td></tr><tr><td>a child's panic</td><td>the message names the thread's OS id</td><td>3</td></tr><tr><td><code>std::sync::mpsc</code>: 'don't use it'</td><td>crossbeam-based inside since Rust 1.67, same API (one receiver)</td><td>4</td></tr><tr><td><code>pub fn drop&lt;T&gt;(_x: T) {}</code></td><td>a <code>const fn</code> with a <code>Destruct</code> bound; the doc comment still shows the one-liner</td><td>4</td></tr><tr><td>'sometimes I hit this error' (cargo run crashed)</td><td>no crash in any run here</td><td>C</td></tr></table><div class="chap"><div class="num">End of the third week</div><h1>What Arun keeps</h1><p class="story">Arun's parts were timed on the dyno, every fault went into the logbook, two cooks worked in one kitchen and plates went through the hatch. 'That's the end of the intermediate concepts,' said Nathan. 'Next week we build something you can see: a game engine, a window, and cars on the road.'</p></div><table class="t"><tr><th>rcnc, stages S3 and S5</th><th>From today</th></tr><tr><td>a benchmark of the layer loop (<code>std::hint::black_box</code>), measured on the real machine's PC</td><td>1</td></tr><tr><td>a unit test per command, a road test of a 5-layer build</td><td>A</td></tr><tr><td><code>log</code> macros in the machine library (<code>info!</code> per layer, <code>warn!</code> on O₂ high, <code>error!</code> on a drive fault); the console binary picks the logger</td><td>2, B</td></tr><tr><td>the recoater on its own thread; main joins it before the next layer</td><td>3</td></tr><tr><td>a bounded command channel into the motion thread: the console cannot flood it</td><td>4</td></tr><tr><td>status back on a second channel, one way only: no circle between console and motion</td><td>4, C</td></tr></table><div class="wisdom">Time it before you trust it, write it in the logbook, give each cook a job, wait for them at the table, and pass the plates one way through a small hatch.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the week</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>benchmark</td><td>a measured run of a piece of code, many times over</td><td>1</td></tr><tr><td>Criterion</td><td>the benchmark library everybody uses (2021)</td><td>1</td></tr><tr><td><code>[dev-dependencies]</code></td><td>libraries only for tests and benchmarks, not in the release</td><td>1</td></tr><tr><td><code>[[bench]]</code>, <code>harness = false</code></td><td>one section per benchmark file / switch off the built-in one</td><td>1</td></tr><tr><td><code>benches/</code></td><td>the directory for benchmark files</td><td>1</td></tr><tr><td><code>black_box</code></td><td>hides a value from the optimiser so the call is not folded away</td><td>1</td></tr><tr><td>outlier</td><td>a measurement far from the rest, usually from background load</td><td>1</td></tr><tr><td>nightly, <code>#[bench]</code></td><td>the daily-build compiler / its built-in benchmark attribute</td><td>1</td></tr><tr><td><code>log</code></td><td>the logging interface every library uses: the plumbing</td><td>2</td></tr><tr><td><code>error!</code> <code>warn!</code> <code>info!</code> <code>debug!</code> <code>trace!</code></td><td>the five levels, highest priority first</td><td>2</td></tr><tr><td>log level</td><td>the lowest priority that still goes out</td><td>2</td></tr><tr><td>target</td><td>who wrote a log line; the module, unless <code>target:</code> says otherwise</td><td>2</td></tr><tr><td><code>env_logger</code>, <code>RUST_LOG</code></td><td>a simple logger / the variable that sets its level</td><td>2</td></tr><tr><td>standard error</td><td>the second output stream, where env_logger writes</td><td>2</td></tr><tr><td><code>tracing</code></td><td>the framework for spans, context and async logging</td><td>2</td></tr><tr><td>thread, main thread</td><td>a path of execution / the one every process starts with</td><td>3</td></tr><tr><td>parallel processing</td><td>work on several CPU cores at the same time</td><td>3</td></tr><tr><td><code>thread::spawn</code>, <code>JoinHandle</code></td><td>start a thread / what you join it with</td><td>3</td></tr><tr><td><code>join</code></td><td>wait for a thread; its result, or an error if it panicked</td><td>3</td></tr><tr><td>context switch</td><td>a core moving from one thread to another: costly</td><td>3</td></tr><tr><td>async/await</td><td>waiting on many things on one thread</td><td>3</td></tr><tr><td>channel</td><td>a one-way queue between threads, one type</td><td>4</td></tr><tr><td><code>Send</code></td><td>the marker trait: safe to move to another thread</td><td>4</td></tr><tr><td>bounded, unbounded</td><td>fixed capacity, the sender blocks when full / grows without end</td><td>4</td></tr><tr><td>back pressure</td><td>a full queue slowing down the producer</td><td>4</td></tr><tr><td>deadlock</td><td>threads each waiting on the other forever</td><td>4</td></tr><tr><td>directed acyclic graph</td><td>flows that never come back round in a circle</td><td>4</td></tr><tr><td><code>crossbeam</code>, <code>std::sync::mpsc</code></td><td>the better channels / std's own (one receiver)</td><td>4</td></tr><tr><td><code>tx</code>, <code>rx</code></td><td>the sending (transmit) and receiving ends</td><td>4</td></tr><tr><td>match guard</td><td><code>if</code> after a pattern: the arm only matches when it is true</td><td>4</td></tr><tr><td><code>drop</code></td><td>takes a value and does nothing: it is dropped at the end</td><td>4</td></tr><tr><td><code>let _ =</code></td><td>I am ignoring this value on purpose</td><td>C</td></tr></table></body></html>

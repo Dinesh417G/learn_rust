@@ -1,0 +1,11 @@
+$ cargo run   (RUST_LOG not set)
+HERE
+[2026-12-09T18:07:00Z ERROR puzzles] This file is missing a piece!
+(exit code 0)
+
+$ RUST_LOG=info cargo run
+HERE
+[2026-12-09T18:07:00Z ERROR puzzles] This file is missing a piece!
+[2026-12-09T18:07:00Z INFO  puzzles] Created a puzzle with new(): Puzzle { num_pieces: 42, name: "Forest Lake" }
+[2026-12-09T18:07:00Z INFO  puzzle_game] Playing puzzle: Forest Lake
+(exit code 0)

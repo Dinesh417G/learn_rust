@@ -1,0 +1,15 @@
+$ cargo run   (walk-through done)
+Main thread: Processing the letter 'a'
+Main thread: Processing the letter 'b'
+Main thread: Processing the letter 'c'
+Child thread: just about finished
+Main thread: Processing the letter 'd'
+Main thread: Processing the letter 'e'
+Main thread: Processing the letter 'f'
+The child thread's expensive sum is 20
+Main thread: Received Thread B: 1
+Main thread: Received Thread B: 2
+Main thread: Received Thread A: 1
+Main thread: Received Thread A: 2
+Main thread: Exiting.
+(exit code 0)
