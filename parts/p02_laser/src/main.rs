@@ -15,6 +15,7 @@ fn main() {
             laser.power = order;
         } else {
             println!("refused {}", order);
+            laser.power = 0.0;
         }
 
         println!("{} at {} W", laser.name, laser.power);
