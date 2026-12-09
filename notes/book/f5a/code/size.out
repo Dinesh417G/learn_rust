@@ -1,0 +1,9 @@
+$ cargo build --release -p collector -p server   (no size settings in Cargo.toml)
+mk1.exe        323,584 bytes
+mk2.exe        324,096 bytes
+mk3.exe        325,632 bytes
+mk4.exe        325,120 bytes
+server.exe     671,744 bytes
+$ tasklist (both running 5 s, release build)
+server.exe     6,060 K memory in use
+mk4.exe       15,508 K memory in use

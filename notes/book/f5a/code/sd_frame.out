@@ -1,0 +1,17 @@
+$ cargo run -p shared_data --bin show_frame
+112 bytes on the wire
+magic   [4, 210]
+version [0, 1]
+time    [107, 24, 227, 8]
+size    [0, 0, 0, 96]
+payload {"SubmitData":{"collector_id":1234,"total_memory":100,"used_memory":50,"average_cpu_usage":0.1}}
+crc     [19, 242, 45, 50]
+decoded: SubmitData { collector_id: 1234, total_memory: 100, used_memory: 50, average_cpu_usage: 0.1 }
+payload now {"SubmitData":{"comlector_id":1234,"total_memory":100,"used_memory":50,"average_cpu_usage":0.1}}
+
+thread 'main' panicked at shared_data\src\lib.rs:62:5:
+assertion `left == right` failed
+  left: 334638386
+ right: 3998300951
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)

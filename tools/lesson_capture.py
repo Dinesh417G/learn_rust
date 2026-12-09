@@ -55,12 +55,22 @@ def record(outdir: Path, seconds: float, screen_on: bool = True) -> None:
     stream = p.open(format=pa.paInt16, channels=ch, rate=rate, input=True,
                     input_device_index=dev["index"], frames_per_buffer=1024, stream_callback=cb)
     stream.start_stream()
+    # keep-alive (2026-12-09): with no render stream open, this endpoint's loopback delivered 0 bytes even while
+    # Chrome played (three silent first takes). A silent output stream on the same device keeps it delivering.
+    out = p.get_device_info_by_index(p.get_host_api_info_by_type(pa.paWASAPI)["defaultOutputDevice"])
+    och = int(out["maxOutputChannels"])
+    keep = p.open(format=pa.paInt16, channels=och, rate=int(out["defaultSampleRate"]), output=True,
+                  output_device_index=out["index"], frames_per_buffer=1024,
+                  stream_callback=lambda d, n, t, st: (bytes(n * 2 * och), pa.paContinue))
+    keep.start_stream()
     print(f"recording {seconds:.0f} s from {dev['name']} + screen", flush=True)
     t0 = time.time()
     while time.time() - t0 < seconds:
         time.sleep(0.5)
     stream.stop_stream()
     stream.close()
+    keep.stop_stream()
+    keep.close()
     with lock:
         wav.close()
     p.terminate()

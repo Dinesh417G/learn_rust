@@ -1,0 +1,17 @@
+$ cargo run -p corners --bin bare_q
+error[E0277]: `?` couldn't convert the error to `CollectorError`
+  --> bare_q.rs:12:70
+   |
+11 | fn send_command(bytes: &[u8]) -> Result<(), CollectorError> {
+   |                                  -------------------------- expected `CollectorError` because of this
+12 |     let stream = std::net::TcpStream::connect(DATA_COLLECTOR_ADDRESS)?; // no map_err
+   |                  ----------------------------------------------------^ the trait `From<std::io::Error>` is not implemented for `CollectorError`
+   |                  |
+   |                  this can't be annotated with `?` because it has type `Result<_, std::io::Error>`
+   |
+note: `CollectorError` needs to implement `From<std::io::Error>`
+  --> bare_q.rs:6:1
+   |
+ 6 | pub enum CollectorError {
+   | ^^^^^^^^^^^^^^^^^^^^^^^
+   = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait

@@ -1,0 +1,35 @@
+$ collector mk2 first, the server joins at 6.0 s   (run started at unix time 1796793254)
+ 0.00s collector | --- collector started ---
+ 1.18s collector | Encoded 132 bytes
+ 3.19s collector | Encoded 132 bytes
+ 5.19s collector | Encoded 132 bytes
+ 6.02s server    | --- server started ---
+ 6.19s collector | Encoded 132 bytes
+ 6.19s server    | New connection from 127.0.0.1:64012
+ 6.19s server    | Received 132 bytes
+ 6.19s server    | Received data: (1796793259, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11818762240, average_cpu_usage: 2.0072956 })
+ 6.19s server    | No data received - connection closed
+ 6.19s server    | New connection from 127.0.0.1:64013
+ 6.19s server    | Received 132 bytes
+ 6.19s server    | Received data: (1796793260, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11819581440, average_cpu_usage: 1.4159476 })
+ 6.19s server    | No data received - connection closed
+ 6.19s collector | Encoded 132 bytes
+ 6.19s collector | Encoded 132 bytes
+ 6.19s server    | New connection from 127.0.0.1:64014
+ 6.19s server    | Received 132 bytes
+ 6.19s server    | Received data: (1796793260, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11819995136, average_cpu_usage: 1.5292168 })
+ 6.19s server    | No data received - connection closed
+ 6.19s server    | New connection from 127.0.0.1:64015
+ 6.19s server    | Received 132 bytes
+ 6.19s server    | Received data: (1796793260, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11820109824, average_cpu_usage: 1.4803638 })
+ 6.19s server    | No data received - connection closed
+ 7.18s collector | Encoded 132 bytes
+ 7.18s server    | New connection from 127.0.0.1:64017
+ 7.18s server    | Received 132 bytes
+ 7.18s server    | Received data: (1796793261, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11820167168, average_cpu_usage: 1.5809351 })
+ 7.18s server    | No data received - connection closed
+ 8.18s collector | Encoded 131 bytes
+ 8.18s server    | New connection from 127.0.0.1:64019
+ 8.18s server    | Received 131 bytes
+ 8.18s server    | Received data: (1796793262, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11819778048, average_cpu_usage: 1.622345 })
+ 8.18s server    | No data received - connection closed

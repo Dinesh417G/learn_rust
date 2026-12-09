@@ -1,0 +1,18 @@
+$ server first, then collector mk1, stopped after 4 s   (run started at unix time 1796793249)
+ 0.00s server    | --- server started ---
+ 0.82s collector | --- collector started ---
+ 2.01s collector | Encoded 131 bytes
+ 2.01s server    | New connection from 127.0.0.1:64003
+ 2.01s server    | Received 131 bytes
+ 2.01s server    | Received data: (1796793251, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11824361472, average_cpu_usage: 3.702652 })
+ 2.01s server    | No data received - connection closed
+ 3.01s collector | Encoded 132 bytes
+ 3.01s server    | New connection from 127.0.0.1:64004
+ 3.01s server    | Received 132 bytes
+ 3.01s server    | Received data: (1796793252, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11821572096, average_cpu_usage: 1.5933775 })
+ 3.01s server    | No data received - connection closed
+ 4.01s collector | Encoded 132 bytes
+ 4.01s server    | New connection from 127.0.0.1:64005
+ 4.01s server    | Received 132 bytes
+ 4.01s server    | Received data: (1796793253, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11822706688, average_cpu_usage: 1.3453445 })
+   ... (1 more lines)

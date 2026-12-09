@@ -1,0 +1,7 @@
+$ cargo run -p collector --bin mk1   (no server running)
+Encoded 131 bytes
+
+thread 'main' panicked at collector\src\bin\mk1.rs:10:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 10061, kind: ConnectionRefused, message: "No connection could be made because the target machine actively refused it." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)

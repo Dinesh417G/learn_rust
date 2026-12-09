@@ -1,0 +1,36 @@
+$ collector mk4 first, the server joins at 6.0 s   (run started at unix time 1796793272)
+ 0.00s collector | --- collector started ---
+ 1.18s collector | 1 waiting
+ 3.18s collector | Unable to connect to the server
+ 3.18s collector | 2 waiting
+ 5.19s collector | Unable to connect to the server
+ 5.19s collector | 3 waiting
+ 6.02s server    | --- server started ---
+ 6.19s collector | 1 waiting
+ 6.19s server    | New connection from 127.0.0.1:64037
+ 6.19s server    | Received 396 bytes
+ 6.19s server    | Received data: (1796793273, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11812540416, average_cpu_usage: 1.6163813 })
+ 6.19s server    | No data received - connection closed
+ 6.19s collector | 1 waiting
+ 6.19s server    | New connection from 127.0.0.1:64038
+ 6.19s server    | Received 131 bytes
+ 6.19s server    | Received data: (1796793278, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11814547456, average_cpu_usage: 1.361454 })
+ 6.19s server    | No data received - connection closed
+ 6.19s collector | 1 waiting
+ 6.19s server    | New connection from 127.0.0.1:64039
+ 6.19s server    | Received 132 bytes
+ 6.19s server    | Received data: (1796793278, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11810832384, average_cpu_usage: 1.6196232 })
+ 6.19s server    | No data received - connection closed
+ 6.19s server    | New connection from 127.0.0.1:64040
+ 6.19s server    | Received 132 bytes
+ 6.19s server    | Received data: (1796793278, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11811692544, average_cpu_usage: 1.5275198 })
+ 6.19s server    | No data received - connection closed
+ 7.18s collector | 1 waiting
+ 7.18s server    | New connection from 127.0.0.1:64042
+ 7.18s server    | Received 132 bytes
+ 7.18s server    | Received data: (1796793279, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11812728832, average_cpu_usage: 1.6423874 })
+ 7.18s server    | No data received - connection closed
+ 8.18s collector | 1 waiting
+ 8.18s server    | New connection from 127.0.0.1:64046
+ 8.18s server    | Received 132 bytes
+   ... (2 more lines)

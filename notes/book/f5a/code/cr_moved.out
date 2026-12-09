@@ -1,0 +1,21 @@
+$ cargo run -p corners --bin moved
+error[E0382]: use of moved value: `command`
+  --> moved.rs:14:35
+   |
+12 |     while let Some(command) = send_queue.pop_front() {
+   |                    ------- move occurs because `command` has type `CollectorCommandV1`, which does not implement the `Copy` trait
+13 |         if send_command(command).is_err() {
+   |                         ------- value moved here
+14 |             send_queue.push_front(command);
+   |                                   ^^^^^^^ value used here after move
+   |
+note: consider changing this parameter type in function `send_command` to borrow instead if owning the value isn't necessary
+  --> moved.rs:5:26
+   |
+ 5 | fn send_command(command: CollectorCommandV1) -> Result<(), ()> {
+   |    ------------          ^^^^^^^^^^^^^^^^^^ this parameter takes ownership of the value
+   |    |
+   |    in this function
+   |
+13 |         if send_command(command.clone()).is_err() {
+   |                                ++++++++

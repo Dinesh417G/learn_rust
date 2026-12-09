@@ -1,0 +1,409 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Courier Run - Foundations 5.0-5.4</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; } .scene { break-inside: avoid; }</style><div class="cover"><h1>The Courier Run</h1><h2>Outstations that read their meters every second, sealed envelopes, a courier van, and the dispatch office that opens them (Ultimate Rust Foundations, Module 5, lessons 5.0 to 5.4)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><path d="M20,70 L55,40 L90,70 Z" fill="#fff" stroke="#000" stroke-width="2"/><rect x="26" y="70" width="58" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="47" y="86" width="16" height="24" fill="#ccc" stroke="#000" stroke-width="1.5"/><text x="55" y="128" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">outstation 1</text><path d="M20,200 L55,170 L90,200 Z" fill="#fff" stroke="#000" stroke-width="2"/><rect x="26" y="200" width="58" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="47" y="216" width="16" height="24" fill="#ccc" stroke="#000" stroke-width="1.5"/><text x="55" y="258" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">outstation 2</text><g transform="translate(150,60) scale(0.7)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><rect x="175" y="30" width="46" height="30" fill="#fff" stroke="#000" stroke-width="2"/><path d="M175,30 L198.0,46.5 L221,30" fill="none" stroke="#000" stroke-width="1.5"/><g transform="translate(150,190) scale(0.7)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><rect x="175" y="160" width="46" height="30" fill="#fff" stroke="#000" stroke-width="2"/><path d="M175,160 L198.0,176.5 L221,160" fill="none" stroke="#000" stroke-width="1.5"/><line x1="290" y1="95" x2="450" y2="130" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="290" y1="225" x2="450" y2="175" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="470" y="90" width="180" height="120" fill="#fff" stroke="#000" stroke-width="2.4"/><rect x="470" y="76" width="180" height="14" fill="#000"/><rect x="484.0" y="106" width="40.666666666666664" height="22" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="534.6666666666666" y="106" width="40.666666666666664" height="22" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="585.3333333333334" y="106" width="40.666666666666664" height="22" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="546.0" y="170" width="28" height="40" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="560.0" y="228" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">dispatch office</text><text x="350" y="280" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">every second a reading, sealed, carried, opened, checked</text></svg><p class="small">Black and white, for printing. Every box marked real run was printed by the machine.</p></div><div class="chap"><div class="num">Before the vans leave</div><h1>How to read this story</h1><p class="story">The memory module was over. 'Four modules of tools,' said the Old Mechanic. 'Now one job that uses them all.' He pinned a plan to the wall: huts out in the field that read their meters, a courier van, an office that takes the envelopes in. This story is lessons 5.0 to 5.4, the first half of the capstone. The code here is written from what the videos describe, and every output was printed on this PC.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>an outstation that reads its meters</td><td>the collector daemon (sysinfo, a thread)</td><td>a remote I/O station</td></tr><tr><td>the dispatch office</td><td>the server: tokio, one task per connection</td><td>the SCADA server</td></tr><tr><td>the envelope and its fixed fields</td><td>the protocol: magic, version, time, size, payload, CRC</td><td>a fieldbus telegram</td></tr><tr><td>the stamp on the front</td><td>the magic number 1234</td><td>the protocol id in a Modbus TCP header</td></tr><tr><td>the wax seal</td><td>a CRC32 checksum of the payload</td><td>the CRC16 at the end of a Modbus RTU frame</td></tr><tr><td>the in-tray between the reader and the van</td><td>an mpsc channel</td><td>a FIFO between two tasks</td></tr><tr><td>one van trip</td><td>one TCP connection</td><td>one TCP session</td></tr><tr><td>the out-tray while the office is shut</td><td>a VecDeque queue</td><td>store and forward in a data logger</td></tr><tr><td>every van at the gate at opening time</td><td>the thundering herd</td><td>every RTU reconnecting after a SCADA restart</td></tr></table><div class="chap"><div class="num">The Courier Run · Chapter 1</div><h1>The plan on the wall</h1><div class="video">video 2.5.1 · 5.0 Introduction &amp; Planning Our Project (6:27)</div><p class="story">Arun counted on his fingers: a command line app, threads and channels, async servers and a database, memory and traits. &#x27;And now?&#x27; The Old Mechanic tapped the plan. &#x27;Now we build one thing that is small, fast and useful, and you keep it as a template for work.&#x27;</p></div><p>Every project starts with a plan, says the video, even though no plan survives first contact with reality (Moltke). Agile lets the plan grow as you build; waterfall builds everything and finds the trouble at the end. Plan anyway. This is version 1, with the meetings skipped because it is a class.</p><svg viewBox="0 0 700 215" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><path d="M10,35 L45,5 L80,35 Z" fill="#fff" stroke="#000" stroke-width="2"/><rect x="16" y="35" width="58" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="37" y="51" width="16" height="24" fill="#ccc" stroke="#000" stroke-width="1.5"/><text x="45" y="93" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">collector</text><path d="M10,142 L45,112 L80,142 Z" fill="#fff" stroke="#000" stroke-width="2"/><rect x="16" y="142" width="58" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="37" y="158" width="16" height="24" fill="#ccc" stroke="#000" stroke-width="1.5"/><text x="45" y="200" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">collector</text><line x1="85" y1="50" x2="175" y2="92" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="85" y1="150" x2="175" y2="110" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="180" y="75" width="120" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="240.0" y="95.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">ingestor</text><text x="240.0" y="112.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">(server)</text><line x1="300" y1="100" x2="360" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="365" y="75" width="110" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="420.0" y="95.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">database</text><text x="420.0" y="112.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">SQLite</text><line x1="475" y1="100" x2="530" y2="100" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="535" y="75" width="150" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="610.0" y="95.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">web service</text><text x="610.0" y="112.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Axum, JSON, graphs</text><text x="390" y="175" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">lessons 5.0-5.4 build the left half: collectors and ingestor</text></svg><table class="t"><tr><th>Part</th><th>What it does</th><th>Here</th></tr><tr><td>collector daemon</td><td>runs on each small widget, reads the sensors, sends</td><td>chapter 3</td></tr><tr><td>ingestor server</td><td>receives from many collectors, stores</td><td>chapter 4</td></tr><tr><td>web service</td><td>queries the store, shows reports (Apache ECharts on a page)</td><td>next book</td></tr></table><p>WidgetCorp sells small low-power widgets that read sensors: the Internet of Things. Nobody ships a sensor with the class, so the reading is something every computer has and that changes: CPU and memory use. The store is SQLite so it fits on your computer; in real life a time-series database such as InfluxDB (version 3 is written in Rust). Nothing new is needed: Axum and SQLite were in Module 3.</p><div class="mentor"><b>The Old Mechanic:</b> A plan you change is still better than no plan. Write version 1 and let the field correct it.</div><div class="mentor"><b>On the PLC panel:</b> The same three layers as a plant: remote I/O in the field, a SCADA server that logs, an HMI that shows trends.</div><div class="chap"><div class="num">The Courier Run · Chapter 2</div><h1>The envelope</h1><div class="video">video 2.5.2 · 5.1 Shared Data Structures (15:30)</div><p class="story">&#x27;Before anyone drives,&#x27; said the Old Mechanic, &#x27;the huts and the office agree on the envelope. The same form, the same fields in the same places. Write it once, in one library, and both sides use it.&#x27; &#x27;And the meeting about the form?&#x27; asked Arun. &#x27;Skipped. In a real company it takes weeks.&#x27;</p></div><svg viewBox="0 0 700 130" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="30" width="85" height="46" fill="#fff" stroke="#000" stroke-width="2"/><text x="52.5" y="50" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">magic</text><text x="52.5" y="67" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">2 bytes</text><text x="13" y="25" font-size="10" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">0</text><rect x="95" y="30" width="85" height="46" fill="#fff" stroke="#000" stroke-width="2"/><text x="137.5" y="50" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">version</text><text x="137.5" y="67" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">2 bytes</text><text x="98" y="25" font-size="10" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">2</text><rect x="180" y="30" width="95" height="46" fill="#fff" stroke="#000" stroke-width="2"/><text x="227.5" y="50" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">time</text><text x="227.5" y="67" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">4 bytes</text><text x="183" y="25" font-size="10" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">4</text><rect x="275" y="30" width="95" height="46" fill="#fff" stroke="#000" stroke-width="2"/><text x="322.5" y="50" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">size n</text><text x="322.5" y="67" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">4 bytes</text><text x="278" y="25" font-size="10" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">8</text><rect x="370" y="30" width="240" height="46" fill="#fff" stroke="#000" stroke-width="2"/><text x="490.0" y="50" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">payload (JSON)</text><text x="490.0" y="67" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">n bytes</text><text x="373" y="25" font-size="10" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">12</text><rect x="610" y="30" width="80" height="46" fill="#fff" stroke="#000" stroke-width="2"/><text x="650.0" y="50" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">CRC32</text><text x="650.0" y="67" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">4 bytes</text><text x="613" y="25" font-size="10" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">12+n</text><text x="10" y="105" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#000">byte offsets on top; numbers big-endian (network order); the payload starts at byte 12</text></svg><table class="t"><tr><th>Field</th><th>Why it is there</th></tr><tr><td>magic number, first</td><td>the first two bytes tell you at once whether the other side speaks your protocol; if not, drop the conversation</td></tr><tr><td>version</td><td>room to grow: 65,535 versions (if ever too few, the last one can mean 'sub-versions follow')</td></tr><tr><td>timestamp</td><td>Unix seconds since 1970 in a u32: the protocol breaks in 2106, and that is fine</td></tr><tr><td>payload size</td><td>the receiver knows exactly how many bytes to read; JSON varies in length</td></tr><tr><td>CRC32 of the payload</td><td>widgets may sit on ropey lines far away: same checksum both ends = what arrived is what was sent</td></tr></table><p>No security: nothing is signed, so whoever learns the form can send a false one. How much that matters is your company's call. The crate is a library with three dependencies: serde with derive, serde_json, crc32fast.</p><div class="scene"><h3>The constants and the payload</h3><p>The magic number is 1234, 'the same combination as my luggage'. The collector id is a u128 because a UUID is 128 bits: random ones are printed on everything and are almost surely unique. The port is mine.</p><div class="lbl">WRITTEN (shared_data/src/lib.rs)</div><div class="code">pub const DATA_COLLECTOR_ADDRESS: &amp;str = &quot;127.0.0.1:9004&quot;;
+const MAGIC_NUMBER: u16 = 1234; // the same combination as my luggage
+const VERSION_NUMBER: u16 = 1;
+
+fn unix_now() -&gt; u32 {
+    let start = SystemTime::now();
+    let since_the_epoch = start.duration_since(UNIX_EPOCH).expect(&quot;Time went backwards&quot;);
+    since_the_epoch.as_secs() as u32 // u32: the protocol breaks in 2106
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub enum CollectorCommandV1 {
+    SubmitData {
+        collector_id: u128, // the size of a UUID
+        total_memory: u64,
+        used_memory: u64,
+        average_cpu_usage: f32,
+    },
+}</div></div><div class="scene"><h3>Filling in the envelope</h3><p>Versioned in the name, so an encode_v2 can stand beside it later. He measured about 140 bytes a message, so the Vec is made that big up front and never regrows.</p><div class="lbl">WRITTEN (shared_data/src/lib.rs)</div><div class="code">pub fn encode_v1(command: &amp;CollectorCommandV1) -&gt; Vec&lt;u8&gt; {
+    let json = serde_json::to_string(command).unwrap();
+    let json_bytes = json.as_bytes();
+    let crc = crc32fast::hash(json_bytes);
+    let payload_size = json_bytes.len() as u32;
+    let timestamp = unix_now();
+
+    let mut result = Vec::with_capacity(140); // about one message: no reallocation while we fill it
+    result.extend_from_slice(&amp;MAGIC_NUMBER.to_be_bytes()); // network order
+    result.extend_from_slice(&amp;VERSION_NUMBER.to_be_bytes());
+    result.extend_from_slice(&amp;timestamp.to_be_bytes());
+    result.extend_from_slice(&amp;payload_size.to_be_bytes());
+    result.extend_from_slice(json_bytes);
+    result.extend_from_slice(&amp;crc.to_be_bytes());
+    result
+}</div><p><code>to_be_bytes</code> = big-endian, the network's order (Book 12 sent little-endian on its own ticket). <code>extend_from_slice</code> appends each field in the plan's order.</p></div><div class="scene"><h3>Opening it at the office</h3><p>The exact inverse. Three asserts: wrong stamp, wrong version or a broken seal stops the program. Inside a thread or a task you may want a Result instead; kept simple for now.</p><div class="lbl">WRITTEN (shared_data/src/lib.rs)</div><div class="code">pub fn decode_v1(bytes: &amp;[u8]) -&gt; (u32, CollectorCommandV1) {
+    let magic_number = u16::from_be_bytes([bytes[0], bytes[1]]);
+    let version_number = u16::from_be_bytes([bytes[2], bytes[3]]);
+    let timestamp = u32::from_be_bytes([bytes[4], bytes[5], bytes[6], bytes[7]]);
+    let payload_size = u32::from_be_bytes([bytes[8], bytes[9], bytes[10], bytes[11]]) as usize;
+    let payload = &amp;bytes[12..12 + payload_size];
+    let crc = u32::from_be_bytes(bytes[12 + payload_size..16 + payload_size].try_into().unwrap());
+
+    assert_eq!(magic_number, MAGIC_NUMBER);
+    assert_eq!(version_number, VERSION_NUMBER);
+    let computed_crc = crc32fast::hash(payload);
+    assert_eq!(crc, computed_crc);
+
+    (timestamp, serde_json::from_slice(payload).unwrap())
+}</div></div><div class="scene"><h3>The round trip</h3><p>Encode and decode live together, so one test proves they match. The optimiser drops what a program never calls: the collector will not carry the decoder.</p><div class="lbl">WRITTEN (shared_data/src/lib.rs)</div><div class="code">    #[test]
+    fn test_encode_decode() {
+        let command = CollectorCommandV1::SubmitData {
+            collector_id: 1234,
+            total_memory: 100,
+            used_memory: 50,
+            average_cpu_usage: 0.1,
+        };
+        let encoded = encode_v1(&amp;command);
+        let (timestamp, decoded) = decode_v1(&amp;encoded);
+        assert_eq!(decoded, command);
+        assert!(timestamp &gt; 0);
+    }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo test -p shared_data
+running 1 test
+test test::test_encode_decode ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</div></div><div class="scene"><h3>One envelope, byte by byte</h3><p>Not in the video: the test's message laid open, then one bit flipped on the way, as on a bad line.</p><div class="lbl">WRITTEN (shared_data/src/bin/show_frame.rs)</div><div class="code">    let bytes = encode_v1(&amp;command);
+    let n = bytes.len();
+    println!(&quot;{n} bytes on the wire&quot;);
+    println!(&quot;magic   {:?}&quot;, &amp;bytes[0..2]);
+    println!(&quot;version {:?}&quot;, &amp;bytes[2..4]);
+    println!(&quot;time    {:?}&quot;, &amp;bytes[4..8]);
+    println!(&quot;size    {:?}&quot;, &amp;bytes[8..12]);
+    println!(&quot;payload {}&quot;, String::from_utf8_lossy(&amp;bytes[12..n - 4]));
+    println!(&quot;crc     {:?}&quot;, &amp;bytes[n - 4..]);
+
+    let (_, back) = decode_v1(&amp;bytes);
+    println!(&quot;decoded: {back:?}&quot;);
+
+    let mut damaged = bytes.clone();
+    damaged[30] ^= 0x01; // one bit flipped on a ropey line
+    println!(&quot;payload now {}&quot;, String::from_utf8_lossy(&amp;damaged[12..n - 4]));
+    decode_v1(&amp;damaged);</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p shared_data --bin show_frame
+112 bytes on the wire
+magic   [4, 210]
+version [0, 1]
+time    [107, 24, 227, 8]
+size    [0, 0, 0, 96]
+payload {&quot;SubmitData&quot;:{&quot;collector_id&quot;:1234,&quot;total_memory&quot;:100,&quot;used_memory&quot;:50,&quot;average_cpu_usage&quot;:0.1}}
+crc     [19, 242, 45, 50]
+decoded: SubmitData { collector_id: 1234, total_memory: 100, used_memory: 50, average_cpu_usage: 0.1 }
+payload now {&quot;SubmitData&quot;:{&quot;comlector_id&quot;:1234,&quot;total_memory&quot;:100,&quot;used_memory&quot;:50,&quot;average_cpu_usage&quot;:0.1}}
+
+thread &#x27;main&#x27; panicked at shared_data\src\lib.rs:62:5:
+assertion `left == right` failed
+  left: 334638386
+ right: 3998300951
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)</div><p>[4, 210] is 4 x 256 + 210 = 1234, the stamp. One flipped bit turned collector into comlector, and the seal caught it: the checksum computed over what arrived is not the one written on the envelope.</p></div><div class="mentor"><b>The Old Mechanic:</b> Define the protocol in one library that both sides import. Then the two can never disagree on a field.</div><div class="mentor"><b>On the PLC panel:</b> A Modbus RTU frame ends with a CRC16 for the same reason: a noisy RS-485 line flips bits, and the slave throws away a frame whose CRC does not match.</div><div class="chap"><div class="num">The Courier Run · Chapter 3</div><h1>The outstation</h1><div class="video">video 2.5.3 · 5.2 Collection Daemon Mk 1 (13:22)</div><p class="story">The hut was small: a meter reader, an in-tray, and a van. &#x27;Think of a Raspberry Pi Zero,&#x27; said the Old Mechanic. &#x27;Not a tiny chip, but no room to waste. One reader writes a card every second; the driver takes each card out of the tray and drives it to the office.&#x27;</p></div><p>The collector depends on shared_data by path and on sysinfo with the feature apple-app-store: it keeps sysinfo away from calls Apple counts as private, so Mac users get no security error. sysinfo works on differences: read once, wait a second, then every reading is fresh.</p><div class="scene"><h3>The meter reader</h3><p>Mostly from sysinfo's own instructions. The loop keeps a one-second cadence: it sleeps only what is left of the second. If a round ever takes longer ('can never happen' happens), it just goes round again and the ticks slip.</p><div class="lbl">WRITTEN (collector/src/lib.rs)</div><div class="code">pub fn collect_data(tx: Sender&lt;CollectorCommandV1&gt;) {
+    // sysinfo works on differences: take a first reading, wait, then every reading is fresh
+    let mut sys = sysinfo::System::new_all();
+    sys.refresh_memory();
+    sys.refresh_cpu_all();
+    std::thread::sleep(std::time::Duration::from_secs_f32(1.0));
+
+    loop {
+        let now = Instant::now();
+        sys.refresh_memory();
+        sys.refresh_cpu_all();
+
+        let total_memory = sys.total_memory();
+        let used_memory = sys.used_memory();
+        let num_cpus = sys.cpus().len();
+        let total_cpu_usage = sys.cpus().iter().map(|cpu| cpu.cpu_usage()).sum::&lt;f32&gt;();
+        let average_cpu_usage = total_cpu_usage / num_cpus as f32;
+
+        let send_result = tx.send(CollectorCommandV1::SubmitData {
+            collector_id: 0, // filled in properly later (5.5)
+            total_memory,
+            used_memory,
+            average_cpu_usage,
+        });
+        if let Err(e) = send_result {
+            println!(&quot;Error sending data: {e:?}&quot;);
+        }
+
+        // keep the cadence: sleep only what is left of the second
+        let elapsed_seconds = now.elapsed().as_secs_f32();
+        if elapsed_seconds &lt; 1.0 {
+            std::thread::sleep(std::time::Duration::from_secs_f32(1.0 - elapsed_seconds));
+        } else {
+            // running behind: we just go round again
+            std::thread::sleep(std::time::Duration::from_secs_f32(1.0));
+        }
+    }
+}</div><p>collector_id is 0 for now: filled in properly in the next book. On a send error it only prints; later maybe tracing, or on a tiny box a way to report home.</p></div><div class="scene"><h3>The van, Mk 1</h3><p>std's TcpStream is tokio's without the async: nothing to await here. Connect, write every byte, drop the stream: fire and forget. The reader and the driver are split because the road is slower than the reader; the channel holds the backlog.</p><div class="lbl">WRITTEN (collector/src/bin/mk1.rs)</div><div class="code">fn send_command(command: CollectorCommandV1) {
+    let bytes = shared_data::encode_v1(&amp;command);
+    println!(&quot;Encoded {} bytes&quot;, bytes.len());
+    let mut stream = std::net::TcpStream::connect(DATA_COLLECTOR_ADDRESS).unwrap();
+    stream.write_all(&amp;bytes).unwrap();
+}
+
+fn main() {
+    let (tx, rx) = std::sync::mpsc::channel::&lt;CollectorCommandV1&gt;();
+
+    // the collector thread: readings in
+    let _collector_thread = std::thread::spawn(move || {
+        collect_data(tx);
+    });
+
+    // main: readings out, one TCP connection each
+    while let Ok(command) = rx.recv() {
+        send_command(command);
+    }
+}</div></div><svg viewBox="0 0 700 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><path d="M10,40 L45,10 L80,40 Z" fill="#fff" stroke="#000" stroke-width="2"/><rect x="16" y="40" width="58" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="37" y="56" width="16" height="24" fill="#ccc" stroke="#000" stroke-width="1.5"/><text x="45" y="98" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">reader thread</text><line x1="85" y1="45" x2="170" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="127.5" y="37" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">tx.send</text><rect x="175" y="20" width="120" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><text x="235.0" y="40.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">in-tray</text><text x="235.0" y="57.7" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">mpsc channel</text><line x1="295" y1="45" x2="380" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="337.5" y="37" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">rx.recv</text><g transform="translate(385,20) scale(0.6)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><line x1="495" y1="45" x2="560" y2="45" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="570" y="25" width="110" height="60" fill="#fff" stroke="#000" stroke-width="2.4"/><rect x="570" y="11" width="110" height="14" fill="#000"/><rect x="584.0" y="41" width="17.333333333333332" height="22" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="611.3333333333334" y="41" width="17.333333333333332" height="22" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="638.6666666666666" y="41" width="17.333333333333332" height="22" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="611.0" y="45" width="28" height="40" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="625.0" y="103" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">server</text></svg><div class="scene"><h3>No office yet</h3><p>The video runs it before any server exists:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p collector --bin mk1   (no server running)
+Encoded 131 bytes
+
+thread &#x27;main&#x27; panicked at collector\src\bin\mk1.rs:10:75:
+called `Result::unwrap()` on an `Err` value: Os { code: 10061, kind: ConnectionRefused, message: &quot;No connection could be made because the target machine actively refused it.&quot; }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(exit code 101)</div><p>About 130 bytes, as he saw. The connection is refused and the unwrap crashes the collector. Fixed in chapter 5.</p></div><div class="scene"><h3>How big is the hut?</h3><p>Release build, no size settings at all:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo build --release -p collector -p server   (no size settings in Cargo.toml)
+mk1.exe        323,584 bytes
+mk2.exe        324,096 bytes
+mk3.exe        325,632 bytes
+mk4.exe        325,120 bytes
+server.exe     671,744 bytes
+$ tasklist (both running 5 s, release build)
+server.exe     6,060 K memory in use
+mk4.exe       15,508 K memory in use</div><p>His collector was 514,048 bytes (it varies with the Rust version). Here mk1 is 323,584: sysinfo 0.37 with only its system part turned on. Either way it fits a Pi Zero; the last book of the course shrinks it.</p></div><div class="mentor"><b>The Old Mechanic:</b> Small things first: one thread reads, one sends, a channel between them. 73 lines in the video.</div><div class="mentor"><b>On the PLC panel:</b> Like a remote I/O station: it scans its inputs on a fixed cycle and reports; the cycle does not wait for the network.</div><div class="chap"><div class="num">The Courier Run · Chapter 4</div><h1>The dispatch office</h1><div class="video">video 2.5.4 · 5.3 Collection Server Mk 1 (9:00)</div><p class="story">The office was the opposite of the hut. &#x27;Thousands of huts will call here,&#x27; said the Old Mechanic. &#x27;So the office is built to grow: one clerk per caller, as many as needed, and later a second office behind the same name.&#x27; Arun knew the clerk already: it was Module 3&#x27;s tokio task.</p></div><p>A workspace project called server (in real life a less generic name): shared_data by path, tokio with every feature (size does not matter here), anyhow. main first returns <code>Ok(())</code>, so a save lets cargo check the dependencies before anything else. The service goes in its own module, because a web service will join it in the same binary.</p><div class="scene"><h3>Main: start the service and wait</h3><div class="lbl">WRITTEN (server/src/main.rs)</div><div class="code">// 2.5.4: the collection server Mk 1: one async service for now; a web service joins it later.
+mod collector;
+
+#[tokio::main]
+async fn main() -&gt; anyhow::Result&lt;()&gt; {
+    let handle = tokio::spawn(collector::data_collector());
+    handle.await??; // the join error, then the service&#x27;s own error
+    Ok(())
+}</div><p>Spawned, not called, because other services will run beside it; awaiting the handle keeps main alive. The first ? is the task's join error, the second the service's own.</p></div><div class="scene"><h3>The clerk at the door</h3><p>The pattern of Module 3: bind, accept forever, one task per caller.</p><div class="lbl">WRITTEN (server/src/collector.rs)</div><div class="code">pub async fn data_collector() -&gt; anyhow::Result&lt;()&gt; {
+    let listener = TcpListener::bind(DATA_COLLECTOR_ADDRESS).await?;
+    loop {
+        let (socket, address) = listener.accept().await?; // idle until a collector calls
+        tokio::spawn(new_connection(socket, address));
+    }
+}
+
+async fn new_connection(mut socket: TcpStream, address: SocketAddr) {
+    println!(&quot;New connection from {address:?}&quot;);
+    let mut buf = vec![0u8; 1024]; // a message is about 130 bytes
+    loop {
+        let n = socket.read(&amp;mut buf).await.expect(&quot;failed to read data from socket&quot;);
+        if n == 0 {
+            println!(&quot;No data received - connection closed&quot;);
+            return;
+        }
+        println!(&quot;Received {n} bytes&quot;);
+        let received_data = decode_v1(&amp;buf[0..n]);
+        println!(&quot;Received data: {received_data:?}&quot;);
+    }
+}</div><p>A 1 K buffer for a 130-byte message: a little waste, allocated once and reused. 0 bytes read means the van has left.</p></div><div class="scene"><h3>Office and hut together</h3><p>Server first, then the collector Mk 1, stopped after 4 seconds:</p><div class="lbl">THE MACHINE SAYS (real run; each reading shortened to ...)</div><div class="out">$ server first, then collector mk1, stopped after 4 s   (run started at unix time 1796793249)
+ 0.00s server    | --- server started ---
+ 0.82s collector | --- collector started ---
+ 2.01s collector | Encoded 131 bytes
+ 2.01s server    | New connection from 127.0.0.1:64003
+ 2.01s server    | Received 131 bytes
+ 2.01s server    | Received data: (1796793251, SubmitData { collector_id: 0, ... })
+ 2.01s server    | No data received - connection closed
+ 3.01s collector | Encoded 132 bytes
+ 3.01s server    | New connection from 127.0.0.1:64004
+ 3.01s server    | Received 132 bytes
+ 3.01s server    | Received data: (1796793252, SubmitData { collector_id: 0, ... })
+ 3.01s server    | No data received - connection closed
+ 4.01s collector | Encoded 132 bytes
+ 4.01s server    | New connection from 127.0.0.1:64005
+ 4.01s server    | Received 132 bytes
+ 4.01s server    | Received data: (1796793253, SubmitData { collector_id: 0, ... })
+   ... (1 more lines)</div><p>One full reading: <code>(1796793251, SubmitData { collector_id: 0, total_memory: 33396543488, used_memory: 11824361472, average_cpu_usage: 3.702652 })</code>: the timestamp, 33,396,543,488 bytes of memory (a 32 GB PC), about 11.8 GB used, 3.7 % CPU. A new connection every second, opened and closed.</p></div><p>Stop the collector before the server, or it crashes. In a resource monitor the server uses almost no CPU; he saw about 10 MB of memory on Windows. Here, release build (<code>size.out</code> above): server 6,060 K, the collector 15,508 K, because <code>System::new_all()</code> also loads the whole process list.</p><div class="mentor"><b>The Old Mechanic:</b> Rust is very productive once past the first hill: under an hour of video and the data already flows.</div><div class="mentor"><b>On the PLC panel:</b> A SCADA server with a listener per RTU: each connection handled on its own, none blocking another.</div><div class="chap"><div class="num">The Courier Run · Chapter 5</div><h1>When the office is shut</h1><div class="video">video 2.5.5 · 5.4 Error Handling in the Collector (22:46)</div><p class="story">Power cuts, reboots, upgrades: some mornings the office door stays shut. The Mk 1 driver found it locked and simply fell over. &#x27;Never assume the server is there,&#x27; said the Old Mechanic. &#x27;That is a recipe for disaster.&#x27;</p></div><div class="scene"><h3>A proper error slip</h3><p>Our own error type with thiserror (very thin: it hardly grows the collector). A bare ? will not do, because the TcpStream's error is another type:</p><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin bare_q
+error[E0277]: `?` couldn&#x27;t convert the error to `CollectorError`
+  --&gt; bare_q.rs:12:70
+   |
+11 | fn send_command(bytes: &amp;[u8]) -&gt; Result&lt;(), CollectorError&gt; {
+   |                                  -------------------------- expected `CollectorError` because of this
+12 |     let stream = std::net::TcpStream::connect(DATA_COLLECTOR_ADDRESS)?; // no map_err
+   |                  ----------------------------------------------------^ the trait `From&lt;std::io::Error&gt;` is not implemented for `CollectorError`
+   |                  |
+   |                  this can&#x27;t be annotated with `?` because it has type `Result&lt;_, std::io::Error&gt;`
+   |
+note: `CollectorError` needs to implement `From&lt;std::io::Error&gt;`
+  --&gt; bare_q.rs:6:1
+   |
+ 6 | pub enum CollectorError {
+   | ^^^^^^^^^^^^^^^^^^^^^^^
+   = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait</div><p>So <code>.map_err(|_| CollectorError::UnableToConnect)?</code>: the _ throws the inner details away to stay small, and the second step gets its own slip, UnableToSend.</p></div><div class="scene"><h3>Mk 2: report the trouble, carry on</h3><div class="lbl">WRITTEN (collector/src/bin/mk2.rs)</div><div class="code">#[derive(Debug, Error)]
+pub enum CollectorError {
+    #[error(&quot;Unable to connect to the server&quot;)]
+    UnableToConnect,
+    #[error(&quot;Sending the data failed&quot;)]
+    UnableToSend,
+}
+
+fn send_command(command: &amp;CollectorCommandV1) -&gt; Result&lt;(), CollectorError&gt; {
+    let bytes = shared_data::encode_v1(command);
+    println!(&quot;Encoded {} bytes&quot;, bytes.len());
+    let mut stream = std::net::TcpStream::connect(DATA_COLLECTOR_ADDRESS)
+        .map_err(|_| CollectorError::UnableToConnect)?; // the inner error is dropped: keep it small
+    stream.write_all(&amp;bytes).map_err(|_| CollectorError::UnableToSend)?;
+    Ok(())
+}
+
+fn main() {
+    let (tx, rx) = std::sync::mpsc::channel::&lt;CollectorCommandV1&gt;();
+    let _collector_thread = std::thread::spawn(move || collect_data(tx));
+    while let Ok(command) = rx.recv() {
+        let _ = send_command(&amp;command); // failed? the reading is lost, we carry on
+    }
+}</div></div><div class="scene"><h3>Mk 2 on a morning the office opens late</h3><p>The collector starts first; the server comes up at 6 seconds:</p><div class="lbl">THE MACHINE SAYS (real run; each reading shortened to ...)</div><div class="out">$ collector mk2 first, the server joins at 6.0 s   (run started at unix time 1796793254)
+ 0.00s collector | --- collector started ---
+ 1.18s collector | Encoded 132 bytes
+ 3.19s collector | Encoded 132 bytes
+ 5.19s collector | Encoded 132 bytes
+ 6.02s server    | --- server started ---
+ 6.19s collector | Encoded 132 bytes
+ 6.19s server    | New connection from 127.0.0.1:64012
+ 6.19s server    | Received 132 bytes
+ 6.19s server    | Received data: (1796793259, SubmitData { collector_id: 0, ... })
+ 6.19s server    | No data received - connection closed
+ 6.19s server    | New connection from 127.0.0.1:64013
+ 6.19s server    | Received 132 bytes
+ 6.19s server    | Received data: (1796793260, SubmitData { collector_id: 0, ... })</div><p>Not in the video: 8 readings were encoded, 6 arrived; the trips at 1.18 s and 3.19 s are lost. On Windows a refused connect to localhost takes about 2 s to fail, so readings wait in the in-tray meanwhile, and the trip still trying when the office opens gets in.</p></div><p>Dropping readings is poor; keeping them forever is poor too. So an out-tray: a <code>VecDeque</code>, a queue backed by a vector, with room for 120: about two minutes for the office to reopen before readings are dropped. Nothing here is critical; losing some is acceptable.</p><div class="scene"><h3>The driver who keeps the envelope</h3><p>The first try took the command by value, then wanted it back for the out-tray:</p><div class="lbl">WRITTEN (corners/src/bin/moved.rs)</div><div class="code">fn send_command(command: CollectorCommandV1) -&gt; Result&lt;(), ()&gt; {
+    let _bytes = shared_data::encode_v1(&amp;command);
+    Err(()) // pretend the server is down
+}
+
+fn main() {
+    let mut send_queue: VecDeque&lt;CollectorCommandV1&gt; = VecDeque::new();
+    while let Some(command) = send_queue.pop_front() {
+        if send_command(command).is_err() {
+            send_queue.push_front(command);
+            break;
+        }
+    }
+}</div><div class="lbl">THE GATEKEEPER SAYS (real build)</div><div class="out">$ cargo run -p corners --bin moved
+error[E0382]: use of moved value: `command`
+  --&gt; moved.rs:14:35
+   |
+12 |     while let Some(command) = send_queue.pop_front() {
+   |                    ------- move occurs because `command` has type `CollectorCommandV1`, which does not implement the `Copy` trait
+13 |         if send_command(command).is_err() {
+   |                         ------- value moved here
+14 |             send_queue.push_front(command);
+   |                                   ^^^^^^^ value used here after move
+   |
+note: consider changing this parameter type in function `send_command` to borrow instead if owning the value isn&#x27;t necessary
+  --&gt; moved.rs:5:26
+   |
+ 5 | fn send_command(command: CollectorCommandV1) -&gt; Result&lt;(), ()&gt; {
+   |    ------------          ^^^^^^^^^^^^^^^^^^ this parameter takes ownership of the value
+   |    |
+   |    in this function
+   |
+13 |         if send_command(command.clone()).is_err() {
+   |                                ++++++++</div><p>The video's fix is the compiler's own note: send_command borrows. The queue owns the reading; popped, it is ours for a moment, and it must stay ours in case it goes back. No Rc, no clone. <code>encode_v1</code> changed to take a reference for the same reason.</p></div><div class="scene"><h3>Mk 3: the out-tray</h3><p>Last step of the video's queue: encode once when the reading arrives and keep the bytes, so a retry does not encode again. send_command gets simpler: it takes <code>&amp;[u8]</code>.</p><div class="lbl">WRITTEN (collector/src/bin/mk3.rs)</div><div class="code">fn send_command(bytes: &amp;[u8]) -&gt; Result&lt;(), CollectorError&gt; {
+    let mut stream = std::net::TcpStream::connect(DATA_COLLECTOR_ADDRESS)
+        .map_err(|_| CollectorError::UnableToConnect)?;
+    stream.write_all(bytes).map_err(|_| CollectorError::UnableToSend)?;
+    Ok(())
+}
+
+fn main() {
+    let (tx, rx) = std::sync::mpsc::channel::&lt;CollectorCommandV1&gt;();
+    let _collector_thread = std::thread::spawn(move || collect_data(tx));
+
+    let mut send_queue = VecDeque::with_capacity(120);
+    while let Ok(command) = rx.recv() {
+        let encoded = shared_data::encode_v1(&amp;command);
+        println!(&quot;Encoded {} bytes, {} waiting&quot;, encoded.len(), send_queue.len());
+        send_queue.push_back(encoded);
+
+        while let Some(command) = send_queue.pop_front() {
+            if send_command(&amp;command).is_err() {
+                println!(&quot;Error sending command&quot;);
+                send_queue.push_front(command); // first in line next time
+                break;
+            }
+        }
+    }
+}</div></div><div class="scene"><h3>Mk 3 on the same late morning</h3><div class="lbl">THE MACHINE SAYS (real run; each reading shortened to ...)</div><div class="out">$ collector mk3 first, the server joins at 6.0 s   (run started at unix time 1796793263)
+ 0.00s collector | --- collector started ---
+ 1.18s collector | Encoded 132 bytes, 0 waiting
+ 3.19s collector | Error sending command
+ 3.19s collector | Encoded 132 bytes, 1 waiting
+ 5.19s collector | Error sending command
+ 5.19s collector | Encoded 132 bytes, 2 waiting
+ 6.02s server    | --- server started ---
+ 6.19s server    | New connection from 127.0.0.1:64025
+ 6.19s server    | Received 132 bytes
+ 6.19s server    | Received data: (1796793264, SubmitData { collector_id: 0, ... })
+ 6.19s server    | No data received - connection closed
+ 6.19s server    | New connection from 127.0.0.1:64027
+ 6.19s server    | Received 132 bytes
+ 6.19s server    | Received data: (1796793268, SubmitData { collector_id: 0, ... })
+ 6.19s collector | Encoded 132 bytes, 0 waiting
+ 6.19s server    | No data received - connection closed
+ 6.19s server    | New connection from 127.0.0.1:64026</div><p>Two failed trips, two envelopes waiting; at 6.19 s every one of them arrives in a burst, each on its own connection, then the one-second cadence again. Nothing lost.</p></div><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="540" y="30" width="140" height="90" fill="#fff" stroke="#000" stroke-width="2.4"/><rect x="540" y="16" width="140" height="14" fill="#000"/><rect x="554.0" y="46" width="27.333333333333336" height="22" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="591.3333333333334" y="46" width="27.333333333333336" height="22" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="628.6666666666666" y="46" width="27.333333333333336" height="22" fill="#ccc" stroke="#000" stroke-width="1.3"/><rect x="596.0" y="80" width="28" height="40" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="610.0" y="138" font-size="12" text-anchor="middle" font-weight="bold" fill="#000">the office opens</text><g transform="translate(20,10) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(140,10) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(260,10) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(380,10) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(20,80) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(140,80) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(260,80) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><g transform="translate(380,80) scale(0.55)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><line x1="500" y1="75" x2="535" y2="75" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="260" y="155" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">thousands of collectors, each emptying its queue at once: the thundering herd</text></svg><p>The thundering herd: open the gate and all the cattle run at once. With thousands of collectors each sending a ten-reading queue, the office may take ten times its normal load. Plan capacity for it, or add rate limiting. One part of it is easy to fix: a van per envelope.</p><div class="scene"><h3>Mk 4: the whole out-tray in one trip</h3><p>One connection, every envelope written down it, disconnect only when the tray is empty:</p><div class="lbl">WRITTEN (collector/src/bin/mk4.rs)</div><div class="code">fn send_queue(queue: &amp;mut VecDeque&lt;Vec&lt;u8&gt;&gt;) -&gt; Result&lt;(), CollectorError&gt; {
+    let mut stream = std::net::TcpStream::connect(DATA_COLLECTOR_ADDRESS)
+        .map_err(|_| CollectorError::UnableToConnect)?;
+    while let Some(command) = queue.pop_front() {
+        if stream.write_all(&amp;command).is_err() {
+            queue.push_front(command);
+            return Err(CollectorError::UnableToSend);
+        }
+    }
+    Ok(())
+}
+
+fn main() {
+    let (tx, rx) = std::sync::mpsc::channel::&lt;CollectorCommandV1&gt;();
+    let _collector_thread = std::thread::spawn(move || collect_data(tx));
+
+    let mut data_queue = VecDeque::with_capacity(120);
+    while let Ok(command) = rx.recv() {
+        let encoded = shared_data::encode_v1(&amp;command);
+        data_queue.push_back(encoded);
+        println!(&quot;{} waiting&quot;, data_queue.len());
+        if let Err(e) = send_queue(&amp;mut data_queue) {
+            println!(&quot;{e}&quot;);
+        }
+    }
+}</div></div><div class="scene"><h3>Mk 4 on the same late morning</h3><div class="lbl">THE MACHINE SAYS (real run; each reading shortened to ...)</div><div class="out">$ collector mk4 first, the server joins at 6.0 s   (run started at unix time 1796793272)
+ 0.00s collector | --- collector started ---
+ 1.18s collector | 1 waiting
+ 3.18s collector | Unable to connect to the server
+ 3.18s collector | 2 waiting
+ 5.19s collector | Unable to connect to the server
+ 5.19s collector | 3 waiting
+ 6.02s server    | --- server started ---
+ 6.19s collector | 1 waiting
+ 6.19s server    | New connection from 127.0.0.1:64037
+ 6.19s server    | Received 396 bytes
+ 6.19s server    | Received data: (1796793273, SubmitData { collector_id: 0, ... })
+ 6.19s server    | No data received - connection closed
+ 6.19s collector | 1 waiting
+ 6.19s server    | New connection from 127.0.0.1:64038
+ 6.19s server    | Received 131 bytes</div><p>Not in the video, and the surprise of the day: three envelopes went down one connection, the office read 396 bytes in one go, and decoded one. The Mk 1 server treats one read as one message: decode_v1 takes the first envelope and the other two vanish with no error. A TCP stream has no envelope edges; the size field in the header is there to cut it.</p></div><svg viewBox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="30" y="30" width="60" height="40" fill="#fff" stroke="#000" stroke-width="2"/><path d="M30,30 L60.0,52.0 L90,30" fill="none" stroke="#000" stroke-width="1.5"/><text x="60.0" y="84" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">read 1: 132</text><rect x="130" y="30" width="60" height="40" fill="#fff" stroke="#000" stroke-width="2"/><path d="M130,30 L160.0,52.0 L190,30" fill="none" stroke="#000" stroke-width="1.5"/><rect x="190" y="30" width="60" height="40" fill="#fff" stroke="#000" stroke-width="2"/><path d="M190,30 L220.0,52.0 L250,30" fill="none" stroke="#000" stroke-width="1.5"/><rect x="250" y="30" width="60" height="40" fill="#fff" stroke="#000" stroke-width="2"/><path d="M250,30 L280.0,52.0 L310,30" fill="none" stroke="#000" stroke-width="1.5"/><text x="220" y="100" font-size="11" text-anchor="middle" font-weight="normal" fill="#000">read 2: 396 bytes</text><line x1="330" y1="50" x2="420" y2="50" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="375.0" y="42" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">decode_v1</text><rect x="430" y="30" width="60" height="40" fill="#fff" stroke="#000" stroke-width="2"/><path d="M430,30 L460.0,52.0 L490,30" fill="none" stroke="#000" stroke-width="1.5"/><path d="M496,50 L505.3333333333333,59.8 L524,38.8" fill="none" stroke="#000" stroke-width="4"/><line x1="542" y1="32" x2="578" y2="68" stroke="#000" stroke-width="4"/><line x1="542" y1="68" x2="578" y2="32" stroke="#000" stroke-width="4"/><line x1="582" y1="32" x2="618" y2="68" stroke="#000" stroke-width="4"/><line x1="582" y1="68" x2="618" y2="32" stroke="#000" stroke-width="4"/><text x="560" y="100" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">one opened, two lost</text></svg><p>In the video the run looks fine ('you're still getting data coming in'): the burst is small and lost readings print nothing. What is left at the end of the first half: a collector that queues, retries and reuses one connection; a fast TCP server; still JSON at about 130 bytes a reading. Storing it comes next.</p><div class="mentor"><b>The Old Mechanic:</b> Errors are values: give each its own name, decide in main what to do with it. Here, try again in a second.</div><div class="mentor"><b>On the PLC panel:</b> A data logger that cannot reach SCADA keeps its records and forwards them when the link is back: store and forward. Modbus TCP carries a length field in every header for the same reason as ours: one TCP read can hold half a telegram, or three.</div><div class="chap"><div class="num">Notes from the road</div><h1>Where today's road differs from the video</h1></div><table class="t"><tr><th>In the video</th><th>Today (Rust 1.96, edition 2024, this PC)</th><th>Ch</th></tr><tr><td>sysinfo with the apple-app-store feature</td><td>sysinfo 0.37.2, default features off, features system + apple-app-store; calls refresh_cpu_all, cpus, cpu_usage</td><td>3</td></tr><tr><td>collector.exe 514,048 bytes in release</td><td>mk1.exe 323,584 bytes; mk2 with thiserror 324,096</td><td>3, 5</td></tr><tr><td>server about 10 MB, collector hardly any</td><td>server 6,060 K, collector 15,508 K (new_all loads every process)</td><td>4</td></tr><tr><td>(not shown)</td><td>a refused connect on Windows takes about 2 s; Mk 2 lost 2 of 8 readings</td><td>5</td></tr><tr><td>a bare ? needs map_err</td><td>E0277: `?` couldn't convert the error to `CollectorError`</td><td>5</td></tr><tr><td>the borrow checker ties us in knots</td><td>E0382, and the compiler itself suggests borrowing the parameter</td><td>5</td></tr><tr><td>Mk 4: still getting data</td><td>396 bytes in one read, one reading decoded: the Mk 1 server reads one frame per read</td><td>5</td></tr><tr><td>his port</td><td>this book uses 127.0.0.1:9004</td><td>2</td></tr></table><div class="chap"><div class="num">End of the first run</div><h1>What the yard knows now</h1><p class="story">Evening. The huts were still reading, the van still running, the office still opening envelopes, all of it on one PC. 'Half the plan,' said the Old Mechanic. 'Tomorrow: every hut gets its own name, the office keeps what it opens, and a window shows it.' That is the next book.</p></div><table class="t"><tr><th>rcnc, stage S6 (the machine on the network)</th><th>From today</th></tr><tr><td>controller and virtual drives share one protocol crate, like shared_data</td><td>ch 2</td></tr><tr><td>every frame: magic, version, size, CRC; a bad CRC drops the frame, not the controller</td><td>ch 2</td></tr><tr><td>telemetry: one reader thread, one sender, a channel between</td><td>ch 3</td></tr><tr><td>the HMI link down: telemetry waits in a bounded queue, store and forward</td><td>ch 5</td></tr><tr><td>the receiver cuts the stream by the size field, never one read = one frame</td><td>ch 5</td></tr></table><div class="wisdom">Seal every envelope, name every error, and never believe one read is one message.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the day</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>capstone</td><td>the project that uses everything from before</td><td>1</td></tr><tr><td>Internet of Things (IoT)</td><td>small devices that read sensors and report over the network</td><td>1</td></tr><tr><td>collector, daemon</td><td>a program that runs in the background on each device</td><td>1, 3</td></tr><tr><td>ingestor</td><td>the server that takes the data in and stores it</td><td>1</td></tr><tr><td>time-series database</td><td>a database built for readings over time (InfluxDB)</td><td>1</td></tr><tr><td>protocol</td><td>an agreed layout of bytes between two programs</td><td>2</td></tr><tr><td>magic number</td><td>fixed first bytes that say 'this is our protocol'</td><td>2</td></tr><tr><td>version number</td><td>which edition of the protocol a message uses</td><td>2</td></tr><tr><td>Unix timestamp</td><td>seconds since 1 January 1970</td><td>2</td></tr><tr><td>payload</td><td>the data a message carries</td><td>2</td></tr><tr><td>CRC32, checksum</td><td>a number computed from the data; changed data, changed number</td><td>2</td></tr><tr><td>big-endian, network order</td><td>the most significant byte first</td><td>2</td></tr><tr><td><code>to_be_bytes</code>, <code>from_be_bytes</code></td><td>a number to big-endian bytes and back</td><td>2</td></tr><tr><td><code>extend_from_slice</code></td><td>append a slice to a Vec</td><td>2</td></tr><tr><td><code>Vec::with_capacity</code></td><td>a Vec with room reserved, so it does not regrow</td><td>2</td></tr><tr><td>round trip test</td><td>encode, decode, compare</td><td>2</td></tr><tr><td>UUID, <code>u128</code></td><td>a 128-bit id, random ones almost surely unique</td><td>2</td></tr><tr><td>sysinfo</td><td>a crate that reads CPU, memory and more</td><td>3</td></tr><tr><td>feature flag</td><td>a switch in Cargo.toml that turns parts of a crate on</td><td>3</td></tr><tr><td>cadence</td><td>doing something at a fixed rate, here once a second</td><td>3</td></tr><tr><td>fire and forget</td><td>send and do not wait for an answer</td><td>3</td></tr><tr><td><code>std::net::TcpStream</code></td><td>the blocking TCP connection; tokio's is the async twin</td><td>3</td></tr><tr><td><code>TcpListener</code>, <code>accept</code></td><td>wait for callers; one connection each</td><td>4</td></tr><tr><td><code>handle.await??</code></td><td>first the task's join error, then its own</td><td>4</td></tr><tr><td><code>thiserror</code>, <code>#[error]</code></td><td>a crate to write error enums with messages</td><td>5</td></tr><tr><td><code>map_err</code></td><td>turn one error type into another</td><td>5</td></tr><tr><td><code>VecDeque</code></td><td>a queue backed by a vector: push_back, pop_front, push_front</td><td>5</td></tr><tr><td>thundering herd</td><td>everyone arrives at once when the gate opens</td><td>5</td></tr><tr><td>rate limiting</td><td>letting only so many in per second</td><td>5</td></tr><tr><td>framing</td><td>cutting a byte stream back into messages</td><td>5</td></tr></table></body></html>

@@ -1,0 +1,3 @@
+[workspace]
+members = ["shared_data", "server", "collector", "corners"]
+resolver = "3"
