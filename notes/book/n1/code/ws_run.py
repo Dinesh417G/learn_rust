@@ -244,6 +244,84 @@ def diet_part():
     save("diet_tools", tools)
 
 
+FULL = LADDER[-1][1]
+TARGET = "x86_64-pc-windows-msvc"
+CORE3 = "\n\n[profile.release.package.core]\nopt-level = 3"
+
+
+def run_cmd(args, label, cap=40):
+    r = subprocess.run(args, cwd=WS, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    rows = [l.rstrip() for l in (r.stdout + r.stderr).splitlines() if l.strip() and not l.lstrip().startswith(
+        ("Compiling", "Downloaded", "Downloading", "Updating", "Locking", "Adding", "Blocking", "Fetching"))]
+    rows = [re.sub(r"[A-Z]:\\[^ ]*?[\\/](ws|rust-src)[\\/]", r"...\\", l) for l in rows]
+    return r.returncode, [f"$ {label}"] + rows[:cap]
+
+
+def nightly_part():
+    """The extreme step (nightly, std rebuilt for size) and the bloat report: after the student's word to download."""
+    out = []
+    code, rows = run_cmd(["rustc", "+nightly", "-vV"], "rustc +nightly -vV", 3)
+    out += rows
+    try:
+        attempts = [
+            ("the video's flags", ["-Z", "build-std=std,panic_abort", "-Z", "build-std-features=panic_immediate_abort"],
+             {}, FULL, False),
+            ("compiler flags", ["-Z", "build-std=std,panic_abort"],
+             {"RUSTFLAGS": "-Zunstable-options -Cpanic=immediate-abort"}, FULL, False),
+            ("Cargo.toml", ["-Z", "build-std=std,panic_abort"], {},
+             FULL.replace('panic = "abort"', 'panic = "immediate-abort"'), True),
+            ("std rebuilt, panic = abort", ["-Z", "build-std=std,panic_abort"], {}, FULL, False),
+            ("immediate-abort, lto off", ["-Z", "build-std=std,panic_abort"],
+             {"RUSTFLAGS": "-Zunstable-options -Cpanic=immediate-abort"}, FULL.replace("\nlto = true", ""), False),
+            ("std rebuilt, lto off", ["-Z", "build-std=std,panic_abort"], {}, FULL.replace("\nlto = true", ""), False),
+            ("immediate-abort, core kept at opt-level 3", ["-Z", "build-std=std,panic_abort"],
+             {"RUSTFLAGS": "-Zunstable-options -Cpanic=immediate-abort"}, FULL + CORE3, False),
+            ("std rebuilt, panic = abort, core kept at opt-level 3", ["-Z", "build-std=std,panic_abort"], {},
+             FULL + CORE3, False),
+        ]
+        for label, flags, env, body, feature in attempts:
+            set_profile(body)
+            if feature:
+                toml = (WS / "Cargo.toml").read_text(encoding="utf-8")
+                (WS / "Cargo.toml").write_text('cargo-features = ["panic-immediate-abort"]\n\n' + toml, encoding="utf-8")
+            e = dict(os.environ, **env)
+            args = ["cargo", "+nightly", "build", "--release", "-p", "collector", *flags, "--target", TARGET]
+            shown = " ".join(args[1:]) + (f"   (RUSTFLAGS={env['RUSTFLAGS']})" if env else "")
+            r = subprocess.run(args, cwd=WS, capture_output=True, text=True, encoding="utf-8", errors="replace", env=e)
+            rows = [l.rstrip() for l in r.stderr.splitlines() if l.strip() and not l.lstrip().startswith(
+                ("Compiling", "Downloaded", "Downloading", "Updating", "Locking", "Adding", "Blocking"))]
+            rows = [l if len(l) < 400 else l[:200] + " ... (linker command cut)" for l in rows]
+            out.append(f"# try: {label}" + ("   (profile without lto = true)" if "lto" not in body else "") + ("   (profile + [profile.release.package.core] opt-level = 3)" if "package.core" in body else "") + ('   (Cargo.toml: cargo-features = ["panic-immediate-abort"], panic = "immediate-abort")' if feature else ""))
+            out.append(f"$ {shown}")
+            out += rows[:14]
+            if feature:
+                toml = (WS / "Cargo.toml").read_text(encoding="utf-8")
+                (WS / "Cargo.toml").write_text(toml.replace('cargo-features = ["panic-immediate-abort"]\n\n', ""), encoding="utf-8")
+            exe = WS / "target" / TARGET / "release" / "collector.exe"
+            if r.returncode == 0 and exe.exists():
+                out.append(f"target/{TARGET}/release/collector.exe {exe.stat().st_size:>9,} bytes")
+                pargs = ["cargo", "+nightly", "build", "--release", "-p", "panicker", *flags, "--target", TARGET]
+                subprocess.run(pargs, cwd=WS, capture_output=True, text=True, encoding="utf-8", errors="replace", env=e)
+                pr = subprocess.run([str(WS / "target" / TARGET / "release" / "panicker.exe")], stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+                code = pr.returncode & 0xFFFFFFFF
+                out.append(f"$ panicker   (same build: {label})")
+                out += [tidy(l) for l in pr.stdout.splitlines()]
+                out.append(f"(exit code {code}" + (f" = 0x{code:X})" if code > 255 else ")"))
+                break
+        set_profile(FULL)
+        save("diet_nightly", out)
+
+        bl = []
+        for label, args in (("cargo bloat --release -p collector --crates -n 12", ["--crates", "-n", "12"]),
+                            ("cargo bloat --release -p collector -n 8", ["-n", "8"])):
+            code, rows = run_cmd(["cargo", "bloat", "--release", "-p", "collector", *args], label, 30)
+            bl += rows
+        save("diet_bloat", bl)
+    finally:
+        set_profile("")
+
+
 # ------------------------------------------------------------------------------------------------ 3.1.4
 def peak_private_mb(args):
     """Run a program and return (its stdout, its peak private memory in MB) - Windows only (psapi)."""
@@ -347,7 +425,8 @@ def adapter_part():
     compile_stop("corner_pin2", ["build", "-p", "corner_pin2"], "cargo build -p corner_pin2   (the suggestion typed in)")
 
 
-PARTS = {"proto": proto_part, "ack": ack_part, "queue": queue_part, "diet": diet_part, "read": read_part,
+PARTS = {"proto": proto_part, "ack": ack_part, "queue": queue_part, "diet": diet_part, "nightly": nightly_part,
+         "read": read_part,
          "adapter": adapter_part}
 
 if __name__ == "__main__":

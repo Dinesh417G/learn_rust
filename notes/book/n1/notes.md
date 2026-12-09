@@ -111,8 +111,18 @@ what I checked on today's Rust that the video does not say, or says differently.
 - (note, `diet_tree.out`: there is no rand_chacha today. uuid 1.26 pulls rand 0.10, which pulls chacha20: the same
   culprit under a new name. rayon is not in the tree at all. `collector_noid` (the same collector without the uuid
   crate) weighs 9-12K less at every step (233,472 at the end): today's rand is smaller than his "another 50K".)
-- (note, `diet_tools.out`: cargo-bloat and the nightly toolchain are not installed on this PC: the 175K step and the
-  bloat report were not run. Installing them is a download: the student's word first.)
+- (note, `diet_nightly.out`, after the student's "Do the repair and the download" 2026-12-09: nightly installed
+  minimal + rust-src = rustc 1.102.0-nightly (3839a756d 2026-12-08); cargo-bloat 0.12.1. The video's
+  `-Z build-std-features=panic_immediate_abort` is now a compile_error in core: "panic_immediate_abort is now a real
+  panic strategy!" (new spelling `-Zunstable-options -Cpanic=immediate-abort`, or `panic = "immediate-abort"` with
+  `cargo-features = ["panic-immediate-abort"]`). With std rebuilt at opt-level s or z every try fails to link:
+  unresolved external symbol `core::os::windows::__fastfail` (also with lto off, also with plain panic = abort; a
+  scratch hello world links at opt-level 3 and fails at z). Adding `[profile.release.package.core] opt-level = 3`
+  makes it link, although cargo warns the spec "did not match any packages": collector 129,536 bytes (stable full
+  profile 242,688, video 175,104). The panicker built the same way prints only "laser on", exit 0xC0000409.)
+- (note, `diet_bloat.out`: `cargo bloat --release -p collector --crates`: std 61.5% of .text (99.6 KiB), collector
+  10.0%, sysinfo 5.7%, crc32fast 2.8%, chacha20 0.8%; file 237.5 KiB (bloat keeps the symbols). Biggest functions:
+  collector::main 10.3 KiB, collect_data 5.9 KiB, then float formatting and the backtrace printer.)
 
 ## 3.1.4 1.3 Optimizing File Reading (6:56)
 - One of Rust's claims to fame: ripgrep, by BurntSushi: like grep, but blazingly fast; Microsoft (VS Code's search),

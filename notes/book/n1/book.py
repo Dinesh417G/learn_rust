@@ -139,6 +139,30 @@ SIZE = {lab.strip(): int(v.replace(",", "")) for lab, v, _ in LAD}
 NOID = {lab.strip(): int(v.replace(",", "")) for lab, _, v in LAD}
 SZ = [int(v.replace(",", "")) for _, v, _ in LAD]
 NZ = [int(v.replace(",", "")) for _, _, v in LAD]
+NIGHT = b.out_text("diet_nightly")
+NIGHTLY = int(re.search(r"collector\.exe\s+([\d,]+) bytes", NIGHT).group(1).replace(",", ""))
+NIGHT_VER = re.search(r"^rustc (.+)$", NIGHT, re.M).group(1)
+TRIES = []
+for blk in NIGHT.split("# try: ")[1:]:
+    head = blk.splitlines()[0]
+    label = head.split("   (")[0]
+    note = head.split("   (", 1)[1].rstrip(")") if "   (" in head else ""
+    cmd = next(l for l in blk.splitlines() if l.startswith("$ "))
+    env = re.search(r"RUSTFLAGS=(.+)\)$", cmd)
+    size = re.search(r"collector\.exe\s+([\d,]+) bytes", blk)
+    if size:
+        res = f"builds: {size.group(1)} bytes"
+    elif "real panic strategy" in blk:
+        res = "error in core: 'panic_immediate_abort is now a real panic strategy!'"
+    elif "__fastfail" in blk:
+        res = "link fails: unresolved external symbol core::os::windows::__fastfail"
+    else:
+        res = next(l for l in blk.splitlines() if "error" in l)[:90]
+    TRIES.append((label, note, env.group(1) if env else "", res))
+PANIC_IA = NIGHT[NIGHT.index("$ panicker"):].strip()
+BLOAT = b.out_text("diet_bloat")
+BLOAT_STD = re.search(r"^\s*[\d.]+%\s+([\d.]+)%\s+([\d.]+KiB) std$", BLOAT, re.M)
+BLOAT_FILE = re.search(r"the file size is ([\d.]+KiB)", BLOAT).group(1)
 READ = b.out_text("read")
 MEM = dict((w.strip(), float(m)) for w, m in re.findall(r"^(.+?)\s+10000000 lines in\s+\d+ ms\s+peak private memory\s+([\d.]+) MB",
                                                          b.out_text("read_mem"), re.M))
@@ -289,14 +313,14 @@ b.table(["Step (each keeps the ones above)", "What it does, in the van", "His by
     [k("lto = true"), "pack across the crates: see what nobody uses", "437,248", f"{SZ[4]:,}"],
     [k("codegen-units = 1"), "one packer for the whole van, not one per core", "about 424K", f"{SZ[5]:,}"],
     [k('panic = "abort"'), "leave the first-aid kit behind", "335,872", f"{SZ[6]:,}"],
-    ["nightly, std rebuilt for size", "rebuild the van itself lighter", "175,104", "not run here"],
+    ["nightly, std rebuilt for size", "rebuild the van itself lighter", "175,104", f"{NIGHTLY:,}"],
 ])
 mx = 520000
 b.raw(svg(700, 250,
           text(10, 16, "bytes of collector.exe: his (white) and here (grey)", 12, anchor="start", weight="bold"),
           *[s for i, (lab, his, ours) in enumerate([
               ("start", None, SZ[0]), ("s", 510464, SZ[1]), ("z", 507940, SZ[2]), ("strip", 506880, SZ[3]),
-              ("lto", 437248, SZ[4]), ("cgu 1", 424000, SZ[5]), ("abort", 335872, SZ[6]), ("std", 175104, None)])
+              ("lto", 437248, SZ[4]), ("cgu 1", 424000, SZ[5]), ("abort", 335872, SZ[6]), ("std", 175104, NIGHTLY)])
             for s in ([text(48, 42 + i * 27, lab, 11, anchor="end")]
                       + ([hbar(55, 30 + i * 27, his, 560 / mx, 10, "#fff", "about 424K" if his == 424000 else f"{his:,}")] if his else [])
                       + ([hbar(55, 40 + i * 27, ours, 560 / mx, 10, "#bbb", f"{ours:,}")] if ours else []))]))
@@ -319,7 +343,7 @@ panel("Not in the video: what panic = \"abort\" leaves out",
       after="He says abort 'is not going to display something friendly, it is just going to crash'. Today the "
             "message is still printed: the panic hook runs before the abort. What is gone is the unwinding: "
             "'Drop: laser off' never appears, and the exit code is 0xC0000409 instead of 101. Only the rebuilt "
-            "nightly standard library (below) removes the message too. For a machine: never let Drop be the only "
+            "nightly standard library (below) removes the message too: there the program just stops. For a machine: never let Drop be the only "
             "thing that switches a laser off.")
 panel("The extreme step: rebuild the standard library", "On Rust nightly, where features still being tested live "
       "(they may change), with the Rust source added: " + k("rustup toolchain install nightly") + ", "
@@ -328,15 +352,40 @@ panel("The extreme step: rebuild the standard library", "On Rust nightly, where 
       "immediate abort for the library too, and " + k("--target") + " for the machine (" + k("rustc -vV") + " "
       "tells it: x86_64-pc-windows-msvc). The binary then lands in " + k("target/<platform>/release") + "; the "
       "old one in target/release still has the old size. His result: 175,104 bytes, from 510K, without changing a "
-      "line of code.", outbox("diet_tools", "THIS PC (real run)"),
-      after="Neither nightly nor cargo-bloat is installed here, so this step and the bloat report below were not "
-            "run. Both are downloads; say the word and they can be added.")
+      "line of code.")
+b.p(f"Here: {k('rustup toolchain install nightly --profile minimal --component rust-src')}, which gave "
+    f"{k(NIGHT_VER)}. Then his command, and then six more tries, each a real build of the same collector "
+    "with the full profile from the ladder:")
+b.table(["Try", "What changed", "What happened"], [
+    [str(i + 1), (note if note.startswith(label + ":") else label + (f"; {note}" if note else ""))
+     + (f" ({k('RUSTFLAGS=' + env)})" if env else ""), res]
+    for i, (label, note, env, res) in enumerate(TRIES)])
+panel("Two surprises on the road today", "",
+      after="First: the video's switch is gone. Immediate abort is now a panic strategy of its own, and core itself "
+            "refuses to build with the old flag; the error names the new spelling. Second: on this nightly, a "
+            "standard library rebuilt at opt-level s or z does not link on Windows: one tiny function of core, "
+            + k("__fastfail") + " (the instruction that kills a process on the spot), goes missing. A plain hello "
+            "world shows the same: it links at opt-level 3 and fails at z. Turning LTO off did not help. What "
+            "worked: one more section, " + k("[profile.release.package.core]") + " with " + k("opt-level = 3")
+            + ". Cargo even warns that this line 'did not match any packages', and yet without it the link fails. "
+            "Nightly is the testing channel: this is what testing looks like.")
+panel("The van rebuilt", "The last try, and the panicker program from above built the same way:",
+      f'<div class="lbl">THIS PC (real run)</div><div class="out">'
+      f'{E(chr(10).join(l for l in NIGHT.splitlines() if l.startswith("target/")))}{chr(10)}{chr(10)}{E(PANIC_IA)}</div>',
+      after=f"{NIGHTLY:,} bytes, from {SZ[6]:,} with every stable option on: about "
+            f"{round(100 * (SZ[6] - NIGHTLY) / SZ[6])}% less, without changing a line of code. His was 175,104. "
+            "The panicker now prints 'laser on' and nothing else: no message, no Drop, exit 0xC0000409. "
+            "Small, and silent when it fails.")
 panel("What is still in the van?", "His tool: " + k("cargo install cargo-bloat") + ", then " + k("cargo bloat")
       + ": where did all my bytes go? 4% was rand_chacha, which he never asked for, and rayon, which he never "
       "used. " + k("cargo tree") + " tells who brought them: uuid (random v4 ids pull in a random-number "
       "generator, 'pretty darn big') and sysinfo (rayon is one of its default features). bincode is lean; syn is "
-      "everywhere, because procedural macros need it.", outbox("diet_tree"),
-      after="Today the same culprit has a new name: uuid 1.26 brings rand 0.10, which brings chacha20; "
+      "everywhere, because procedural macros need it.", outbox("diet_bloat", "THIS PC (real run)", 1, 16),
+      outbox("diet_tree"),
+      after=f"cargo bloat builds its own copy with the names kept ({BLOAT_FILE}). The biggest share of the code "
+            f"is the standard library itself, {BLOAT_STD.group(1)}% ({BLOAT_STD.group(2)}): that is the part the "
+            "rebuilt van above trims. Among the single functions, after main and collect_data, come float formatting "
+            "and the backtrace printer. Today the same culprit has a new name: uuid 1.26 brings rand 0.10, which brings chacha20; "
             "rand_chacha is gone, and rayon is not in the tree at all. His idea, a hut that asks the office for "
             "its name on first contact instead of rolling dice, was tried here as " + k("collector_noid") + " (the "
             f"same collector without the uuid crate): {NZ[6]:,} bytes against "
@@ -483,7 +532,9 @@ b.table(["In the video", "Today (Rust 1.96, edition 2024, this PC)", "Ch"], [
     ["strip: 507,940 to 506,880", f"{SZ[2]:,} to {SZ[3]:,}: 512 bytes bigger (debug info is in the .pdb)", "2"],
     ["panic abort: no friendly message", "the message still prints; Drop does not run; exit code 0xC0000409", "2"],
     ["rand_chacha from uuid, rayon from sysinfo", "chacha20 via rand 0.10; no rayon; without uuid about 9K less", "2"],
-    ["nightly build-std: 175,104; cargo bloat", "not installed here: not run", "2"],
+    ["nightly build-std: 175,104", f"{NIGHTLY:,}; the old flag is an error now, std at s/z fails to link "
+     "(core kept at opt-level 3 works)", "2"],
+    ["cargo bloat: rand_chacha 4%", f"std {BLOAT_STD.group(1)}% of the code; chacha20 under 1%", "2"],
     ["War and Peace", f"made-up text of the same size ({SMALL_SIZE} bytes) and a {BIG_SIZE}-byte file", "3"],
     ["1 GB: 2,311 / 853 / 701 ms", f"{rng('read_to_string')} / {rng('BufReader')} / {rng('mmap + BufReader')} ms (file in the cache); rayon {rng('mmap + rayon')} ms", "3"],
     [k("StreamBody"), k("Body::from_stream") + " in axum 0.8; tokio-stream needs its io-util feature", "4"],

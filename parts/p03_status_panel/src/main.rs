@@ -24,7 +24,7 @@ impl Status for Axis {
 // Wiring for the laser: your job.
 impl Status for Laser {
     fn report(&self) -> String {
-        format!("{} at {} W", self.name, ___)
+        format!("{} at {} W", self.name, self.power)
     }
 }
 

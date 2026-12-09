@@ -1,0 +1,85 @@
+$ rustc +nightly -vV
+rustc 1.102.0-nightly (3839a756d 2026-12-08)
+binary: rustc
+commit-hash: 3839a756d1176bb00e7013adf66e7319e3a2e0e4
+# try: the video's flags
+$ +nightly build --release -p collector -Z build-std=std,panic_abort -Z build-std-features=panic_immediate_abort --target x86_64-pc-windows-msvc
+error: panic_immediate_abort is now a real panic strategy! Enable it with `panic = "immediate-abort"` in Cargo.toml, or with the compiler flags `-Zunstable-options -Cpanic=immediate-abort`. In both cases, you still need to build core, e.g. with `-Zbuild-std`
+  --> C:\Users\work\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\core\src\panicking.rs:36:1
+   |
+36 | / compile_error!(
+37 | |     "panic_immediate_abort is now a real panic strategy! \
+38 | |     Enable it with `panic = \"immediate-abort\"` in Cargo.toml, \
+39 | |     or with the compiler flags `-Zunstable-options -Cpanic=immediate-abort`. \
+40 | |     In both cases, you still need to build core, e.g. with `-Zbuild-std`"
+41 | | );
+   | |_^
+error: could not compile `core` (lib) due to 1 previous error
+# try: compiler flags
+$ +nightly build --release -p collector -Z build-std=std,panic_abort --target x86_64-pc-windows-msvc   (RUSTFLAGS=-Zunstable-options -Cpanic=immediate-abort)
+error: linking with `link.exe` failed: exit code: 1120
+ |
+ = note: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe" "/NOLOGO" "<1 object files omitted>" "D:\\RustroverProjects\\le ... (linker command cut)
+ = note: some arguments are omitted. use `--verbose` to show all linker arguments
+ = note: collector.collector.922146a885577ae4-cgu.0.rcgu.o : error LNK2019: unresolved external symbol _RNvNtNtCsaNoasfXDmFv_4core2os7windows10___fastfail referenced in function _RNCINvMNtNtNtCs0oJNebLr2WD_3std4sync4mpmc7contextNtB5_7Context4withNCNvMs1_NtB7_4listINtB1b_7ChannelNtCsa2DglzD6Fyk_11shared_data18CollectorCommandV1E4recvs_0uE0CscxQtRqpPRzs_9collector
+         libcompiler_builtins-78fc1a4217e0c6a7.rlib(compiler_builtins-78fc1a4217e0c6a7.compiler_builtins.90f8b0a8bc8e684b-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsaNoasfXDmFv_4core2os7windows10___fastfail
+         D:\RustroverProjects\learn_rust\notes\book\n1\code\ws\target\x86_64-pc-windows-msvc\release\build\collector\0c9850b3974dfee0\out\collector.exe : fatal error LNK1120: 1 unresolved externals
+error: could not compile `collector` (bin "collector") due to 1 previous error
+# try: Cargo.toml   (Cargo.toml: cargo-features = ["panic-immediate-abort"], panic = "immediate-abort")
+$ +nightly build --release -p collector -Z build-std=std,panic_abort --target x86_64-pc-windows-msvc
+error: linking with `link.exe` failed: exit code: 1120
+ |
+ = note: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe" "/NOLOGO" "<1 object files omitted>" "D:\\RustroverProjects\\le ... (linker command cut)
+ = note: some arguments are omitted. use `--verbose` to show all linker arguments
+ = note: collector.collector.2b862c6b7e152d-cgu.0.rcgu.o : error LNK2019: unresolved external symbol _RNvNtNtCsdb65Bwwsmty_4core2os7windows10___fastfail referenced in function _RNCINvMNtNtNtCs2T1IFhNswP7_3std4sync4mpmc7contextNtB5_7Context4withNCNvMs1_NtB7_4listINtB1b_7ChannelNtCsat79uHtEVLe_11shared_data18CollectorCommandV1E4recvs_0uE0Cs00U6MPET82D_9collector
+         libcompiler_builtins-ae5df1e2d6661a97.rlib(compiler_builtins-ae5df1e2d6661a97.compiler_builtins.f172d708ab6a24ab-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsdb65Bwwsmty_4core2os7windows10___fastfail
+         D:\RustroverProjects\learn_rust\notes\book\n1\code\ws\target\x86_64-pc-windows-msvc\release\build\collector\8612ad485cb336d5\out\collector.exe : fatal error LNK1120: 1 unresolved externals
+error: could not compile `collector` (bin "collector") due to 1 previous error
+# try: std rebuilt, panic = abort
+$ +nightly build --release -p collector -Z build-std=std,panic_abort --target x86_64-pc-windows-msvc
+error: linking with `link.exe` failed: exit code: 1120
+ |
+ = note: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe" "/NOLOGO" "<1 object files omitted>" "D:\\RustroverProjects\\le ... (linker command cut)
+ = note: some arguments are omitted. use `--verbose` to show all linker arguments
+ = note: collector.collector.922146a885577ae4-cgu.0.rcgu.o : error LNK2019: unresolved external symbol _RNvNtNtCsaNoasfXDmFv_4core2os7windows10___fastfail referenced in function _RNCINvMNtNtNtCs0oJNebLr2WD_3std4sync4mpmc7contextNtB5_7Context4withNCNvMs1_NtB7_4listINtB1b_7ChannelNtCsa2DglzD6Fyk_11shared_data18CollectorCommandV1E4recvs_0uE0CscxQtRqpPRzs_9collector
+         libcompiler_builtins-1f43456a73fdfbf8.rlib(compiler_builtins-1f43456a73fdfbf8.compiler_builtins.90f8b0a8bc8e684b-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsaNoasfXDmFv_4core2os7windows10___fastfail
+         D:\RustroverProjects\learn_rust\notes\book\n1\code\ws\target\x86_64-pc-windows-msvc\release\build\collector\7478e1d7c10fe6f1\out\collector.exe : fatal error LNK1120: 1 unresolved externals
+error: could not compile `collector` (bin "collector") due to 1 previous error
+# try: immediate-abort, lto off   (profile without lto = true)
+$ +nightly build --release -p collector -Z build-std=std,panic_abort --target x86_64-pc-windows-msvc   (RUSTFLAGS=-Zunstable-options -Cpanic=immediate-abort)
+error: linking with `link.exe` failed: exit code: 1120
+ |
+ = note: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe" "/NOLOGO" "<3 object files omitted>" "D:\\RustroverProjects\\le ... (linker command cut)
+ = note: some arguments are omitted. use `--verbose` to show all linker arguments
+ = note: libhashbrown-fc16db302959ced0.rlib(hashbrown-fc16db302959ced0.hashbrown.671c651053850bf4-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         liballoc-3b9f9f997b114eaa.rlib(alloc-3b9f9f997b114eaa.alloc.1ef67dc8c327351c-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         libcore-fb8ad7931f104c31.rlib(core-fb8ad7931f104c31.core.da7f9197d2733865-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         libcompiler_builtins-361166e3346fdab7.rlib(compiler_builtins-361166e3346fdab7.compiler_builtins.6e2c55b34160040b-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         libbincode-38bbae01413e06da.rlib(bincode-38bbae01413e06da.bincode.5b72dbaae2d26b97-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         libserde_core-a0f4ef01aa8dfa95.rlib(serde_core-a0f4ef01aa8dfa95.serde_core.f3950b8f92dc3d76-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         libstd-267eed46107cdac7.rlib(std-267eed46107cdac7.std.60c4b1ea33f7d02c-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         librustc_demangle-7257bf0a4afdc7f9.rlib(rustc_demangle-7257bf0a4afdc7f9.rustc_demangle.673ffa72bdac337a-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         libwindows_strings-048a651046a93043.rlib(windows_strings-048a651046a93043.windows_strings.a0b73ec08dae2142-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         libwindows_result-f9c61810273ce7fa.rlib(windows_result-f9c61810273ce7fa.windows_result.289072f334acb12c-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+# try: std rebuilt, lto off   (profile without lto = true)
+$ +nightly build --release -p collector -Z build-std=std,panic_abort --target x86_64-pc-windows-msvc
+error: linking with `link.exe` failed: exit code: 1120
+ |
+ = note: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe" "/NOLOGO" "<3 object files omitted>" "D:\\RustroverProjects\\le ... (linker command cut)
+ = note: some arguments are omitted. use `--verbose` to show all linker arguments
+ = note: libcompiler_builtins-d63d0c4689ab40fc.rlib(compiler_builtins-d63d0c4689ab40fc.compiler_builtins.6e2c55b34160040b-cgu.0.rcgu.o) : error LNK2019: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail referenced in function _RNvNtNtCs9srQYIjpU5b_17compiler_builtins4math17full_availability7fmaf128
+         collector.collector.57d74e7b3f77e33d-cgu.0.rcgu.o : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         libcollector-2facc00dc45e96d6.rlib(collector-2facc00dc45e96d6.collector.9e40f186888383c0-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         librand-c2c3f3f085de0d86.rlib(rand-c2c3f3f085de0d86.rand.b0983207e59ea82c-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         libstd-ecbbfdde3147fc7a.rlib(std-ecbbfdde3147fc7a.std.60c4b1ea33f7d02c-cgu.0.rcgu.o) : error LNK2001: unresolved external symbol _RNvNtNtCsiL3O2CSinXJ_4core2os7windows10___fastfail
+         D:\RustroverProjects\learn_rust\notes\book\n1\code\ws\target\x86_64-pc-windows-msvc\release\build\collector\c5fc0192d40ae975\out\collector.exe : fatal error LNK1120: 1 unresolved externals
+error: could not compile `collector` (bin "collector") due to 1 previous error
+# try: immediate-abort, core kept at opt-level 3   (profile + [profile.release.package.core] opt-level = 3)
+$ +nightly build --release -p collector -Z build-std=std,panic_abort --target x86_64-pc-windows-msvc   (RUSTFLAGS=-Zunstable-options -Cpanic=immediate-abort)
+warning: profile package spec `core` in profile `release` did not match any packages
+help: a package with a similar name exists: `crc`
+    Finished `release` profile [optimized] target(s) in 0.13s
+target/x86_64-pc-windows-msvc/release/collector.exe   129,536 bytes
+$ panicker   (same build: immediate-abort, core kept at opt-level 3)
+laser on
+(exit code 3221226505 = 0xC0000409)

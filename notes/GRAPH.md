@@ -72,6 +72,7 @@ graph LR
 ## Closing forms tried
 | Date | Form | Outcome | Note |
 |---|---|---|---|
+| 2026-12-09 | Gap (P03 line 27, 2nd ask) | turned aside: "Do the repair" | teacher typed `self.power`; layer 4 |
 | 11-15 | Predict, three lettered options (`{}` of 500.0) | answered | miss |
 | 11-15 | Predict, three lettered options (assign without `mut`) | answered | hit |
 | 11-15 | Two-part ask ("which word, which line") | answered with their own idea | gave the fix plus a second variant |
