@@ -1,0 +1,7 @@
+$ cargo run --bin to_file
+  (the terminal shows:)
+    (nothing)
+
+$ dir test.log
+  test.log/prefix.log.2026-12-10-06   (92 bytes):
+    \x1b[2m2026-12-10T06:17:47.521839Z\x1b[0m \x1b[32m INFO\x1b[0m \x1b[2mto_file\x1b[0m\x1b[2m:\x1b[0m Starting server

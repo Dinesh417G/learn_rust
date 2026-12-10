@@ -1,0 +1,287 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Logbook and the Catalogue - Rust as a Service, lessons 3.0-4.0</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><div class="cover"><h1>The Logbook and the Catalogue</h1><h2>Arun&#x27;s third week: a logbook on every desk, a time card for every job, a ticket number on every note, an archive room, a line to head office, and a printed catalogue of everything the counter sells (Rust as a Service: tracing, spans, logs to files and JSON, OpenTelemetry, OpenAPI)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="40" width="190" height="110" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="90.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the logbook</text><text x="115.0" y="109.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">INFO  WARN  ERROR</text><rect x="20" y="170" width="190" height="110" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="115.0" y="220.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the time card</text><text x="115.0" y="239.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">busy 62.9 µs</text><line x1="210" y1="160" x2="290" y2="160" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="250.0" y="154.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">spans</text><rect x="290" y="100" width="160" height="120" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="370.0" y="155.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">head office</text><text x="370.0" y="174.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">port 4317</text><rect x="490" y="40" width="190" height="240" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="585.0" y="126.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the catalogue</text><text x="585.0" y="145.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">GET /</text><text x="585.0" y="164.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">HelloWorld</text><text x="585.0" y="183.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">message: string</text><text x="585.0" y="202.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">try it out</text><text x="350" y="292" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the same building, now writing down what it does</text></svg><p class="small">Black and white, for printing. Every box marked real run came from this PC.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The third of five books for Herbert Wolverson's Rust as a Service. The counter and the back office work; now the building learns to write down what it does, to time it, and to tell the world what it sells. The videos used tracing-subscriber 0.3.18, tower-http 0.5, opentelemetry 0.21 and utoipa 4; this PC runs tracing-subscriber 0.3.23, tower-http 0.7.1, opentelemetry 0.33.1 and utoipa 6.0. Most course programs built unchanged; the OpenTelemetry one did not, and chapter 6 shows the rebuilt version. Every 'Today's road' box is something the runs showed that the video did not.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>a line in the logbook</td><td>an event: <code>info!(...)</code>, <code>error!(...)</code></td><td>an alarm or message line</td></tr><tr><td>the clerk who reads the logbook</td><td>a subscriber: <code>tracing_subscriber</code></td><td>the HMI's alarm viewer</td></tr><tr><td>ink colour: red, amber, black, pencil</td><td>levels ERROR, WARN, INFO, DEBUG</td><td>alarm classes</td></tr><tr><td>the switch on the logbook desk</td><td>the variable <code>RUST_LOG</code></td><td>the alarm class filter</td></tr><tr><td>the time card: clock in, clock out</td><td>a span; <code>#[instrument]</code></td><td>a cycle-time measurement</td></tr><tr><td>the ticket number on every note</td><td>a request id in the span</td><td>the batch or part number</td></tr><tr><td>the archive room in another building</td><td><code>tracing_appender</code>, a writer thread</td><td>the data logger card</td></tr><tr><td>the printed form</td><td>JSON lines</td><td>CSV export</td></tr><tr><td>head office's control room</td><td>OpenTelemetry, a collector on port 4317</td><td>the plant SCADA historian</td></tr><tr><td>the printed parts catalogue</td><td>OpenAPI: Swagger UI, Redoc</td><td>the device description file (GSD, EDS)</td></tr></table><div class="chap"><div class="num">The Logbook · Chapter 1</div><h1>The logbook</h1><div class="video">text 6.3.1 Tracing · video 6.3.2 Minimal Example (5:48)</div><p class="story">&#x27;A service that tells you nothing is a black box,&#x27; said Herbert. &#x27;Errors, warnings, which addresses were asked for, how long things took. You met tracing in Foundations. This time we go deeper.&#x27;</p></div><div class="scene"><h3>Two crates: one writes, one reads</h3><p><code>tracing</code> emits events; <code>tracing-subscriber</code> receives them and does something with them. A library should emit and let its user decide: ignore the debug lines, print them, send them to a database. The old <code>log</code> crate has largely been replaced, and most of the async world already emits tracing events. <code>tracing_subscriber::fmt::init()</code> sets up the default subscriber; <code>info!</code> works like <code>println!</code> but writes a line into the logbook. The video's handler, with one line in each colour of ink:</p><div class="lbl">WRITTEN (levels.rs, lines 21-27)</div><div class="code">async fn handler() -&gt; Html&lt;&amp;&#x27;static str&gt; {
+    error!(&quot;Serving Hello World&quot;);
+    warn!(&quot;Serving Hello World&quot;);
+    info!(&quot;Serving Hello World&quot;);
+    debug!(&quot;Serving Hello World&quot;);
+    Html(&quot;&lt;h1&gt;Hello, World!&lt;/h1&gt;&quot;)
+}</div></div><div class="scene"><p>In the video: date and time, a green INFO, the crate that wrote it, the message. Red for <code>error!</code>. DEBUG lines stay hidden until <code>RUST_LOG=debug</code>. And the macro does not even format the text of a line nobody will see. Here are the same program's runs, this PC:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p service --bin levels   (RUST_LOG not set)
+&gt; GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    2026-12-10T06:17:27.515080Z ERROR levels: Serving Hello World
+$ cargo run -p service --bin levels   RUST_LOG=debug
+&gt; GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    2026-12-10T06:17:29.050202Z  INFO levels: Starting server
+    2026-12-10T06:17:29.051578Z  INFO levels: listening on 127.0.0.1:3001
+    2026-12-10T06:17:29.368194Z ERROR levels: Serving Hello World
+    2026-12-10T06:17:29.368234Z  WARN levels: Serving Hello World
+    2026-12-10T06:17:29.368240Z  INFO levels: Serving Hello World
+    2026-12-10T06:17:29.368246Z DEBUG levels: Serving Hello World</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Without <code>RUST_LOG</code> this program wrote only the red line: no 'Starting server', no INFO, no WARN. The same code in a package of its own writes INFO and above, as in the video:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run -p plain --bin plain_levels   (RUST_LOG not set)
+&gt; GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    2026-12-10T06:17:30.053240Z  INFO plain_levels: Starting server
+    2026-12-10T06:17:30.054695Z  INFO plain_levels: listening on 127.0.0.1:3001
+    2026-12-10T06:17:30.361455Z ERROR plain_levels: Serving Hello World
+    2026-12-10T06:17:30.361494Z  WARN plain_levels: Serving Hello World
+    2026-12-10T06:17:30.361500Z  INFO plain_levels: Serving Hello World</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo tree -e features -i tracing-subscriber   (the features switched on)
+  package service: alloc, ansi, default, env-filter, fmt, json, matchers, nu-ansi-term, once_cell, registry, serde, serde_json, sharded-slab, smallvec, std, thread_local, tracing, tracing-log, tracing-serde
+  package plain:   alloc, ansi, default, fmt, nu-ansi-term, registry, sharded-slab, smallvec, std, thread_local, tracing-log</div><p class="small" style="margin:0.5mm 0 0 0;">The difference is one feature. Chapter 6 needs <code>env-filter</code>; with it, <code>fmt::init()</code> reads <code>RUST_LOG</code> through an <code>EnvFilter</code> whose default is ERROR. Without it the default is INFO. A feature switched on for one program changed another program's logbook. Set <code>RUST_LOG</code> yourself and nothing is left to chance.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The logbook is the alarm and message list of the HMI; the levels are its alarm classes, and <code>RUST_LOG</code> is the class filter on the viewer. The program raises every message; the viewer decides what the operator sees.</p></div><div class="chap"><div class="num">The Logbook · Chapter 2</div><h1>The workshop&#x27;s own notes</h1><div class="video">video 6.3.3 Logging Axum/Tower (3:14)</div><p class="story">&#x27;Axum and Tower keep notes all the time,&#x27; said Herbert. &#x27;Nobody reads them. Subscribe and add one layer, and you see everything they do.&#x27;</p></div><div class="scene"><h3>One layer: TraceLayer</h3><p>tower-http's <code>trace</code> feature holds its tracing support. <code>.layer(TraceLayer::new_for_http())</code> adds the default HTTP tracer, which writes at DEBUG level, so the run sets <code>RUST_LOG=debug</code>.</p><div class="lbl">WRITTEN (tower_trace.rs, lines 12-14)</div><div class="code">    let app = Router::new()
+        .route(&quot;/&quot;, get(handler))
+        .layer(TraceLayer::new_for_http());</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ RUST_LOG=debug cargo run --bin tower_trace
+  (asked: GET /, then GET /favicon.ico)
+  (the server prints:)
+    2026-12-10T06:17:34.751254Z  INFO tower_trace: Starting server
+    2026-12-10T06:17:34.753512Z  INFO tower_trace: listening on 127.0.0.1:3001
+    2026-12-10T06:17:35.058430Z DEBUG request{method=GET uri=/ version=HTTP/1.1}: tower_http::trace::on_request: started processing request
+    2026-12-10T06:17:35.058486Z  INFO request{method=GET uri=/ version=HTTP/1.1}: tower_trace: Serving Hello World
+    2026-12-10T06:17:35.058526Z DEBUG request{method=GET uri=/ version=HTTP/1.1}: tower_http::trace::on_response: finished processing request latency=0 ms status=200
+    2026-12-10T06:17:35.058581Z DEBUG request{method=GET uri=/ version=HTTP/1.1}: tower_http::trace::on_eos: end of stream stream_duration=0 ms
+    2026-12-10T06:17:35.069545Z DEBUG request{method=GET uri=/favicon.ico version=HTTP/1.1}: tower_http::trace::on_request: started processing request
+    2026-12-10T06:17:35.069592Z DEBUG request{method=GET uri=/favicon.ico version=HTTP/1.1}: tower_http::trace::on_response: finished processing request latency=0 ms status=404</div></div><div class="mentor"><b>The Old Mechanic:</b> On the way in: started processing. Our own line. On the way out: finished, the latency, the status. The favicon nobody defined gets its 404 too. On a busy server this is an overwhelming amount of data: switch it on to debug, not in production.</div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Two small changes since the video. Our own INFO line now sits inside the <code>request{method=GET uri=/ ...}</code> span the layer opened, and tower-http 0.7 adds a third line for a reply with a body: <code>on_eos: end of stream</code>. With <code>RUST_LOG=info</code> all of Tower's lines disappear again and only our three INFO lines remain (run <code>tower_info.out</code>).</p></div><div class="scene"><h3>On the PLC panel</h3><p>Like switching on the drive's internal diagnostic buffer: every state change of the communication is there, which helps on the bench and floods the line in production.</p></div><div class="chap"><div class="num">The Logbook · Chapter 3</div><h1>The time card</h1><div class="video">video 6.3.4 Timing Spans (5:29)</div><p class="story">&#x27;A span is a job with a start and an end,&#x27; said Herbert. &#x27;Clock in, do the work, clock out. Now you know how long it took. Tracing makes a decent light profiler.&#x27;</p></div><div class="scene"><h3>A logbook in your own layout</h3><p>The builder <code>tracing_subscriber::fmt()</code> replaces the default: compact lines, file and line number (more useful than the crate name), thread ids (handy for named threads, less so in async code), no target, and <code>with_span_events(FmtSpan::CLOSE)</code>: one line each time a span ends. <code>set_global_default</code> makes it the logbook for the whole program.</p><div class="lbl">WRITTEN (timing.rs, lines 10-27)</div><div class="code">    let subscriber = tracing_subscriber::fmt()
+        // Use a more compact, abbreviated log format
+        .compact()
+        // Display source code file paths
+        .with_file(true)
+        // Display source code line numbers
+        .with_line_number(true)
+        // Display the thread ID an event was recorded on
+        .with_thread_ids(true)
+        // Don&#x27;t display the event&#x27;s target (module path)
+        .with_target(false)
+        // Include per-span timings
+        .with_span_events(FmtSpan::CLOSE)
+        // Build the subscriber
+        .finish();
+
+    // Set the subscriber as the default
+    tracing::subscriber::set_global_default(subscriber).unwrap();</div></div><div class="scene"><h3>The time card itself: #[instrument]</h3><p>A procedural macro on the handler: it opens a span when the handler starts and closes it when it ends. The close line carries the time the function was busy and the time it waited.</p><div class="lbl">WRITTEN (timing.rs, lines 43-47)</div><div class="code">#[instrument]
+async fn handler() -&gt; Html&lt;&amp;&#x27;static str&gt; {
+    info!(&quot;Serving Hello World&quot;);
+    Html(&quot;&lt;h1&gt;Hello, World!&lt;/h1&gt;&quot;)
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin timing   (GET / five times)
+  (the server prints:)
+    2026-12-10T06:34:45.322743Z  INFO ThreadId(01) service\src\bin\timing.rs:29: Starting server
+    2026-12-10T06:34:45.326091Z  INFO ThreadId(01) service\src\bin\timing.rs:39: listening on 127.0.0.1:3001
+    2026-12-10T06:34:45.641991Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:45.642047Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:43: close time.busy=62.9µs time.idle=17.9µs</div></div><div class="mentor"><b>The Old Mechanic:</b> Herbert&#x27;s numbers on his laptop: 111 µs in debug, 41 µs in release. Statistics from many time cards are what matter: if 900 of 1000 jobs are quick, what happened to the other 100?</div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Five requests each, this PC. Debug, busy: 62.9, 83.8, 91.4, 108, 135 µs. Release: 34.7, 35.1, 77.9, 84.9, 155 µs. The fastest release request needed about half the time of the fastest debug one, and the idle time dropped from about 17 to about 5 µs, but one release request took longer than any debug one. Five time cards are not a measurement; a few thousand are, and that is what chapter 6 sends to head office.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --release --bin timing   (GET / five times)
+  (the server prints:)
+    2026-12-10T06:34:47.346660Z  INFO ThreadId(01) service\src\bin\timing.rs:29: Starting server
+    2026-12-10T06:34:47.349063Z  INFO ThreadId(01) service\src\bin\timing.rs:39: listening on 127.0.0.1:3001
+    2026-12-10T06:34:47.663232Z  INFO ThreadId(03) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:47.663267Z  INFO ThreadId(03) handler: service\src\bin\timing.rs:43: close time.busy=35.1µs time.idle=6.90µs</div><p class="small" style="margin:0.5mm 0 0 0;"></p></div><div class="scene"><h3>On the PLC panel</h3><p>A span is the cycle-time measurement on a station: start bit, done bit, the time in between. One cycle says little; the histogram over a shift says where the line loses time.</p></div><div class="chap"><div class="num">The Logbook · Chapter 4</div><h1>The ticket number</h1><div class="video">video 6.3.5 Axum Spans (5:51)</div><p class="story">&#x27;Fifty jobs at once and one logbook,&#x27; said Herbert. &#x27;Whose note is whose? Staple a ticket number to every job, and every note about it carries the number.&#x27;</p></div><div class="scene"><h3>A span of your own for every request</h3><p><code>make_span_with</code> takes a closure that receives the request and returns a span: level INFO, the name "request", the method, address and version picked out of the request, and a fresh <code>uuid::Uuid::new_v4()</code> (<code>cargo add uuid -F v4</code>; version 4 is the random one). A new id per request costs a little time: "nothing in this world is free."</p><div class="lbl">WRITTEN (axum_spans.rs, lines 35-47)</div><div class="code">            .layer(
+                TraceLayer::new_for_http().make_span_with(|request: &amp;Request&lt;Body&gt;| {
+                    let request_id = uuid::Uuid::new_v4();
+                    tracing::span!(
+                        tracing::Level::INFO,
+                        &quot;request&quot;,
+                        method = tracing::field::display(request.method()),
+                        uri = tracing::field::display(request.uri()),
+                        version = tracing::field::debug(request.version()),
+                        request_id = tracing::field::display(request_id)
+                    )
+                }),
+            );</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin axum_spans   (asked: GET /, then GET /favicon.ico)
+  (the server prints:)
+    2026-12-10T06:17:38.267705Z  INFO ThreadId(01) service\src\bin\axum_spans.rs:29: Starting server
+    2026-12-10T06:17:38.269184Z  INFO ThreadId(01) service\src\bin\axum_spans.rs:53: listening on 127.0.0.1:3001
+    2026-12-10T06:17:38.575233Z  INFO ThreadId(03) request: service\src\bin\axum_spans.rs:58: Serving Hello World method=GET uri=/ version=HTTP/1.1 request_id=2deba592-98cf-45bf-9f03-2f91298a73fe
+    2026-12-10T06:17:38.575358Z  INFO ThreadId(03) request: service\src\bin\axum_spans.rs:38: close time.busy=104µs time.idle=71.8µs method=GET uri=/ version=HTTP/1.1 request_id=2deba592-98cf-45bf-9f03-2f91298a73fe
+    2026-12-10T06:17:38.586603Z  INFO ThreadId(12) request: service\src\bin\axum_spans.rs:38: close time.busy=18.2µs time.idle=46.0µs method=GET uri=/favicon.ico version=HTTP/1.1 request_id=be6562e6-deb7-460b-a7f2-5351f5e40935</div></div><div class="mentor"><b>The Old Mechanic:</b> The note &#x27;Serving Hello World&#x27; and the closing time card carry the same ticket. If that handler had called thirty other functions, all thirty notes would carry it too: grep for one ticket and read one job&#x27;s story out of a logbook where fifty jobs are mixed.</div><div class="scene"><h3>On the PLC panel</h3><p>The ticket number is the part number carried through every station's record: the traceability that lets you pull one part's history out of the whole line's data.</p></div><div class="chap"><div class="num">The Logbook · Chapter 5</div><h1>The archive room</h1><div class="video">videos 6.3.6 Logging to a File (5:12) · 6.3.7 Structured Logging to JSON (2:19)</div><p class="story">&#x27;On Linux, systemd keeps whatever you print,&#x27; said Herbert. &#x27;Sometimes you want your own file, with your own rules for when to start a new one.&#x27;</p></div><div class="scene"><h3>A clerk in another room: tracing-appender</h3><p>The writing happens on a thread of its own; events travel there through a channel and are written in batches, so the program does not wait for the disk (log more than the disk can take and the channel fills up). <code>rolling::hourly(&quot;test.log&quot;, &quot;prefix.log&quot;)</code>: a folder, a file prefix, a new file every hour, no clean-up. Also daily, minutely, never. <code>non_blocking</code> returns the writer and a guard.</p><div class="lbl">WRITTEN (to_file.rs, lines 4-15)</div><div class="code">fn main() {
+    // Setup tracing
+    let file_appender = tracing_appender::rolling::hourly(&quot;test.log&quot;, &quot;prefix.log&quot;);
+    let (non_blocking, _guard) = tracing_appender::non_blocking(file_appender);
+
+    tracing_subscriber::fmt()
+        .with_writer(non_blocking)
+        // Build the subscriber
+        .init();
+
+    info!(&quot;Starting server&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin to_file
+  (the terminal shows:)
+    (nothing)
+$ dir test.log
+  test.log/prefix.log.2026-12-10-06   (92 bytes):
+    \x1b[2m2026-12-10T06:17:47.521839Z\x1b[0m \x1b[32m INFO\x1b[0m \x1b[2mto_file\x1b[0m\x1b[2m:\x1b[0m Starting server</div><p>Nothing in the terminal: every line went to the file, named after the hour in UTC. The colour codes came along (shown here as \x1b): fine for <code>cat</code> and <code>less</code>, noise for anything else. Keep <code>_guard</code> alive: when it is dropped, the last lines are written.</p></div><div class="scene"><h3>The printed form: JSON</h3><p><code>cargo add tracing-subscriber -F json</code>, then <code>.json()</code> on the builder: one machine-readable line per event, with timestamp, level, fields and target, ready for a database or an analysis service.</p><div class="lbl">WRITTEN (to_json.rs, lines 9-12)</div><div class="code">    tracing_subscriber::fmt()
+        .json()
+        .with_writer(non_blocking)
+        .init();</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ dir test.log
+  test.log/prefix.log.2026-12-10-06   (117 bytes):
+    {&quot;timestamp&quot;:&quot;2026-12-10T06:17:47.622031Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;Starting server&quot;},&quot;target&quot;:&quot;to_json&quot;}</div></div><div class="mentor"><b>The Old Mechanic:</b> Most of the time, roll the file: a log that grows for ever and that everyone has forgotten is a full disk waiting to happen. Whether the program writes files or prints to standard output for Linux to keep is the house&#x27;s rule, not yours.</div><div class="scene"><h3>On the PLC panel</h3><p>The appender is the data logger with its own buffer: the PLC cycle drops a record into the buffer and goes on; the logger writes it to the card. JSON is the CSV export the quality department can load.</p></div><div class="chap"><div class="num">The Logbook · Chapter 6</div><h1>The line to head office</h1><div class="video">video 6.3.8 OpenTelemetry &amp; 3.7.1 Hello Telemetry (18:28)</div><p class="story">&#x27;OpenTelemetry is fast becoming the standard,&#x27; said Herbert. &#x27;Speak it, and any back end can listen: SigNoz, which I like, or whatever your company runs.&#x27;</p></div><div class="scene"><h3>The course program and today&#x27;s crates</h3><p>The video runs SigNoz in Docker (its install script pulls several containers) and sends to it on port 4317. The program needs <code>opentelemetry</code>, <code>opentelemetry_sdk</code>, <code>opentelemetry-otlp</code> (over gRPC with Tonic) and <code>tracing-opentelemetry</code> (a subscriber layer that turns tracing spans into OpenTelemetry data). "My goodness, that's a lot of imports", including <code>use opentelemetry_sdk::trace as sdktrace;</code>: a rename to avoid yet another thing called trace. On this PC:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo run --bin otel   (the course&#x27;s otel_minimal on opentelemetry 0.33)
+error[E0432]: unresolved imports `opentelemetry::trace::TraceError`, `opentelemetry::logs::LogError`
+ --&gt; otel.rs:4:39
+4 | use opentelemetry::{global, KeyValue, trace::TraceError, logs::LogError};
+  |                                       ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^ no `LogError` in `logs`
+  |                                       |
+  |                                       no `TraceError` in `trace`
+error[E0432]: unresolved import `opentelemetry_otlp::ExportConfig`
+ --&gt; otel.rs:5:44
+5 | use opentelemetry_otlp::{WithExportConfig, ExportConfig};
+  |                                            ^^^^^^^^^^^^ no `ExportConfig` in the root
+error[E0432]: unresolved imports `opentelemetry_sdk::runtime`, `opentelemetry_sdk::metrics::MeterProvider`, `opentelemetry_sdk::logs::Config`
+   --&gt; otel.rs:6:62
+  6 | use opentelemetry_sdk::{propagation::TraceContextPropagator, runtime, Resource, metrics::MeterProvider, logs::Config};
+    |                                                              ^^^^^^^            ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^ no `Config` in `logs`
+    |                                                              |                  |
+    |                                                              |                  no `MeterProvider` in `metrics`
+    |                                                              no `runtime` in the root</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">OpenTelemetry for Rust has changed its setup almost every release; the video already warned it was new. Today's form: an exporter built with <code>SpanExporter::builder().with_tonic()</code> (crate feature <code>grpc-tonic</code>), a <code>SdkTracerProvider</code> that batches spans to it, the service name in a <code>Resource</code>, and <code>provider.shutdown()</code> at the end so the last batch leaves. Traces only: the course also built metric and log pipelines, but nothing fed them.</p></div><div class="scene"><div class="lbl">WRITTEN (otel_today.rs, lines 10-35)</div><div class="code">fn init_tracer(otlp_endpoint: &amp;str) -&gt; SdkTracerProvider {
+    let exporter = SpanExporter::builder()
+        .with_tonic()
+        .with_endpoint(otlp_endpoint)
+        .build()
+        .unwrap();
+    SdkTracerProvider::builder()
+        .with_batch_exporter(exporter)
+        .with_resource(Resource::builder().with_service_name(&quot;hello_world&quot;).build())
+        .build()
+}
+
+#[tokio::main]
+async fn main() {
+    global::set_text_map_propagator(TraceContextPropagator::new());
+
+    let otlp_endpoint = &quot;http://localhost:4317&quot;;
+    let provider = init_tracer(otlp_endpoint);
+    let tracer = provider.tracer(&quot;hello_world&quot;);
+    global::set_tracer_provider(provider.clone());
+
+    let telemetry_layer = tracing_opentelemetry::layer().with_tracer(tracer);
+    tracing_subscriber::registry()
+        .with(LevelFilter::from_level(Level::DEBUG))
+        .with(telemetry_layer)
+        .init();</div><p>Main is the same as in chapter 4: the request span with its ticket number, and the handler with <code>#[instrument]</code>. The registry passes DEBUG and above to head office: every detail, and network traffic for each one.</p></div><div class="scene"><h3>Head office&#x27;s control room</h3><p>SigNoz needs ClickHouse and several containers. The robot started Jaeger instead: one container that takes the same OpenTelemetry data on 4317 and shows it on 16686. Three requests, then Jaeger's own API:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ docker run -d --name jaeger -p 16686:16686 -p 4317:4317 jaegertracing/jaeger:2.13.0
+$ cargo run --bin otel_today   (GET / three times)
+&gt; GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+(Jaeger&#x27;s API afterwards)
+  services: hello_world, jaeger
+  traces for hello_world: 3
+  one trace, id 3a224d19..., 2 spans:
+    request      537 us   busy_ns=234200, code.file.path=service\src\bin\otel_today.rs, code.line.number=42, idle_ns=354800, method=GET, request_id=c0eb2113-6bd2-4f67-b6d5-900f61b9ee23, uri=/
+      event: started processing request  level=DEBUG
+      event: finished processing request  level=DEBUG
+      event: end of stream  level=DEBUG
+    handler       14 us   busy_ns=6400, code.file.path=service\src\bin\otel_today.rs, code.line.number=65, idle_ns=10800
+      event: Saying Hello  level=INFO</div><p>One trace per request: the <code>request</code> span with its ticket number and tower-http's notes, and inside it the <code>handler</code> span with 'Saying Hello'. Nothing in the program knows it is Jaeger and not SigNoz.</p></div><div class="scene"><h3>Load: is anything dropped?</h3><p>Herbert drove 500, 1000, 2000, then 5000 requests a second at his laptop with the load tool ali. At 5000 the terminal showed the occasional OpenTelemetry error: his small collector could not keep up, the bounded channel was full, and spans were dropped. That is deliberate: "far better to drop telemetry messages" than to fill the memory until the system kills the service. The service keeps answering; the collector never knows what it missed. The robot's test, 2000 requests from 50 threads:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ (2000 GET / from 50 threads at once, timed by this runner)
+  2000 answers in 0.5 s = 4017 a second, status codes: [200]
+  round trip seen by the client: median 11.0 ms, 90% 17.1 ms, worst 33.7 ms
+  Jaeger afterwards: 2003 traces for hello_world (3 from the first run + this load)
+  &#x27;request&#x27; span seen by the server: median 105 us, 90% 145 us, worst 537 us</div><p>Every request has a trace: nothing dropped at about 4000 a second on this PC. And note the two clocks: the client waited around 11 ms per request, the server's own span says about 0.1 ms. Herbert: look at both sides.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">No collector at all:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ docker rm -f jaeger; cargo run --bin otel_today   (nobody listens on 4317; GET / twice)
+&gt; GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+&gt; GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    listening on 127.0.0.1:3001</div><p class="small" style="margin:0.5mm 0 0 0;">The service answers, and not one line says the spans went nowhere. The silence Herbert warned about.</p></div><div class="scene"><h3>On the PLC panel</h3><p>OpenTelemetry is the line from the machine to the plant historian. When the historian is too slow or offline, the machine keeps producing and the historian simply has a gap; nobody on the shop floor notices unless someone watches the historian too.</p></div><div class="chap"><div class="num">The Logbook · Chapter 7</div><h1>The parts catalogue</h1><div class="video">video 6.4.1 OpenAPI Documentation (11:40)</div><p class="story">&#x27;Now other people have to use your service,&#x27; said Herbert. &#x27;Give them a catalogue that a machine can read. Swagger and Redoc, under OpenAPI, and a dozen languages can generate the client code from it.&#x27;</p></div><div class="scene"><h3>The catalogue lives in the source: utoipa</h3><p>Herbert reads the crate's name as "Utopia misspelled". <code>#[derive(OpenApi)]</code> on an empty struct lists every handler (<code>paths</code>), every exposed type (<code>components(schemas(...))</code>), modifiers (for example a required auth header) and tags. <code>#[derive(ToSchema)]</code> reads the struct like Serde does. <code>#[utoipa::path(...)]</code> on the handler names the method, the path (it does not read the router) and every possible response. Two merges serve the catalogue as Swagger UI and as Redoc.</p><div class="lbl">WRITTEN (openapi.rs, main)</div><div class="code">    #[derive(OpenApi)]
+    #[openapi(
+        paths(
+            handler,
+        ),
+        components(
+            schemas(HelloWorld)
+        ),
+        modifiers(),
+        tags(
+            (name = &quot;Test System&quot;, description = &quot;A really simple API&quot;)
+        )
+    )]
+    struct ApiDoc;
+
+    let app = Router::new()
+        .merge(SwaggerUi::new(&quot;/swagger-ui&quot;).url(&quot;/api-docs/openapi.json&quot;, ApiDoc::openapi()))
+        .merge(Redoc::with_url(&quot;/redoc&quot;, ApiDoc::openapi()))
+        .route(&quot;/&quot;, get(handler));</div><div class="lbl">WRITTEN (openapi.rs, lines 38-54)</div><div class="code">#[derive(Serialize, ToSchema)]
+struct HelloWorld {
+    message: String,
+}
+
+#[utoipa::path(
+    get,
+    path = &quot;/&quot;,
+    responses(
+        (status = 200, description = &quot;Say Hello to the World&quot;, body = [HelloWorld])
+    )
+)]
+async fn handler() -&gt; Json&lt;HelloWorld&gt; {
+    Json(
+        HelloWorld { message: &quot;Hello, World!&quot;.to_string() }
+    )
+}</div></div><div class="scene"><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin openapi
+&gt; GET /
+  200  content-type: application/json  (27 bytes)
+  {&quot;message&quot;:&quot;Hello, World!&quot;}</div><p>The catalogue itself, as the program serves it (the Swagger page is built from this):</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">    &quot;paths&quot;: {
+      &quot;/&quot;: {
+        &quot;get&quot;: {
+          &quot;tags&quot;: [],
+          &quot;operationId&quot;: &quot;handler&quot;,
+          &quot;responses&quot;: {
+            &quot;200&quot;: {
+              &quot;description&quot;: &quot;Say Hello to the World&quot;,
+              &quot;content&quot;: {
+                &quot;application/json&quot;: {
+                  &quot;schema&quot;: {
+                    &quot;type&quot;: &quot;array&quot;,
+                    &quot;items&quot;: {
+                      &quot;$ref&quot;: &quot;#/components/schemas/HelloWorld&quot;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Look at the 200 reply: <code>&quot;type&quot;: &quot;array&quot;</code>. In <code>body = [HelloWorld]</code> the square brackets mean 'a list of HelloWorld', but the handler sends one object, <code>{&quot;message&quot;:&quot;Hello, World!&quot;}</code>. The catalogue promised the wrong shape, and code generated from it would expect a list. Without the brackets, and with the video's second field:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin openapi_fixed   (second field hello_again, body = HelloWorld)
+&gt; GET /
+  200  content-type: application/json  (55 bytes)
+  {&quot;message&quot;:&quot;Hello, World!&quot;,&quot;hello_again&quot;:&quot;Hello again&quot;}
+&gt; GET /api-docs/openapi.json   (the 200 reply and the HelloWorld schema)
+  {
+    &quot;200 content&quot;: {
+      &quot;schema&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/HelloWorld&quot;
+      }
+    },
+    &quot;HelloWorld&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;message&quot;,
+        &quot;hello_again&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;hello_again&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;message&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      }
+    }
+  }</div><p class="small" style="margin:0.5mm 0 0 0;">The catalogue only knows what the attributes say: the compiler checks the Rust, nobody checks the promise. Also from the run: the title and version come from <code>Cargo.toml</code> (<code>service</code>, <code>0.1.0</code>), and <code>/swagger-ui</code> answers 303 to <code>/swagger-ui/</code>.</p></div><div class="mentor"><b>The Old Mechanic:</b> Add a field, rebuild, refresh: Swagger and Redoc show it at once. That is the point: one place to keep it up to date. It is no versioning plan (you still need v1 and v2), and send your users a message when it changes: nobody refreshes the Swagger page every five minutes.</div><div class="scene"><h3>On the PLC panel</h3><p>OpenAPI is the device description file: the GSD or EDS that tells the engineering tool what a device offers, so nobody types the modules in by hand. If the file says 4 bytes and the device sends 2, the tool believes the file.</p></div><div class="chap"><div class="num">End of the third week</div><h1>What Arun keeps</h1><p class="story">The logbook now has a ticket number on every line, the archive room fills one file an hour, head office sees every job, and the catalogue hangs at the counter. 'Next week,' said Herbert, 'the settings binder and the company radio.' Those need new parts from the depot first.</p></div><table class="t"><tr><th>rcnc, stage S8: the machine as a service</th><th>From this week</th></tr><tr><td>a span per printed layer (recoat, expose, lower), so the log says how long each step took</td><td>3</td></tr><tr><td>a job id on every log line of a build, from the first layer to the last</td><td>4</td></tr><tr><td>the event log as JSON lines in a daily rolling file, colours off</td><td>5</td></tr><tr><td><code>RUST_LOG</code> set in the service file, never left to a crate's default</td><td>1</td></tr><tr><td>build traces sent to Jaeger beside the LinuxCNC simulator; the service runs on when Jaeger is down</td><td>6</td></tr><tr><td>an OpenAPI catalogue for <code>GET /axes</code> and <code>POST /job</code>, checked against real replies</td><td>7</td></tr></table><div class="wisdom">Write everything down, number every job, keep the archive tidy, and never trust a catalogue you have not compared with the real parts.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the week</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td><code>tracing</code>, <code>tracing-subscriber</code></td><td>write events / read and handle them</td><td>1</td></tr><tr><td><code>info!</code>, <code>warn!</code>, <code>error!</code>, <code>debug!</code></td><td>an event at one level</td><td>1</td></tr><tr><td><code>RUST_LOG</code></td><td>the variable that picks which levels and crates show</td><td>1</td></tr><tr><td><code>env-filter</code> feature, <code>EnvFilter</code></td><td>filtering by RUST_LOG; its default is ERROR</td><td>1</td></tr><tr><td><code>TraceLayer::new_for_http()</code></td><td>tower-http's ready-made request tracing</td><td>2</td></tr><tr><td><code>tracing_subscriber::fmt()</code></td><td>the builder for your own log layout</td><td>3</td></tr><tr><td>span</td><td>a piece of work with a start and an end, and its time</td><td>3</td></tr><tr><td><code>#[instrument]</code></td><td>a span around a whole function</td><td>3</td></tr><tr><td><code>FmtSpan::CLOSE</code></td><td>write a line with busy and idle time when a span ends</td><td>3</td></tr><tr><td><code>make_span_with</code></td><td>build your own span for each request</td><td>4</td></tr><tr><td>request id, <code>Uuid::new_v4()</code></td><td>a random ticket number on every note of one request</td><td>4</td></tr><tr><td><code>tracing_appender::rolling</code></td><td>a log file that starts afresh each hour, day or minute</td><td>5</td></tr><tr><td><code>non_blocking</code>, guard</td><td>write on another thread; the guard flushes at the end</td><td>5</td></tr><tr><td><code>.json()</code></td><td>one JSON object per log line</td><td>5</td></tr><tr><td>OpenTelemetry, OTLP</td><td>the standard way to ship traces, metrics and logs</td><td>6</td></tr><tr><td>collector (SigNoz, Jaeger)</td><td>the server that stores and shows them; port 4317</td><td>6</td></tr><tr><td><code>tracing-opentelemetry</code></td><td>the layer that turns spans into OpenTelemetry data</td><td>6</td></tr><tr><td><code>SdkTracerProvider</code>, batch exporter</td><td>collects spans and sends them in batches</td><td>6</td></tr><tr><td>bounded channel, dropped spans</td><td>when the collector is slow, telemetry is lost, not the service</td><td>6</td></tr><tr><td>OpenAPI, Swagger UI, Redoc</td><td>a machine-readable API catalogue and two ways to read it</td><td>7</td></tr><tr><td><code>utoipa</code>, <code>#[derive(OpenApi)]</code></td><td>write the catalogue in the source</td><td>7</td></tr><tr><td><code>#[derive(ToSchema)]</code></td><td>describe a type in the catalogue</td><td>7</td></tr><tr><td><code>#[utoipa::path(...)]</code></td><td>describe one handler: method, path, responses</td><td>7</td></tr><tr><td><code>body = [T]</code> vs <code>body = T</code></td><td>a list of T / one T</td><td>7</td></tr></table></body></html>

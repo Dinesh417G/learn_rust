@@ -1,0 +1,7 @@
+$ cargo run --bin axum_spans   (asked: GET /, then GET /favicon.ico)
+  (the server prints:)
+    2026-12-10T06:17:38.267705Z  INFO ThreadId(01) service\src\bin\axum_spans.rs:29: Starting server
+    2026-12-10T06:17:38.269184Z  INFO ThreadId(01) service\src\bin\axum_spans.rs:53: listening on 127.0.0.1:3001
+    2026-12-10T06:17:38.575233Z  INFO ThreadId(03) request: service\src\bin\axum_spans.rs:58: Serving Hello World method=GET uri=/ version=HTTP/1.1 request_id=2deba592-98cf-45bf-9f03-2f91298a73fe
+    2026-12-10T06:17:38.575358Z  INFO ThreadId(03) request: service\src\bin\axum_spans.rs:38: close time.busy=104µs time.idle=71.8µs method=GET uri=/ version=HTTP/1.1 request_id=2deba592-98cf-45bf-9f03-2f91298a73fe
+    2026-12-10T06:17:38.586603Z  INFO ThreadId(12) request: service\src\bin\axum_spans.rs:38: close time.busy=18.2µs time.idle=46.0µs method=GET uri=/favicon.ico version=HTTP/1.1 request_id=be6562e6-deb7-460b-a7f2-5351f5e40935

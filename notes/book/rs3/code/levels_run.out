@@ -1,0 +1,51 @@
+$ cargo run -p service --bin levels   (RUST_LOG not set)
+> GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    2026-12-10T06:17:27.515080Z ERROR levels: Serving Hello World
+
+$ cargo run -p service --bin levels   RUST_LOG=info
+> GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    2026-12-10T06:17:28.123090Z  INFO levels: Starting server
+    2026-12-10T06:17:28.124406Z  INFO levels: listening on 127.0.0.1:3001
+    2026-12-10T06:17:28.441911Z ERROR levels: Serving Hello World
+    2026-12-10T06:17:28.441955Z  WARN levels: Serving Hello World
+    2026-12-10T06:17:28.441961Z  INFO levels: Serving Hello World
+
+$ cargo run -p service --bin levels   RUST_LOG=debug
+> GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    2026-12-10T06:17:29.050202Z  INFO levels: Starting server
+    2026-12-10T06:17:29.051578Z  INFO levels: listening on 127.0.0.1:3001
+    2026-12-10T06:17:29.368194Z ERROR levels: Serving Hello World
+    2026-12-10T06:17:29.368234Z  WARN levels: Serving Hello World
+    2026-12-10T06:17:29.368240Z  INFO levels: Serving Hello World
+    2026-12-10T06:17:29.368246Z DEBUG levels: Serving Hello World
+
+$ cargo run -p plain --bin plain_levels   (RUST_LOG not set)
+> GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    2026-12-10T06:17:30.053240Z  INFO plain_levels: Starting server
+    2026-12-10T06:17:30.054695Z  INFO plain_levels: listening on 127.0.0.1:3001
+    2026-12-10T06:17:30.361455Z ERROR plain_levels: Serving Hello World
+    2026-12-10T06:17:30.361494Z  WARN plain_levels: Serving Hello World
+    2026-12-10T06:17:30.361500Z  INFO plain_levels: Serving Hello World
+
+$ cargo run -p plain --bin plain_levels   RUST_LOG=info
+> GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    2026-12-10T06:17:30.969315Z  INFO plain_levels: Starting server
+    2026-12-10T06:17:30.970600Z  INFO plain_levels: listening on 127.0.0.1:3001
+    2026-12-10T06:17:31.277362Z ERROR plain_levels: Serving Hello World
+    2026-12-10T06:17:31.277401Z  WARN plain_levels: Serving Hello World
+    2026-12-10T06:17:31.277407Z  INFO plain_levels: Serving Hello World
+
+$ cargo run -p plain --bin plain_levels   RUST_LOG=debug
+> GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    2026-12-10T06:17:31.885583Z  INFO plain_levels: Starting server
+    2026-12-10T06:17:31.886945Z  INFO plain_levels: listening on 127.0.0.1:3001
+    2026-12-10T06:17:32.194028Z ERROR plain_levels: Serving Hello World
+    2026-12-10T06:17:32.194061Z  WARN plain_levels: Serving Hello World
+    2026-12-10T06:17:32.194067Z  INFO plain_levels: Serving Hello World
+    2026-12-10T06:17:32.194072Z DEBUG plain_levels: Serving Hello World

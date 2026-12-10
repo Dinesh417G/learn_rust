@@ -1,0 +1,5 @@
+$ (2000 GET / from 50 threads at once, timed by this runner)
+  2000 answers in 0.5 s = 4017 a second, status codes: [200]
+  round trip seen by the client: median 11.0 ms, 90% 17.1 ms, worst 33.7 ms
+  Jaeger afterwards: 2003 traces for hello_world (3 from the first run + this load)
+  'request' span seen by the server: median 105 us, 90% 145 us, worst 537 us

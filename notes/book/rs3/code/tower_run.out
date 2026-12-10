@@ -1,0 +1,11 @@
+$ RUST_LOG=debug cargo run --bin tower_trace
+  (asked: GET /, then GET /favicon.ico)
+  (the server prints:)
+    2026-12-10T06:17:34.751254Z  INFO tower_trace: Starting server
+    2026-12-10T06:17:34.753512Z  INFO tower_trace: listening on 127.0.0.1:3001
+    2026-12-10T06:17:35.058430Z DEBUG request{method=GET uri=/ version=HTTP/1.1}: tower_http::trace::on_request: started processing request
+    2026-12-10T06:17:35.058486Z  INFO request{method=GET uri=/ version=HTTP/1.1}: tower_trace: Serving Hello World
+    2026-12-10T06:17:35.058526Z DEBUG request{method=GET uri=/ version=HTTP/1.1}: tower_http::trace::on_response: finished processing request latency=0 ms status=200
+    2026-12-10T06:17:35.058581Z DEBUG request{method=GET uri=/ version=HTTP/1.1}: tower_http::trace::on_eos: end of stream stream_duration=0 ms
+    2026-12-10T06:17:35.069545Z DEBUG request{method=GET uri=/favicon.ico version=HTTP/1.1}: tower_http::trace::on_request: started processing request
+    2026-12-10T06:17:35.069592Z DEBUG request{method=GET uri=/favicon.ico version=HTTP/1.1}: tower_http::trace::on_response: finished processing request latency=0 ms status=404

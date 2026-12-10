@@ -1,0 +1,5 @@
+$ RUST_LOG=info cargo run --bin tower_trace   (GET /)
+  (the server prints:)
+    2026-12-10T06:17:35.678424Z  INFO tower_trace: Starting server
+    2026-12-10T06:17:35.679883Z  INFO tower_trace: listening on 127.0.0.1:3001
+    2026-12-10T06:17:35.997653Z  INFO tower_trace: Serving Hello World

@@ -1,0 +1,5 @@
+$ docker rm -f jaeger; cargo run --bin otel_today   (nobody listens on 4317; GET / twice)
+> GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+> GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+  (the server prints:)
+    listening on 127.0.0.1:3001

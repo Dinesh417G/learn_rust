@@ -30,6 +30,16 @@ config 0.13, clap 4.4). Every example is rebuilt and run on today's crates; each
 - No ticks: capture playback is not the student's watch.
 
 ## Done
+- Book 25 DONE 2026-12-10: `books/25_rust_as_a_service_logbook_catalogue.pdf` (18 p, The Logbook and the Catalogue:
+  logbook = tracing events, time card = span / #[instrument], ticket number = request id, archive room =
+  tracing-appender, printed form = JSON, head office = OpenTelemetry collector, parts catalogue = OpenAPI). Notes
+  `notes/book/rs3/notes.md`, real runs `notes/book/rs3/code` (ws_run.py). Downloads at the student's word: opentelemetry
+  0.33 family, tracing-opentelemetry 0.34, utoipa 6 + swagger-ui 10 + redoc 7, tower-http 0.7, Jaeger 2.13 image.
+  Ardan gate: module 2 (25 items) marked complete at the student's yes so the Tracing videos open (the loop also marked
+  the link page "ardanlabs.com"). Finds: env-filter feature in the workspace makes fmt::init() default to ERROR only;
+  course OTel code does not build on 0.33 (ported: SpanExporter + SdkTracerProvider); Jaeger instead of SigNoz; 2000
+  requests at ~4000/s, all 2000 traces arrived; no collector = silent; `body = [HelloWorld]` documents an array while
+  the handler sends one object.
 - Book 24 DONE 2026-12-10: `books/24_rust_as_a_service_back_office.pdf` (20 p, The Back Office: departments = nested
   routers, phone to the depot = reqwest, stamp = StatusCode / IntoResponse, shop window = ServeDir, guard = auth
   middleware, guard's note = injected Extension, packing bench = tower/tower-http layers). Notes `notes/book/rs2/notes.md`,

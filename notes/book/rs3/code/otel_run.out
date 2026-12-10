@@ -1,0 +1,14 @@
+$ docker run -d --name jaeger -p 16686:16686 -p 4317:4317 jaegertracing/jaeger:2.13.0
+$ cargo run --bin otel_today   (GET / three times)
+> GET /  200  content-type: text/html; charset=utf-8  (22 bytes)
+
+(Jaeger's API afterwards)
+  services: hello_world, jaeger
+  traces for hello_world: 3
+  one trace, id 3a224d19..., 2 spans:
+    request      537 us   busy_ns=234200, code.file.path=service\src\bin\otel_today.rs, code.line.number=42, idle_ns=354800, method=GET, request_id=c0eb2113-6bd2-4f67-b6d5-900f61b9ee23, uri=/
+      event: started processing request  level=DEBUG
+      event: finished processing request  level=DEBUG
+      event: end of stream  level=DEBUG
+    handler       14 us   busy_ns=6400, code.file.path=service\src\bin\otel_today.rs, code.line.number=65, idle_ns=10800
+      event: Saying Hello  level=INFO

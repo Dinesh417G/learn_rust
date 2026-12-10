@@ -1,0 +1,66 @@
+$ cargo run --bin openapi
+> GET /
+  200  content-type: application/json  (27 bytes)
+  {"message":"Hello, World!"}
+
+> GET /api-docs/openapi.json   (pretty-printed)
+  {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "service",
+      "description": "",
+      "license": {
+        "name": ""
+      },
+      "version": "0.1.0"
+    },
+    "paths": {
+      "/": {
+        "get": {
+          "tags": [],
+          "operationId": "handler",
+          "responses": {
+            "200": {
+              "description": "Say Hello to the World",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/HelloWorld"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "HelloWorld": {
+          "type": "object",
+          "required": [
+            "message"
+          ],
+          "properties": {
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "tags": [
+      {
+        "name": "Test System",
+        "description": "A really simple API"
+      }
+    ]
+  }
+
+(the two documentation pages)
+  GET /swagger-ui   303  0 bytes -> http://127.0.0.1:3001/swagger-ui/
+  GET /swagger-ui/  200 text/html 734 bytes
+  GET /redoc        200 text/html; charset=utf-8 1198 bytes

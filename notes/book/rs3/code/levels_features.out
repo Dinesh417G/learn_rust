@@ -1,0 +1,3 @@
+$ cargo tree -e features -i tracing-subscriber   (the features switched on)
+  package service: alloc, ansi, default, env-filter, fmt, json, matchers, nu-ansi-term, once_cell, registry, serde, serde_json, sharded-slab, smallvec, std, thread_local, tracing, tracing-log, tracing-serde
+  package plain:   alloc, ansi, default, fmt, nu-ansi-term, registry, sharded-slab, smallvec, std, thread_local, tracing-log

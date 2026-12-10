@@ -1,0 +1,28 @@
+$ cargo run --bin openapi_fixed   (second field hello_again, body = HelloWorld)
+> GET /
+  200  content-type: application/json  (55 bytes)
+  {"message":"Hello, World!","hello_again":"Hello again"}
+
+> GET /api-docs/openapi.json   (the 200 reply and the HelloWorld schema)
+  {
+    "200 content": {
+      "schema": {
+        "$ref": "#/components/schemas/HelloWorld"
+      }
+    },
+    "HelloWorld": {
+      "type": "object",
+      "required": [
+        "message",
+        "hello_again"
+      ],
+      "properties": {
+        "hello_again": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }

@@ -1,0 +1,29 @@
+$ cargo run --bin timing   (GET / five times)
+  (the server prints:)
+    2026-12-10T06:34:45.322743Z  INFO ThreadId(01) service\src\bin\timing.rs:29: Starting server
+    2026-12-10T06:34:45.326091Z  INFO ThreadId(01) service\src\bin\timing.rs:39: listening on 127.0.0.1:3001
+    2026-12-10T06:34:45.641991Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:45.642047Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:43: close time.busy=62.9µs time.idle=17.9µs
+    2026-12-10T06:34:45.845556Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:45.845635Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:43: close time.busy=91.4µs time.idle=16.4µs
+    2026-12-10T06:34:46.048854Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:46.048968Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:43: close time.busy=135µs time.idle=19.3µs
+    2026-12-10T06:34:46.252319Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:46.252387Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:43: close time.busy=83.8µs time.idle=18.2µs
+    2026-12-10T06:34:46.455555Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:46.455641Z  INFO ThreadId(13) handler: service\src\bin\timing.rs:43: close time.busy=108µs time.idle=17.6µs
+
+$ cargo run --release --bin timing   (GET / five times)
+  (the server prints:)
+    2026-12-10T06:34:47.346660Z  INFO ThreadId(01) service\src\bin\timing.rs:29: Starting server
+    2026-12-10T06:34:47.349063Z  INFO ThreadId(01) service\src\bin\timing.rs:39: listening on 127.0.0.1:3001
+    2026-12-10T06:34:47.663232Z  INFO ThreadId(03) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:47.663267Z  INFO ThreadId(03) handler: service\src\bin\timing.rs:43: close time.busy=35.1µs time.idle=6.90µs
+    2026-12-10T06:34:47.865872Z  INFO ThreadId(03) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:47.865950Z  INFO ThreadId(03) handler: service\src\bin\timing.rs:43: close time.busy=84.9µs time.idle=4.40µs
+    2026-12-10T06:34:48.068975Z  INFO ThreadId(03) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:48.069007Z  INFO ThreadId(03) handler: service\src\bin\timing.rs:43: close time.busy=34.7µs time.idle=1.80µs
+    2026-12-10T06:34:48.272029Z  INFO ThreadId(12) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:48.272167Z  INFO ThreadId(12) handler: service\src\bin\timing.rs:43: close time.busy=155µs time.idle=7.20µs
+    2026-12-10T06:34:48.475773Z  INFO ThreadId(12) handler: service\src\bin\timing.rs:45: Serving Hello World
+    2026-12-10T06:34:48.475843Z  INFO ThreadId(12) handler: service\src\bin\timing.rs:43: close time.busy=77.9µs time.idle=5.80µs

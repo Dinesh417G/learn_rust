@@ -1,0 +1,42 @@
+$ cargo run --bin otel   (the course's otel_minimal on opentelemetry 0.33)
+error[E0432]: unresolved imports `opentelemetry::trace::TraceError`, `opentelemetry::logs::LogError`
+ --> otel.rs:4:39
+  |
+4 | use opentelemetry::{global, KeyValue, trace::TraceError, logs::LogError};
+  |                                       ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^ no `LogError` in `logs`
+  |                                       |
+  |                                       no `TraceError` in `trace`
+
+error[E0432]: unresolved import `opentelemetry_otlp::ExportConfig`
+ --> otel.rs:5:44
+  |
+5 | use opentelemetry_otlp::{WithExportConfig, ExportConfig};
+  |                                            ^^^^^^^^^^^^ no `ExportConfig` in the root
+  |
+
+error[E0432]: unresolved imports `opentelemetry_sdk::runtime`, `opentelemetry_sdk::metrics::MeterProvider`, `opentelemetry_sdk::logs::Config`
+   --> otel.rs:6:62
+    |
+  6 | use opentelemetry_sdk::{propagation::TraceContextPropagator, runtime, Resource, metrics::MeterProvider, logs::Config};
+    |                                                              ^^^^^^^            ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^ no `Config` in `logs`
+    |                                                              |                  |
+    |                                                              |                  no `MeterProvider` in `metrics`
+    |                                                              no `runtime` in the root
+    |
+note: found an item that was configured out
+   --> lib.rs:178:9
+    |
+177 | #[cfg(feature = "experimental_async_runtime")]
+    |       -------------------------------------- the item is gated behind the `experimental_async_runtime` feature
+178 | pub mod runtime;
+    |         ^^^^^^^
+
+error[E0425]: cannot find function `new_pipeline` in crate `opentelemetry_otlp`
+  --> otel.rs:12:25
+   |
+12 |     opentelemetry_otlp::new_pipeline()
+   |                         ^^^^^^^^^^^^ not found in `opentelemetry_otlp`
+
+error[E0425]: cannot find function `new_exporter` in crate `opentelemetry_otlp`
+  --> otel.rs:15:33
+   ... (rest of the message cut)

@@ -1,0 +1,7 @@
+$ cargo run --bin to_json
+  (the terminal shows:)
+    (nothing)
+
+$ dir test.log
+  test.log/prefix.log.2026-12-10-06   (117 bytes):
+    {"timestamp":"2026-12-10T06:17:47.622031Z","level":"INFO","fields":{"message":"Starting server"},"target":"to_json"}
