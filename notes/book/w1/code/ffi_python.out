@@ -1,0 +1,13 @@
+$ cargo build -p say_hello   (crate-type = ["staticlib", "cdylib"])
+  say_hello.lib      12,065,256 bytes
+  say_hello.dll         125,440 bytes
+$ python call_from_python.py target\debug\say_hello.dll
+  Hello from Python!
+  Hello from Rust!
+  round 1: python print 21.6 us, rust call 42.8 us
+  Hello from Python!
+  Hello from Rust!
+  round 2: python print 3.2 us, rust call 4.8 us
+  Hello from Python!
+  Hello from Rust!
+  round 3: python print 4.0 us, rust call 2.4 us

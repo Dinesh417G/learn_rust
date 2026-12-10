@@ -1,0 +1,6 @@
+$ cargo build -p course_hello   (the course's helloworld_webservice, axum 0.8.9)
+error[E0433]: cannot find `Server` in `axum`
+ --> main.rs:8:11
+  |
+8 |     axum::Server::bind(&addr)
+  |           ^^^^^^ could not find `Server` in `axum`

@@ -1,0 +1,10 @@
+[package]
+name = "say_hello24"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["staticlib", "cdylib"]
+
+[dependencies]
+libc = "0.2"

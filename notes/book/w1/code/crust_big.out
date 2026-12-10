@@ -1,0 +1,12 @@
+$ cargo test -p crust_big   (one more test: 1,500,000,000)
+  test test::test_c_rust ... ok
+  test test::test_double_it ... ok
+  test test::test_big ... FAILED
+  thread 'test::test_big' (25704) panicked at crust_big\src\lib.rs:8:9:
+  attempt to multiply with overflow
+  test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+$ cargo test --release -p crust_big   (one more test: 1,500,000,000)
+  test test::test_big ... ok
+  test test::test_c_rust ... ok
+  test test::test_double_it ... ok
+  test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

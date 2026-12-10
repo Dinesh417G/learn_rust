@@ -1,0 +1,10 @@
+(line count of each main.rs)
+  course_hello/src/main.rs      16 lines (14 not blank)   course, axum 0.6
+  hello_world/src/main.rs       12 lines (10 not blank)   today, axum 0.8
+  hello_json/src/main.rs        20 lines (17 not blank)   today, with JSON
+  hello_db/src/main.rs          31 lines (27 not blank)   today, with SQLite
+  course helloworld_webservice/src/main.rs     16 lines (14 not blank)
+  course hellojson_webservice/src/main.rs      24 lines (21 not blank)
+  course hellodb_webservice/src/main.rs        35 lines (31 not blank)
+  course tcp_server/src/main.rs                48 lines (43 not blank)
+  course tcp_server_client/src/main.rs         44 lines (39 not blank)

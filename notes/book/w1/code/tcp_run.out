@@ -1,0 +1,15 @@
+$ cargo run --release -p tcp_server   (left running)
+$ cargo run --release -p tcp_client
+  Average time: 26 µs
+  (whole run: 2.7 s)
+$ cargo run --release -p tcp_client   (again)
+  Average time: 27 µs
+  (whole run: 2.8 s)
+  (the server prints:)
+    
+    thread 'tokio-rt-worker' (2876) panicked at tcp_server\src\main.rs:31:52:
+    Unable to read size: Kind(UnexpectedEof)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    
+    thread 'tokio-rt-worker' (25436) panicked at tcp_server\src\main.rs:31:52:
+    Unable to read size: Kind(UnexpectedEof)

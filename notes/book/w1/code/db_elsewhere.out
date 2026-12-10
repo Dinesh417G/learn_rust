@@ -1,0 +1,6 @@
+$ hello_db.exe   (started in an empty folder)
+  
+  thread 'main' (12364) panicked at hello_db\src\main.rs:6:70:
+  called `Result::unwrap()` on an `Err` value: Database(SqliteError { code: 14, message: "unable to open database file" })
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  (exit code 101)

@@ -1,0 +1,12 @@
+$ set DATABASE_URL=sqlite:D:/RustroverProjects/learn_rust/notes/book/w1/code/ws/hello_db/hello_db.db
+$ cargo build -p hello_db   (now it builds)
+$ cargo run -p hello_db   (run from hello_db/, where hello_db.db is)
+$ curl -i http://127.0.0.1:3000/
+  HTTP/1.1 200 OK
+  content-type: application/json
+  content-length: 107
+  date: Thu, 10 Dec 2026 13:07:23 GMT
+  
+  [{"id":1,"message":"Hello World!"},{"id":2,"message":"Hello Galaxy!"},{"id":3,"message":"Hello Universe!"}]
+  (the server prints:)
+    (nothing)

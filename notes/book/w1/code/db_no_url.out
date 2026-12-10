@@ -1,0 +1,8 @@
+$ cargo build -p hello_db   (no DATABASE_URL, no .env)
+error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache
+  --> main.rs:26:18
+   |
+26 |     let result = sqlx::query_as!(HelloJson, "SELECT * FROM messages")
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)

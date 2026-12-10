@@ -1,0 +1,17 @@
+[workspace]
+members = [
+    "course_hello",
+    "hello_world",
+    "hello_json",
+    "hello_db",
+    "timed_client",
+    "timed_json",
+    "tcp_server",
+    "tcp_client",
+    "crust",
+    "say_hello",
+    "crust24",
+    "crust_big",
+    "say_hello24",
+]
+resolver = "3"

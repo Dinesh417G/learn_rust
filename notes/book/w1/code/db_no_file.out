@@ -1,0 +1,9 @@
+$ set DATABASE_URL=sqlite:hello_db.db
+$ cargo build -p hello_db   (no database file yet)
+error: error returned from database: (code: 14) unable to open database file
+  --> main.rs:26:18
+   |
+26 |     let result = sqlx::query_as!(HelloJson, "SELECT * FROM messages")
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)

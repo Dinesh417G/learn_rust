@@ -1,0 +1,8 @@
+$ cargo build -p crust24   (the course's crust, edition = "2024")
+error: extern blocks must be unsafe
+ --> lib.rs:1:1
+  |
+1 | / extern "C" {
+2 | |     fn double_it(x: i32) -> i32;
+3 | | }
+  | |_^

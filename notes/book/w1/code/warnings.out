@@ -1,0 +1,15 @@
+$ cargo build -p tcp_server -p tcp_client -p crust   (the course's code as it is)
+warning: function `double_it` is never used
+ --> lib.rs:2:8
+
+warning: function `double_it` is never used
+ --> lib.rs:6:12
+
+warning: irrefutable `if let` pattern
+  --> main.rs:37:20
+
+warning: unused variable: `message`
+  --> main.rs:38:13
+
+warning: field `message` is never read
+  --> main.rs:15:5

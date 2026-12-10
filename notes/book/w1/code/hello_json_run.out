@@ -1,0 +1,10 @@
+$ cargo run -p hello_json
+$ curl -i http://127.0.0.1:3000/
+  HTTP/1.1 200 OK
+  content-type: application/json
+  content-length: 27
+  date: Thu, 10 Dec 2026 12:48:21 GMT
+  
+  {"message":"Hello, World!"}
+  (the server prints:)
+    (nothing)

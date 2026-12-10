@@ -1,0 +1,9 @@
+$ cargo run --release -p timed_client   (the course's client (localhost))
+  Average time: 71 µs
+  (whole run: 7.6 s)
+$ cargo run --release -p timed_client --bin ip   (same client, 127.0.0.1)
+  Average time: 71 µs
+  (whole run: 7.3 s)
+$ cargo run --release -p timed_client --bin plain   (hello_world: text, no database)
+  Average time: 38 µs
+  (whole run: 4.3 s)

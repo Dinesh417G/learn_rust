@@ -1,0 +1,7 @@
+$ cargo build -p say_hello24   (the course's say_hello, edition = "2024")
+error: unsafe attribute used without unsafe
+ --> lib.rs:5:3
+  |
+5 | #[no_mangle]
+  |   ^^^^^^^^^ usage of unsafe attribute
+  |

@@ -1,0 +1,3 @@
+$ cargo run -p timed_client --bin ip   (debug server, debug client)
+  Average time: 363 µs
+  (whole run: 36.9 s)

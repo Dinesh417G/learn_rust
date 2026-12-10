@@ -1,0 +1,4 @@
+$ cargo run -p timed_json
+  Average time: 2660 nanoseconds
+$ cargo run --release -p timed_json
+  Average time: 104 nanoseconds
