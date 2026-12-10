@@ -1,0 +1,25 @@
+$ rustc --edition 2024 c5_move_thread.rs
+error[E0382]: borrow of moved value: `s`
+ --> c5_move_thread.rs:9:16
+  |
+7 |     let s: String = "Hello, World!".to_string();
+  |         - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+8 |     std::thread::spawn(move || do_it(s));
+  |                        -------       - variable moved due to use in closure
+  |                        |
+  |                        value moved into closure here
+9 |     println!("{s}");
+  |                ^ value borrowed here after move
+  |
+note: consider changing this parameter type in function `do_it` to borrow instead if owning the value isn't necessary
+ --> c5_move_thread.rs:2:13
+  |
+2 | fn do_it(s: String) {
+  |    -----    ^^^^^^ this parameter takes ownership of the value
+  |    |
+  |    in this function
+help: consider cloning the value before moving it into the closure
+  |
+8 ~     let value = s.clone();
+9 ~     std::thread::spawn(move || do_it(value));
+  |

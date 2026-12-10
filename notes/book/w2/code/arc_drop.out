@@ -1,0 +1,14 @@
+  Thread 0: 1
+  Thread 2: 1
+  count after 10 clones (threads may already be done): 10
+  Thread 8: 1
+  Thread 5: 1
+  Thread 4: 1
+  Thread 6: 1
+  Thread 1: 1
+  Thread 9: 1
+  Thread 3: 1
+  Thread 7: 1
+  count after the joins: 1
+  main ends
+  Dropping: 1

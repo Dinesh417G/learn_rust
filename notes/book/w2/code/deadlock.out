@@ -1,0 +1,3 @@
+  taking the first lock
+  taking the second lock
+  (still waiting after 3 s; killed by the runner)

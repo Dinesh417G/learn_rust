@@ -1,0 +1,10 @@
+     0 ms  sent layer 1
+     0 ms  sent layer 2
+   100 ms      took layer 1
+   100 ms  sent layer 3
+   200 ms      took layer 2
+   200 ms  sent layer 4
+   300 ms      took layer 3
+   300 ms  sent layer 5
+   401 ms      took layer 4
+   501 ms      took layer 5

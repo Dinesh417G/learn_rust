@@ -1,0 +1,2 @@
+  one Mutex for all three parts:  601 ms
+  one Mutex per part (MultiPart): 200 ms

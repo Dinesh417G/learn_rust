@@ -1,0 +1,7 @@
+one run:
+  Hello World
+  Hello Thread
+
+which line came first, 200 runs:
+  Hello World   200
+  Hello Thread  0

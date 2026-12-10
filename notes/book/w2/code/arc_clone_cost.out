@@ -1,0 +1,3 @@
+  Vec clone (100 MB):        9757.1 us
+  Arc clone + drop:             7.4 ns each
+  size of an Arc on the stack: 8 bytes

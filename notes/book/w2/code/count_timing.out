@@ -1,0 +1,12 @@
+count_return  debug   run 1: 8000000 time: 4.8278ms
+count_return  debug   run 2: 8000000 time: 4.841ms
+count_return  release run 1: 8000000 time: 394.9µs
+count_return  release run 2: 8000000 time: 407.8µs
+count_scope   debug   run 1: 8000000 time: 75.1585ms
+count_scope   debug   run 2: 8000000 time: 74.195ms
+count_scope   release run 1: 8000000 time: 49.7264ms
+count_scope   release run 2: 8000000 time: 51.2671ms
+count_rayon   debug   run 1: 8000000 time: 4.8593ms
+count_rayon   debug   run 2: 8000000 time: 5.0713ms
+count_rayon   release run 1: 8000000 time: 232µs
+count_rayon   release run 2: 8000000 time: 188.3µs

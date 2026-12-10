@@ -1,0 +1,2 @@
+  round 1: Mutex lock 7.6 ns | RwLock read 7.4 ns | RwLock write 7.4 ns | parking_lot lock 7.3 ns
+  round 2: Mutex lock 7.6 ns | RwLock read 7.4 ns | RwLock write 7.4 ns | parking_lot lock 7.3 ns

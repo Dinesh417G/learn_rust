@@ -39,3 +39,19 @@ today's crates; each change shows as a "Today's road" box.
   warning; crust overflow test fails in debug, passes in release (both wrap alike); edition 2024 wants `unsafe extern`
   and `#[unsafe(no_mangle)]`; say_hello called from Python ctypes (Go not installed). NOT RUN: PyO3 (not cached,
   maturin absent) and Go (not installed): ask before downloading. No ticks.
+- Book 29 DONE 2026-12-10: `books/29_webinar_fearless_concurrency_crew.pdf` (30 p, The Crew on One Job: thread = a
+  mechanic, scope = the shift, Rayon = the agency crew, Mutex = the tool cabinet with one key, RwLock = the notice
+  board, interior mutability = the parts counter with a clerk, Arc = the shared manual with a sign-out count,
+  lock-free = bins with a latch each, channel = the job-slip hatch). No course repo: code typed from 22 slide frames.
+  Notes `notes/book/w2/notes.md`, real runs `notes/book/w2/code` (ws_run.py parts road, hello, count, own, locks, arc,
+  free, chan, heavy; 31 bins in package `crew`, 9 corners via rustc, the C++ slide via MSVC 14.44). Finds: C++ tore
+  lines in 2 of 20 runs, Rust 0 of 20; unsafe race debug 147,657-217,376 of 1,000,000, release always 1,000,000 (race
+  hidden); "Hello World" first 200 of 200; E0373 + E0499 for the mut counter, `move` advice gives E0382 and the type
+  now prints `Atomic<u32>`; static counter 8M then 16M; return 0.4 ms vs one shared atomic 50 ms vs Rayon 0.2 ms
+  (release); par_sort of 1M u64 3.7x FASTER today (Herbert: slower), no gain at 10k; Mutex / RwLock read / write /
+  parking_lot all ~7.4 ns uncontested (no read penalty); poisoned value still readable via into_inner (43); panic
+  message now shows the thread id; slide's `let d = MyDrop; d(1)` builds (tuple-struct constructor);
+  `Arc::new(data: ...)` from the slide is RustRover's hint, does not build; MultiPart 601 -> 200 ms; Arc clone 7.4 ns vs
+  100 MB Vec clone 9.8 ms; select! read the E-STOP after 0-2 of 1000 busy messages; 10,000 threads in 108 ms; a
+  thread-less program shows 4 threads in Windows; println! 1.2 s vs one lock 0.78 s. NOT RUN: Go (not installed),
+  oneshot crate (not cached; std channel used), crossbeam-skiplist (not cached). No ticks.

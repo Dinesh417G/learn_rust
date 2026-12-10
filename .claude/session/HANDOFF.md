@@ -32,25 +32,22 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-10 17:10:48 +05:30 (trigger: PreCompact)
-- Branch: main    HEAD: 3ab72e2
-- Budget band: **normal** - 5h at 17% -> normal.
-- 5h used: 17%    7-day used: 42%
+- Refreshed: 2026-12-10 20:12:10 +05:30 (trigger: PreCompact)
+- Branch: main    HEAD: 61576c4
+- Budget band: **normal** - 5h at 41% -> normal.
+- 5h used: 41%    7-day used: 45%
 
 ### Working tree
 ```
-M .claude/session/HANDOFF.md
- M notes/book/rs_plan.md
-?? books/27_rust_as_a_service_live_line_container.pdf
-?? notes/book/rs5/
+(clean)
 ```
 
 ### Last 5 commits
 ```
+61576c4 docs: session save before book 29
+c715203 book 28: the new machine on the old line
+7f0877c docs: session save before book 28
+56493a2 book 27: the live line and the shipping container
 3ab72e2 docs: session save before book 27
-e437103 book 26: the settings binder and the radio room (Rust as a Service 5.0-6.12)
-3301282 docs: session save before book 26
-2433975 docs: correct book 25 finish time
-a5a8f95 book 25: the logbook and the catalogue (Rust as a Service 3.0-4.0)
 ```
 <!-- AUTO:END -->

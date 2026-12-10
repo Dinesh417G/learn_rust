@@ -1,0 +1,10 @@
+  DashMap entries: 8000
+  AtomicCell<f64> is lock-free: true
+  z = -0.2
+  SegQueue length: 1000
+  worker 0 done
+  worker 1 done
+  worker 3 done
+  worker 2 done
+  worker 4 done
+  all workers done

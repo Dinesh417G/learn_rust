@@ -1,0 +1,8 @@
+     0 ms  reader 1 reads layer 1
+     0 ms  reader 2 reads layer 1
+     0 ms  reader 3 reads layer 1
+    50 ms  writer asks for the write lock
+   300 ms  reader 2 lets go
+   300 ms  reader 3 lets go
+   300 ms  reader 1 lets go
+   300 ms  writer sets layer 2

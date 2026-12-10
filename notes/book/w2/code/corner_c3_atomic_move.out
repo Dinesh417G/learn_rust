@@ -1,0 +1,15 @@
+$ rustc --edition 2024 c3_atomic_move.rs
+error[E0382]: use of moved value: `counter`
+  --> c3_atomic_move.rs:8:36
+   |
+ 5 |     let counter = AtomicU32::new(0);
+   |         ------- move occurs because `counter` has type `Atomic<u32>`, which does not implement the `Copy` trait
+ 6 |     let mut handles = Vec::new();
+ 7 |     for _ in 0..8 {
+   |     ------------- inside of this loop
+ 8 |         handles.push(thread::spawn(move || {
+   |                                    ^^^^^^^ value moved into closure here, in previous iteration of loop
+ 9 |             for _ in 0..1_000_000 {
+   |             --------------------- inside of this loop
+10 |                 counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+   |                 ------- use occurs due to use in closure

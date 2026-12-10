@@ -1,0 +1,22 @@
+$ rustc --edition 2024 c4_move.rs
+error[E0382]: borrow of moved value: `s`
+ --> c4_move.rs:9:16
+  |
+7 |     let s: String = "Hello, World!".to_string();
+  |         - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+8 |     do_it(s);
+  |           - value moved here
+9 |     println!("{s}");
+  |                ^ value borrowed here after move
+  |
+note: consider changing this parameter type in function `do_it` to borrow instead if owning the value isn't necessary
+ --> c4_move.rs:2:13
+  |
+2 | fn do_it(s: String) {
+  |    -----    ^^^^^^ this parameter takes ownership of the value
+  |    |
+  |    in this function
+help: consider cloning the value if the performance cost is acceptable
+  |
+8 |     do_it(s.clone());
+  |            ++++++++

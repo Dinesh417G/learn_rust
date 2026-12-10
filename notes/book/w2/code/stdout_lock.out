@@ -1,0 +1,7 @@
+run 1 (stdout to a file):
+  println! (locks every line):   1223 ms
+  stdout().lock() once a thread: 782 ms
+run 2 (stdout to a file):
+  println! (locks every line):   1186 ms
+  stdout().lock() once a thread: 780 ms
+lines in the file: 800,000

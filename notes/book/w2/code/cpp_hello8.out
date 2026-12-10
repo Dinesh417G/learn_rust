@@ -1,0 +1,25 @@
+$ cl /nologo /EHsc /O2 hello8.cpp
+  hello8.cpp
+  (MSVC 14.44.35207)
+
+run 4 (torn):
+  Hello World0
+  Hello World6
+  Hello World4
+  Hello World2Hello World1
+  
+  Hello World7
+  Hello World3
+  Hello World5
+
+run 20 (torn):
+  Hello World0
+  Hello World2
+  Hello World4
+  Hello World7
+  Hello World3
+  Hello World1Hello World6
+  
+  Hello World5
+
+runs with a torn or merged line: 2 of 20

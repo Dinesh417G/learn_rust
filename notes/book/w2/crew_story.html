@@ -1,0 +1,491 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Crew on One Job - webinar: Fearless Concurrency with Rust</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; }</style><div class="cover"><h1>The Crew on One Job</h1><h2>One car on the lift and twelve mechanics who all want to work on it at once. Who may touch which tool, who holds the key, and how do they pass work to each other without shouting across the floor? (webinar: Fearless Concurrency with Rust)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="255" y="105" width="190" height="80" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="140.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the job</text><text x="350.0" y="159.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">one car, shared data</text><rect x="20" y="20" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="102.5" y="45.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the tool cabinet</text><text x="102.5" y="64.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Mutex: one key</text><rect x="20" y="115" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="102.5" y="140.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the notice board</text><text x="102.5" y="159.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">RwLock</text><rect x="20" y="210" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="102.5" y="235.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the shared manual</text><text x="102.5" y="254.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Arc: sign-out count</text><rect x="515" y="20" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="597.5" y="45.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the shift</text><text x="597.5" y="64.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">thread::scope</text><rect x="515" y="115" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="597.5" y="140.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the agency crew</text><text x="597.5" y="159.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Rayon</text><rect x="515" y="210" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="597.5" y="235.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the job-slip hatch</text><text x="597.5" y="254.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">channel</text><line x1="185" y1="50" x2="255" y2="125" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="185" y1="145" x2="255" y2="145" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="185" y1="240" x2="255" y2="165" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="515" y1="50" x2="445" y2="125" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="515" y1="145" x2="445" y2="145" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="515" y1="240" x2="445" y2="165" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="350" y="292" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">many hands on one job, and the rules decide who touches what</text></svg><p class="small">Black and white, for printing. Every box marked real run came from this PC.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The second of the webinar books. Herbert Wolverson, live, August 2024, with questions in the chat. The recording runs 97 minutes; the first 18 are an empty waiting room, the talk itself about 42. There is no course code for this one: every program here was typed from his slides, read off the video, and run on this PC (Rust 1.96, Windows 11, 12 cores). His C++ slide was built with Microsoft's C++ compiler; his Go slide could not run (Go is not installed) and is shown in Rust with <code>unsafe</code>. A tip for reading his slides: grey words in the code (<code>data:</code>, <code>: Sender&lt;i32&gt;</code>) are RustRover's hints, not typed text. You will see the same grey words in your own RustRover.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>a mechanic on the floor</td><td>a thread</td><td>a PLC task</td></tr><tr><td>the foreman pulls someone off a job</td><td>a context switch (up to every 16 µs)</td><td>a task switch by the scheduler</td></tr><tr><td>two mechanics on one tally sheet</td><td>a data race</td><td>two tasks writing one global</td></tr><tr><td>send someone out, wait for them back</td><td><code>thread::spawn</code>, <code>join</code></td><td>start a task, wait for its done bit</td></tr><tr><td>the shift: nobody leaves early</td><td><code>thread::scope</code></td><td>a batch that ends when every step is done</td></tr><tr><td>the agency crew</td><td>Rayon: <code>par_iter</code>, work stealing</td><td>one worker per core, sharing the pile</td></tr><tr><td>the click counter at the gate</td><td>an atomic (<code>AtomicU32</code>)</td><td>a counter written in one instruction</td></tr><tr><td>the tool cabinet with one key</td><td><code>Mutex</code>, the guard, poisoning</td><td>a semaphore around shared data</td></tr><tr><td>the notice board</td><td><code>RwLock</code>: many readers or one writer</td><td>HMI tags: many read, one writes</td></tr><tr><td>the parts counter with a clerk</td><td>interior mutability, <code>Sync</code></td><td>an FB with methods that hide its handshake</td></tr><tr><td>the shared manual with a sign-out count</td><td><code>Arc</code></td><td>one recipe referenced by many</td></tr><tr><td>bins with a latch each</td><td>DashMap, crossbeam</td><td>a double buffer, no lock</td></tr><tr><td>the job-slip hatch</td><td>a channel: <code>mpsc</code>, <code>select!</code>, bounded</td><td>a message queue between tasks</td></tr></table><div class="chap"><div class="num">The Crew · Chapter 1</div><h1>Twelve mechanics, one car</h1><div class="video">webinar 7.2.1 Fearless Concurrency with Rust, talk 0:00-7:30 · slides 1-6</div><p class="story">&#x27;Every core in that laptop,&#x27; said Herbert, &#x27;without a thread sitting on it, is doing nothing whatsoever.&#x27; The Old Mechanic pointed at the empty bays. &#x27;Twelve lifts and one mechanic. That is a single-threaded garage.&#x27;</p></div><div class="scene"><h3>The tagline</h3><p>'Fearless concurrency' has been Rust's advertising line since before 1.0 in 2015. Doing many things at once is always complicated; Rust makes it more straightforward and much harder to shoot yourself in the foot. The hour: what a thread is and why it is hard; Hello World; three ways to run threads (std threads, scoped threads, Rayon); ownership and borrowing with threads; Mutex, poisoning, deadlocks; RwLock; interior mutability, 'the secret sauce'; lock-free structures; channels.</p></div><div class="scene"><h3>What a thread is</h3><p>An old idea: the first mention he found is 1967, the manual of IBM's room-sized OS/360. Before threads, Unix ran work in the background with <code>fork</code>: a full copy of the process, cheaper later with copy-on-write. A thread lives in the same memory as its program but has its own place in the scheduler, its own stack and state, and is <b>preempted</b>: the operating system can stop it at any instruction, save its registers, run another, and come back. That can happen every 16 µs. On x86 a switch is cheap; on old ARM chips it was so bad that early systems used cooperative multitasking.</p></div><div class="scene"><h3>Heavier than async, lighter than you think</h3><p>Threads cost more than async tasks: tens of thousands of tasks are fine, tens of thousands of threads are not. Still, modern Linux schedules waiting threads well (Mac and Windows a bit less), and he could start about 30,000 threads on his Linux desktop before errors. Every async runtime runs on threads underneath. Rust's <code>std::thread</code> is a thin wrapper over the operating system's threads: nothing is lost.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">This PC, Windows, with <code>Builder::stack_size(64 * 1024)</code>: 10,000 threads alive at once, started in 108 ms (10.9 µs each), all joined after 327 ms. And a Rust program that starts no threads at all shows 4 threads in Windows: Herbert's 'three or four, Windows adds a few on your behalf'.</p><div class="lbl">WRITTEN (many_threads.rs, lines 11-21)</div><div class="code">    for i in 0..N {
+        let gate = Arc::clone(&amp;gate);
+        let h = thread::Builder::new()
+            .name(format!(&quot;worker-{i}&quot;))
+            .stack_size(64 * 1024)
+            .spawn(move || {
+                gate.wait();
+            })
+            .expect(&quot;spawn failed&quot;);
+        handles.push(h);
+    }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  10000 threads alive at once, spawned in 108 ms (10.9 us each)
+  all joined after 327 ms</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">debug: pid 63340, cores: Ok(12)
+  threads Windows counts in it: 4
+release: pid 12456, cores: Ok(12)
+  threads Windows counts in it: 4</div></div><div class="scene"><h3>On the PLC panel</h3><p>A PLC already runs several tasks: a fast cyclic task for motion, a slower one for the sequence, an event task. The runtime switches between them by priority, and a task can be interrupted between any two instructions. A thread is the same, without the PLC's fixed cycle: the operating system decides when.</p></div><div class="chap"><div class="num">The Crew · Chapter 2</div><h1>Two programs that lie</h1><div class="video">webinar 7.2.1, talk 7:30-11:30 · slides 7-10</div><p class="story">&#x27;A programmer had a problem,&#x27; Herbert read from an old joke. &#x27;He thought: I know, I&#x27;ll solve it with threads. Has now problems two he.&#x27;</p></div><div class="scene"><h3>Why threads are hard</h3><p>A program read from top to bottom becomes many things at once, and any one of them can be pulled away at any moment, like an unscheduled meeting in the middle of your work. You don't choose the order. Two threads that change one value without a lock almost never give the answer you expect: the program is corrupted quietly, 'but thanks to threads, really fast'. Globals written from everywhere are impossible to debug; Bill's rule stands: the best code reads from top to bottom. And threads are not always faster: caches must be kept in step, and a 16 µs switch can cost more than sorting a million numbers. Ask first whether you need threads.</p></div><div class="scene"><h3>The C++ that looks harmless</h3><p>Eight <code>std::thread</code>s each print <code>&quot;Hello World&quot; &lt;&lt; i</code>, then all are joined. On his slide the lines came out merged and torn: a thread was interrupted in the middle of its line.</p><div class="lbl">TYPED FROM THE SLIDE (hello8.cpp)</div><div class="code">#include &lt;thread&gt;
+#include &lt;vector&gt;
+#include &lt;iostream&gt;
+
+int main() {
+    std::vector&lt;std::thread&gt; handles;
+    for (int i=0; i&lt;8; ++i) {
+        handles.push_back(
+            std::thread([i]() { std::cout &lt;&lt; &quot;Hello World&quot; &lt;&lt; i &lt;&lt; &quot;\n&quot;; })
+        );
+    }
+    for (int i=0; i&lt;handles.size(); i++) {
+        handles[i].join();
+    }
+    return 0;
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Built here with MSVC 14.44.35207, run 20 times: 2 of the 20 runs had torn or merged lines. The first one:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">run 4 (torn):
+  Hello World0
+  Hello World6
+  Hello World4
+  Hello World2Hello World1
+  
+  Hello World7
+  Hello World3
+  Hello World5</div><p class="small" style="margin:0.5mm 0 0 0;">The same program in Rust (<code>thread::spawn</code> and <code>println!</code>), 20 runs: 0 torn lines, 16 different orders. The order is still the scheduler's; each line is whole.</p></div><div class="scene"><h3>The price of whole lines</h3><p>Rust's <code>println!</code> takes a lock on standard output for the whole line. A blessing: no gibberish. A curse: every line takes and releases a lock. A program that prints a lot should take the lock once.</p><div class="lbl">WRITTEN (stdout_lock.rs, lines 19-28: the lock taken once)</div><div class="code">    std::thread::scope(|s| {
+        for n in 0..8 {
+            s.spawn(move || {
+                let mut out = std::io::stdout().lock();
+                for i in 0..LINES {
+                    writeln!(out, &quot;thread {n} line {i}&quot;).unwrap();
+                }
+            });
+        }
+    });</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Eight threads, 50,000 lines each, into a file: 1223 ms with <code>println!</code>, 782 ms with one lock per thread (second run: 1186 and 780 ms).</p></div><div class="scene"><h3>The Go counter</h3><p>A hundred goroutines each add 1 to one global counter 10,000 times. 'You get a different answer every time': an increment is load, add, store, and a switch in between loses an update. Go has a race detector; turn it on. Uber found tens of thousands of these in critical code. Rust can't guard a race between two services over a network; inside one program it does. Safe Rust will not build this program at all (chapter 4). Forced with <code>unsafe</code>:</p><div class="lbl">WRITTEN (race_unsafe.rs, lines 4-12: what Go allows, Rust only with unsafe)</div><div class="code">const LOOP_COUNTER: usize = 10_000;
+const N_THREADS: usize = 100;
+static mut COUNTER: usize = 0;
+
+fn adder() {
+    for _ in 0..LOOP_COUNTER {
+        unsafe { COUNTER += 1 }
+    }
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Go is not on this PC. The same counter in Rust with <code>static mut</code> and <code>unsafe</code>: 100 threads x 10,000 should be 1,000,000. Debug: 217,376, 147,657, 155,504, 182,974, 181,871. Release: 1,000,000, 1,000,000, 1,000,000. The optimiser turned each loop into one big add, so the race almost never shows: the bug is still there, waiting for a bigger loop.</p></div><div class="scene"><h3>On the PLC panel</h3><p>Two tasks on a multi-core PLC each doing <code>nCount := nCount + 1</code> on one global lose counts the same way. A single-core PLC hid it; a multi-core one shows it. The cure is the same as here: one writer, or a lock.</p></div><div class="chap"><div class="num">The Crew · Chapter 3</div><h1>Hello, thread</h1><div class="video">webinar 7.2.1, talk 11:30-13:20 · slide 11</div><p class="story">&#x27;Send one mechanic out,&#x27; said the Old Mechanic, &#x27;and before you lock the gate, make sure they are back.&#x27;</p></div><div class="scene"><h3>spawn and join</h3><p><code>thread::spawn</code> starts an operating-system thread and gives it a closure (or a function name with no parameters). The main thread goes on. <code>join</code> waits until the thread has returned: without it, 'Hello Thread' may or may not print before the program ends. <code>join</code> gives a <code>Result</code>; it rarely fails, so you see <code>unwrap</code> or <code>expect</code>. The slide's note: order isn't deterministic.</p><div class="lbl">TYPED FROM THE SLIDE (hello_thread.rs)</div><div class="code">use std::thread;
+
+fn main() {
+    let join_handle = thread::spawn(|| println!(&quot;Hello Thread&quot;));
+    println!(&quot;Hello World&quot;);
+    join_handle.join().expect(&quot;Something went horribly wrong&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">one run:
+  Hello World
+  Hello Thread</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Run 200 times on this PC: 'Hello World' came first 200 times, 'Hello Thread' 0. Starting a thread takes longer than the main thread's next line, so here the order looks fixed. It is not promised: on another machine, or under load, it can turn.</p></div><p class="small">In the chat someone asked for the Rust version of the Go program. Herbert had shown it in the previous webinar and did not repeat it.</p><div class="scene"><h3>On the PLC panel</h3><p>Starting a task and reading its result in the same cycle is the classic mistake: the done bit is the join. Two tasks started together run in whatever order the scheduler picks.</p></div><div class="chap"><div class="num">The Crew · Chapter 4</div><h1>std::thread and the borrowed counter</h1><div class="video">webinar 7.2.1, talk 13:20-17:40 · slides 12-17</div><p class="story">&#x27;A mechanic sent out on the road,&#x27; said the Old Mechanic, &#x27;can&#x27;t keep borrowing the shop&#x27;s tally sheet. Nobody knows when they&#x27;ll be back.&#x27;</p></div><div class="scene"><h3>The plain thread</h3><p>Simple and hard to get wrong: perfect for a job that runs on its own. <code>thread::Builder</code> sets the stack size (and a name). Priority and CPU affinity are not in the standard library: they differ too much between platforms, so they live in crates. The hard part is capture. Eight threads, one <code>mut</code> counter, a million adds each. <code>mut</code> means mutable, and also 'a compile-time mutex': many readers or exactly one writer.</p><div class="lbl">TYPED FROM THE SLIDE (c1_counter_mut.rs)</div><div class="code">use std::thread;
+
+fn main() {
+    let mut counter = 0;
+    let mut handles = Vec::new();
+    for _ in 0..8 {
+        handles.push(thread::spawn(|| {
+            for _ in 0..1_000_000 {
+                counter += 1;
+            }
+        }))
+    }
+    handles.into_iter().for_each(|h| h.join().unwrap());
+}</div><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c1_counter_mut.rs
+error[E0373]: closure may outlive the current function, but it borrows `counter`, which is owned by the current function
+  --&gt; c1_counter_mut.rs:8:36
+ 8 |         handles.push(thread::spawn(|| {
+   |                                    ^^ may outlive borrowed value `counter`
+ 9 |             for _ in 0..1_000_000 {
+10 |                 counter += 1;
+   |                 ------- `counter` is borrowed here
+note: function requires argument type to outlive `&#x27;static`
+  --&gt; c1_counter_mut.rs:8:22
+ 8 |           handles.push(thread::spawn(|| {
+   |  ______________________^
+ 9 | |             for _ in 0..1_000_000 {
+10 | |                 counter += 1;
+11 | |             }
+12 | |         }))
+   | |__________^
+help: to force the closure to take ownership of `counter` (and any other referenced variables), use the `move` keyword
+ 8 |         handles.push(thread::spawn(move || {</div></div><p class="small">The second error (E0499) is the data-race guard Herbert meant: eight mutable borrows of one counter.</p><div class="scene"><h3>An atomic, and the strange advice</h3><p>Swap the counter for an <code>AtomicU32</code> (no <code>mut</code>: it changes from the inside) and <code>fetch_add</code>. Now the compiler says the closure must outlive <code>&#x27;static</code> and suggests <code>move</code>, which would give the atomic to the first thread and leave none for the next. The reason: <code>std::thread</code> can't know the thread ends before <code>main</code>; join can fail, and proving it would be the halting problem. 'Technically correct; trying a little too hard to help.'</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c2_atomic_borrow.rs
+error[E0373]: closure may outlive the current function, but it borrows `counter`, which is owned by the current function
+  --&gt; c2_atomic_borrow.rs:8:36
+ 8 |         handles.push(thread::spawn(|| {
+   |                                    ^^ may outlive borrowed value `counter`
+ 9 |             for _ in 0..1_000_000 {
+10 |                 counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+   |                 ------- `counter` is borrowed here</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Taking the advice, <code>move ||</code>:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c3_atomic_move.rs
+error[E0382]: use of moved value: `counter`
+  --&gt; c3_atomic_move.rs:8:36
+ 5 |     let counter = AtomicU32::new(0);
+   |         ------- move occurs because `counter` has type `Atomic&lt;u32&gt;`, which does not implement the `Copy` trait
+ 6 |     let mut handles = Vec::new();
+ 7 |     for _ in 0..8 {
+   |     ------------- inside of this loop
+ 8 |         handles.push(thread::spawn(move || {
+   |                                    ^^^^^^^ value moved into closure here, in previous iteration of loop
+ 9 |             for _ in 0..1_000_000 {
+   |             --------------------- inside of this loop
+10 |                 counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+   |                 ------- use occurs due to use in closure</div><p class="small" style="margin:0.5mm 0 0 0;">The compiler now calls the type <code>Atomic&lt;u32&gt;</code>: today's standard library makes <code>AtomicU32</code> a name for the generic <code>Atomic&lt;u32&gt;</code>. Same thing, new spelling.</p></div><div class="scene"><h3>Static: right answer, wrong design</h3><p>Early Rust put the counter in a <code>static</code>: it lives before <code>main</code> and to the end, so the compiler is happy and the answer is right. But a static inside a function keeps its value between calls.</p><div class="lbl">WRITTEN (count_static.rs: the slide&#x27;s static, called twice)</div><div class="code">fn count() -&gt; u32 {
+    static COUNTER: AtomicU32 = AtomicU32::new(0);
+    let mut handles = Vec::new();
+    for _ in 0..8 {
+        handles.push(thread::spawn(|| {
+            for _ in 0..1_000_000 {
+                COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            }
+        }))
+    }
+    handles.into_iter().for_each(|h| h.join().unwrap());
+    COUNTER.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+fn main() {
+    println!(&quot;first call:  {}&quot;, count());
+    println!(&quot;second call: {}&quot;, count());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  first call:  8000000
+  second call: 16000000</div></div><div class="scene"><h3>Return the value instead</h3><p>Each thread counts in its own local and returns it; the <code>JoinHandle</code> carries it back and main sums them. Eight extra additions, no shared state, readable.</p><div class="lbl">TYPED FROM THE SLIDE (count_return.rs, lines 7-19)</div><div class="code">    let mut handles = Vec::new();
+    for _ in 0..8 {
+        handles.push(thread::spawn(|| {
+            let mut thread_counter: u32 = 0;
+            for _ in 0..1_000_000 {
+                thread_counter += 1;
+            }
+            thread_counter
+        }))
+    }
+    let counter: u32 = handles.into_iter().map(|h| h.join().unwrap()).sum();
+    println!(&quot;{counter}&quot;);
+    eprintln!(&quot;time: {:?}&quot;, start.elapsed());</div></div><p class="small">Where plain threads shine: jobs that run on their own. Timers on a cadence, network I/O, hardware interrupts, actors.</p><div class="scene"><h3>On the PLC panel</h3><p>A static is a global variable: every caller shares it, forever. A function block instance that returns its result in an output, read by the caller, is the 'return the value' way.</p></div><div class="chap"><div class="num">The Crew · Chapter 5</div><h1>The shift and the agency crew</h1><div class="video">webinar 7.2.1, talk 17:40-21:50 · slides 18-24</div><p class="story">&#x27;On a shift,&#x27; said the Old Mechanic, &#x27;nobody goes home before everyone has clocked out. So they may all use the shop&#x27;s tools.&#x27;</p></div><div class="scene"><h3>Scoped threads</h3><p>Added after 1.0, after enough complaints. <code>thread::scope</code> hands you a scope; <code>scope.spawn</code> starts threads that are certain to end when the scope ends. So they can borrow local data. Joining is automatic unless you want values back. Ideal for batch and number work: split the data (even with <code>chunks</code>), use every core, no crash at the end. More verbose; use the scope you created.</p><div class="lbl">TYPED FROM THE SLIDE (count_scope.rs, lines 7-17)</div><div class="code">    let counter: AtomicU32 = AtomicU32::new(0);
+    thread::scope(|scope| {
+        for _ in 0..8 {
+            scope.spawn(|| {
+                for _ in 0..1_000_000 {
+                    counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                }
+            });
+        }
+    });
+    println!(&quot;{}&quot;, counter.load(std::sync::atomic::Ordering::Relaxed));</div></div><p class="small">From the chat: inside a scope you only need join handles to get data back; the scope joins every thread that is still running.</p><div class="scene"><h3>Rayon, &#x27;easy mode&#x27;</h3><p>Almost as old as Rust, inspired by Intel's Threading Building Blocks. On first use it starts one thread per core; they wait for work. It thinks in tasks, not threads (halfway to async), with <b>work stealing</b>: an idle thread takes jobs from a busy one's pile. Change <code>iter()</code> to <code>par_iter()</code> and add a <code>use</code>: done. Works with map, fold, for_each, sum; Rust's safety stays (a Mutex works inside). Less control: not for timing-sensitive code with many moving parts.</p><div class="lbl">TYPED FROM THE SLIDE (count_rayon.rs, lines 5-18)</div><div class="code">fn counter() -&gt; u32 {
+    let mut counter: u32 = 0;
+    for _ in 0..1_000_000 {
+        counter += 1;
+    }
+    counter
+}
+
+fn main() {
+    let start = Instant::now();
+    let range: Vec&lt;u32&gt; = (0..8).collect();
+    let counter: u32 = range.par_iter().map(|_| counter()).sum();
+    println!(&quot;{counter}&quot;);
+    eprintln!(&quot;time: {:?}&quot;, start.elapsed());</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">All three counters print 8000000. Their times, best of two runs:</p></div><table class="t"><tr><th>Program</th><th>debug</th><th>release</th><th>what costs the time</th></tr><tr><td>return a value (ch. 4)</td><td>4.8 ms</td><td>395 µs</td><td>starting 8 threads; in release the loop folds to one add</td></tr><tr><td>scoped, one atomic</td><td>74.2 ms</td><td>49.7 ms</td><td>8 threads queue on one atomic, 8 million times</td></tr><tr><td>Rayon</td><td>4.9 ms</td><td>188 µs</td><td>the pool (12 threads) is started once</td></tr></table><p class="small">The scoped version is the slowest by far: one shared atomic is a queue at one door. The fast ones share nothing until the end.</p><div class="scene"><h3>A warning about par_sort</h3><p>Someone used Rayon's <code>par_sort</code> and his program got slower: Rust's single-threaded sort is so fast that splitting a million u64 across threads and joining them cost more. 'Make sure there is enough work to justify the threads.' His advice: async for I/O-heavy work, threads for computation, and mixing is fine. Rayon can make a job '30 or 40 times faster with two lines'.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Measured here (second round, release):</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">      10,000 u64: sort    0.15 ms   par_sort    0.15 ms
+   1,000,000 u64: sort 1.5e+01 ms   par_sort     4.0 ms
+  10,000,000 u64: sort 1.9e+02 ms   par_sort 8.5e+01 ms</div><p class="small" style="margin:0.5mm 0 0 0;">On this 12-thread PC, a million u64 sort 4e+00x faster with par_sort. At ten thousand there is no gain. The warning still holds, at a smaller size: measure on your machine.</p></div><div class="scene"><h3>On the PLC panel</h3><p>Scoped threads are a batch step that waits until every sub-step reports done; Rayon is a pool of identical workers taking parts from one pile, like several robots fed from one conveyor.</p></div><div class="chap"><div class="num">The Crew · Chapter 6</div><h1>Hand it over, or lend it</h1><div class="video">webinar 7.2.1, talk 21:50-25:40 · slides 25-31</div><p class="story">&#x27;If the part is going with the mechanic,&#x27; said the Old Mechanic, &#x27;give it to them. Don&#x27;t keep a photo and pretend you still have it.&#x27;</p></div><div class="scene"><h3>Ownership doesn&#x27;t get easier with threads</h3><p>Rust's ownership rules partly exist because of threads. Even a single-threaded program on Windows shows three or four threads. There is no garbage collector, unlike Go, Java and C#. Keep ownership simple and natural: LibreQoS runs one thread per core plus two, and had one crash in two years across hundreds of ISPs.</p></div><div class="scene"><h3>Move by default</h3><p>Calling <code>do_it(s)</code> hands the String over; it is gone from main. Moving into a thread is the same with <code>move ||</code>: the original no longer exists. Give data the thread will own to the thread; it cleans up.</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c5_move_thread.rs
+error[E0382]: borrow of moved value: `s`
+ --&gt; c5_move_thread.rs:9:16
+7 |     let s: String = &quot;Hello, World!&quot;.to_string();
+  |         - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+8 |     std::thread::spawn(move || do_it(s));
+  |                        -------       - variable moved due to use in closure
+  |                        |
+  |                        value moved into closure here
+9 |     println!(&quot;{s}&quot;);
+  |                ^ value borrowed here after move</div></div><div class="scene"><h3>Drop: the cleanup you can see</h3><p>When a value leaves scope it is dropped, like a C++ destructor, all the way down. <code>impl Drop</code> lets you write your own. C++'s <code>std::move</code> is not destructive and leaves the old variable in an unknown state: one of its worst footguns. In Rust you know exactly where the cleanup happened.</p><div class="lbl">TYPED FROM THE SLIDE (drop_move.rs)</div><div class="code">struct MyDrop(i32);
+
+impl Drop for MyDrop {
+    fn drop(&amp;mut self) {
+        println!(&quot;Dropping: {}&quot;, self.0);
+    }
+}
+
+fn do_it(d: MyDrop) {
+    println!(&quot;Doing it: {}&quot;, d.0);
+}
+
+fn main() {
+    let d = MyDrop;
+    let handle = std::thread::spawn(move || do_it(d(1)));
+    handle.join().unwrap();
+    println!(&quot;Program Ending&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  Doing it: 1
+  Dropping: 1
+  Program Ending</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The slide writes <code>let d = MyDrop;</code> and then <code>d(1)</code>. It looks like a typo and it builds: the name of a tuple struct is also its constructor function, so <code>d</code> is a function. RustRover's grey hint on the slide says so: <code>extern &quot;rust-call&quot; MyDrop(i32) -&gt; MyDrop</code>.</p></div><div class="scene"><h3>Borrowing in a scope, and the mutable wall</h3><p>Scoped threads may borrow from outside; plain threads only borrow <code>&#x27;static</code> things, so with them you move. Ten scoped threads printing one borrowed String: ten lines. Ten threads appending to it: refused. Cloning would not change the original, and atomics exist only for numbers and bools.</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c6_mut_borrow.rs
+error[E0499]: cannot borrow `my_data` as mutable more than once at a time
+   --&gt; c6_mut_borrow.rs:6:21
+  4 |       std::thread::scope(|s| {
+    |                           - has type `&amp;&#x27;1 Scope&lt;&#x27;1, &#x27;_&gt;`
+  5 |           for _ in 0..10 {
+  6 |               s.spawn(|| {
+    |               -       ^^ `my_data` was mutably borrowed here in the previous iteration of the loop
+    |  _____________|
+    | |
+  7 | |                 my_data.push_str(&quot;!&quot;);
+    | |                 ------- borrows occur due to use of `my_data` in closure
+  8 | |                 println!(&quot;{}&quot;, my_data);
+  9 | |             });
+    | |______________- argument requires that `my_data` is borrowed for `&#x27;1`</div></div><div class="scene"><h3>On the PLC panel</h3><p>Ownership of an axis: exactly one task commands it. Hand the axis to the motion task and the sequence task only asks. Drop is the FB's exit: outputs off, whatever path the code took.</p></div><div class="chap"><div class="num">The Crew · Chapter 7</div><h1>The tool cabinet with one key</h1><div class="video">webinar 7.2.1, talk 25:40-29:30 · slides 32-34</div><p class="story">&#x27;One key,&#x27; said the Old Mechanic. &#x27;You take it, you use the tools, you hang it back. Nobody opens the cabinet without the key, because the tools are inside it.&#x27;</p></div><div class="scene"><h3>Mutex</h3><p>Mutual exclusion. Locking serialises: ten threads queue for one lock, no speed gained. Unlike other languages the Mutex <b>holds</b> the data: you can't reach it without the lock. The Mutex itself is not <code>mut</code>; the guard is. And no <code>unlock</code>: the guard's Drop releases it, so you can't forget.</p><div class="lbl">TYPED FROM THE SLIDE (mutex.rs)</div><div class="code">use std::sync::Mutex;
+
+fn main() {
+    let my_data: Mutex&lt;String&gt; = Mutex::new(String::from(&quot;Hello, World!&quot;));
+    std::thread::scope(|s| {
+        for _ in 0..10 {
+            s.spawn(|| {
+                let mut lock = my_data.lock().unwrap();
+                lock.push_str(&quot;!&quot;);
+                println!(&quot;{}&quot;, lock);
+            });
+        }
+    });
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  Hello, World!!
+  Hello, World!!!
+  Hello, World!!!!
+  Hello, World!!!!!
+  Hello, World!!!!!!
+  Hello, World!!!!!!!
+  Hello, World!!!!!!!!
+  Hello, World!!!!!!!!!
+  Hello, World!!!!!!!!!!
+  Hello, World!!!!!!!!!!!</div></div><div class="scene"><h3>Poisoning</h3><p>Why <code>unwrap</code> on <code>lock()</code>? If a thread panics while holding the lock, the Mutex is <b>poisoned</b>: every later <code>lock()</code> returns an error, because the data may be half-changed. Safe, but verbose once your threads stop crashing. Many people use the <code>parking_lot</code> crate: slightly faster, no poisoning.</p><div class="lbl">TYPED FROM THE SLIDE (poison.rs)</div><div class="code">use std::sync::Mutex;
+
+fn main() {
+    static MY_DATA: Mutex&lt;i32&gt; = Mutex::new(42);
+    let _ = std::thread::spawn(|| {
+        let lock = MY_DATA.lock().unwrap();
+        panic!();
+    })
+    .join();
+    let lock = MY_DATA.lock();
+    println!(&quot;{lock:?}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  thread &#x27;&lt;unnamed&gt;&#x27; (17860) panicked at src\bin\poison.rs:8:9:
+  explicit panic
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Err(PoisonError { .. })</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Three things the slide didn't show. The panic message now names the thread's id (<code>thread &#x27;&lt;unnamed&gt;&#x27; (17860) panicked</code>). The slide's <code>let lock</code> draws a warning (unused variable). And the data is still there:</p><div class="lbl">WRITTEN (poison_recover.rs, lines 6-17)</div><div class="code">    let _ = std::thread::Builder::new()
+        .name(&quot;recoater&quot;.into())
+        .spawn(|| {
+            let mut lock = MY_DATA.lock().unwrap();
+            *lock += 1;
+            panic!(&quot;recoater jammed&quot;);
+        })
+        .unwrap()
+        .join();
+    println!(&quot;is_poisoned: {}&quot;, MY_DATA.is_poisoned());
+    let lock = MY_DATA.lock().unwrap_or_else(|e| e.into_inner());
+    println!(&quot;value inside: {}&quot;, *lock);</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  thread &#x27;recoater&#x27; (23304) panicked at src\bin\poison_recover.rs:11:13:
+  recoater jammed
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  is_poisoned: true
+  value inside: 43</div><p class="small" style="margin:0.5mm 0 0 0;">A named thread (<code>Builder::name</code>) puts its name in the panic. The parking_lot version of the slide prints <code>42</code>: no poison.</p></div><div class="scene"><h3>Deadlock: waiting for the key in your own pocket</h3><p>Lock a Mutex, then lock it again on the same thread: it waits for itself forever, using no CPU. It compiles; the compiler says nothing. Deadlock-detecting mutexes exist, 'not ready for prime time'.</p><div class="lbl">TYPED FROM THE SLIDE (deadlock.rs)</div><div class="code">use std::sync::Mutex;
+
+fn main() {
+    let my_data = Mutex::new(String::from(&quot;Hello, World!&quot;));
+    println!(&quot;taking the first lock&quot;);
+    let _lock = my_data.lock().unwrap();
+    println!(&quot;taking the second lock&quot;);
+    let _lock2 = my_data.lock().unwrap();
+    println!(&quot;never printed&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  taking the first lock
+  taking the second lock
+  (still waiting after 3 s; killed by the runner)</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;"><code>try_lock</code> asks instead of waiting:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  try_lock: &quot;WouldBlock&quot; (try_lock failed because the operation would block)</div></div><div class="scene"><h3>On the PLC panel</h3><p>A semaphore around shared data: take it, work, give it back. Poisoning is a fault latch that stays set after a task crashed inside the protected section: acknowledge it before trusting the data. Waiting on a semaphore you already hold is the deadlock.</p></div><div class="chap"><div class="num">The Crew · Chapter 8</div><h1>The notice board</h1><div class="video">webinar 7.2.1, talk 29:30-30:20 · slide 35</div><p class="story">&#x27;Anyone can read the board,&#x27; said the Old Mechanic. &#x27;To pin a new notice, everyone steps back first.&#x27;</p></div><div class="scene"><h3>RwLock</h3><p>In the standard library. <code>.read()</code> gives a read lock, <code>.write()</code> a write lock: as many readers as you like, or one writer, just like <code>&amp;</code> and <code>&amp;mut</code>. His warnings: a read lock is slower than an uncontested Mutex; and it is easier to deadlock, because the writer waits for every reader, so never hold a read lock 'just to peek' forever. Use it for many readers and an occasional writer, and only once you are at home with Mutex. 'The best code is code you can still understand after a vacation.'</p><div class="lbl">WRITTEN (rwlock.rs, lines 9-25)</div><div class="code">    let layer = RwLock::new(1u32);
+    thread::scope(|s| {
+        for r in 1..=3 {
+            let (layer, ms) = (&amp;layer, &amp;ms);
+            s.spawn(move || {
+                let g = layer.read().unwrap();
+                println!(&quot;{:&gt;4} ms  reader {r} reads layer {}&quot;, ms(), *g);
+                thread::sleep(Duration::from_millis(300));
+                println!(&quot;{:&gt;4} ms  reader {r} lets go&quot;, ms());
+            });
+        }
+        thread::sleep(Duration::from_millis(50));
+        println!(&quot;{:&gt;4} ms  writer asks for the write lock&quot;, ms());
+        let mut w = layer.write().unwrap();
+        *w += 1;
+        println!(&quot;{:&gt;4} ms  writer sets layer {}&quot;, ms(), *w);
+    });</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">     0 ms  reader 1 reads layer 1
+     0 ms  reader 2 reads layer 1
+     0 ms  reader 3 reads layer 1
+    50 ms  writer asks for the write lock
+   300 ms  reader 2 lets go
+   300 ms  reader 3 lets go
+   300 ms  reader 1 lets go
+   300 ms  writer sets layer 2</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">His speed warning, measured: ten million uncontested locks each, release. Mutex 7.6 ns, RwLock read 7.4 ns, RwLock write 7.4 ns, parking_lot 7.3 ns. On this PC there is no read penalty: today's std locks on Windows are built the same way. The deadlock warning stands.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The HMI reads hundreds of tags while one task writes a recipe: many readers, one writer. A recipe download that waits until no screen is reading is the writer waiting for every reader.</p></div><div class="chap"><div class="num">The Crew · Chapter 9</div><h1>The parts counter with a clerk</h1><div class="video">webinar 7.2.1, talk 30:20-32:40 · slides 36-38</div><p class="story">&#x27;You don&#x27;t walk into the store,&#x27; said the Old Mechanic. &#x27;You ask the clerk. How the clerk keeps the shelves is the clerk&#x27;s business.&#x27;</p></div><div class="scene"><h3>Interior mutability and Sync</h3><p>Why is a Mutex never declared <code>mut</code>? <b>Interior mutability</b>: it changes its inside through <code>&amp;self</code>, and it is <code>Sync</code>, safe to share between threads. Sync is an auto trait: a struct whose fields are all Sync is Sync. Mutex, RwLock and atomics are; you can also claim it with one line of <code>unsafe impl</code>, which he won't show: 'think very carefully'.</p></div><div class="scene"><h3>Hide the lock from your users</h3><p>Put the Mutex inside your type and give it methods that take <code>&amp;self</code>. Users call <code>do_something()</code> from any thread, never see a lock, and you can swap it later without breaking them.</p><div class="lbl">TYPED FROM THE SLIDE, plus show() and main (complex_thing.rs)</div><div class="code">
+struct MyComplexThing {
+    data: Mutex&lt;String&gt;,
+}
+
+impl MyComplexThing {
+    fn new() -&gt; Self {
+        MyComplexThing { data: Mutex::new(String::new()) }
+    }
+
+    fn do_something(&amp;self) {
+        let mut lock = self.data.lock().unwrap();
+        lock.push_str(&quot;!&quot;);
+    }
+
+    fn show(&amp;self) -&gt; String {
+        self.data.lock().unwrap().clone()
+    }
+}
+
+fn main() {
+    let thing = MyComplexThing::new(); // not `mut`
+    std::thread::scope(|s| {
+        for _ in 0..10 {
+            s.spawn(|| thing.do_something());
+        }
+    });
+    println!(&quot;{:?}&quot;, thing.show());</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  &quot;!!!!!!!!!!&quot;</div></div><div class="scene"><h3>One lock per part</h3><p>One Mutex around everything makes every worker wait for every other. <code>MultiPartThing</code> gives each part its own lock ('please use real names, not data2'), so workers on different parts don't wait.</p><div class="lbl">TYPED FROM THE SLIDE (multipart.rs, lines 11-15)</div><div class="code">struct MultiPartThing {
+    data: Mutex&lt;String&gt;,
+    data2: Mutex&lt;String&gt;,
+    data3: Mutex&lt;String&gt;,
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Three workers, 200 ms of work each on their own part:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  one Mutex for all three parts:  601 ms
+  one Mutex per part (MultiPart): 200 ms</div><p class="small" style="margin:0.5mm 0 0 0;">And the single-thread version of interior mutability, <code>RefCell</code>, is stopped at the door:</p></div><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c9_refcell_scope.rs
+error[E0277]: `RefCell&lt;String&gt;` cannot be shared between threads safely
+   --&gt; c9_refcell_scope.rs:7:17
+  7 |         s.spawn(|| data.borrow_mut().push_str(&quot;!&quot;));
+    |           ----- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `RefCell&lt;String&gt;` cannot be shared between threads safely
+    |           |
+    |           required by a bound introduced by this call
+    = help: the trait `Sync` is not implemented for `RefCell&lt;String&gt;`
+    = note: if you want to do aliasing and mutation between multiple threads, use `std::sync::RwLock` instead
+    = note: required for `&amp;RefCell&lt;String&gt;` to implement `Send`</div><div class="scene"><h3>On the PLC panel</h3><p>A well-made function block hides its handshake: you call <code>Execute</code> and read <code>Done</code>; the internal state machine is its own business. Separate blocks for separate axes means one axis never waits for another.</p></div><div class="chap"><div class="num">The Crew · Chapter 10</div><h1>The shared manual</h1><div class="video">webinar 7.2.1, talk 32:40-35:30 · slides 39-42</div><p class="story">&#x27;One manual,&#x27; said the Old Mechanic. &#x27;Everyone who takes it signs the sheet. The last one to sign it back puts it on the shelf.&#x27;</p></div><div class="scene"><h3>Arc: a garbage collector when you want one</h3><p>Atomic Reference Count: an atomic counter stored next to your value on the heap. <code>clone</code> adds one, each drop takes one away, zero destroys the value. It is C++'s <code>shared_ptr</code>; early garbage collectors worked exactly this way. Clone costs nanoseconds and you still have one value. Circular references can leak; they are 'mercifully rare'.</p><div class="lbl">TYPED FROM THE SLIDE, plus two counts (arc_drop.rs, lines 13-27)</div><div class="code">fn main() {
+    let my_shared = Arc::new(MyDrop(1));
+    let mut handles: Vec&lt;JoinHandle&lt;()&gt;&gt; = Vec::new();
+    for n in 0..10 {
+        let my_shared = Arc::clone(&amp;my_shared);
+        let handle = std::thread::spawn(move || {
+            println!(&quot;Thread {n}: {}&quot;, my_shared.0);
+        });
+        handles.push(handle);
+    }
+    println!(&quot;count after 10 clones (threads may already be done): {}&quot;, Arc::strong_count(&amp;my_shared));
+    handles.into_iter().for_each(|h| h.join().unwrap());
+    println!(&quot;count after the joins: {}&quot;, Arc::strong_count(&amp;my_shared));
+    println!(&quot;main ends&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  Thread 0: 1
+  Thread 2: 1
+  count after 10 clones (threads may already be done): 10
+  Thread 8: 1
+  Thread 5: 1
+  Thread 4: 1
+  Thread 6: 1
+  Thread 1: 1
+  Thread 9: 1
+  Thread 3: 1
+  Thread 7: 1
+  count after the joins: 1
+  main ends
+  Dropping: 1</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Typed exactly as the slide shows it, <code>Arc::new(data: MyDrop(1))</code> does not build: <code>data:</code> is RustRover's grey parameter hint.</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c7_hints_typed.rs
+error: invalid `struct` delimiters or `fn` call arguments
+ --&gt; c7_hints_typed.rs:7:21</div><p class="small" style="margin:0.5mm 0 0 0;">And <code>Rc</code>, the single-thread count, is refused at the thread's door: <code>Rc&lt;i32&gt;</code> cannot be sent between threads safely (E0277).</p></div><div class="scene"><h3>When to use Arc</h3><p>'Just like in async: all the time.' A global configuration read once into an Arc and cloned to every place that needs it, better than a global. Database pools. A gatekeeper in front of a piece of hardware. When ownership isn't clear (twenty tasks, nobody knows which ends last: put a Drop on the inside and the last one cleans up). When a clone would be expensive: gigabytes copied twenty times. Add interior mutability for the part that changes. LibreQoS is over 100,000 lines.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Cloning a 100 MB buffer took 9.8 ms; cloning the Arc around it 7.4 ns. The Arc itself is 8 bytes.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  Vec clone (100 MB):        9757.1 us
+  Arc clone + drop:             7.4 ns each
+  size of an Arc on the stack: 8 bytes</div></div><div class="scene"><h3>On the PLC panel</h3><p>One recipe in memory, many readers holding a reference to it, instead of each task copying the whole table into its own variables.</p></div><div class="chap"><div class="num">The Crew · Chapter 11</div><h1>Bins with a latch each</h1><div class="video">webinar 7.2.1, talk 35:30-36:50 · slides 43-44</div><p class="story">&#x27;Some shelves,&#x27; said the Old Mechanic, &#x27;have a latch on every bin. Nobody needs the store&#x27;s key at all.&#x27;</p></div><div class="scene"><h3>Lock-free structures</h3><p>They give up a little speed so you never think about locks; you can fake one with interior mutability. He loves <code>DashMap</code> and <code>DashSet</code>: a hash map that locks inside and swaps tree parts cleverly, very hard to deadlock. The <code>crossbeam</code> crate has the rest: <code>AtomicCell</code>, a work queue (what Rayon steals from), a skip list, Go-style <code>WaitGroup</code>s, and <code>epoch</code>: a garbage collector for part of a program.</p><div class="lbl">WRITTEN (lockfree.rs, lines 9-21)</div><div class="code">    // DashMap: 8 threads write their own keys into one map, no Mutex in sight.
+    let pins: DashMap&lt;String, u32&gt; = DashMap::new();
+    thread::scope(|s| {
+        for t in 0..8 {
+            let pins = &amp;pins;
+            s.spawn(move || {
+                for i in 0..1000 {
+                    pins.insert(format!(&quot;t{t}.pin{i}&quot;), i);
+                }
+            });
+        }
+    });
+    println!(&quot;DashMap entries: {}&quot;, pins.len());</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  DashMap entries: 8000
+  AtomicCell&lt;f64&gt; is lock-free: true
+  z = -0.2
+  SegQueue length: 1000
+  worker 0 done
+  worker 1 done
+  worker 3 done
+  worker 2 done
+  worker 4 done
+  all workers done</div></div><p class="small">The skip list is a separate crate (<code>crossbeam-skiplist</code>) that is not on this PC; the other parts above are from <code>crossbeam</code> 0.8.4 and <code>dashmap</code> 6.2.1.</p><div class="scene"><h3>The memory chapter in one breath</h3><p>Rust keeps race safety however big the program. Move hands over ownership; borrowing is harder with threads for a good reason (a pointer to something gone has caused decades of bugs); Arc opts out when ownership is unclear; interior mutability hides the locks and lets you split them; Drop cleans up, like C++'s RAII.</p></div><div class="scene"><h3>On the PLC panel</h3><p>A double buffer with an index switch, or values a task writes in one instruction: shared data without a semaphore.</p></div><div class="chap"><div class="num">The Crew · Chapter 12</div><h1>The job-slip hatch</h1><div class="video">webinar 7.2.1, talk 36:50-40:30 · slides 45-48</div><p class="story">&#x27;Don&#x27;t shout across the floor,&#x27; said the Old Mechanic. &#x27;Write a slip and put it through the hatch.&#x27;</p></div><div class="scene"><h3>Channels</h3><p>An old idea (he credits Jacobson, 1989): the Linux kernel has five or six kinds, Go uses them everywhere, C++ Boost and JavaScript have them. A sender and a receiver. Before them: global flags like 'I'm quitting' and 'do this', spaghetti that doesn't scale. <code>mpsc</code> = multi-producer, single consumer: clone the sender as often as you like.</p><div class="lbl">TYPED FROM THE SLIDE (channel_demo.rs)</div><div class="code">fn main() {
+    let (tx, rx) = std::sync::mpsc::channel();
+
+    for i in 0..10 {
+        let tx = tx.clone();
+        std::thread::spawn(move || {
+            tx.send(i).unwrap();
+        });
+    }
+
+    for _ in 0..10 {
+        print!(&quot;{} &quot;, rx.recv().unwrap());
+    }
+    println!();
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">run 1:
+  0 4 8 3 1 6 7 2 9 5
+run 2:
+  0 1 8 3 4 5 6 7 2 9
+run 3:
+  0 1 3 2 5 4 6 7 9 8</div></div><p class="small">The slide says the receiver gets the messages "in order": the order they arrived, not 0 to 9.</p><div class="scene"><h3>The hatch closes itself</h3><p>No transmitters left, or the receiver gone: the channel closes, and <code>send</code>/<code>recv</code> return an error instead of crashing. That is Drop again.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  recv: Ok(1)
+  recv: Ok(2)
+  recv: Ok(3)
+  recv: Err(RecvError)
+  send after the receiver left: Err(SendError { .. })</div></div><div class="scene"><h3>A slip with a return envelope</h3><p>A channel can carry almost anything Send, often an enum of commands. Put a reply channel inside the command and you get the answer back: 'congratulations, you invented the actor model', in 20 lines. Send function pointers and it is the start of a thread pool; that is how Rayon works. His slide uses the <code>oneshot</code> crate for the reply.</p><div class="lbl">WRITTEN (actor.rs, lines 5-25)</div><div class="code">enum Command {
+    DoubleIt { n: i32, tx: Sender&lt;i32&gt; },
+}
+
+fn main() {
+    let (tx, rx) = channel::&lt;Command&gt;();
+    std::thread::spawn(move || {
+        while let Ok(cmd) = rx.recv() {
+            match cmd {
+                Command::DoubleIt { n, tx } =&gt; {
+                    let answer = n * 2;
+                    tx.send(answer).unwrap();
+                }
+            }
+        }
+        println!(&quot;(actor: every sender is gone, the loop ends)&quot;);
+    });
+
+    let (tx1, rx1) = channel();
+    tx.send(Command::DoubleIt { n: 21, tx: tx1 }).unwrap();
+    println!(&quot;{}&quot;, rx1.recv().unwrap());</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  42
+  (actor: every sender is gone, the loop ends)</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The <code>oneshot</code> crate is not on this PC, so a plain std channel carries the one reply. Dropping the last sender ends the worker's <code>while let</code> loop: the actor stops on its own.</p></div><div class="scene"><h3>Not waiting, many hatches, full trays</h3><p><code>try_recv</code> returns at once (good for a quit channel: killing a thread from outside is painful); there are timeouts. <code>crossbeam</code>'s <code>select!</code> waits on many channels and takes the first one ready; fairness is not guaranteed. Unbounded channels grow until the memory runs out; a bounded channel blocks the sender when full: <b>back pressure</b>.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  round 1: E-STOP read after 0 busy messages
+  round 2: E-STOP read after 1 busy messages
+  round 3: E-STOP read after 0 busy messages
+  round 4: E-STOP read after 2 busy messages
+  round 5: E-STOP read after 0 busy messages
+  try_recv on an empty quit channel: Err(Empty)
+  try_recv after a quit was sent:    Ok(())
+  recv_timeout 200 ms, nothing sent: Err(Timeout)</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">1000 messages waiting in one channel and one E-STOP in the other: the E-STOP was read after 0, 1, 0, 2, 0 busy messages in five rounds. crossbeam picks at random among ready channels, so here the rare one is not starved; with both channels busy, no order is promised.</p><div class="lbl">WRITTEN (bounded.rs, lines 9-19: a tray for two slips)</div><div class="code">    let (tx, rx) = sync_channel::&lt;u32&gt;(2);
+    let producer = thread::spawn(move || {
+        for layer in 1..=5 {
+            tx.send(layer).unwrap();
+            println!(&quot;{:&gt;4} ms  sent layer {layer}&quot;, ms());
+        }
+    });
+    for _ in 0..5 {
+        thread::sleep(Duration::from_millis(100));
+        println!(&quot;{:&gt;4} ms      took layer {}&quot;, ms(), rx.recv().unwrap());
+    }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">     0 ms  sent layer 1
+     0 ms  sent layer 2
+   100 ms      took layer 1
+   100 ms  sent layer 3
+   200 ms      took layer 2
+   200 ms  sent layer 4
+   300 ms      took layer 3
+   300 ms  sent layer 5
+   401 ms      took layer 4
+   501 ms      took layer 5</div><p class="small" style="margin:0.5mm 0 0 0;">Layers 1 and 2 go in at 0 ms; layer 3 waits until the first slip is taken.</p></div><div class="scene"><h3>On the PLC panel</h3><p>A message queue between tasks, or a FIFO with a read and a write index. A request that carries its reply address is an SDO-style request and response. A full FIFO that makes the writer wait is back pressure; one that overwrites is the unbounded channel's opposite failure.</p></div><div class="chap"><div class="num">The Crew · Chapter 13</div><h1>Questions from the floor</h1><div class="video">webinar 7.2.1, talk 40:30-42:00 · slide 49 and the Q&amp;A</div><p class="story">&#x27;Use the plain thread for a separate job,&#x27; Herbert summed up, &#x27;the scope for local data, Rayon for easy mode. And talk through channels, not spaghetti.&#x27;</p></div><div class="scene"><h3>The summary slide</h3><p>std::thread for detached threads, <code>thread::scope</code> for local processing, Rayon for easy mode. Move to hand over, borrow inside a scope, Arc to share ownership, crossbeam's epoch if you really miss a garbage collector. Interior mutability hides complexity and splits locking. Drop cleans up and tells you when every task is done with the data. Channels make threads talk; a context switch is at most a 16 µs wait.</p></div><div class="scene"><h3>Threads or async?</h3><p>Threads for CPU-bound and sometimes disk-bound work; async for heavy network work (web, gRPC). For number crunching start with threads; run a current-thread Tokio runtime for the I/O part, or use a blocking client like <code>ureq</code> for REST calls without async. 'Rust async is quite a lot harder than threaded Rust.'</p></div><div class="scene"><h3>Mutex, RwLock or channel?</h3><p>A Mutex guards one value and is best with little contention. An RwLock lets readers in quickly when changes are occasional. A channel sends data from one thread to another: an order, or a finished result to the thread that records it.</p></div><div class="scene"><h3>Seeing inside an Arc, and Rust or Go</h3><p>Derive <code>Debug</code>. RustRover's debugger sees inside an Arc; VS Code may need Debug; don't debug a release build. Rust or Go? Both great: Go for web-style enterprise I/O, Rust where performance is king. 'When I type cargo run, if it compiled, it's going to do something close to what I thought.'</p></div><div class="scene"><h3>On the PLC panel</h3><p>Cyclic tasks for computing, events for I/O; a semaphore for a shared value, a mailbox for orders and results. The same choices, older names.</p></div><div class="chap"><div class="num">End of the webinar</div><h1>What Arun keeps</h1><p class="story">'A crew is only fearless,' said the Old Mechanic, 'when everyone knows which tool is theirs.' The servo thread of a real controller is that crew: one thread on a fixed cycle that must never wait, and everyone else talking to it through the hatch.</p></div><table class="t"><tr><th>rcnc stage S5 (the servo thread)</th><th>From this hour</th></tr><tr><td>a 1 ms cycle thread that moves the axes: a plain <code>std::thread</code>, started once, joined at shutdown</td><td>3, 4</td></tr><tr><td>HAL-like pins as atomics: one writer each, read anywhere, no lock</td><td>4, 11</td></tr><tr><td>commands into the motion thread through a channel; <code>try_recv</code> in the cycle, never <code>recv</code></td><td>12</td></tr><tr><td>no Mutex in the realtime loop: a lock can wait, and a poisoned one stops the machine</td><td>7, 8</td></tr><tr><td>a bounded job queue: the console waits instead of piling up layers</td><td>12</td></tr><tr><td>machine settings read once into an <code>Arc</code>, cloned to every thread</td><td>10</td></tr><tr><td>status shared with the console: one lock per part (axes, laser, layer), hidden behind methods</td><td>9</td></tr><tr><td>hatching all layers with Rayon, measured against the plain loop first</td><td>5</td></tr></table><div class="wisdom">Give each value one owner or one lock, pass work through the hatch, and measure before you add threads.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the hour</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>thread</td><td>an OS-scheduled line of work sharing the program's memory</td><td>1</td></tr><tr><td>preemption, context switch</td><td>the OS stops a thread anywhere and runs another</td><td>1</td></tr><tr><td><code>thread::Builder</code></td><td>set a thread's name and stack size</td><td>1, 7</td></tr><tr><td>data race</td><td>unsynchronised writes to one value; updates lost</td><td>2</td></tr><tr><td>stdout lock</td><td><code>println!</code> holds it per line; <code>stdout().lock()</code> holds it longer</td><td>2</td></tr><tr><td><code>spawn</code>, <code>JoinHandle</code>, <code>join</code></td><td>start a thread, wait for it, get its value</td><td>3, 4</td></tr><tr><td><code>&#x27;static</code></td><td>lives as long as the program; what plain threads need</td><td>4</td></tr><tr><td>atomic, <code>fetch_add</code>, <code>Ordering::Relaxed</code></td><td>a number changed in one indivisible step</td><td>4</td></tr><tr><td><code>thread::scope</code></td><td>threads that end with the scope and may borrow</td><td>5</td></tr><tr><td>Rayon, <code>par_iter</code>, <code>par_sort</code></td><td>parallel iterators on a pool</td><td>5</td></tr><tr><td>work stealing</td><td>an idle worker takes jobs from a busy one</td><td>5</td></tr><tr><td><code>move</code> closure</td><td>the thread takes ownership of what it uses</td><td>6</td></tr><tr><td><code>Drop</code></td><td>cleanup that runs when a value leaves scope</td><td>6</td></tr><tr><td><code>Mutex</code>, guard, <code>parking_lot</code></td><td>one at a time; the guard unlocks on drop</td><td>7</td></tr><tr><td>poisoning, <code>PoisonError</code>, <code>into_inner</code></td><td>a lock marked after a panic; the data recovered</td><td>7</td></tr><tr><td>deadlock, <code>try_lock</code></td><td>waiting forever; asking without waiting</td><td>7</td></tr><tr><td><code>RwLock</code>, <code>read</code>, <code>write</code></td><td>many readers or one writer</td><td>8</td></tr><tr><td>interior mutability, <code>Sync</code>, <code>Send</code></td><td>change through <code>&amp;self</code>; share / move between threads</td><td>9, 10</td></tr><tr><td><code>RefCell</code>, <code>Rc</code></td><td>single-thread versions; refused by threads</td><td>9, 10</td></tr><tr><td><code>Arc</code>, <code>strong_count</code></td><td>shared ownership with an atomic count</td><td>10</td></tr><tr><td>inlay hint</td><td>grey text the editor shows, not part of the code</td><td>6, 10</td></tr><tr><td><code>DashMap</code>, <code>AtomicCell</code>, <code>SegQueue</code>, <code>WaitGroup</code></td><td>lock-free helpers</td><td>11</td></tr><tr><td>channel, <code>mpsc</code>, <code>Sender</code>, <code>Receiver</code></td><td>a hatch between threads</td><td>12</td></tr><tr><td>actor model</td><td>a worker that owns its state and answers messages</td><td>12</td></tr><tr><td><code>try_recv</code>, <code>recv_timeout</code>, <code>select!</code></td><td>don't wait, wait a while, wait on many</td><td>12</td></tr><tr><td>bounded channel, back pressure</td><td><code>sync_channel(n)</code>: a full hatch makes the sender wait</td><td>12</td></tr></table></body></html>

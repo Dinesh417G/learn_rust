@@ -1,0 +1,8 @@
+  round 1: E-STOP read after 0 busy messages
+  round 2: E-STOP read after 1 busy messages
+  round 3: E-STOP read after 0 busy messages
+  round 4: E-STOP read after 2 busy messages
+  round 5: E-STOP read after 0 busy messages
+  try_recv on an empty quit channel: Err(Empty)
+  try_recv after a quit was sent:    Ok(())
+  recv_timeout 200 ms, nothing sent: Err(Timeout)

@@ -1,0 +1,22 @@
+$ rustc --edition 2024 c6_mut_borrow.rs
+error[E0499]: cannot borrow `my_data` as mutable more than once at a time
+   --> c6_mut_borrow.rs:6:21
+    |
+  4 |       std::thread::scope(|s| {
+    |                           - has type `&'1 Scope<'1, '_>`
+  5 |           for _ in 0..10 {
+  6 |               s.spawn(|| {
+    |               -       ^^ `my_data` was mutably borrowed here in the previous iteration of the loop
+    |  _____________|
+    | |
+  7 | |                 my_data.push_str("!");
+    | |                 ------- borrows occur due to use of `my_data` in closure
+  8 | |                 println!("{}", my_data);
+  9 | |             });
+    | |______________- argument requires that `my_data` is borrowed for `'1`
+    |
+note: requirement that the value outlives `'1` introduced here
+   --> scoped.rs:203:35
+    |
+203 |         F: FnOnce() -> T + Send + 'scope,
+    |                                   ^^^^^^

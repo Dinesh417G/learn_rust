@@ -1,0 +1,4 @@
+debug: pid 63340, cores: Ok(12)
+  threads Windows counts in it: 4
+release: pid 12456, cores: Ok(12)
+  threads Windows counts in it: 4

@@ -1,0 +1,7 @@
+  threads in Rayon's pool: 12
+       10000 u64, round 1: sort      0.14 ms | par_sort      0.26 ms
+       10000 u64, round 2: sort      0.15 ms | par_sort      0.15 ms
+     1000000 u64, round 1: sort     14.50 ms | par_sort      3.89 ms
+     1000000 u64, round 2: sort     14.56 ms | par_sort      4.03 ms
+    10000000 u64, round 1: sort    183.53 ms | par_sort     82.12 ms
+    10000000 u64, round 2: sort    185.20 ms | par_sort     84.57 ms

@@ -1,0 +1,5 @@
+  recv: Ok(1)
+  recv: Ok(2)
+  recv: Ok(3)
+  recv: Err(RecvError)
+  send after the receiver left: Err(SendError { .. })

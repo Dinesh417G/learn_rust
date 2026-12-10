@@ -1,0 +1,4 @@
+Rust, 8 threads, 20 runs:
+  runs with a torn line: 0 of 20
+  order of the digits, first 6 runs: 01243567 01423567 04231567 01245673 01324567 07521634
+  different orders seen in 20 runs: 16
