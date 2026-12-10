@@ -1,0 +1,4 @@
+$ cargo run --bin road_race   (the robot: hands off for 46 s, a screenshot every 3 s)
+(nothing printed on the console)
+(robot: stopped by the robot (game was still running))
+(window 'Rusty Engine', 1280 x 720 pixels; exit code 1, 47.6 s)

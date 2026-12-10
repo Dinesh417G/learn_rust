@@ -54,3 +54,19 @@ Five books, 18-22. Characters as before: Arun and the Old Mechanic.
   stable; env_logger 0.11 timestamps in UTC; the course's puzzles lib still prints `HERE` on stdout; panic names the
   thread's OS id; two threads 0.11 s vs 0.23 s; bounded(2) back pressure and a bounded(1) circle deadlock shown;
   std mpsc Receiver has no clone (E0599); drop is a const fn with a Destruct bound. Review PDF slips listed. No ticks.
+- Book 21 DONE 2026-12-10: `books/21_ultimate_rust_2_driving_simulator.pdf` (24 pages, 7 chapters + Module 3 review
+  side page, The Driving Simulator: shed = set-up, logbook = GameState, film = frames, cut-outs = sprites, bumper =
+  collider, pedals/pointer, dashboard/radio/egg timer). Notes `notes/book/u2d/notes.md`, real runs + screenshots
+  `notes/book/u2d/code` (ws_run.py, robot gamebot.py; rusty_engine 7.0.0 / bevy 0.18.1 / rand 0.9 downloaded at the
+  student's word, asset pack gitignored). Finds: run(()) E0277 (needs #[derive(Resource)]); Timer bool E0308;
+  KeyCode::Up E0599; WindowDescriptor E0422; thread_rng E0425; 50 frames a second on this 50 Hz screen; a game started
+  outside its folder prints FATAL; an .exe started by hand needs CARGO_MANIFEST_DIR for bevy's pictures. No ticks.
+- Book 22 DONE 2026-12-10: `books/22_ultimate_rust_2_test_track_fairground.pdf` (25 pages, 5 chapters + Full Final
+  Review side page + both finished programs at the back, The Test Track and the Fairground). Notes
+  `notes/book/u2e/notes.md`, real runs `notes/book/u2e/code` (ws_run.py: road, road_long, shoot, corners, inspect;
+  the games live in Book 21's ws). Finds: the video's iter() obstacle loop E0277 (&SpritePreset, help *preset); Game
+  Over freezes the screen (0 pixels in 1.5 s) and stop_music gives silence; driving off leaves `Health: 5` on the
+  card; hands-off car loses all 5 health in ~22 s; player.translation.x in the marble line = E0499; the blooper's cars
+  never enter the window; blind robot hit 13 of 25 cars, pair order random; Car Shoot has no end state. D: was full
+  (LNK1318): cleaned target/ of books 8, 9, 13, 14, 15 (12.6 GB, rebuildable). Quizzes and final exam not opened.
+  No ticks. Ultimate Rust 2 complete in books 18-22.

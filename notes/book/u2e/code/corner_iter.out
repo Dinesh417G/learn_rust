@@ -1,0 +1,24 @@
+(the video's obstacle loop: iter() hands out &SpritePreset)
+$ cargo run --bin v_iter
+error[E0277]: the trait bound `&rusty_engine::sprite::SpritePreset: Into<PathBuf>` is not satisfied
+   --> sim\src\bin\v_iter.rs:40:66
+    |
+ 40 |         let obstacle = game.add_sprite(format!("obstacle{}", i), preset);
+    |                             ----------                           ^^^^^^ the trait `AsRef<OsStr>` is not implemented for `rusty_engine::sprite::SpritePreset`
+    |                             |
+    |                             required by a bound introduced by this call
+    |
+    = note: required for `PathBuf` to implement `From<&rusty_engine::sprite::SpritePreset>`
+    = note: required for `&rusty_engine::sprite::SpritePreset` to implement `Into<PathBuf>`
+note: required by a bound in `rusty_engine::game::Engine::add_sprite`
+   --> <registry>\rusty_engine-7.0.0\src\game.rs:115:43
+    |
+115 |     pub fn add_sprite<T: Into<String>, P: Into<PathBuf>>(
+    |                                           ^^^^^^^^^^^^^ required by this bound in `Engine::add_sprite`
+help: consider dereferencing here
+    |
+ 40 |         let obstacle = game.add_sprite(format!("obstacle{}", i), *preset);
+    |                                                                  +
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `sim` (bin "v_iter") due to 1 previous error
+(exit code 101)

@@ -1,0 +1,4 @@
+$ cargo run --bin car_shoot   (the robot: 4 quick clicks at x -200, then 48 clicks over the road)
+(nothing printed on the console: the count is on the screen)
+(robot: stopped by the robot (game was still running))
+(window 'Car Shoot', 1280 x 720 pixels; exit code 1, 35.3 s)

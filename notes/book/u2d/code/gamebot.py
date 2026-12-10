@@ -9,6 +9,7 @@ Script steps (a list of tuples):
   ("shot", "name")                 screenshot of the client area -> <out>/name.png
   ("hold", "right", seconds)       hold a key (names in VK below)
   ("tap", "q")                     press and release a key
+  ("keydown", "up") / ("keyup", "up")   press / release a key (screenshots can be taken while it is held)
   ("click", x, y)                  left click at GAME coordinates (0,0 = centre, y up, logical pixels)
   ("move", x, y)                   move the cursor to game coordinates
 """
@@ -171,6 +172,8 @@ def play(exe, script, out: Path, env=None, cwd=None, run_after=3.0, log=None):
             _key(step[1], False)
             time.sleep(step[2])
             _key(step[1], True)
+        elif kind in ("keydown", "keyup") and fg_ok():
+            _key(step[1], kind == "keyup")
         elif kind == "tap" and fg_ok():
             _key(step[1], False)
             time.sleep(0.08)

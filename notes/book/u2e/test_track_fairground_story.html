@@ -1,0 +1,506 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Test Track and the Fairground - Ultimate Rust 2, Modules 4-5</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><div class="cover"><h1>The Test Track and the Fairground</h1><h2>Nathan&#x27;s last week in the workshop: a test lap with barrels on the track, then a marble stall at the fair where cars roll past (Ultimate Rust 2: Intermediate Concepts, Module 4: Road Race, Module 5: Car Shoot, both reviews and the Full Final Review)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="320" height="190" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="180" y="44" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the test track</text><g transform="translate(60,100) scale(0.7)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><rect x="150" y="120" width="18" height="5" rx="1" fill="#fff" stroke="#000" stroke-width="2"/><rect x="190" y="120" width="18" height="5" rx="1" fill="#fff" stroke="#000" stroke-width="2"/><rect x="230" y="120" width="18" height="5" rx="1" fill="#fff" stroke="#000" stroke-width="2"/><rect x="270" y="120" width="18" height="5" rx="1" fill="#fff" stroke="#000" stroke-width="2"/><rect x="310" y="120" width="18" height="5" rx="1" fill="#fff" stroke="#000" stroke-width="2"/><text x="300" y="175" font-size="12" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">Health: 3</text><rect x="360" y="20" width="320" height="190" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="520" y="44" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the fairground stall</text><g transform="translate(390,70) scale(0.6)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><g transform="translate(540,110) scale(0.6)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><rect x="515" y="175" width="10" height="30" rx="1" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="520" cy="155" r="6" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="520" cy="135" r="6" fill="#fff" stroke="#000" stroke-width="2"/><line x1="20" y1="245" x2="680" y2="245" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="350.0" y="236" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the same scan, two machines</text><text x="350" y="285" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">every Rust tool of the course, on something you can watch</text></svg><p class="small">Black and white, for printing. Every box marked real run, and every screen picture, came from this PC.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The last of five books for Nathan Stocks' Ultimate Rust 2. Last week Arun learned every lever of the driving simulator. This week Nathan builds two whole games with them, one step of the written scenario at a time: Road Race (one video) and Car Shoot (four videos). His advice is the same both times: try the scenario page on your own first, then watch. So each game starts with a 'Your road' box: the scenario's steps, for you to try. The finished programs, as built and run on this PC, are at the back of the book. The videos used Rusty Engine 5.0 and rand 0.8; this PC runs 7.0 and rand 0.9, and every 'Today's road' box is a real difference seen here. A small robot pressed the keys and clicked the mouse inside the game window to take the pictures. It never aims.</p></div><table class="t"><tr><th>In the story</th><th>In Rust (Rusty Engine)</th><th>On the PLC panel</th></tr><tr><td>the test car's health card</td><td><code>health_amount: u8</code> in the game state</td><td>a fault counter</td></tr><tr><td>the red flag: the run is over</td><td><code>lost: bool</code> and an early <code>return</code></td><td>a latched fault</td></tr><tr><td>the painted lines rolled back to the start</td><td>road line sprites moved left, reset to the right</td><td>an indexing conveyor</td></tr><tr><td>three tokens for the marble gun</td><td><code>marble_labels: Vec&lt;String&gt;</code>, <code>pop</code> and <code>push</code></td><td>three pallets on a loop: no pallet, no load</td></tr><tr><td>sweeping up after the frame</td><td>collect labels, remove them after the loop</td><td>mark, then sweep</td></tr><tr><td>the stall's random clock</td><td>a one-shot <code>Timer</code> replaced with a random one</td><td>a TP with a random PT</td></tr></table><div class="chap"><div class="num">The Test Track and the Fairground · Chapter 1</div><h1>The test track</h1><div class="video">videos 5.4.1 Common Setup (1:54) · 5.4.2 Road Race (14:32), first half</div><p class="story">&#x27;Two games this week,&#x27; said Nathan. &#x27;The first is a test lap. Your car stays on the left, the track rolls past, and you steer up and down around barrels. Five knocks and the run is over. Off the edge of the track and it is over at once.&#x27;</p></div><div class="road"><b>Your road: Road Race, before you watch</b><ol style="margin:1mm 0 1mm 0;"><li>Common setup: a new project, <code>rusty_engine</code> in Cargo.toml, the asset pack, the skeleton, one <code>cargo run --release</code> until the grey window opens.</li><li>A game state with <code>health_amount: u8</code> and <code>lost: bool</code>; start at 5 and false.</li><li>The car <code>player1</code>: RacingCarBlue, x -500, layer 10, collision on. Music: WhimsicalPopsicle at 0.2.</li><li>Up and Down move it at 250 pixels a second and tilt it by 0.15 times the direction; past y 360 or -360 the health is 0.</li><li>Ten road lines (RacingBarrierWhite, scale 0.1, 150 apart from -600) running left at 400; past -675 add 1500.</li><li>Chapter 2 has the rest: barrels, health text, the lose condition. The finished program is at the back.</li></ol></div><div class="scene"><h3>The same start for every game (4.1)</h3><p>Every scenario on the Rusty Engine repository begins with the same common setup, so it has its own short video: the dependency ("the current version is 5.0, use a newer one if there is"), the asset pack by the curl command, the skeleton logic pasted into main.rs, a wait for rust-analyzer, and one <code>cargo run --release</code> so every dependency is compiled once. Skip a step and it fails now, not halfway through the game. The blank grey window means: ready.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Rusty Engine 7.0.0 today, and the skeleton's state needs <code>#[derive(Resource)]</code> (Book 21, chapters 1 and 2). This book's two games share Book 21's workshop, so the six-minute first build was not repeated.</p></div><div class="scene"><h3>The card and the car</h3><p>The health is a <code>u8</code>: five knocks, never negative. <code>lost</code> says the run is over. The car goes in 'game setup goes here': <code>add_sprite</code> hands back a mutable reference, so the fields are set straight away. Layer 10 keeps it above everything else, which goes on lower layers.</p><div class="lbl">WRITTEN (road_race.rs, lines 8-24)</div><div class="code">#[derive(Resource)]
+struct GameState {
+    health_amount: u8,
+    lost: bool,
+}
+
+fn main() {
+    let mut game = Game::new();
+
+    // game setup goes here
+    let player1 = game.add_sprite(&quot;player1&quot;, SpritePreset::RacingCarBlue);
+    player1.translation.x = -500.0;
+    player1.layer = 10.0;
+    player1.collision = true;
+
+    game.audio_manager
+        .play_music(MusicPreset::WhimsicalPopsicle, 0.2);</div></div><div class="scene"><h3>The pedals: a direction, then a move</h3><p>Every frame starts from <code>direction = 0.0</code>: Up adds one, Down takes one away, both together cancel. The compiler sees later that it meets <code>f32</code> values and makes it an <code>f32</code>. The move is direction times speed times the frame's time, so it is smooth at any frame rate. The tilt is a small angle times the direction. And the edge of the track is a limit: past 360 either way, the health goes to 0.</p><div class="lbl">WRITTEN (road_race.rs, lines 64-79)</div><div class="code">    // collect keyboard input
+    let mut direction = 0.0;
+    if engine.keyboard_state.pressed(KeyCode::ArrowUp) {
+        direction += 1.0;
+    }
+    if engine.keyboard_state.pressed(KeyCode::ArrowDown) {
+        direction -= 1.0;
+    }
+
+    // move the player sprite
+    let player1 = engine.sprites.get_mut(&quot;player1&quot;).unwrap();
+    player1.translation.y += direction * PLAYER_SPEED * engine.delta_f32;
+    player1.rotation = direction * 0.15;
+    if player1.translation.y &lt; -360.0 || player1.translation.y &gt; 360.0 {
+        game_state.health_amount = 0;
+    }</div></div><table style="width:100%; border-collapse:collapse; break-inside:avoid; page-break-inside:avoid;"><tr><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/rr_start.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">the start: the car on the left at x -500, road lines across the middle</figcaption></figure></td><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/rr_tilt.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">Up held: the car leans by 0.15 radians while it climbs</figcaption></figure></td></tr></table><div class="scene"><h3>An endless road from ten lines</h3><p>Ten small white barriers, 150 pixels apart, are the painted lines. Every frame, <code>values_mut()</code> walks the sprites ("in some random order") and moves each line left at 400 pixels a second. Alone they would drift off for ever; so a line that passes -675 jumps 1500 to the right, off screen, and comes round again.</p><div class="lbl">WRITTEN (road_race.rs, lines 26-31)</div><div class="code">    // create the road lines
+    for i in 0..10 {
+        let roadline = game.add_sprite(format!(&quot;roadline{}&quot;, i), SpritePreset::RacingBarrierWhite);
+        roadline.scale = 0.1;
+        roadline.translation.x = -600.0 + 150.0 * i as f32;
+    }</div><div class="lbl">WRITTEN (road_race.rs, lines 81-88)</div><div class="code">    // move road objects
+    for sprite in engine.sprites.values_mut() {
+        if sprite.label.starts_with(&quot;roadline&quot;) {
+            sprite.translation.x -= ROAD_SPEED * engine.delta_f32;
+            if sprite.translation.x &lt; -675.0 {
+                sprite.translation.x += 1500.0;
+            }
+        }</div><p>Two pictures taken 0.2 seconds apart while the road ran: 7336 pixels had changed.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The logic function is the scan; <code>direction</code> is the jog command built from two buttons; the edge check is a software limit switch that trips a fault. The road lines are an indexing conveyor: a carrier that leaves the end is put back at the start.</p></div><div class="chap"><div class="num">The Test Track and the Fairground · Chapter 2</div><h1>Barrels on the track</h1><div class="video">video 5.4.2 Road Race (14:32), second half · Module 4 review (5.4.3)</div><p class="story">&#x27;A road with nothing on it is a screensaver,&#x27; said Nathan. &#x27;Now the barrels. They come at random heights, they knock the health down, and when it reaches zero the music stops.&#x27;</p></div><div class="scene"><h3>Random numbers and three obstacles</h3><p>The <code>rand</code> crate makes the barrels land in different places each time; its prelude is another fair use of the star. The three presets sit in a vector so the placement code is written once; add more (even the same one twice) by adding to the vector. Each one starts somewhere between 800 and 1600, far off the right side, at a height between -300 and 300.</p><div class="lbl">WRITTEN (road_race.rs, lines 33-45)</div><div class="code">    // create the obstacles
+    let obstacle_presets = vec![
+        SpritePreset::RacingBarrelBlue,
+        SpritePreset::RacingBarrelRed,
+        SpritePreset::RacingConeStraight,
+    ];
+    for (i, preset) in obstacle_presets.into_iter().enumerate() {
+        let obstacle = game.add_sprite(format!(&quot;obstacle{}&quot;, i), preset);
+        obstacle.layer = 5.0;
+        obstacle.collision = true;
+        obstacle.translation.x = rand::rng().random_range(800.0..1600.0);
+        obstacle.translation.y = rand::rng().random_range(-300.0..300.0);
+    }</div><p>In the same loop as the road lines they move left at the road's speed, and only past -800 do they jump back to a new random place ("it could be a really large sprite"). Nathan copy-pasted the random lines: "I really should put this in a function, but this is quick and dirty."</p></div><div class="lbl">TODAY&#x27;S ROAD: THE LOOP AS THE VIDEO DESCRIBES IT, iter() (real run)</div><div class="out">$ cargo run --bin v_iter
+error[E0277]: the trait bound `&amp;rusty_engine::sprite::SpritePreset: Into&lt;PathBuf&gt;` is not satisfied
+   --&gt; sim\src\bin\v_iter.rs:40:66
+ 40 |         let obstacle = game.add_sprite(format!(&quot;obstacle{}&quot;, i), preset);
+    |                             ----------                           ^^^^^^ the trait `AsRef&lt;OsStr&gt;` is not implemented for `rusty_engine::sprite::SpritePreset`
+    |                             |
+    |                             required by a bound introduced by this call
+    = note: required for `PathBuf` to implement `From&lt;&amp;rusty_engine::sprite::SpritePreset&gt;`
+    = note: required for `&amp;rusty_engine::sprite::SpritePreset` to implement `Into&lt;PathBuf&gt;`
+note: required by a bound in `rusty_engine::game::Engine::add_sprite`
+   --&gt; &lt;registry&gt;\rusty_engine-7.0.0\src\game.rs:115:43
+115 |     pub fn add_sprite&lt;T: Into&lt;String&gt;, P: Into&lt;PathBuf&gt;&gt;(</div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Nathan describes "an iterator over immutable references": <code>.iter().enumerate()</code>. On 7.0 <code>add_sprite</code> will not take a <code>&amp;SpritePreset</code> and the compiler offers the fix itself: <code>*preset</code>. The scenario's code today says <code>.into_iter()</code>, which hands out the presets themselves. And rand 0.9 spells the call <code>rand::rng().random_range(800.0..1600.0)</code>.</p></div><div class="scene"><h3>The health card</h3><p>A text in the top right corner, <code>Health: 5</code>. Collisions are handled at the bottom of the logic: get the text, then <code>drain</code> the events ("easier if we own them"). A barrel touching a barrel, or any End event, is skipped with <code>continue</code>. What is left is a knock on the car: if there is health left, take one, rewrite the text, play Impact3.</p><div class="lbl">WRITTEN (road_race.rs, lines 98-110)</div><div class="code">    // deal with collisions
+    let health_message = engine.texts.get_mut(&quot;health_message&quot;).unwrap();
+    for event in engine.collision_events.drain(..) {
+        // we don&#x27;t care if obstacles collide with each other or collisions end
+        if !event.pair.either_contains(&quot;player1&quot;) || event.state.is_end() {
+            continue;
+        }
+        if game_state.health_amount &gt; 0 {
+            game_state.health_amount -= 1;
+            health_message.value = format!(&quot;Health: {}&quot;, game_state.health_amount);
+            engine.audio_manager.play_sfx(SfxPreset::Impact3, 0.5);
+        }
+    }</div></div><div class="scene"><h3>The red flag</h3><p>At zero the next knock does nothing (only above zero counts), so the end of the run is its own rule. At the very top of the logic: if the run is lost, return at once. At the very bottom: if the health is 0, set <code>lost</code>, put up a 128-point Game Over, stop the music ("no more music for you") and play the sad Jingle3. Nathan tested all three ways to lose: five knocks, off the top, off the bottom.</p><div class="lbl">WRITTEN (road_race.rs, lines 58-62)</div><div class="code">fn game_logic(engine: &amp;mut Engine, game_state: &amp;mut GameState) {
+    // don&#x27;t run any more game logic if the game has ended
+    if game_state.lost {
+        return;
+    }</div><div class="lbl">WRITTEN (road_race.rs, lines 112-118)</div><div class="code">    if game_state.health_amount == 0 {
+        game_state.lost = true;
+        let game_over = engine.add_text(&quot;game over&quot;, &quot;Game Over&quot;);
+        game_over.font_size = 128.0;
+        engine.audio_manager.stop_music();
+        engine.audio_manager.play_sfx(SfxPreset::Jingle3, 0.5);
+    }</div></div><table style="width:100%; border-collapse:collapse; break-inside:avoid; page-break-inside:avoid;"><tr><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/rr_long_09.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">hands off, 9 s: Health 2; an obstacle coming</figcaption></figure></td><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/rr_long_24.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">hands off, 24 s: Health 0, Game Over, the barrel still touching</figcaption></figure></td></tr></table><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/_health_strip.png" style="width:80%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">the health card cut from a picture every 3 seconds, nobody touching the keys: 4, 4, 2, 1, 1 / 1, 1, 0, 0, 0 / 0, 0, 0, 0, 0</figcaption></figure><p>A car that never moves still loses: it sits at y 0 and the barrels arrive at random heights. On this PC it lasted between 21 and 24 seconds.</p><table style="width:100%; border-collapse:collapse; break-inside:avoid; page-break-inside:avoid;"><tr><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/rr_over.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">Up held 2.5 s: off the top, Game Over; the card still says Health: 5</figcaption></figure></td><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/rr_over_later.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">the same screen 1.5 s later</figcaption></figure></td></tr></table><div class="lbl">THE ROBOT&#x27;S SECOND RUN: DRIVE OFF THE TOP (real run)</div><div class="out">$ cargo run --bin road_race   (the robot: hands off 5.7 s, then Up held 2.5 s, then hands off)
+(nothing printed on the console: health and Game Over are on the screen)
+(robot: stopped by the robot (game was still running))
+(window &#x27;Rusty Engine&#x27;, 1280 x 720 pixels; exit code 1, 14.9 s)
+pixels that changed between rr_road_a and rr_road_b (0.2 s apart, road running): 7336
+pixels that changed between rr_over and rr_over_later (1.5 s apart, after Game Over): 0
+loopback sound, RMS per second from the start (0 = silence): 444 989 630 747 734 648 957 531 1296 1677 12 0</div><p>Three things the pictures and the speaker showed. The window is called 'Rusty Engine': this game sets no title. After Game Over 0 pixels changed in 1.5 seconds: the early <code>return</code> freezes the whole picture, barrels and road lines included. The PC's own speaker output, second by second: 444 989 630 747 734 648 957 531 1296 1677 12 0: the music, a jump where the Jingle plays, then silence. And the card says <code>Health: 5</code> under the Game Over: driving off the edge sets the number to 0, but only a knock rewrites the text. A small bug, left in by the video; the fix is one line in the edge check.</p><div class="road"><b>Your road: Nathan&#x27;s challenges</b><ol style="margin:1mm 0 1mm 0;"><li>Make the card say 0 when the car leaves the track.</li><li>A second player on W and S ("all of its own trickiness").</li><li>Power-ups or hazards: more presets in the vector, and a new kind of event.</li></ol></div><div class="scene"><h3>The Module 4 review, read for you</h3><p>Two pages of the study guide: the common setup (the skeleton and the release pre-build) and the Road Race (a u8 health, a bool lost, road lines with format! labels, endless scrolling by resetting, random obstacles, filtered collisions, the early return). Nothing beyond the video. The Module 4 quiz was not opened: it is yours.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The health is a down-counter of faults and <code>lost</code> is the latched fault bit. The early return is the sequence step that does nothing while the fault is set, so every output holds its last value: the frozen screen. Stopping the music on the fault is stopping the drives. The card that still says 5 is an HMI tag written only in one branch: write it where the value changes, in every branch.</p></div><div class="chap"><div class="num">The Test Track and the Fairground · Chapter 3</div><h1>The fairground stall</h1><div class="video">videos 5.5.1 Car Shoot pt. 1 (9:49) · 5.5.2 Car Shoot pt. 2 (11:14)</div><p class="story">The second game was a stall at the fair. &#x27;A marble gun at the bottom,&#x27; said Nathan, &#x27;and cars rolling across the top. You aim with the mouse and click. But only three marbles in the air at once: no spraying.&#x27;</p></div><div class="road"><b>Your road: Car Shoot, before you watch</b><ol style="margin:1mm 0 1mm 0;"><li>Common setup, plus <code>rand</code> for random numbers.</li><li>A game state: <code>marble_labels: Vec&lt;String&gt;</code> (marble1, marble2, marble3), <code>cars_left: i32</code> = 25, <code>spawn_timer: Timer</code> = 0 seconds, once.</li><li>Window title Car Shoot; music Classy8Bit at 0.1.</li><li>The gun <code>player</code>: RacingBarrierRed, turned UP, scale 0.5, y -325, layer 10. A text <code>Cars left: 25</code> at (540, -320).</li><li>The gun follows the mouse on x. A left click takes a label (if any) and fires a RollingBallBlue from the gun's x at y -275, layer 5, collision on, sound Impact2 at 0.4.</li><li>Chapters 4 and 5 have the rest. The finished program is at the back.</li></ol></div><div class="scene"><h3>The skeleton and the logbook</h3><p>A new project, rusty_engine 5 and rand 0.8 in the video, the asset pack, both preludes. Then the logbook: the marble labels, the cars still to come, and the spawn timer. The labels must be <code>String</code>s, not slices: <code>.to_string()</code> works, <code>.into()</code> is shorter because the type is known. Every label starts with <code>marble</code> on purpose: <code>starts_with</code> will tell what kind of thing a sprite is. The timer is not repeating: each time it runs out it is replaced by a new one with a random time.</p><div class="lbl">WRITTEN (car_shoot.rs, lines 5-20)</div><div class="code">#[derive(Resource)]
+struct GameState {
+    marble_labels: Vec&lt;String&gt;,
+    cars_left: i32,
+    spawn_timer: Timer,
+}
+
+fn main() {
+    let mut game = Game::new();
+
+    // initial game state
+    let game_state = GameState {
+        marble_labels: vec![&quot;marble1&quot;.into(), &quot;marble2&quot;.into(), &quot;marble3&quot;.into()],
+        cars_left: 25,
+        spawn_timer: Timer::from_seconds(0.0, TimerMode::Once),
+    };</div></div><p>"In more recent versions of Rust you can <code>cargo run -r</code>": the short form of <code>--release</code>. It works on this PC's cargo.</p><div class="scene"><h3>The name plate, the radio and the gun</h3><p>How do you know what <code>window_settings</code> wants? The IDE's pop-up, or the API docs: the Game struct, the method, its signature. The IDE filled in every field; Nathan kept the title and let <code>..Default::default()</code> do the rest. The music is at 0.1 "because the music is loud". The gun is a barrier picture ("really more orange, we'll call it red"), turned UP with the prelude's direction constant, half size, pushed a little off the bottom, on top of the marbles.</p><div class="lbl">WRITTEN (car_shoot.rs, lines 22-40)</div><div class="code">    // set the title of the window
+    game.window_settings(Window {
+        title: &quot;Car Shoot&quot;.into(),
+        ..Default::default()
+    });
+
+    // start the music
+    game.audio_manager.play_music(MusicPreset::Classy8Bit, 0.1);
+
+    // create the player (the gun barrel)
+    let player = game.add_sprite(&quot;player&quot;, SpritePreset::RacingBarrierRed);
+    player.rotation = UP;
+    player.scale = 0.5;
+    player.translation.y = -325.0;
+    player.layer = 10.0;
+
+    // cars left text
+    let cars_left = game.add_text(&quot;cars left&quot;, format!(&quot;Cars left: {}&quot;, game_state.cars_left));
+    cars_left.translation = Vec2::new(540.0, -320.0);</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The video's <code>WindowDescriptor { title: ... }</code> is <code>Window { title: ... }</code> today (E0422 in Book 21), and the timer is <code>Timer::from_seconds(0.0, TimerMode::Once)</code>. The window opened as 'Car Shoot', 1280 x 720.</p></div><div class="scene"><h3>The gun follows the mouse</h3><p><code>location()</code> is an <code>Option</code>: <code>None</code> when the pointer is outside the window. <code>if let Some(location)</code> "feels a little backwards, but the pattern always goes on the left". Then one line copies the gun's x out: an <code>f32</code> is <code>Copy</code>, "so when we start getting references to something else we'll still have this clear".</p><div class="lbl">WRITTEN (car_shoot.rs, lines 46-52)</div><div class="code">fn game_logic(engine: &amp;mut Engine, game_state: &amp;mut GameState) {
+    // the gun barrel follows the mouse on the x axis
+    let player = engine.sprites.get_mut(&quot;player&quot;).unwrap();
+    if let Some(location) = engine.mouse_state.location() {
+        player.translation.x = location.x;
+    }
+    let player_x = player.translation.x;</div><p>Outside the window the gun stops; back inside, it follows. The text sits on a very high layer by itself (a text's layer can be set by hand).</p></div><div class="scene"><h3>Three tokens for three marbles</h3><p><code>pop()</code> takes the last label off the vector and hands back an <code>Option</code>: <code>None</code> when the vector is empty. That is the whole limit: as many marbles on screen as labels in the vector; when a marble is gone, its label goes back. And why can <code>marble.translation.x</code> be changed when <code>marble</code> is not <code>mut</code>? Because it is a mutable reference: the name cannot point elsewhere, the fields can be changed through it.</p><div class="lbl">WRITTEN (car_shoot.rs, lines 54-64)</div><div class="code">    // shoot a marble if there is a label left for one
+    if engine.mouse_state.just_pressed(MouseButton::Left) {
+        if let Some(label) = game_state.marble_labels.pop() {
+            let marble = engine.add_sprite(label, SpritePreset::RollingBallBlue);
+            marble.translation.x = player_x;
+            marble.translation.y = -275.0;
+            marble.layer = 5.0;
+            marble.collision = true;
+            engine.audio_manager.play_sfx(SfxPreset::Impact2, 0.4);
+        }
+    }</div></div><table style="width:100%; border-collapse:collapse; break-inside:avoid; page-break-inside:avoid;"><tr><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/cs_start.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">the stall at 1.5 s: two cars on their way, the gun in the middle</figcaption></figure></td><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/cs_four_clicks.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">four quick clicks: three marbles in the air, the fourth click found no label</figcaption></figure></td></tr></table><div class="scene"><h3>Why the gun&#x27;s x was copied first</h3><p>"While we're borrowing mutably through the engine's sprites, we can't borrow a second time." Without the copy, the marble line reads the gun straight through <code>player</code>, which still borrows the engine while <code>engine.add_sprite</code> wants it too:</p><div class="lbl">THE MARBLE READS player.translation.x (real run)</div><div class="out">$ cargo run --bin v_borrow
+error[E0499]: cannot borrow `*engine` as mutable more than once at a time
+  --&gt; sim\src\bin\v_borrow.rs:57:26
+48 |     let player = engine.sprites.get_mut(&quot;player&quot;).unwrap();
+   |                  -------------- first mutable borrow occurs here
+...
+57 |             let marble = engine.add_sprite(label, SpritePreset::RollingBallBlue);
+   |                          ^^^^^^ second mutable borrow occurs here
+58 |             marble.translation.x = player.translation.x;
+   |                                    -------------------- first borrow later used here</div></div><p>Nathan calls it one of the drawbacks of the project's design: every so often you save out a value first. Here it was one <code>f32</code>.</p><div class="scene"><h3>On the PLC panel</h3><p>The three labels are three pallets on a closed loop: a station may only load when a pallet is waiting, and the pallet comes back when the part leaves. The copied x is the PLC habit of copying a tag into a local at the start of the network, so the rest of the network does not hold the shared one.</p></div><div class="chap"><div class="num">The Test Track and the Fairground · Chapter 4</div><h1>Sweeping up</h1><div class="video">video 5.5.3 Car Shoot pt. 3 (10:27)</div><p class="story">Arun fired three marbles and they flew off the top and kept going for ever. The gun stayed empty. &#x27;Nobody swept up,&#x27; said the Old Mechanic.</p></div><div class="scene"><h3>The marbles fly</h3><p>Constants always need a type: <code>MARBLE_SPEED: f32 = 600.0</code>, logical pixels a second. <code>iter_mut()</code> on the sprites gives the label as a shared reference (you cannot change the key: "exactly what we want") and the sprite as a mutable one. The cars' line was added in chapter 5.</p><div class="lbl">WRITTEN (car_shoot.rs, lines 66-76)</div><div class="code">    // move the marbles and the cars
+    const MARBLE_SPEED: f32 = 600.0;
+    const CAR_SPEED: f32 = 250.0;
+    for (label, sprite) in engine.sprites.iter_mut() {
+        if label.starts_with(&quot;marble&quot;) {
+            sprite.translation.y += MARBLE_SPEED * engine.delta_f32;
+        }
+        if label.starts_with(&quot;car&quot;) {
+            sprite.translation.x += CAR_SPEED * engine.delta_f32;
+        }
+    }</div></div><div class="scene"><h3>Mark first, sweep after</h3><p>A hash map cannot be changed while you are looping through it. So: walk it once with <code>values()</code> (only looking), write down the labels of every sprite past the top (y 400) or the right side (x 750), then remove them in a second loop. "Fun fact: the sprite itself has a copy of the label inside", so the values are enough; but the label must stay in the sprite, so it is cloned. The second loop consumes the list (never needed again); <code>remove</code> only borrows the label, so a marble's label can still go back on the vector.</p><div class="lbl">WRITTEN (car_shoot.rs, lines 78-90)</div><div class="code">    // clean up sprites which have gone off the top or the right of the screen
+    let mut labels_to_delete: Vec&lt;String&gt; = Vec::new();
+    for sprite in engine.sprites.values() {
+        if sprite.translation.y &gt; 400.0 || sprite.translation.x &gt; 750.0 {
+            labels_to_delete.push(sprite.label.clone());
+        }
+    }
+    for label in labels_to_delete {
+        engine.sprites.remove(&amp;label);
+        if label.starts_with(&quot;marble&quot;) {
+            game_state.marble_labels.push(label);
+        }
+    }</div><p>Now three marbles fly, leave the top, and the gun fires again. It cannot leave the sides: outside the window the mouse has no position. "A natural bound. I like it."</p></div><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/cs_back.png" style="width:70%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">1.5 s after the four clicks: the marbles are gone, their labels back in the vector; Cars left: 19</figcaption></figure><div class="scene"><h3>The stall&#x27;s random clock</h3><p><code>tick(engine.delta)</code> hands back the timer itself, so <code>just_finished()</code> chains on. When it runs out, first a new one-shot timer with a random time from 0.1 to 1.5 seconds; then, if cars are left, count one down, rewrite the text, and build a unique label from the count.</p><div class="lbl">WRITTEN (car_shoot.rs, lines 92-100)</div><div class="code">    // spawn a car when the timer runs out, then set a new random timer
+    if game_state.spawn_timer.tick(engine.delta).just_finished() {
+        game_state.spawn_timer =
+            Timer::from_seconds(rand::rng().random_range(0.1..1.5), TimerMode::Once);
+        if game_state.cars_left &gt; 0 {
+            game_state.cars_left -= 1;
+            let text = engine.texts.get_mut(&quot;cars left&quot;).unwrap();
+            text.value = format!(&quot;Cars left: {}&quot;, game_state.cars_left);
+            let label = format!(&quot;car{}&quot;, game_state.cars_left);</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">rand 0.8's <code>thread_rng().gen_range(0.1..1.5)</code> is <code>rand::rng().random_range(0.1..1.5)</code> in rand 0.9, and the timer's <code>false</code> is <code>TimerMode::Once</code>.</p></div><div class="scene"><h3>On the PLC panel</h3><p>Mark, then sweep: never delete rows from a table while a FOR loop runs over it; flag them, then delete them in a second pass. The random clock is a pulse timer whose preset is rewritten each time it fires.</p></div><div class="chap"><div class="num">The Test Track and the Fairground · Chapter 5</div><h1>Cars across the stall</h1><div class="video">video 5.5.4 Car Shoot pt. 4 (9:40) · Module 5 review (5.5.5)</div><p class="story">&#x27;Five colours of car,&#x27; said Nathan, &#x27;picked at random, at random heights. And when a marble meets a car, both go.&#x27;</p></div><div class="scene"><h3>A random car</h3><p>Five presets in a vector, with <code>use SpritePreset::*;</code> inside this <code>if</code> only: "one of the three times it is idiomatic to use a star". <code>choose</code> comes from the rand prelude through a trait and needs a mutable reference to a random generator; it gives an <code>Option</code> (None only for an empty vector), so <code>unwrap</code>; and <code>clone</code>, because the sprite needs its own preset. The car starts at x -740, off the left, somewhere in the top two thirds.</p><div class="lbl">WRITTEN (car_shoot.rs, lines 101-113)</div><div class="code">            use SpritePreset::*;
+            let car_choices = vec![
+                RacingCarBlack,
+                RacingCarBlue,
+                RacingCarGreen,
+                RacingCarRed,
+                RacingCarYellow,
+            ];
+            let sprite_preset = car_choices.iter().choose(&amp;mut rand::rng()).unwrap().clone();
+            let car = engine.add_sprite(label, sprite_preset);
+            car.translation.x = -740.0;
+            car.translation.y = rand::rng().random_range(-100.0..325.0);
+            car.collision = true;</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">rand 0.8's <code>choose(&amp;mut thread_rng())</code> is <code>choose(&amp;mut rand::rng())</code> in 0.9.</p></div><div class="scene"><h3>The blooper</h3><p>The car line was copied from the marble line, with <code>CAR_SPEED</code> 250 (slower than marbles) and the prefix <code>car</code> ("this is why I use prefixes even though labels must be unique"). The counter went down and not one car appeared. "Oh, we're moving them upwards instead of to the right."</p><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/cs_blooper.png" style="width:70%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">the blooper on this PC: 5 seconds in, Cars left: 17, an empty stall</figcaption></figure><p>Cars spawned at x -740 climbing at 250 pixels a second never enter the window (its left edge is x -640) and leave by the top, where the sweep removes them. With <code>x</code> instead of <code>y</code>: random cars, random heights, random gaps, some overlapping ("that's OK").</p></div><div class="scene"><h3>Marble meets car</h3><p>Only Begin events count, and only when exactly one label starts with <code>marble</code>: marble with marble, or car with car, is skipped. Nothing else has collision on (not even the gun), so the other one is a car. The pair is a tuple struct and cannot be looped over, so its two strings go into a small array; both sprites are removed, and a marble's label goes back on the vector. Then a low-ish Confirmation1.</p><div class="lbl">WRITTEN (car_shoot.rs, lines 117-132)</div><div class="code">    // handle collisions: a marble and a car destroy each other
+    for event in engine.collision_events.drain(..) {
+        if event.state.is_end() {
+            continue;
+        }
+        if !event.pair.one_starts_with(&quot;marble&quot;) {
+            continue;
+        }
+        for label in [event.pair.0, event.pair.1] {
+            engine.sprites.remove(&amp;label);
+            if label.starts_with(&quot;marble&quot;) {
+                game_state.marble_labels.push(label);
+            }
+        }
+        engine.audio_manager.play_sfx(SfxPreset::Confirmation1, 0.2);
+    }</div></div><table style="width:100%; border-collapse:collapse; break-inside:avoid; page-break-inside:avoid;"><tr><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/cs_run1.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">the robot firing blind: Cars left 12</figcaption></figure></td><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/cs_run2.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">Cars left 3</figcaption></figure></td></tr></table><table style="width:100%; border-collapse:collapse; break-inside:avoid; page-break-inside:avoid;"><tr><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/cs_run3.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">Cars left 0: the last car leaving</figcaption></figure></td><td style="width:50%; vertical-align:top; padding:0 1mm;"><figure style="margin:1.5mm 0; text-align:center;"><img src="code/shots/cs_end.png" style="width:100%; filter:grayscale(1); border:1px solid #000;"><figcaption class="small" style="margin-top:0.6mm;">and then: an empty stall, for ever</figcaption></figure></td></tr></table><div class="lbl">AN INSPECTOR&#x27;S COPY: THE SAME GAME + 2 println! LINES, THE SAME ROBOT (real run)</div><div class="out">$ cargo run --bin v_count   (car_shoot + 2 println! lines; the same robot as the shoot run)
+hit marble3 + car23
+hit car22 + marble1
+hit marble3 + car20
+hit car16 + marble3
+hit car12 + marble2
+hit marble2 + car10
+hit car9 + marble3
+hit marble3 + car7
+hit marble3 + car5
+hit marble3 + car4
+hit marble3 + car3
+hit car1 + marble1
+hit marble3 + car0
+(robot: stopped by the robot (game was still running))
+(window &#x27;Car Shoot&#x27;, 1280 x 720 pixels; exit code 1, 35.3 s)</div><p>The robot never aims, and still hit 13 of 25 cars. The pair does not come in a fixed order: <code>marble3 + car23</code> and <code>car22 + marble1</code> in one run. That is why the test is <code>one_starts_with</code> and not "is the first label a marble". The second <code>println!</code> fires if the vector ever holds more than three labels, which can only happen when a label comes back twice (a marble touching two cars in the same frame). It never fired in this run. And the game has no end: after the last car the stall stays open until someone closes the window.</p><div class="road"><b>Your road: Nathan&#x27;s ideas</b><ol style="margin:1mm 0 1mm 0;"><li>A score: count the hits in the game state and show them next to Cars left.</li><li>An end state: when Cars left is 0 and no car is on the road, show the score in big letters.</li><li>Make a marble touching two cars at once give its label back only once.</li></ol></div><div class="scene"><h3>The Module 5 review, read for you</h3><p>One page: the marble labels as a token pool, the gun following the mouse's x (an <code>Option&lt;Vec2&gt;</code>), the collect-then-remove cleanup, the non-repeating timer replaced with a random one, <code>choose()</code> from the rand prelude, <code>one_starts_with</code> to keep only marble-and-car. One slip: it spells the game "Carshute". The Module 5 quiz was not opened: it is yours.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The event pair is two rising edges in the same scan: which one the list holds first is not decided, so the logic must not depend on the order. The blooper is an axis wired to the wrong drive: the machine counts its parts and moves them, but out of sight. Check the mapping before you check the logic.</p></div><div class="chap"><div class="num">Side page</div><h1>The Full Final Review, read for you</h1><p class="story">The last item before the exam is the whole Ultimate Rust 2 study guide in one file, 40 pages. There is nothing in it that is not already in Books 18 to 22. Where each part of it lives:</p></div><table class="t"><tr><th>Study guide pages</th><th>What</th><th>Book</th></tr><tr><td>1-24</td><td>Module 1 (intro) and Module 2: idiomatic code, docs, publishing, closures and iterators, common traits, errors, tests, benchmarks, logging, threads and channels</td><td>18, 19, 20</td></tr><tr><td>25-37</td><td>Module 3: the Rusty Engine tutorial, one page per lesson</td><td>21 (its side page)</td></tr><tr><td>38-39</td><td>Module 4: common setup, Road Race</td><td>22, chapters 1-2</td></tr><tr><td>40</td><td>Module 5: Car Shoot</td><td>22, chapters 3-5</td></tr></table><p>The Ultimate Rust 2 final exam was not opened: it is yours.</p><div class="chap"><div class="num">At the back of the book</div><h1>The finished programs</h1><p class="story">The walk-throughs' answers: both games exactly as they were built and run for this book, on Rusty Engine 7.0 and rand 0.9. Try the 'Your road' boxes first.</p></div><style>.listing .code { font-size: 8.2pt; line-height: 1.2; break-inside: auto; }</style><div class="listing"><div class="lbl">ROAD RACE (road_race.rs, 119 lines)</div><div class="code">// 5.4.2 Road Race: the video&#x27;s walk-through on rusty_engine 7.0 and rand 0.9.
+use rand::prelude::*;
+use rusty_engine::prelude::*;
+
+const PLAYER_SPEED: f32 = 250.0;
+const ROAD_SPEED: f32 = 400.0;
+
+#[derive(Resource)]
+struct GameState {
+    health_amount: u8,
+    lost: bool,
+}
+
+fn main() {
+    let mut game = Game::new();
+
+    // game setup goes here
+    let player1 = game.add_sprite(&quot;player1&quot;, SpritePreset::RacingCarBlue);
+    player1.translation.x = -500.0;
+    player1.layer = 10.0;
+    player1.collision = true;
+
+    game.audio_manager
+        .play_music(MusicPreset::WhimsicalPopsicle, 0.2);
+
+    // create the road lines
+    for i in 0..10 {
+        let roadline = game.add_sprite(format!(&quot;roadline{}&quot;, i), SpritePreset::RacingBarrierWhite);
+        roadline.scale = 0.1;
+        roadline.translation.x = -600.0 + 150.0 * i as f32;
+    }
+
+    // create the obstacles
+    let obstacle_presets = vec![
+        SpritePreset::RacingBarrelBlue,
+        SpritePreset::RacingBarrelRed,
+        SpritePreset::RacingConeStraight,
+    ];
+    for (i, preset) in obstacle_presets.into_iter().enumerate() {
+        let obstacle = game.add_sprite(format!(&quot;obstacle{}&quot;, i), preset);
+        obstacle.layer = 5.0;
+        obstacle.collision = true;
+        obstacle.translation.x = rand::rng().random_range(800.0..1600.0);
+        obstacle.translation.y = rand::rng().random_range(-300.0..300.0);
+    }
+
+    // create the health message
+    let health_message = game.add_text(&quot;health_message&quot;, &quot;Health: 5&quot;);
+    health_message.translation = Vec2::new(550.0, 320.0);
+
+    game.add_logic(game_logic);
+    game.run(GameState {
+        health_amount: 5,
+        lost: false,
+    });
+}
+
+fn game_logic(engine: &amp;mut Engine, game_state: &amp;mut GameState) {
+    // don&#x27;t run any more game logic if the game has ended
+    if game_state.lost {
+        return;
+    }
+
+    // collect keyboard input
+    let mut direction = 0.0;
+    if engine.keyboard_state.pressed(KeyCode::ArrowUp) {
+        direction += 1.0;
+    }
+    if engine.keyboard_state.pressed(KeyCode::ArrowDown) {
+        direction -= 1.0;
+    }
+
+    // move the player sprite
+    let player1 = engine.sprites.get_mut(&quot;player1&quot;).unwrap();
+    player1.translation.y += direction * PLAYER_SPEED * engine.delta_f32;
+    player1.rotation = direction * 0.15;
+    if player1.translation.y &lt; -360.0 || player1.translation.y &gt; 360.0 {
+        game_state.health_amount = 0;
+    }
+
+    // move road objects
+    for sprite in engine.sprites.values_mut() {
+        if sprite.label.starts_with(&quot;roadline&quot;) {
+            sprite.translation.x -= ROAD_SPEED * engine.delta_f32;
+            if sprite.translation.x &lt; -675.0 {
+                sprite.translation.x += 1500.0;
+            }
+        }
+        if sprite.label.starts_with(&quot;obstacle&quot;) {
+            sprite.translation.x -= ROAD_SPEED * engine.delta_f32;
+            if sprite.translation.x &lt; -800.0 {
+                sprite.translation.x = rand::rng().random_range(800.0..1600.0);
+                sprite.translation.y = rand::rng().random_range(-300.0..300.0);
+            }
+        }
+    }
+
+    // deal with collisions
+    let health_message = engine.texts.get_mut(&quot;health_message&quot;).unwrap();
+    for event in engine.collision_events.drain(..) {
+        // we don&#x27;t care if obstacles collide with each other or collisions end
+        if !event.pair.either_contains(&quot;player1&quot;) || event.state.is_end() {
+            continue;
+        }
+        if game_state.health_amount &gt; 0 {
+            game_state.health_amount -= 1;
+            health_message.value = format!(&quot;Health: {}&quot;, game_state.health_amount);
+            engine.audio_manager.play_sfx(SfxPreset::Impact3, 0.5);
+        }
+    }
+
+    if game_state.health_amount == 0 {
+        game_state.lost = true;
+        let game_over = engine.add_text(&quot;game over&quot;, &quot;Game Over&quot;);
+        game_over.font_size = 128.0;
+        engine.audio_manager.stop_music();
+        engine.audio_manager.play_sfx(SfxPreset::Jingle3, 0.5);
+    }
+}</div><div class="lbl">CAR SHOOT (car_shoot.rs, 133 lines)</div><div class="code">// 5.5.1-5.5.4 Car Shoot: the video&#x27;s walk-through on rusty_engine 7.0 and rand 0.9.
+use rand::prelude::*;
+use rusty_engine::prelude::*;
+
+#[derive(Resource)]
+struct GameState {
+    marble_labels: Vec&lt;String&gt;,
+    cars_left: i32,
+    spawn_timer: Timer,
+}
+
+fn main() {
+    let mut game = Game::new();
+
+    // initial game state
+    let game_state = GameState {
+        marble_labels: vec![&quot;marble1&quot;.into(), &quot;marble2&quot;.into(), &quot;marble3&quot;.into()],
+        cars_left: 25,
+        spawn_timer: Timer::from_seconds(0.0, TimerMode::Once),
+    };
+
+    // set the title of the window
+    game.window_settings(Window {
+        title: &quot;Car Shoot&quot;.into(),
+        ..Default::default()
+    });
+
+    // start the music
+    game.audio_manager.play_music(MusicPreset::Classy8Bit, 0.1);
+
+    // create the player (the gun barrel)
+    let player = game.add_sprite(&quot;player&quot;, SpritePreset::RacingBarrierRed);
+    player.rotation = UP;
+    player.scale = 0.5;
+    player.translation.y = -325.0;
+    player.layer = 10.0;
+
+    // cars left text
+    let cars_left = game.add_text(&quot;cars left&quot;, format!(&quot;Cars left: {}&quot;, game_state.cars_left));
+    cars_left.translation = Vec2::new(540.0, -320.0);
+
+    game.add_logic(game_logic);
+    game.run(game_state);
+}
+
+fn game_logic(engine: &amp;mut Engine, game_state: &amp;mut GameState) {
+    // the gun barrel follows the mouse on the x axis
+    let player = engine.sprites.get_mut(&quot;player&quot;).unwrap();
+    if let Some(location) = engine.mouse_state.location() {
+        player.translation.x = location.x;
+    }
+    let player_x = player.translation.x;
+
+    // shoot a marble if there is a label left for one
+    if engine.mouse_state.just_pressed(MouseButton::Left) {
+        if let Some(label) = game_state.marble_labels.pop() {
+            let marble = engine.add_sprite(label, SpritePreset::RollingBallBlue);
+            marble.translation.x = player_x;
+            marble.translation.y = -275.0;
+            marble.layer = 5.0;
+            marble.collision = true;
+            engine.audio_manager.play_sfx(SfxPreset::Impact2, 0.4);
+        }
+    }
+
+    // move the marbles and the cars
+    const MARBLE_SPEED: f32 = 600.0;
+    const CAR_SPEED: f32 = 250.0;
+    for (label, sprite) in engine.sprites.iter_mut() {
+        if label.starts_with(&quot;marble&quot;) {
+            sprite.translation.y += MARBLE_SPEED * engine.delta_f32;
+        }
+        if label.starts_with(&quot;car&quot;) {
+            sprite.translation.x += CAR_SPEED * engine.delta_f32;
+        }
+    }
+
+    // clean up sprites which have gone off the top or the right of the screen
+    let mut labels_to_delete: Vec&lt;String&gt; = Vec::new();
+    for sprite in engine.sprites.values() {
+        if sprite.translation.y &gt; 400.0 || sprite.translation.x &gt; 750.0 {
+            labels_to_delete.push(sprite.label.clone());
+        }
+    }
+    for label in labels_to_delete {
+        engine.sprites.remove(&amp;label);
+        if label.starts_with(&quot;marble&quot;) {
+            game_state.marble_labels.push(label);
+        }
+    }
+
+    // spawn a car when the timer runs out, then set a new random timer
+    if game_state.spawn_timer.tick(engine.delta).just_finished() {
+        game_state.spawn_timer =
+            Timer::from_seconds(rand::rng().random_range(0.1..1.5), TimerMode::Once);
+        if game_state.cars_left &gt; 0 {
+            game_state.cars_left -= 1;
+            let text = engine.texts.get_mut(&quot;cars left&quot;).unwrap();
+            text.value = format!(&quot;Cars left: {}&quot;, game_state.cars_left);
+            let label = format!(&quot;car{}&quot;, game_state.cars_left);
+            use SpritePreset::*;
+            let car_choices = vec![
+                RacingCarBlack,
+                RacingCarBlue,
+                RacingCarGreen,
+                RacingCarRed,
+                RacingCarYellow,
+            ];
+            let sprite_preset = car_choices.iter().choose(&amp;mut rand::rng()).unwrap().clone();
+            let car = engine.add_sprite(label, sprite_preset);
+            car.translation.x = -740.0;
+            car.translation.y = rand::rng().random_range(-100.0..325.0);
+            car.collision = true;
+        }
+    }
+
+    // handle collisions: a marble and a car destroy each other
+    for event in engine.collision_events.drain(..) {
+        if event.state.is_end() {
+            continue;
+        }
+        if !event.pair.one_starts_with(&quot;marble&quot;) {
+            continue;
+        }
+        for label in [event.pair.0, event.pair.1] {
+            engine.sprites.remove(&amp;label);
+            if label.starts_with(&quot;marble&quot;) {
+                game_state.marble_labels.push(label);
+            }
+        }
+        engine.audio_manager.play_sfx(SfxPreset::Confirmation1, 0.2);
+    }
+}</div></div><div class="chap"><div class="num">End of the fifth week</div><h1>What Arun keeps</h1><p class="story">Arun closed the stall's window by hand: the game would have stayed open all night. 'That is the course,' said Nathan. 'Polish them, fix the little bugs, make them more fun.' The Old Mechanic had already drawn two new pictures on the back of a job slip: a recoater blade and a laser spot.</p></div><table class="t"><tr><th>rcnc, stage S4: the digital twin</th><th>From this week</th></tr><tr><td>Road Race reskinned as the recoater sweep: the powder stripes run under the blade like the road lines</td><td>1</td></tr><tr><td>the blade's travel limits as the edge check: past the end the sweep faults (the health card, written in every branch)</td><td>1, 2</td></tr><tr><td>a latched <code>fault</code> flag and an early return: the twin freezes on a fault, like the Game Over screen</td><td>2</td></tr><tr><td>Car Shoot reskinned as the laser: scan targets cross the plate, the laser spot fires up to 3 pulses (the label pool)</td><td>3</td></tr><tr><td>collect then remove for every target that is done or out of the field</td><td>4</td></tr><tr><td>a hit test that does not care about the pair's order: <code>one_starts_with</code></td><td>5</td></tr></table><div class="wisdom">Try it yourself first, copy a value out before you borrow again, sweep after the loop, and never trust the order of a pair.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the week</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>game scenario</td><td>a written step-by-step game on the Rusty Engine repository</td><td>1</td></tr><tr><td>common setup</td><td>the same first steps for every scenario</td><td>1</td></tr><tr><td>skeleton</td><td>the empty game: state, main, logic function</td><td>1</td></tr><tr><td><code>values_mut()</code>, <code>values()</code></td><td>a hash map's values, mutable / shared, in no fixed order</td><td>1, 4</td></tr><tr><td><code>iter_mut()</code></td><td>a hash map's (key, value) pairs, the value mutable</td><td>4</td></tr><tr><td><code>enumerate()</code></td><td>an iterator adapter that adds the index</td><td>2</td></tr><tr><td><code>iter()</code>, <code>into_iter()</code></td><td>an iterator of references / of the items themselves</td><td>2</td></tr><tr><td><code>drain(..)</code></td><td>takes every item out of a vector, owned</td><td>2</td></tr><tr><td><code>continue</code></td><td>skip to the next turn of the loop</td><td>2</td></tr><tr><td>early return</td><td><code>return</code> at the top of a function to do nothing</td><td>2</td></tr><tr><td><code>stop_music()</code></td><td>the audio manager stops the looping track</td><td>2</td></tr><tr><td><code>Option</code>, <code>if let Some(x)</code></td><td>maybe a value / run the block only if there is one</td><td>3</td></tr><tr><td><code>pop()</code>, <code>push()</code></td><td>take the last item off a vector / put one on the end</td><td>3</td></tr><tr><td>token pool</td><td>a fixed set of labels that limits how many things exist at once</td><td>3</td></tr><tr><td><code>Copy</code></td><td>a type copied, not moved, when assigned (<code>f32</code>)</td><td>3</td></tr><tr><td>E0499</td><td>cannot borrow as mutable more than once at a time</td><td>3</td></tr><tr><td>mutable reference vs <code>let mut</code></td><td>change the thing pointed to / point to another thing</td><td>3</td></tr><tr><td><code>clone()</code></td><td>an owned copy, when the original must stay</td><td>4, 5</td></tr><tr><td><code>just_finished()</code></td><td>the timer ran out in this frame</td><td>4</td></tr><tr><td><code>choose()</code></td><td>rand's pick of one random item from an iterator</td><td>5</td></tr><tr><td><code>use Enum::*</code> in a block</td><td>the variants without the enum's name, only in that block</td><td>5</td></tr><tr><td>tuple struct</td><td>a struct whose fields are numbered: <code>.0</code>, <code>.1</code></td><td>5</td></tr><tr><td><code>one_starts_with</code>, <code>either_contains</code></td><td>exactly one label starts with / either label contains</td><td>2, 5</td></tr></table></body></html>

@@ -1,0 +1,16 @@
+$ cargo run --bin v_count   (car_shoot + 2 println! lines; the same robot as the shoot run)
+hit marble3 + car23
+hit car22 + marble1
+hit marble3 + car20
+hit car16 + marble3
+hit car12 + marble2
+hit marble2 + car10
+hit car9 + marble3
+hit marble3 + car7
+hit marble3 + car5
+hit marble3 + car4
+hit marble3 + car3
+hit car1 + marble1
+hit marble3 + car0
+(robot: stopped by the robot (game was still running))
+(window 'Car Shoot', 1280 x 720 pixels; exit code 1, 35.3 s)

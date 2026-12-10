@@ -1,0 +1,7 @@
+$ cargo run --bin road_race   (the robot: hands off 5.7 s, then Up held 2.5 s, then hands off)
+(nothing printed on the console: health and Game Over are on the screen)
+(robot: stopped by the robot (game was still running))
+(window 'Rusty Engine', 1280 x 720 pixels; exit code 1, 14.9 s)
+pixels that changed between rr_road_a and rr_road_b (0.2 s apart, road running): 7336
+pixels that changed between rr_over and rr_over_later (1.5 s apart, after Game Over): 0
+loopback sound, RMS per second from the start (0 = silence): 444 989 630 747 734 648 957 531 1296 1677 12 0
