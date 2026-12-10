@@ -1,0 +1,2 @@
+run 1: tick 0 tock 0 tick 1 tock 1 tick 2 tock 2 tick 3 tock 3 tick 4 tock 4 tick 5 tock 5 tick 6 tock 6 tick 7 tock 7 tock 8 tick 8 tock 9 tick 9
+run 2: tock 0 tick 0 tock 1 tick 1 tock 2 tick 2 tock 3 tick 3 tock 4 tick 4 tock 5 tick 5 tock 6 tick 6 tick 7 tock 7 tick 8 tock 8 tick 9 tock 9

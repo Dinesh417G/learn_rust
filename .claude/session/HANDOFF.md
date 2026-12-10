@@ -32,22 +32,22 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-10 20:12:10 +05:30 (trigger: PreCompact)
-- Branch: main    HEAD: 61576c4
-- Budget band: **normal** - 5h at 41% -> normal.
-- 5h used: 41%    7-day used: 45%
+- Refreshed: 2026-12-10 21:16:19 +05:30 (trigger: PreCompact)
+- Branch: main    HEAD: c3bd221
+- Budget band: **drain** - 5h at 69% -> drain.
+- 5h used: 69%    7-day used: 49%
 
 ### Working tree
 ```
-(clean)
+?? notes/book/w3/
 ```
 
 ### Last 5 commits
 ```
+c3bd221 docs: book 28 rebuilt, docker leftovers cleared
+ec169a0 book 28: run the PyO3 and Go chapters
+17de471 docs: session save before book 28 rebuild
+f72855e book 29: the crew on one job
 61576c4 docs: session save before book 29
-c715203 book 28: the new machine on the old line
-7f0877c docs: session save before book 28
-56493a2 book 27: the live line and the shipping container
-3ab72e2 docs: session save before book 27
 ```
 <!-- AUTO:END -->

@@ -1,0 +1,4 @@
+  hello() runs on thread: main
+  a spawned task runs on:  my-pool-3
+  workers in this runtime: 4
+  workers when you set nothing: 12 (cores: 12)

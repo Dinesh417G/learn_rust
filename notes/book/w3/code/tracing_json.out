@@ -1,0 +1,3 @@
+  {"timestamp":"<time>","level":"INFO","fields":{"message":"Starting up"},"target":"tracing_json"}
+  {"timestamp":"<time>","level":"WARN","fields":{"message":"Are you sure this is a good idea?"},"target":"tracing_json"}
+  {"timestamp":"<time>","level":"ERROR","fields":{"message":"This is an error!"},"target":"tracing_json"}

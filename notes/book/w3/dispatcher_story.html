@@ -1,0 +1,356 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Dispatcher&#x27;s Desk - webinar: 1 Hour Dive into Asynchronous Rust</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; }</style><div class="cover"><h1>The Dispatcher&#x27;s Desk</h1><h2>One dispatcher, forty open jobs, and most of them waiting: for a part, for a phone call, for a customer. How does one person keep forty jobs moving without ever standing still? (webinar: 1 Hour Dive into Asynchronous Rust)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="255" y="105" width="190" height="80" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="140.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the dispatcher</text><text x="350.0" y="159.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the runtime</text><rect x="20" y="20" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="102.5" y="45.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the job card</text><text x="102.5" y="64.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">a future, a task</text><rect x="20" y="115" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="102.5" y="140.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the waiting tray</text><text x="102.5" y="159.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">await</text><rect x="20" y="210" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="102.5" y="235.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">three phones at once</text><text x="102.5" y="254.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">join!, select!</text><rect x="515" y="20" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="597.5" y="45.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the long call</text><text x="597.5" y="64.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">spawn_blocking</text><rect x="515" y="115" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="597.5" y="140.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the tube</text><text x="597.5" y="159.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">mpsc channel</text><rect x="515" y="210" width="165" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="597.5" y="235.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the conveyor</text><text x="597.5" y="254.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">a stream</text><line x1="185" y1="50" x2="255" y2="125" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="185" y1="145" x2="255" y2="145" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="185" y1="240" x2="255" y2="165" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="515" y1="50" x2="445" y2="125" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="515" y1="145" x2="445" y2="145" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><line x1="515" y1="240" x2="445" y2="165" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="350" y="292" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">one desk, many waiting jobs, and nobody stands still</text></svg><p class="small">Black and white, for printing. Every box marked real run came from this PC.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The third of the webinar books. Herbert Wolverson, August 2023, in the Ardan studio in Miami, 74 minutes, fast ('you may want to watch it in slow motion'). His course code is in the bundle: 19 small programs, here built unchanged on today's crates (tokio 1.54.1, futures 0.3.34, rand 0.8.8, tokio-stream 0.1.19, tokio-util 0.7.20, tracing 0.1.44, tracing-subscriber 0.3.23, anyhow 1.0.105, pin-project-lite 0.2.19) and run on this PC (rustc 1.96.0, Windows 11, 12 cores). The three slides whose code is not in the repo (pinning, recursion, async traits) were typed from his slide file. Where today's Rust answers differently from the 2023 slide, the box says so. Arun is back at the Old Mechanic's workshop, this time at the dispatch desk by the door.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>a mechanic per job, the foreman switching them</td><td>OS threads, preemptive</td><td>PLC tasks switched by priority</td></tr><tr><td>one dispatcher and a tray of job cards</td><td>an async runtime and its tasks</td><td>one task with a state machine per job</td></tr><tr><td>a job card</td><td>a <code>Future</code>: work that has not run yet</td><td>a step chain waiting for its start bit</td></tr><tr><td>handing the desk to the dispatcher</td><td><code>block_on</code>, <code>#[tokio::main]</code></td><td>the cyclic task taking over</td></tr><tr><td>'tray it, call me when the part comes'</td><td><code>.await</code></td><td>a step that waits for a done bit</td></tr><tr><td>order every part at once</td><td><code>join!</code>, <code>join_all</code>, <code>JoinSet</code></td><td>start three FBs, AND their done bits</td></tr><tr><td>a card for another desk</td><td><code>tokio::spawn</code></td><td>an event task</td></tr><tr><td>ring three suppliers, take the first answer</td><td><code>select!</code></td><td>the first of several done bits wins</td></tr><tr><td>the dispatcher stuck on a long call</td><td>blocking: <code>std::thread::sleep</code>, heavy loops</td><td>a WHILE loop in the cycle: watchdog</td></tr><tr><td>send the long job to the workshop</td><td><code>spawn_blocking</code></td><td>move it to a slow background task</td></tr><tr><td>the tube between desks</td><td><code>tokio::sync::mpsc</code></td><td>a mailbox between tasks</td></tr><tr><td>the conveyor, one part at a time</td><td>a stream</td><td>a FIFO read one entry per cycle</td></tr><tr><td>the logbook and the stopwatch</td><td><code>tracing</code>, spans</td><td>the event log, cycle-time monitor</td></tr><tr><td>bolting a job to the bench</td><td>pinning: <code>pin!</code>, <code>Box::pin</code></td><td>a fixed address the FB must keep</td></tr></table><div class="chap"><div class="num">The Desk · Chapter 1</div><h1>Forty jobs, forty mechanics?</h1><div class="video">webinar 7.3.1, video 3:30-16:00 · slides 1-9</div><p class="story">&#x27;Forty open jobs,&#x27; said Arun, &#x27;so hire forty mechanics.&#x27; The Old Mechanic laughed. &#x27;And watch thirty-eight of them lean on the counter waiting for parts.&#x27;</p></div><div class="scene"><h3>Not two worlds</h3><p>People talk as if async Rust and threaded Rust were separate. They are not: they talk to each other, and together they make the fastest servers there are. Threads give low latency for heavy processing; async makes use of the waiting (customers connecting, databases, disks, other services) so the CPU is never idle. The agenda promised Axum too; he skipped it ('I've built a web server in eight minutes in other streams'), so there is no Axum here either.</p></div><div class="scene"><h3>A thread per customer</h3><p>A <code>std::thread</code> is an operating-system thread: a new stack, linked into the program's memory, scheduled by the OS as a full entity. About 60,000 on his Linux machine. Each switch stores the stack, the registers and the instruction pointer and restores the next. Easy to write (plain top-to-bottom code), great for CPU work. But 60,000 customers would mean 60,000 stacks and a scheduler asking each one 'are you ready? No? Next', 'unless you find a computer with 60,000 cores'. Most server threads spend their life idle: the network, the disk, the database.</p></div><div class="scene"><h3>One dispatcher, a tray of cards</h3><p>An async task is tiny, cooperatively scheduled by your runtime, easy to cancel. A queue runs one task at a time; a task runs until it awaits something, then goes to the back of the queue. A web request: fire off the database queries, go idle, wake when the answers are in, build the page, send it, go idle again waiting for TCP. One thread can run all of it. The danger: a task that never waits starves the rest.</p></div><div class="scene"><h3>A desk per core, and stealing</h3><p>Tokio runs one queue per core. An idle core reaches into a busy core's queue and steals a job: 'truly superb performance', and why so many of the fastest web servers are Rust. (Crossbeam has a readable work-stealing implementation.) His slide 9: give x cores to async, y cores to number crunching, and connect them with fast channels.</p></div><div class="scene"><h3>On the PLC panel</h3><p>A PLC with one cyclic task already works like a dispatcher: every function block is a little state machine, it checks its done bit, does one step and returns, and the scan moves on. Nobody waits inside a block. Async Rust is that habit, written as plain-looking code.</p></div><div class="chap"><div class="num">The Desk · Chapter 2</div><h1>Choosing a dispatcher</h1><div class="video">webinar 7.3.1, video 16:00-24:30 · slides 10-16</div><p class="story">&#x27;Rust ships the desk,&#x27; said the Old Mechanic, &#x27;but not the dispatcher. You hire your own.&#x27;</p></div><div class="scene"><h3>Plumbing in the language, the runtime in a crate</h3><p>Many languages bake one async design in: fine while you write what they imagined, awkward for industrial control on a tiny microcontroller. Rust (like C++) put only the plumbing in the language, built so the core never needs to allocate, and leaves the runtime (an executor that runs tasks, a reactor that says 'this socket is ready') to crates. Tokio: do everything, high performance, an async copy of much of std. async-std: the same idea, aiming at a future standard. futures: utilities plus a tiny executor. smol: small. pasts: no std, embedded and WebAssembly. 5 of TechEmpower's 10 fastest web servers are Rust.</p></div><div class="scene"><h3>block_on: handing over the desk</h3><p>Every program starts synchronous, and calling an async function alone does nothing: <code>async</code> makes it return a <code>Future</code>, a job card nobody has picked up. <code>block_on</code> is the inversion of control: 'here is the first card; you run the desk; give it back when it is done'.</p><div class="lbl">THE COURSE CODE (futures_block_on)</div><div class="code">use futures::executor::block_on;
+
+async fn do_work() {
+    println!(&quot;Hello, async world!&quot;);
+}
+
+fn main() {
+    println!(&quot;Hello, sync world&quot;);
+	block_on(do_work());
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  Hello, sync world
+  Hello, async world!</div></div><div class="scene"><h3>Tokio&#x27;s settings</h3><p>Tokio also starts with <code>block_on</code>. His Builder lists every knob, with the comment 'you don't have to specify any of these': worker threads, thread names, stack size, how often to poll I/O and the global queue, the blocking pool size. Most programs just write <code>#[tokio::main]</code> on an async <code>main</code>; <code>flavor = &quot;current_thread&quot;</code> for one thread; the default is one worker per core.</p><div class="lbl">THE COURSE CODE (tokio_block_on)</div><div class="code">fn main() {
+    let rt = runtime::Builder::new_multi_thread()
+        // YOU DON&#x27;T HAVE TO SPECIFY ANY OF THESE
+        .worker_threads(4)  // 4 threads in the pool
+        .thread_name_fn(thread_namer) // Name the threads. 
+                                     // This helper names them &quot;my-pool-#&quot; for debugging assistance.
+        .thread_stack_size(3 * 1024 * 1024) // You can set the stack size
+        .event_interval(61) // You can increase the I/O polling frequency
+        .global_queue_interval(61) // You can change how often the global work thread is checked
+        .max_blocking_threads(512) // You can limit the number of &quot;blocking&quot; tasks
+        .max_io_events_per_tick(1024) // You can limit the number of I/O events per tick
+        // YOU CAN REPLACE THIS WITH INDIVIDUAL ENABLES PER FEATURE
+        .enable_all()
+        // Build the runtime
+        .build()
+        .unwrap();
+
+    rt.block_on(hello());
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Where does each part run? The same Builder with a question added (<code>block_on_names</code>):</p><div class="lbl">WRITTEN (block_on_names, lines 9-13)</div><div class="code">async fn hello() {
+    println!(&quot;hello() runs on thread: {}&quot;, here());
+    let spawned = tokio::spawn(async { here() }).await.unwrap();
+    println!(&quot;a spawned task runs on:  {spawned}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  hello() runs on thread: main
+  a spawned task runs on:  my-pool-3
+  workers in this runtime: 4
+  workers when you set nothing: 12 (cores: 12)</div><p class="small" style="margin:0.5mm 0 0 0;">The card given to <code>block_on</code> is run by the thread that called it, <code>main</code>, not by a pool thread; only the spawned task went to my-pool-3. With nothing set, Tokio made 12 workers, one per core.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The runtime is the PLC's task scheduler, and <code>block_on</code> is the moment the startup code hands the CPU to the cyclic task. On a PLC you buy the scheduler with the hardware; in Rust you pick it from a crate.</p></div><div class="chap"><div class="num">The Desk · Chapter 3</div><h1>Job cards</h1><div class="video">webinar 7.3.1, video 24:30-33:00 · slides 17-22</div><p class="story">&#x27;You don&#x27;t stand at the counter waiting for a gasket,&#x27; said the Old Mechanic. &#x27;You put the card in the tray and pick up the next one.&#x27;</p></div><div class="scene"><h3>await, join</h3><p><code>.await</code> means: park my card, run that one; it usually starts at once, and the switch is almost instant because the runtime, not the OS, decides. <code>tokio::join!</code> launches several and resumes when all are done, results in a tuple: send every database query for a page at once. <code>join_all</code> (from futures) does it for a Vec of any length; Tokio's <code>JoinSet</code> the same, better at showing what went wrong. He says the helper 'just returns two times the value'. The course code says otherwise:</p><div class="lbl">THE COURSE CODE (tokio_join)</div><div class="code">async fn double(n: i32) -&gt; i32 {
+    n * 4
+}
+
+async fn hello() {
+    println!(&quot;Hello from async&quot;);
+
+    // Use the tokio::join! macro
+    let result = tokio::join!(double(2), double(3));
+    println!(&quot;{result:?}&quot;);</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The first lines of the run: <code>(8, 12)</code> and <code>[8, 12]</code>: four times, not two. Then the runtime choice. Multi-thread (the default), the JoinSet results come in any order, mixed with the ticker; current_thread, they come in order and the ticker waits:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">#[tokio::main]  (multi-thread, the course&#x27;s default), run 1:
+  Hello from async
+  (8, 12)
+  tick 0
+  [8, 12]
+  tick 1
+  tick 2
+  tick 3
+  tick 4
+  tick 5
+  Ok(0)
+  tick 6
+  Ok(12)
+  tick 7</div><div class="lbl">THE MACHINE SAYS (real run, flavor = &quot;current_thread&quot;, first 16 lines)</div><div class="out">
+  Hello from async
+  (8, 12)
+  [8, 12]
+  tick 0
+  Ok(0)
+  Ok(4)
+  Ok(8)
+  Ok(12)
+  Ok(16)
+  Ok(20)
+  Ok(24)
+  Ok(28)
+  Ok(32)
+  Ok(36)
+  tick 1</div></div><div class="scene"><h3>spawn and yield</h3><p><code>tokio::spawn</code> sends a card off on its own: the task joins the queue and need never come back. Background jobs, a channel listener, several servers side by side (binary TCP, web, hardware); on the multi-thread runtime likely on different cores, not guaranteed. A task that loops without awaiting holds the desk: <code>tokio::task::yield_now().await</code> puts it at the back of the queue ('if you are the queue, you just keep going'). A band-aid: real heavy work belongs in chapter 4.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Two spawned printers, <code>tick</code> and <code>tock</code>, 10 lines each. Without yield, three runs:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">run 1: tick 0 tick 1 tick 2 tick 3 tock 0 tock 1 tick 4 tick 5 tock 2 tock 3 tock 4 tick 6 tick 7 tock 5 tock 6 tock 7 tock 8 tock 9 tick 8 tick 9
+run 2: tick 0 tick 1 tick 2 tick 3 tick 4 tick 5 tick 6 tick 7 tick 8 tick 9 tock 0 tock 1 tock 2 tock 3 tock 4 tock 5 tock 6 tock 7 tock 8 tock 9
+run 3: tick 0 tick 1 tick 2 tick 3 tick 4 tick 5 tick 6 tick 7 tick 8 tick 9 tock 0 tock 1 tock 2 tock 3 tock 4 tock 5 tock 6 tock 7 tock 8 tock 9</div><p class="small" style="margin:0.5mm 0 0 0;">Once interleaved (two worker threads), twice one after the other. With <code>yield_now</code> after each line they alternate almost perfectly; which starts first changes run to run.</p></div><div class="scene"><h3>select: three phones</h3><p><code>select!</code> starts every future listed, takes the first to finish and cancels the rest ('unlike threads, very easy to cancel'). Timeouts, several channels, asking several servers and using the fastest: 'what DNS and NTP do'.</p><div class="lbl">THE COURSE CODE (tokio_select)</div><div class="code">async fn sleep_random() {
+    let mut rng = rand::thread_rng();
+    let secs = rng.gen_range(0..5);
+    tokio::time::sleep(tokio::time::Duration::from_secs(secs)).await;
+}
+
+#[tokio::main]
+async fn main() {
+    for _ in 0..10 {
+        tokio::select! {
+            _ = sleep_random() =&gt; println!(&quot;Task 1 Returned&quot;),
+            _ = sleep_random() =&gt; println!(&quot;Task 2 Returned&quot;),
+            _ = sleep_random() =&gt; println!(&quot;Task 3 Returned&quot;),
+        }
+    }
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Ten rounds of three random 0-4 s sleeps took 8.1 s. And <code>cargo add rand</code> today gives rand 0.10, where this code no longer builds (the repo pins 0.8, so it still works here):</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo build   (tokio_select unchanged, rand = &quot;0.10&quot;)
+error[E0425]: cannot find function `thread_rng` in crate `rand`
+ --&gt; main.rs:4:25
+4 |     let mut rng = rand::thread_rng();
+  |                         ^^^^^^^^^^ not found in `rand`</div></div><div class="scene"><h3>On the PLC panel</h3><p>join is three function blocks started together and their done bits ANDed. select is the first done bit wins and the others are reset. spawn is an event task you start and never wait for.</p></div><div class="chap"><div class="num">The Desk · Chapter 4</div><h1>The long phone call</h1><div class="video">webinar 7.3.1, video 33:00-37:00 · slides 23-24</div><p class="story">&#x27;A dispatcher on a twenty-minute call,&#x27; said the Old Mechanic, &#x27;and forty cards sitting in the tray. That&#x27;s blocking.&#x27;</p></div><div class="scene"><h3>The surprise</h3><p>Blocking is anything that ties up your task: heavy CPU, a device with no async interface. His example: five tasks that each <code>std::thread::sleep</code> for 0 to 2 s, joined. 'Even though we are in a multithreaded runtime, your whole program runs in serial.' His explanation: the task runs on the thread that drives Tokio, and pausing it pauses the runtime. The cure: Tokio's own <code>tokio::time::sleep(..).await</code>.</p><div class="lbl">THE COURSE CODE (tokio_blocking)</div><div class="code">async fn hello_delay(task: u64, time: u64) {
+    println!(&quot;Task {task} has started&quot;);
+    std::thread::sleep(Duration::from_millis(time));
+    //tokio::time::sleep(Duration::from_millis(time)).await;
+    println!(&quot;Task {task} is done.&quot;);
+}
+
+#[tokio::main]
+async fn main() {
+    let mut futures = Vec::new();
+    for i in 0..5 {
+        futures.push(hello_delay(i, 500 * i));
+    }
+    futures::future::join_all(futures).await;
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Course version: 5.05 s, start-done-start-done. With the commented-out <code>tokio::time::sleep</code>: 2.05 s. One more try: keep <code>std::thread::sleep</code> but give each task its own <code>tokio::spawn</code>:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">      0 ms  Task 0 has started
+      0 ms  Task 3 has started
+      0 ms  Task 4 has started
+      0 ms  Task 0 is done.
+      0 ms  Task 1 has started
+      0 ms  Task 2 has started
+    500 ms  Task 1 is done.
+   1000 ms  Task 2 is done.
+   1500 ms  Task 3 is done.
+   2000 ms  Task 4 is done.
+  (whole run 2.05 s)</div><p class="small" style="margin:0.5mm 0 0 0;">All five start at 0 ms; 2.05 s in all. The serial run came from <code>join_all</code>, which polls all five inside one task: a blocking call stops its own worker thread and every task on it. On the multi-thread runtime the other workers carry on; on a current_thread runtime it is the whole desk.</p></div><div class="scene"><h3>spawn_blocking: send it to the workshop</h3><p><code>spawn_blocking</code> has the shape of spawning a thread and runs on one; you await it and your task sleeps until the answer comes. The pool size is set at start (Tokio uses some of it for its own file work, so not too small). The job must be big enough to deserve a thread. His prime counter is 'the slowest way I could come up with':</p><div class="lbl">THE COURSE CODE (tokio_spawn_blocking)</div><div class="code">fn is_prime(n: u32) -&gt; bool {
+    (2 ..= n/2).all(|i| n % i != 0 )
+}
+
+async fn slow_counter() -&gt; usize {
+    spawn_blocking(move || {
+        (2 .. 100_000).filter(|&amp;x| is_prime(x)).count()
+    }).await.unwrap()
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  Still alive!
+  Still alive!
+  9592
+  (whole run 1.4 s)</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Counted in 1.4 s, so 'Still alive!' only 2 times. Without <code>spawn_blocking</code>, the count straight in the async function, on a current_thread runtime:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  9592
+  (whole run 1.4 s)</div><p class="small" style="margin:0.5mm 0 0 0;">The ticker never printed once: it was spawned, but the only thread was busy counting until the end.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The PLC equivalent is a WHILE loop in the cyclic task: the scan stops, the watchdog fires. The PLC answer is the same as Tokio's: move the long job to a background task and read its done bit.</p></div><div class="chap"><div class="num">The Desk · Chapter 5</div><h1>The tube between desks</h1><div class="video">webinar 7.3.1, video 37:00-44:30 · slides 25-28</div><p class="story">Along the ceiling ran the pneumatic tube. A capsule dropped into the tray at the desk with a thump. &#x27;Nobody walks across the shop,&#x27; said the Old Mechanic. &#x27;They send it down the tube.&#x27;</p></div><div class="scene"><h3>mpsc, bounded</h3><p><code>tokio::sync::mpsc</code> mirrors the standard library's channel: many senders, one receiver, send an enum with as much data as you like. (<code>broadcast</code> has many receivers: 'not amazing results of late'.) The difference: you must give a maximum length. 'Nothing in Tokio by default is unbounded'; bound your thread channels too. <code>rx.recv().await</code> sleeps until a message comes: practically no CPU, less than an idle thread. Like Go's channels, except you never close them: drop does it. Two channels, one <code>select!</code>: an event funnel.</p><div class="lbl">THE COURSE CODE (tokio_multi_channels)</div><div class="code">async fn receiver(
+    mut rx: tokio::sync::mpsc::Receiver&lt;Message&gt;,
+    mut rx2: tokio::sync::mpsc::Receiver&lt;Message&gt;
+) 
+{
+    loop {
+        tokio::select! {
+            Some(Message::Tick(n)) = rx.recv() =&gt; println!(&quot;Received message {n}&quot;),
+            Some(Message::Tick(n)) = rx2.recv() =&gt; println!(&quot;Received message {n}&quot;),
+        }
+    }
+}
+
+#[tokio::main]
+async fn main() {
+    let (tx, rx) = tokio::sync::mpsc::channel::&lt;Message&gt;(100);
+    let (tx2, rx2) = tokio::sync::mpsc::channel::&lt;Message&gt;(100);
+    tokio::spawn(sender(tx, 1));
+    tokio::spawn(sender(tx2, 2));
+    receiver(rx, rx2).await;
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  Received message 1
+  Received message 2
+  Received message 2
+  Received message 1
+  Received message 1
+  Received message 2
+  Received message 2
+  Received message 1
+  (still running after 3.5 s; stopped by the runner)</div></div><div class="scene"><h3>From a thread into the runtime</h3><p>A system thread can't <code>.await</code>. Give it <code>Handle::current()</code> and a cloned sender; it calls <code>handle.spawn</code> to put a small task into the running runtime, no new <code>block_on</code>. The pattern: threads crunch numbers, a runtime (maybe one core) keeps the network fast, results come back down the tube. 'Not peanut butter or chocolate: you can have both.'</p><div class="lbl">THE COURSE CODE (thread_to_tokio)</div><div class="code">#[tokio::main]
+async fn main() {
+    let (tx, mut rx) = tokio::sync::mpsc::channel::&lt;u32&gt;(100);
+    let handle = tokio::runtime::Handle::current();
+
+    std::thread::spawn(move || {
+        let mut n = 0;
+        loop {
+            std::thread::sleep(Duration::from_secs(1));
+            let my_tx = tx.clone();
+            handle.spawn(async move {
+                my_tx.send(n).await.unwrap();
+            });
+            n += 1;
+        }
+    });
+
+    while let Some(n) = rx.recv().await {
+        println!(&quot;Received {n} from the system thread&quot;);
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  Received 0 from the system thread
+  Received 1 from the system thread
+  Received 2 from the system thread
+  (still running after 3.5 s; stopped by the runner)</div></div><div class="scene"><h3>On the PLC panel</h3><p>The tube is a mailbox between tasks with a fixed size, the way a PLC FIFO has a fixed number of entries. A full mailbox makes the sender wait instead of losing an order.</p></div><div class="chap"><div class="num">The Desk · Chapter 6</div><h1>The conveyor</h1><div class="video">webinar 7.3.1, video 44:30-48:30 · slides 29-32</div><p class="story">&#x27;A box of a thousand bolts tipped on the desk,&#x27; said the Old Mechanic, &#x27;or a conveyor that brings one when you reach for it?&#x27;</p></div><div class="scene"><h3>Streams: iterators that wait</h3><p>An iterator runs to the end without yielding; someone else's long iterator blocks your desk. A stream is an iterator whose <code>next()</code> is awaited: you give way at every item, and a pipeline runs at the speed of its slowest stage, idle while paused. You write <code>poll_next</code> instead of <code>next</code>.</p><div class="lbl">THE COURSE CODE (tokio_streams)</div><div class="code">impl tokio_stream::Stream for MyStream {
+    type Item = u32;
+
+    fn poll_next(
+        mut self: std::pin::Pin&lt;&amp;mut Self&gt;,
+        _cx: &amp;mut std::task::Context&lt;&#x27;_&gt;
+    ) -&gt; std::task::Poll&lt;Option&lt;Self::Item&gt;&gt; {
+        self.counter += 1;
+        // Pretend there&#x27;s some work here
+        for _ in 0..1000 {
+        }
+        if self.counter &lt; 100 {
+            std::task::Poll::Ready(Some(self.counter))
+        } else {
+            std::task::Poll::Ready(None)
+        }
+    }
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">With a yielding ticker beside it: 99 dots from the stream, 163 T from the ticker, mixed.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  ....T....T.TT.TT.TT.TT.T.TT.T.TT.TT.TT.T.TT.TT.T.T.TT.TT.T.TT.T.TT.TT.T.TT.TT.T.TT.TT.TT.T.TT.TT.TT.TT.TT.T.TT.TT.TT...TT.TT.TT.T.TT.TT.TT.TT.T.TT.TT.</div></div><div class="scene"><h3>A stream as a generator</h3><p>A stream needn't read anything: each <code>poll_next</code> can make the next value. His roguelike pre-made random numbers in a stream and a thread topped the list up: CPU use went way down. 'The generator syntax has been in nightly for quite a while.' His <code>Doubler</code> is such a stream: it starts at 1, doubles on every <code>poll_next</code> and returns <code>None</code> past <code>u32::MAX / 2</code>.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The doubler prints 30 numbers, 2 to 1,073,741,824. And Rust's own generators, on stable rustc 1.96.0:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c4_gen.rs   (rustc 1.96.0 (ac68faa20 2026-05-25))
+error[E0658]: gen blocks are experimental
+ --&gt; c4_gen.rs:3:19
+3 |     let numbers = gen {
+  |                   ^^^</div><p class="small" style="margin:0.5mm 0 0 0;">Still nightly-only, two and a half years later.</p></div><div class="scene"><h3>A file as a stream</h3><p>Tokio's helpers turn any reader into a stream: <code>File::open</code>, <code>BufReader</code>, <code>.lines()</code>. Three readers of War and Peace on one thread: 'chunks of War and Peace coming by on each of the tasks; they never block each other'.</p><div class="lbl">THE COURSE CODE (tokio_stream_file)</div><div class="code">async fn async_line_count(n: u32, filename: String) -&gt; anyhow::Result&lt;()&gt; {
+    use tokio::io::AsyncBufReadExt;
+    use tokio::io::BufReader;
+    use tokio::fs::File;
+
+    println!(&quot;Reading {filename}...&quot;);
+
+    let file = File::open(filename).await?;
+    let reader = BufReader::new(file);
+    let mut lines = reader.lines(); // Create a stream of lines
+    while let Some(line) = lines.next_line().await? {
+        println!(&quot;{n}: {line}&quot;);
+    }
+    Ok(())
+}
+
+#[tokio::main(flavor=&quot;current_thread&quot;)]
+async fn main() {
+    let _ = tokio::join!(
+        tokio::spawn(async_line_count(1, &quot;warandpeace.txt&quot;.to_string())),
+        tokio::spawn(async_line_count(2, &quot;warandpeace.txt&quot;.to_string())),
+        tokio::spawn(async_line_count(3, &quot;warandpeace.txt&quot;.to_string())),
+    );
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">198,168 lines in 0.3 s (66,055, per reader), the readers took turns 1,231 times. First blocks: 3 x844, 2 x844, 1 x844, 3 x154, 2 x154, 1 x154, 3 x155, 2 x155.</p><p class="small" style="margin:0.5mm 0 0 0;">Not a line each: a reader gives way only when it must wait for the next chunk of the file (about 8 KB). Which reader started first changed between runs.</p></div><div class="scene"><h3>On the PLC panel</h3><p>A conveyor is a FIFO read one entry per scan: the line never waits for the whole batch, and the slowest station sets the pace.</p></div><div class="chap"><div class="num">The Desk · Chapter 7</div><h1>The logbook and the stopwatch</h1><div class="video">webinar 7.3.1, video 48:30-58:00 · slides 33-38</div><p class="story">Every card got a line in the logbook, some a stopwatch. &#x27;The book tells you where a job waited.&#x27;</p></div><div class="scene"><h3>tracing</h3><p><code>tracing</code> is now the standard way to log: libraries emit, the program installs one subscriber (console, files, databases). The defaults are good ('pick sane defaults: the Rust way'). The <code>json</code> feature turns every line into one JSON object for a log reader.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  &lt;time&gt;  INFO ThreadId(01) tracing_log\src\main.rs:22: Starting up
+  &lt;time&gt;  WARN ThreadId(01) tracing_log\src\main.rs:23: Are you sure this is a good idea?
+  &lt;time&gt; ERROR ThreadId(01) tracing_log\src\main.rs:24: This is an error!</div></div><div class="scene"><h3>Spans: a stopwatch on a function</h3><p><code>#[tracing::instrument]</code> on a function, span events switched on: a line when it is entered, and at close its busy and idle time (<code>.with_span_events(FmtSpan::ENTER | FmtSpan::CLOSE)</code> on the subscriber). 'A miniature benchmark built right in', async-aware. (Prove improvements with Criterion.)</p><div class="lbl">THE COURSE CODE (tracing_spans)</div><div class="code">#[tracing::instrument]
+async fn hello() {
+    println!(&quot;Hello World&quot;);
+    tokio::time::sleep(tokio::time::Duration::from_secs(1)).await;
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  &lt;time&gt;  INFO ThreadId(01) hello: tracing_spans\src\main.rs:3: enter
+  Hello World
+  &lt;time&gt;  INFO ThreadId(01) hello: tracing_spans\src\main.rs:3: enter
+  &lt;time&gt;  INFO ThreadId(01) hello: tracing_spans\src\main.rs:3: enter
+  &lt;time&gt;  INFO ThreadId(01) hello: tracing_spans\src\main.rs:3: close time.busy=183µs time.idle=1.00s</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Three 'enter' lines for one call: a span is entered every time the task is polled (start, the timer, the finish). At close: busy 183µs, idle 1.00s: the second of sleep is idle, not work.</p></div><div class="scene"><h3>tokio-console and OpenTelemetry</h3><p>tokio-console: an htop for tasks with a latency histogram; not quite baked (not run: console-subscriber is not on this PC). tracing-opentelemetry: the whole cluster's spans in one dashboard (Book 25: Jaeger).</p></div><div class="scene"><h3>On the PLC panel</h3><p>The logbook is the PLC event log; the span is the cycle-time monitor on one function block, which shows the time the block worked and the time it waited.</p></div><div class="chap"><div class="num">The Desk · Chapter 8</div><h1>Bolted to the bench</h1><div class="video">webinar 7.3.1, video 58:00-65:00 · slides 39-44</div><p class="story">&#x27;A job that another job holds on to,&#x27; said the Old Mechanic, tightening the vice, &#x27;must not wander off down the shop while it&#x27;s held.&#x27;</p></div><div class="scene"><h3>Why pin</h3><p>'The topic people like least.' Rust forbids using memory after it moved or was freed; async can feel loose: a stream reading another stream must be sure the first is still where it was. Pinning says: this stays at this address until unpinned, mostly through <code>Box::pin</code>. You meet it in three places: a stream on a stream, <code>select!</code> on futures kept in variables, and recursion.</p></div><div class="scene"><h3>Pinning and select (slide 41, from the Tokio examples)</h3><div class="lbl">TYPED FROM THE SLIDE (a print added in each arm)</div><div class="code">use tokio::{pin, select};
+
+async fn my_async_fn() {
+    // async logic here
+}
+
+#[tokio::main]
+async fn main() {
+    pin! {
+        let future1 = my_async_fn();
+        let future2 = my_async_fn();
+    }
+
+    select! {
+        _ = &amp;mut future1 =&gt; println!(&quot;future1 answered first&quot;),
+        _ = &amp;mut future2 =&gt; println!(&quot;future2 answered first&quot;),
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  future1 answered first</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The same code with the <code>pin!</code> block taken away:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo build   (slide 41 without pin!)
+error[E0277]: `{async fn body of my_async_fn()}` cannot be unpinned
+  --&gt; main.rs:13:5
+ 4 |   async fn my_async_fn() {
+   |                         - within this `impl Future&lt;Output = ()&gt;`
+...
+13 | /     select! {
+14 | |         _ = &amp;mut future1 =&gt; println!(&quot;future1 answered first&quot;),
+15 | |         _ = &amp;mut future2 =&gt; println!(&quot;future2 answered first&quot;),
+16 | |     }
+   | |     ^
+   | |     |
+   | |_____within `impl Future&lt;Output = ()&gt;`, the trait `Unpin` is not implemented for `{async fn body of my_async_fn()}`
+   |       required by a bound introduced by this call
+   = note: consider using the `pin!` macro
+           consider using `Box::pin` if you need to access the pinned value outside of the current scope</div><p class="small" style="margin:0.5mm 0 0 0;">'The error messages are much better now: a lot of the time it tells you that you need to pin.' Today's does, in its note.</p></div><div class="scene"><h3>Recursion (slide 42)</h3><p>An async function that awaits itself 'won't compile'; in 2023 the error pointed you to the <code>async_recursion</code> crate, and its macro fixed it.</p><div class="lbl">TYPED FROM THE SLIDE (c2_fib.rs)</div><div class="code">async fn fib(n : u32) -&gt; u32 {
+   match n {
+       0 | 1 =&gt; 1,
+       _ =&gt; fib(n-1).await + fib(n-2).await
+   }
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Today's compiler:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c2_fib.rs   (rustc 1.96.0 (ac68faa20 2026-05-25))
+error[E0733]: recursion in an async fn requires boxing
+ --&gt; c2_fib.rs:2:1
+2 | async fn fib(n : u32) -&gt; u32 {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5 |        _ =&gt; fib(n-1).await + fib(n-2).await
+  |             -------------- recursive call here
+  = note: a recursive `async fn` call must introduce indirection such as `Box::pin` to avoid an infinitely sized future</div><p class="small" style="margin:0.5mm 0 0 0;">No crate named: since Rust 1.77 boxing the inner calls is enough, <code>Box::pin(fib(n-1)).await + Box::pin(fib(n-2)).await</code>: fib(20) = 10946 in 1.1 ms.</p></div><div class="scene"><h3>A stream adapter</h3><p>A stream that reads a stream and changes each item in flight, still self-paced. His <code>ToUpper</code> wraps a stream of file lines; <code>pin_project_lite</code> and <code>#[pin]</code> replace 'gnarly code you'll never remember' with 'simpler code you'll still look up every time'.</p><div class="lbl">THE COURSE CODE (stream_adapt)</div><div class="code">pin_project! {
+    struct ToUpper {
+        #[pin]
+        stream: tokio_stream::wrappers::LinesStream&lt;BufReader&lt;tokio::fs::File&gt;&gt;,
+    }
+}
+
+impl ToUpper {
+    fn new(stream: tokio_stream::wrappers::LinesStream&lt;BufReader&lt;tokio::fs::File&gt;&gt;) -&gt; Self {
+        Self { stream }
+    }
+}
+
+impl tokio_stream::Stream for ToUpper {
+    type Item = std::io::Result&lt;String&gt;;
+
+    fn poll_next(self: std::pin::Pin&lt;&amp;mut Self&gt;, cx: &amp;mut std::task::Context&lt;&#x27;_&gt;) -&gt; std::task::Poll&lt;Option&lt;Self::Item&gt;&gt; {
+        self.project().stream.poll_next(cx).map(|opt| {
+            opt.map(|res| {
+                res.map(|line| {
+                    line.to_uppercase() + &quot;\n&quot;
+                })
+            })
+        })
+    }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  [PACKAGE]
+  NAME = &quot;STREAM_ADAPT&quot;
+  VERSION = &quot;0.1.0&quot;
+  EDITION = &quot;2021&quot;</div></div><div class="scene"><h3>Async traits (slide 44)</h3><p>'Traits can't yet contain async functions': <code>trait MyTrait { async fn f() {} }</code> won't compile; the <code>async_trait</code> crate on trait and impl does the work; the working group 'should have it in stable relatively soon'.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">It came: async fn in traits is stable since Rust 1.75 (December 2023). The slide's trait builds as it stands:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c1_mytrait.rs   (rustc 1.96.0 (ac68faa20 2026-05-25))
+  (it builds)</div><div class="lbl">WRITTEN (the slide&#x27;s Advertisement, no crate)</div><div class="code">trait Advertisement {
+    async fn run(&amp;self);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  render fullscreen
+  join the mailing list!
+  join the mailing list!
+  join the mailing list!
+  join the mailing list!
+  hide for now</div><p class="small" style="margin:0.5mm 0 0 0;">What is still missing: a box of mixed advertisements.</p></div><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ rustc --edition 2024 c3_dyn_ads.rs   (rustc 1.96.0 (ac68faa20 2026-05-25))
+error[E0038]: the trait `Advertisement` is not dyn compatible
+  --&gt; c3_dyn_ads.rs:13:26
+13 |     let ads: Vec&lt;Box&lt;dyn Advertisement&gt;&gt; = vec![Box::new(Modal)];
+   |                          ^^^^^^^^^^^^^ `Advertisement` is not dyn compatible
+note: for a trait to be dyn compatible it needs to allow building a vtable
+      for more information, visit &lt;https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility&gt;
+  --&gt; c3_dyn_ads.rs:3:14
+ 2 | trait Advertisement {
+   |       ------------- this trait is not dyn compatible...
+ 3 |     async fn run(&amp;self);</div><p class="small">For <code>dyn</code> the <code>async_trait</code> crate (or a hand-written boxed future) is still the way.</p><div class="scene"><h3>On the PLC panel</h3><p>A function block instance has a fixed address: other blocks hold a reference to it, so the runtime never moves it. A pinned future is the same promise, made for one value.</p></div><div class="chap"><div class="num">The Desk · Chapter 9</div><h1>Questions from the chat</h1><div class="video">webinar 7.3.1, video 65:00-74:00</div><p class="story">The dispatcher pushed back the chair. &#x27;Questions?&#x27;</p></div><div class="scene"><h3>Tokio or async-std?</h3><p>Friendly competition, each pushing the other. async-std hoped to become the standard library's async; both are fast. Tokio went further for enterprise work (obsessive bug hunting, hyper, tower), Axum and Actix sit on it, and its documentation makes it the easier start.</p></div><div class="scene"><h3>Android, and closing a channel</h3><p>He has not targeted Android; Rust works well there, like C++ as a library inside the APK. Go closes a channel so receivers know it is over; in Rust, when every sender is dropped, <code>recv()</code> returns <code>None</code> and the <code>while let Some(..)</code> loop ends. Sometimes a 'going away' message is cleaner.</p></div><div class="scene"><h3>The class</h3><p>This hour was 'a teaser for module three' of Ultimate Rust Foundations: from Hello World to a multi-threaded async server in five days (Books 3-14 of this shelf).</p></div><div class="chap"><div class="num">End of the webinar</div><h1>What Arun keeps</h1><p class="story">'One dispatcher keeps forty jobs moving,' said the Old Mechanic, 'because she never waits for any of them.' The controller's network side is that desk: the HMI, the drives and the E-stop all talk at once, and the servo thread does the heavy, steady work behind the tube.</p></div><table class="t"><tr><th>rcnc stage S6 (the machine on the network)</th><th>From this hour</th></tr><tr><td>virtual drives as their own async process; the controller talks to them over TCP</td><td>1, 2</td></tr><tr><td><code>#[tokio::main]</code> for the network side; the servo thread stays a plain thread</td><td>2, 5</td></tr><tr><td><code>select!</code> on command, tick and E-stop: the first one wins, the others wait their turn</td><td>3, 5</td></tr><tr><td>nothing in the network task that blocks: file and CPU work through <code>spawn_blocking</code></td><td>4</td></tr><tr><td>the servo thread reports to the runtime through a bounded channel and <code>Handle::spawn</code></td><td>5</td></tr><tr><td>layer files read as streams, one line at a time</td><td>6</td></tr><tr><td>a <code>tracing</code> span per layer: busy and idle time of each layer in the log</td><td>7</td></tr><tr><td>a <code>trait Drive</code> with async fns: simulator and real drive behind one interface</td><td>8</td></tr></table><div class="wisdom">Never wait at the desk: tray the card, send the long call to the workshop, and let the tube carry the news.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the hour</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>preemptive / cooperative</td><td>the OS interrupts you / you give way at an await</td><td>1</td></tr><tr><td>task</td><td>a job card the runtime runs until it awaits</td><td>1</td></tr><tr><td>work stealing</td><td>an idle core takes jobs from a busy core's queue</td><td>1</td></tr><tr><td>runtime: executor, reactor</td><td>runs the tasks / reports which I/O is ready</td><td>2</td></tr><tr><td><code>Future</code></td><td>what an async fn returns: work not done yet</td><td>2</td></tr><tr><td><code>block_on</code></td><td>hand the first future to a runtime and wait</td><td>2</td></tr><tr><td><code>#[tokio::main]</code>, <code>current_thread</code></td><td>an async main; one thread instead of one per core</td><td>2, 3</td></tr><tr><td><code>.await</code></td><td>park this task until that future is done</td><td>3</td></tr><tr><td><code>join!</code>, <code>join_all</code>, <code>JoinSet</code></td><td>run several, wait for all</td><td>3</td></tr><tr><td><code>tokio::spawn</code></td><td>a detached task</td><td>3</td></tr><tr><td><code>yield_now</code></td><td>go to the back of the queue</td><td>3</td></tr><tr><td><code>select!</code></td><td>first to finish wins, the rest are cancelled</td><td>3, 5, 8</td></tr><tr><td>blocking</td><td>work that holds the thread: sleep, heavy loops</td><td>4</td></tr><tr><td><code>spawn_blocking</code></td><td>run it on Tokio's blocking thread pool</td><td>4</td></tr><tr><td><code>mpsc</code>, bounded, <code>broadcast</code></td><td>Tokio's channels; every queue has a limit</td><td>5</td></tr><tr><td><code>Handle::current</code>, <code>handle.spawn</code></td><td>reach a runtime from a plain thread</td><td>5</td></tr><tr><td>stream, <code>poll_next</code></td><td>an iterator whose next() is awaited</td><td>6</td></tr><tr><td>generator, <code>gen</code></td><td>a block that yields values; still nightly</td><td>6</td></tr><tr><td><code>tracing</code>, subscriber</td><td>emit events; one subscriber prints or stores them</td><td>7</td></tr><tr><td>span, <code>#[instrument]</code></td><td>a timed section: busy and idle</td><td>7</td></tr><tr><td>tokio-console, OpenTelemetry</td><td>a live task view; cluster-wide traces</td><td>7</td></tr><tr><td>pinning, <code>pin!</code>, <code>Box::pin</code></td><td>this value will not move</td><td>8</td></tr><tr><td><code>Unpin</code></td><td>safe to move even after polling; async fn bodies are not</td><td>8</td></tr><tr><td><code>pin_project_lite</code></td><td>pin a field of your own stream</td><td>8</td></tr><tr><td>async fn in traits, dyn compatible</td><td>stable since 1.75; not usable as <code>dyn</code></td><td>8</td></tr></table></body></html>

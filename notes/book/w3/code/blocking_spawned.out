@@ -1,0 +1,11 @@
+      0 ms  Task 0 has started
+      0 ms  Task 3 has started
+      0 ms  Task 4 has started
+      0 ms  Task 0 is done.
+      0 ms  Task 1 has started
+      0 ms  Task 2 has started
+    500 ms  Task 1 is done.
+   1000 ms  Task 2 is done.
+   1500 ms  Task 3 is done.
+   2000 ms  Task 4 is done.
+  (whole run 2.05 s)

@@ -1,0 +1,3 @@
+  <time>  INFO ThreadId(01) tracing_log\src\main.rs:22: Starting up
+  <time>  WARN ThreadId(01) tracing_log\src\main.rs:23: Are you sure this is a good idea?
+  <time> ERROR ThreadId(01) tracing_log\src\main.rs:24: This is an error!

@@ -1,0 +1,40 @@
+$ rustc --edition 2024 c4_gen.rs   (rustc 1.96.0 (ac68faa20 2026-05-25))
+error[E0658]: gen blocks are experimental
+ --> c4_gen.rs:3:19
+  |
+3 |     let numbers = gen {
+  |                   ^^^
+  |
+  = note: see issue #117078 <https://github.com/rust-lang/rust/issues/117078> for more information
+
+error[E0658]: yield syntax is experimental
+ --> c4_gen.rs:4:9
+  |
+4 |         yield 1;
+  |         ^^^^^^^
+  |
+  = note: see issue #43122 <https://github.com/rust-lang/rust/issues/43122> for more information
+
+error[E0658]: yield syntax is experimental
+ --> c4_gen.rs:5:9
+  |
+5 |         yield 2;
+  |         ^^^^^^^
+  |
+  = note: see issue #43122 <https://github.com/rust-lang/rust/issues/43122> for more information
+
+error[E0658]: yield syntax is experimental
+ --> c4_gen.rs:4:9
+  |
+4 |         yield 1;
+  |         ^^^^^^^
+  |
+  = note: see issue #43122 <https://github.com/rust-lang/rust/issues/43122> for more information
+
+error[E0658]: yield syntax is experimental
+ --> c4_gen.rs:5:9
+  |
+5 |         yield 2;
+  |         ^^^^^^^
+  |
+  = note: see issue #43122 <https://github.com/rust-lang/rust/issues/43122> for more information

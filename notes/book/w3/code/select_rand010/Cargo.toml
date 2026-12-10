@@ -1,0 +1,10 @@
+[package]
+name = "select_rand010"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rand = "0.10"
+tokio = { version = "1.29.1", features = ["full"] }
+
+[workspace]

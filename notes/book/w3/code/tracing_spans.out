@@ -1,0 +1,5 @@
+  <time>  INFO ThreadId(01) hello: tracing_spans\src\main.rs:3: enter
+  Hello World
+  <time>  INFO ThreadId(01) hello: tracing_spans\src\main.rs:3: enter
+  <time>  INFO ThreadId(01) hello: tracing_spans\src\main.rs:3: enter
+  <time>  INFO ThreadId(01) hello: tracing_spans\src\main.rs:3: close time.busy=183µs time.idle=1.00s

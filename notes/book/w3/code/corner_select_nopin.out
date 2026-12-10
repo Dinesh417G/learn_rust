@@ -1,0 +1,41 @@
+$ cargo build   (slide 41 without pin!)
+error[E0277]: `{async fn body of my_async_fn()}` cannot be unpinned
+  --> main.rs:13:5
+   |
+ 4 |   async fn my_async_fn() {
+   |                         - within this `impl Future<Output = ()>`
+...
+13 | /     select! {
+14 | |         _ = &mut future1 => println!("future1 answered first"),
+15 | |         _ = &mut future2 => println!("future2 answered first"),
+16 | |     }
+   | |     ^
+   | |     |
+   | |_____within `impl Future<Output = ()>`, the trait `Unpin` is not implemented for `{async fn body of my_async_fn()}`
+   |       required by a bound introduced by this call
+   |
+   = note: consider using the `pin!` macro
+           consider using `Box::pin` if you need to access the pinned value outside of the current scope
+note: required because it appears within the type `impl Future<Output = ()>`
+  --> main.rs:4:23
+   |
+ 4 | async fn my_async_fn() {
+   |                       ^
+   = note: required for `&mut impl Future<Output = ()>` to implement `Future`
+   = note: required for `&mut impl Future<Output = ()>` to implement `IntoFuture`
+   = note: this error originates in the macro `$crate::select` which comes from the expansion of the macro `select` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `{async fn body of my_async_fn()}` cannot be unpinned
+  --> main.rs:13:5
+   |
+ 4 |   async fn my_async_fn() {
+   |                         - within this `impl Future<Output = ()>`
+...
+13 | /     select! {
+14 | |         _ = &mut future1 => println!("future1 answered first"),
+15 | |         _ = &mut future2 => println!("future2 answered first"),
+16 | |     }
+   | |     ^
+   | |     |
+   | |_____within `impl Future<Output = ()>`, the trait `Unpin` is not implemented for `{async fn body of my_async_fn()}`
+   |       required by a bound introduced by this call

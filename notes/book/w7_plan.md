@@ -59,3 +59,19 @@ today's crates; each change shows as a "Today's road" box.
   100 MB Vec clone 9.8 ms; select! read the E-STOP after 0-2 of 1000 busy messages; 10,000 threads in 108 ms; a
   thread-less program shows 4 threads in Windows; println! 1.2 s vs one lock 0.78 s. NOT RUN: Go (not installed),
   oneshot crate (not cached; std channel used), crossbeam-skiplist (not cached). No ticks.
+- Book 30 DONE 2026-12-10: `books/30_webinar_async_dispatcher_desk.pdf` (22 p, The Dispatcher's Desk: runtime = the
+  dispatcher, future = a job card, await = the waiting tray, join!/select! = three phones at once, blocking = the long
+  phone call, spawn_blocking = send it to the workshop, mpsc = the pneumatic tube, stream = the conveyor, tracing = the
+  logbook and the stopwatch, pinning = bolted to the bench). Course repo `ardan/Ardan-1HourAsync` copied to
+  `notes/book/w3/code/ws` (19 programs unchanged + 8 under `today/`), slides 41/42/44 typed from the repo's slide PDF.
+  Real runs: ws_run.py parts road, start, join, blocking, chan, stream, trace, today (corners via rustc 1.96). Finds:
+  course builds clean on tokio 1.54.1; rand 0.10 breaks tokio_select (E0425 thread_rng); `double()` returns n*4
+  (Herbert: "two times"); block_on runs its future on the thread `main`, spawned tasks on the pool; 12 workers by
+  default; current_thread JoinSet results in order; thread::sleep version 5.05 s vs tokio sleep 2.05 s, and with a
+  tokio::spawn per task the thread::sleep version is parallel too (2.05 s): the serial run is join_all polling all in
+  one task; primes inline on current_thread: ticker never runs; War and Peace 3 x 66,055 lines in 0.3 s, readers swap
+  ~1,230 times in blocks of ~150 lines (one file chunk), not per line; a span enters once per poll (3 enters, busy
+  183 us, idle 1.00 s); slide 41 without pin! = E0277 "cannot be unpinned" with a pin! note; E0733 now says Box::pin
+  (no crate), fib(20) = 10946 with Box::pin; async fn in traits builds (stable 1.75), dyn of it = E0038; gen blocks
+  still E0658 on stable. Axum on the agenda but never shown. NOT RUN: tokio-console (console-subscriber not cached).
+  No ticks.

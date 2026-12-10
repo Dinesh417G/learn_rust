@@ -1,0 +1,17 @@
+$ rustc --edition 2024 c3_dyn_ads.rs   (rustc 1.96.0 (ac68faa20 2026-05-25))
+error[E0038]: the trait `Advertisement` is not dyn compatible
+  --> c3_dyn_ads.rs:13:26
+   |
+13 |     let ads: Vec<Box<dyn Advertisement>> = vec![Box::new(Modal)];
+   |                          ^^^^^^^^^^^^^ `Advertisement` is not dyn compatible
+   |
+note: for a trait to be dyn compatible it needs to allow building a vtable
+      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>
+  --> c3_dyn_ads.rs:3:14
+   |
+ 2 | trait Advertisement {
+   |       ------------- this trait is not dyn compatible...
+ 3 |     async fn run(&self);
+   |              ^^^ ...because method `run` is `async`
+   = help: consider moving `run` to another trait
+   = help: only type `Modal` implements `Advertisement`; consider using it directly instead.

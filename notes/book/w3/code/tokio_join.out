@@ -1,0 +1,103 @@
+#[tokio::main]  (multi-thread, the course's default), run 1:
+  Hello from async
+  (8, 12)
+  tick 0
+  [8, 12]
+  tick 1
+  tick 2
+  tick 3
+  tick 4
+  tick 5
+  Ok(0)
+  tick 6
+  Ok(12)
+  tick 7
+  Ok(4)
+  tick 8
+  Ok(20)
+  tick 9
+  Ok(16)
+  Ok(8)
+  Ok(32)
+  Ok(24)
+  Ok(28)
+  Ok(36)
+  Finished
+
+#[tokio::main]  (multi-thread, the course's default), run 2:
+  Hello from async
+  (8, 12)
+  tick 0
+  [8, 12]
+  tick 1
+  Ok(0)
+  tick 2
+  Ok(4)
+  Ok(24)
+  tick 3
+  Ok(16)
+  Ok(20)
+  tick 4
+  Ok(12)
+  tick 5
+  Ok(28)
+  Ok(32)
+  tick 6
+  Ok(8)
+  tick 7
+  tick 8
+  tick 9
+  Ok(36)
+  Finished
+
+#[tokio::main(flavor = "current_thread")], run 1:
+  Hello from async
+  (8, 12)
+  [8, 12]
+  tick 0
+  Ok(0)
+  Ok(4)
+  Ok(8)
+  Ok(12)
+  Ok(16)
+  Ok(20)
+  Ok(24)
+  Ok(28)
+  Ok(32)
+  Ok(36)
+  tick 1
+  tick 2
+  tick 3
+  tick 4
+  tick 5
+  tick 6
+  tick 7
+  tick 8
+  tick 9
+  Finished
+
+#[tokio::main(flavor = "current_thread")], run 2:
+  Hello from async
+  (8, 12)
+  [8, 12]
+  tick 0
+  Ok(0)
+  Ok(4)
+  Ok(8)
+  Ok(12)
+  Ok(16)
+  Ok(20)
+  Ok(24)
+  Ok(28)
+  Ok(32)
+  Ok(36)
+  tick 1
+  tick 2
+  tick 3
+  tick 4
+  tick 5
+  tick 6
+  tick 7
+  tick 8
+  tick 9
+  Finished

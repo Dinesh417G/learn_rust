@@ -1,0 +1,11 @@
+$ rustc --edition 2024 c2_fib.rs   (rustc 1.96.0 (ac68faa20 2026-05-25))
+error[E0733]: recursion in an async fn requires boxing
+ --> c2_fib.rs:2:1
+  |
+2 | async fn fib(n : u32) -> u32 {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5 |        _ => fib(n-1).await + fib(n-2).await
+  |             -------------- recursive call here
+  |
+  = note: a recursive `async fn` call must introduce indirection such as `Box::pin` to avoid an infinitely sized future

@@ -1,0 +1,9 @@
+$ rustc --edition 2024 c1_mytrait.rs   (rustc 1.96.0 (ac68faa20 2026-05-25))
+  (it builds)
+warning: trait `MyTrait` is never used
+ --> c1_mytrait.rs:2:7
+  |
+2 | trait MyTrait {
+  |       ^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default

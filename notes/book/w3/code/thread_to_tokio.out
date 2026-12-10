@@ -1,0 +1,4 @@
+  Received 0 from the system thread
+  Received 1 from the system thread
+  Received 2 from the system thread
+  (still running after 3.5 s; stopped by the runner)
