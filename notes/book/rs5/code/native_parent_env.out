@@ -1,0 +1,49 @@
+$ cargo build --release   (bookstore_today)
+(the deploy folder: the program and the static_html folder, nothing else)
+  deploy_bookstore.exe              7,523,328 bytes
+  static_html/admin/admin.html          4,924 bytes
+  static_html/admin/book-edit.html      2,391 bytes
+  static_html/admin/index.html          2,330 bytes
+  static_html/book.html                 1,983 bytes
+  static_html/index.html                1,609 bytes
+
+$ ./deploy_bookstore   (in the deploy folder, nothing set)
+  [ 0.10 s] 2026-12-10T10:47:38.373182Z  INFO deploy_bookstore: Listening on 0.0.0.0:3001
+  (stopped by the runner after 10 s: the program had not ended)
+
+$ APP_LISTEN_ADDRESS=127.0.0.1 APP_LISTEN_PORT=3001 APP_STATIC_CONTENT=static_html AUTH_DB_FILENAME=auth.db BOOKSTORE_DB_FILENAME=bookstore.db ./deploy_bookstore
+  > GET /api/v1/books
+    200 [{"id":1,"title":"Hands-on Rust","author":"Wolverson, Herbert"},{"id":2,"title":"Rust Brain Teasers","author":"Wolverson, Herbert"},{"id":3,"title":"The Rust Programming Language","author":"Klabnik, Steve"},{"id":4,"title":"Programming Rust","author":"Blandy, Jim"},{"id":5,"title":"Rust in Action","author":"McNamara, Tim"}]
+  > POST /api/v1/auth/login   body {"username": "admin", "password": "wrong"}
+    200 {"Failure":{"reason":"Invalid username or password"}}
+  > POST /api/v1/auth/login   body {"username": "admin", "password": "admin"}
+    200 {"Success":{"token":"22455ab5-ab84-4a88-a683-d38550b52421"}}
+  > GET /api/v1/auth/users
+    401 invalid header
+  > GET /api/v1/auth/users   Token: 22455ab5-ab84-4a88-a683-d38550b52421
+    200 [{"id":1,"username":"admin","password":"admin"}]
+  > GET /api/v1/auth/users   Token: nonsense
+    401 invalid header
+  
+  (the book desk asks the auth desk for every token it is shown:)
+  > POST /api/v1/books/add   body {"id": 0, "title": "Rust as a Service", "author": "Ardan Labs"}
+    401 invalid header
+  > POST /api/v1/books/add   Token: nonsense   body {"id": 0, "title": "The Settings Binder", "author": "anyone"}
+    200 
+  > GET /api/v1/books/6
+    200 {"id":6,"title":"The Settings Binder","author":"anyone"}
+  
+  (the address the book desk asks: http://localhost:<port>/api/auth/is_token_valid/<token>)
+  > GET /api/auth/is_token_valid/nonsense      404
+  > GET /api/auth/is_token_valid/<real token>  404
+  > GET /api/v1/auth/is_token_valid/<real token>  200   (the address the auth desk really has)
+  > GET /api/v1/auth/is_token_valid/nonsense      401
+(answering 0.30 s after start; memory in use 11,500 KB)
+  (the server prints:)
+    [ 0.01 s] 2026-12-10T10:47:48.569640Z  INFO deploy_bookstore: Listening on 127.0.0.1:3001
+    [ 0.67 s] 2026-12-10T10:47:49.233788Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+
+(the deploy folder afterwards)
+  auth.db                              24,576 bytes
+  bookstore.db                         20,480 bytes
+  deploy_bookstore.exe              7,523,328 bytes

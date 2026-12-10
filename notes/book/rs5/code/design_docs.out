@@ -1,0 +1,18 @@
+$ cargo check   (#![warn(missing_docs)] on top of main.rs, the program as it is)
+  missing documentation for the crate        src\main.rs:1:1                #![warn(missing_docs)]
+
+$ cargo check --lib   (the auth desk as a library: src/lib.rs = the doc line + `pub mod auth;`)
+  missing documentation for a module         src\lib.rs:3:1                 pub mod auth;
+  missing documentation for a module         src\auth\mod.rs:4:1            pub mod auth_layers;
+  missing documentation for a function       src\auth\mod.rs:9:1            pub async fn setup_service() -> Result<Router> {
+  missing documentation for a struct         src\auth\auth_layers.rs:7:1    pub struct ValidUser(pub i32);
+  missing documentation for a function       src\auth\auth_layers.rs:9:1    pub async fn require_token(
+  missing documentation for a function       src\auth\auth_layers.rs:46:1   pub async fn require_remote_token(
+
+$ cargo check --lib   (the same, with `pub(crate) mod auth_layers;`)
+  missing documentation for a module         src\lib.rs:3:1                 pub mod auth;
+  missing documentation for a function       src\auth\mod.rs:9:1            pub async fn setup_service() -> Result<Router> {
+  (other warnings:)
+  field `0` is never read
+  struct `ListenPort` is never constructed
+  function `require_remote_token` is never used

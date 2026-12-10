@@ -1,0 +1,38 @@
+$ cargo run -p ws_json   (left running)
+$ cargo run -p ws_client --bin points
+  [ 0.11 s] reply      1: {"x":0.0,"y":0.0}
+  [ 0.11 s] reply      2: {"x":0.0009999499,"y":0.000009999832}
+  [ 0.11 s] reply      3: {"x":0.0019995999,"y":0.00003999733}
+  [12.32 s] reply 200000: {"x":-181.34686,"y":-84.72668}
+  [12.32 s] 200000 points in 12213 ms = 16.38 points/ms
+  [12.32 s] sent 3600000 bytes of questions, received 5865733 bytes of points
+  [12.32 s] after Quit: Err(Protocol(ResetWithoutClosingHandshake))
+  (the server prints:)
+    (nothing)
+
+$ cargo run --release -p ws_json   (left running)
+$ cargo run --release -p ws_client --bin points
+  [ 0.03 s] reply      1: {"x":0.0,"y":0.0}
+  [ 0.03 s] reply      2: {"x":0.0009999499,"y":0.000009999832}
+  [ 0.03 s] reply      3: {"x":0.0019995999,"y":0.00003999733}
+  [ 5.70 s] reply 200000: {"x":-181.34686,"y":-84.72668}
+  [ 5.70 s] 200000 points in 5667 ms = 35.29 points/ms
+  [ 5.70 s] sent 3600000 bytes of questions, received 5865733 bytes of points
+  [ 5.70 s] after Quit: Err(Protocol(ResetWithoutClosingHandshake))
+  (the server prints:)
+    (nothing)
+
+$ cargo run --release -p ws_client --bin badjson   (two wrong questions)
+  [ 0.03 s] sending "NextPoint"
+  [ 0.03 s]   reply: Text(Utf8Bytes(b"{\"x\":0.0,\"y\":0.0}"))
+  [ 0.03 s] sending NextPoint
+  [ 0.03 s]   error: WebSocket protocol error: Connection reset without closing handshake
+  (meanwhile the server prints:)
+    [ 6.27 s] 
+    [ 6.27 s] thread 'tokio-rt-worker' (16060) panicked at ws_json\src\main.rs:46:55:
+    [ 6.27 s] called `Result::unwrap()` on an `Err` value: Error("expected value", line: 1, column: 1)
+    [ 6.27 s] note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+(is the server still up after that?)
+$ curl -i http://127.0.0.1:3001/
+  HTTP/1.1 200 OK

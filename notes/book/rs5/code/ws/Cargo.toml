@@ -1,0 +1,3 @@
+[workspace]
+members = ["ws_echo", "course_client", "ws_client", "ws_json", "nofeature", "loadtest"]
+resolver = "3"

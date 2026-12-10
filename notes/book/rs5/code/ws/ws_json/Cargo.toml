@@ -1,0 +1,11 @@
+# The course's wss/ws_json on today's axum (0.8.9, feature ws)
+[package]
+name = "ws_json"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = { version = "0.8.9", features = ["ws"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.54.1", features = ["full"] }

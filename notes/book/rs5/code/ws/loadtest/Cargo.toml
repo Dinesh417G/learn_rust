@@ -1,0 +1,9 @@
+# Not in the course: a small load generator, standing in for the oha run at the end of 8.3
+[package]
+name = "loadtest"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false }
+tokio = { version = "1.54.1", features = ["full"] }

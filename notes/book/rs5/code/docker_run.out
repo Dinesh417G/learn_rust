@@ -1,0 +1,78 @@
+$ docker compose up -d
+  Volume bookstore_db Creating
+  Network bookstore_default Creating
+  Volume bookstore_db Created
+  Network bookstore_default Created
+  Container bookstore-server-1 Creating
+  Container bookstore-server-1 Created
+  Container bookstore-server-1 Starting
+  Container bookstore-server-1 Started
+(answering 0.4 s after `up`)
+  > GET /api/v1/books
+    200 [{"id":1,"title":"Hands-on Rust","author":"Wolverson, Herbert"},{"id":2,"title":"Rust Brain Teasers","author":"Wolverson, Herbert"},{"id":3,"title":"The Rust Programming Language","author":"Klabnik, Steve"},{"id":4,"title":"Programming Rust","author":"Blandy, Jim"},{"id":5,"title":"Rust in Action","author":"McNamara, Tim"}]
+  > POST /api/v1/auth/login   body {"username": "admin", "password": "wrong"}
+    200 {"Failure":{"reason":"Invalid username or password"}}
+  > POST /api/v1/auth/login   body {"username": "admin", "password": "admin"}
+    200 {"Success":{"token":"55abc91e-af47-4a78-95b3-50d963820094"}}
+  > GET /api/v1/auth/users
+    401 invalid header
+  > GET /api/v1/auth/users   Token: 55abc91e-af47-4a78-95b3-50d963820094
+    200 [{"id":1,"username":"admin","password":"admin"}]
+  > GET /api/v1/auth/users   Token: nonsense
+    401 invalid header
+  
+  (the book desk asks the auth desk for every token it is shown:)
+  > POST /api/v1/books/add   body {"id": 0, "title": "Rust as a Service", "author": "Ardan Labs"}
+    401 invalid header
+  > POST /api/v1/books/add   Token: nonsense   body {"id": 0, "title": "The Settings Binder", "author": "anyone"}
+    200 
+  > GET /api/v1/books
+    200 (6 books; the last one: {"id": 6, "title": "The Settings Binder", "author": "anyone"})
+  
+  (the address the book desk asks: http://localhost:<port>/api/auth/is_token_valid/<token>)
+  > GET /api/auth/is_token_valid/nonsense      404
+  > GET /api/auth/is_token_valid/<real token>  404
+  > GET /api/v1/auth/is_token_valid/<real token>  200   (the address the auth desk really has)
+  > GET /api/v1/auth/is_token_valid/nonsense      401
+
+$ docker stats --no-stream
+  bookstore-server-1  CPU 0.00%  memory 2.141MiB / 15.18GiB
+
+$ loadtest http://127.0.0.1:3002/ 1000 5
+  1000 connections, 5.0 s: 88042 answers, 0 errors, 17448 requests/s
+  latency: fastest 0.69 ms, median 52.97 ms, 99% under 139.06 ms, slowest 304.08 ms
+$ loadtest http://127.0.0.1:3002/api/v1/books 1000 5
+  1000 connections, 5.1 s: 53944 answers, 0 errors, 10674 requests/s
+  latency: fastest 52.49 ms, median 88.74 ms, 99% under 157.02 ms, slowest 193.99 ms
+$ docker stats --no-stream   (after the load)
+  bookstore-server-1  CPU 0.00%  memory 12.6MiB / 15.18GiB
+
+(one call at a time, 20 of each, the runner's clock:)
+  GET /api/v1/auth/users with a token   (auth desk checks it in its own database)     2.62 ms a call
+  POST /api/v1/books/add with a token   (book desk phones http://localhost first)     7.47 ms a call
+
+$ docker compose logs
+  server-1  | 2026-12-10T11:35:25.632751Z  INFO deploy_bookstore: Listening on 0.0.0.0:3002
+  server-1  | 2026-12-10T11:35:25.668733Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+  server-1  | 2026-12-10T11:35:40.227795Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+  (... 19 more lines like the last one)
+
+$ docker compose exec server ls -l /db /bin/server
+  -rwxr-xr-x    1 root     root      17165016 Dec 10 11:00 /bin/server
+  
+  /db:
+  total 44
+  -rw-r--r--    1 appuser  appuser      24576 Dec 10 11:35 auth.db
+  -rw-r--r--    1 appuser  appuser      20480 Dec 10 11:35 bookstore.db
+
+$ docker compose down
+  Container bookstore-server-1 Stopping
+  Container bookstore-server-1 Stopped
+  Container bookstore-server-1 Removing
+  Container bookstore-server-1 Removed
+  Network bookstore_default Removing
+  Network bookstore_default Removed
+$ docker compose up -d   (again: a new container, the same volume)
+  > GET /api/v1/books
+    200 (26 books; the last one: {"id": 26, "title": "Hop test", "author": "runner"})
+$ docker compose down

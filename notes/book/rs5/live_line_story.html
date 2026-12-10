@@ -1,0 +1,344 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Live Line and the Shipping Container - Rust as a Service, lessons 7.0-10.0</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; }</style><div class="cover"><h1>The Live Line and the Shipping Container</h1><h2>Arun&#x27;s last week of the service class: a phone line that stays open, a building packed up and shipped two ways, and the plans for how departments share one building (Rust as a Service: WebSockets, native and Docker deployment, service design, wrap-up)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="40" width="170" height="80" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="105.0" y="75.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the browser</text><text x="105.0" y="94.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">json.html</text><line x1="190" y1="70" x2="300" y2="70" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="245.0" y="64.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">ask: NextPoint</text><line x1="300" y1="95" x2="190" y2="95" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="245.0" y="89.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">a point</text><rect x="300" y="40" width="170" height="80" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="385.0" y="65.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the live line</text><text x="385.0" y="84.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">ws://.../ws</text><text x="385.0" y="103.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">one connection</text><rect x="520" y="20" width="160" height="120" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="600.0" y="56.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the building</text><text x="600.0" y="75.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">auth desk</text><text x="600.0" y="94.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">book desk</text><text x="600.0" y="113.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">front window</text><line x1="470" y1="80" x2="520" y2="80" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><rect x="40" y="175" width="260" height="90" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="170.0" y="205.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">moved in natively</text><text x="170.0" y="224.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">one exe, 7,523,328 bytes</text><text x="170.0" y="243.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">+ static_html</text><rect x="380" y="175" width="280" height="90" rx="6" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="520.0" y="205.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the shipping container</text><text x="520.0" y="224.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">image 34.9MB</text><text x="520.0" y="243.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Rust 1.75 on Alpine</text><text x="350" y="292" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">keep the line open, then ship the whole building</text></svg><p class="small">Black and white, for printing. Every box marked real run came from this PC.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The last of five books for Herbert Wolverson's Rust as a Service. The building has its counters, its back office, its logbook, its settings and its radio. This week it gets a live line to the browser, it is shipped to a new home twice (as it is, and in a container), and Herbert shows how its departments are laid out so a team can grow it. The videos used axum 0.7, tokio-tungstenite 0.21, config 0.13 and sqlx 0.7; this PC runs axum 0.8.9, tokio-tungstenite 0.29, config 0.15 and sqlx 0.8.6 natively, and the course's own Docker file with Rust 1.75, exactly as in the video. Every 'Today's road' box is something the runs showed that the video did not.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>the live line</td><td>a WebSocket: <code>WebSocketUpgrade</code>, <code>on_upgrade</code></td><td>a fixed connection to the panel</td></tr><tr><td>asking for a direct line</td><td>the HTTP upgrade: 101 Switching Protocols</td><td>the bus master's connect request</td></tr><tr><td>the caller from another building</td><td><code>tokio_tungstenite::connect_async</code></td><td>a second PLC on the network</td></tr><tr><td>the order form on the line</td><td>JSON <code>enum Request</code> over the socket</td><td>a telegram with a command byte</td></tr><tr><td>moving in natively</td><td><code>cargo build --release</code> + copy exe and files</td><td>downloading to the real controller</td></tr><tr><td>the shipping container</td><td>a Docker image: two-stage Dockerfile</td><td>a pre-wired cabinet on a pallet</td></tr><tr><td>the bill of lading</td><td><code>compose.yaml</code>: ports, environment, volumes</td><td>the cabinet's wiring list</td></tr><tr><td>the locker that stays</td><td>a Docker volume <code>db:/db</code></td><td>retain memory that survives a restart</td></tr><tr><td>a department of the building</td><td>a service module with <code>setup_service()</code></td><td>a function block per station</td></tr><tr><td>the reception desk</td><td><code>main.rs</code>: config, routers, one listener</td><td>the main task calling every FB</td></tr><tr><td>the door between departments</td><td><code>pub</code>, <code>pub(crate)</code>, private</td><td>VAR_INPUT vs VAR inside an FB</td></tr></table><div class="chap"><div class="num">The Live Line · Chapter 1</div><h1>The direct line</h1><div class="video">text 6.7.1 Web Sockets · video 6.7.2 Minimal Echo Server (8:52)</div><p class="story">&#x27;REST is the counter: you ask, you get an answer, you leave,&#x27; said Herbert. &#x27;gRPC is the radio. A raw TCP socket is the copper wire you wired yourself in Foundations. Today: the line in between.&#x27;</p></div><div class="scene"><h3>A line that stays open</h3><p>A WebSocket is like a TCP connection: you connect, and both ends send whenever they like. Unlike TCP, the browser's JavaScript can open one, and it carries whole messages, not bytes: no size field to write, no half message to glue together. 'A message arrives whole, or not at all.' For streaming lots of data to a browser it is often far more efficient than REST; between services gRPC is often easier. Axum has it built in, behind a feature flag: <code>cargo add axum -F ws</code>.</p></div><div class="scene"><h3>The echo server</h3><p>Two routes: <code>/</code> hands out a small page (<code>include_str!</code> bakes echo.html into the program), <code>/ws</code> is the line. <code>ws_handler</code> gets a new kind of extractor, <code>WebSocketUpgrade</code>: the request asking for the line. <code>on_upgrade</code> says yes and names the function that will talk on it. That function runs as its own task, one per caller, mostly waiting: 100 callers, 100 tasks, and Tokio handles thousands.</p><div class="lbl">WRITTEN (ws_echo/src/main.rs, the course&#x27;s code, unchanged)</div><div class="code">#[tokio::main]
+async fn main() {
+    let app = Router::new()
+        .route(&quot;/ws&quot;, get(ws_handler))
+        .route(&quot;/&quot;, get(site));
+
+        let listener = tokio::net::TcpListener::bind(&quot;127.0.0.1:3001&quot;)
+        .await
+        .unwrap();
+    axum::serve(listener, app).await.unwrap();
+}
+
+async fn site() -&gt; Html&lt;&amp;&#x27;static str&gt; {
+    const BODY: &amp;str = include_str!(&quot;echo.html&quot;);
+    Html(BODY)
+}
+
+async fn ws_handler(ws: WebSocketUpgrade) -&gt; impl IntoResponse {
+    ws.on_upgrade(move |sock| handle_socket(sock))
+}
+
+async fn handle_socket(mut socket: WebSocket) {
+    while let Some(Ok(msg)) = socket.recv().await {
+        println!(&quot;Got message: {}&quot;, msg.to_text().unwrap());
+        socket.send(msg).await.unwrap();
+    }
+}</div></div><div class="mentor"><b>The Old Mechanic:</b> socket.recv() is a stream: Some(Ok(msg)) means &#x27;still connected, and no error&#x27;. Print it, send it straight back. That&#x27;s the whole echo.</div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The 'small dance' of the upgrade, seen with curl. A plain request for <code>/ws</code> is refused; with the four upgrade headers the server switches protocols:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ curl -i http://127.0.0.1:3001/ws
+  HTTP/1.1 400 Bad Request
+  content-type: text/plain; charset=utf-8
+  content-length: 43
+  date: Thu, 10 Dec 2026 10:45:56 GMT
+  Connection header did not include &#x27;upgrade&#x27;
+$ curl -i --max-time 1 -H &#x27;Connection: Upgrade&#x27; -H &#x27;Upgrade: websocket&#x27; -H &#x27;Sec-WebSocket-Version: 13&#x27; -H &#x27;Se...
+  HTTP/1.1 101 Switching Protocols
+  connection: upgrade
+  upgrade: websocket
+  sec-websocket-accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+  date: Thu, 10 Dec 2026 10:45:56 GMT</div><p class="small" style="margin:0.5mm 0 0 0;">The accept value is the client's key hashed with a fixed string from the WebSocket standard: proof that this server really speaks WebSocket. Leave the feature flag out and nothing of this exists:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo build -p nofeature   (ws_echo with axum added as `cargo add axum`, no -F ws)
+error[E0432]: unresolved imports `axum::extract::ws`, `axum::extract::WebSocketUpgrade`
+  --&gt; main.rs:2:15
+ 2 |     extract::{ws::WebSocket, WebSocketUpgrade},
+   |               ^^             ^^^^^^^^^^^^^^^^ no `WebSocketUpgrade` in `extract`
+   |               |
+   |               could not find `ws` in `extract`</div></p></div><div class="scene"><h3>The page, and the error at the reload</h3><p>echo.html opens <code>new WebSocket(&quot;ws://localhost:3001/ws&quot;)</code>, prints open, message, close and error to the console, and sends the text box on Send. Herbert typed hello world and got it straight back. Then he reloaded the page, and the server printed 'Got message:' with nothing after it, and an error: the browser had said goodbye, and the echo tried to send that goodbye back on a line that was already closed.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The robot did the same without a browser: a client that sends Hello and then says goodbye properly:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  [ 0.12 s] Received: Hello
+  [ 0.12 s] Saying goodbye (Close)
+  [ 0.12 s] After goodbye, error: WebSocket protocol error: Connection reset without closing handshake
+  [ 0.12 s] Stream ended
+  (meanwhile the server prints:)
+    [ 5.90 s] Got message: Hello
+    [ 5.90 s] Got message:
+    [ 5.90 s] 
+    [ 5.90 s] thread &#x27;tokio-rt-worker&#x27; (2072) panicked at ws_echo\src\main.rs:32:32:
+    [ 5.90 s] called `Result::unwrap()` on an `Err` value: Error { inner: Protocol(SendAfterClosing) }
+    [ 5.90 s] note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</div><p class="small" style="margin:0.5mm 0 0 0;">The goodbye is a Close message; <code>to_text()</code> of it is empty, so 'Got message:' prints nothing; sending it back fails with <code>SendAfterClosing</code>, and <code>unwrap()</code> panics that task. Herbert: 'Tokio cleans it up, nothing leaked, just a pointless error message.' The server kept serving. Clippy adds one more remark: <code>move |sock| handle_socket(sock)</code> is a closure that only calls a function; pass <code>handle_socket</code> itself.</p></div><div class="scene"><h3>On the PLC panel</h3><p>REST is the operator walking to the panel for every reading. The WebSocket is the HMI's fixed connection: set up once, then values flow both ways for as long as it stands. And when the HMI unplugs, the PLC must not try to answer into the empty socket.</p></div><div class="chap"><div class="num">The Live Line · Chapter 2</div><h1>A caller from another building</h1><div class="video">video 6.7.3 A native WS client (3:11)</div><p class="story">&#x27;Not every caller is a browser,&#x27; said Herbert. &#x27;Sometimes one service talks to another over a WebSocket. Leave the echo server running.&#x27;</p></div><div class="scene"><h3>Tungstenite on the client side</h3><p>Axum uses a library called tungstenite for its sockets; <code>tokio-tungstenite</code> also has a client. <code>futures-util</code> brings the stream helpers (<code>SinkExt</code> to send, <code>StreamExt</code> to read). <code>connect_async</code> takes a <code>ws://</code> address (<code>wss://</code> for the encrypted kind) and returns the stream plus the upgrade's response, which nobody needs here.</p><div class="lbl">WRITTEN (ws_client/src/main.rs: the course&#x27;s code plus one .into())</div><div class="code">use futures_util::{SinkExt, StreamExt};
+use tokio_tungstenite::tungstenite::Message;
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let (mut ws_stream, _) = tokio_tungstenite::connect_async(&quot;ws://localhost:3001/ws&quot;).await?;
+    let message = Message::Text(&quot;Hello&quot;.to_string().into());
+    ws_stream.send(message).await?;
+
+    while let Some(msg) = ws_stream.next().await {
+        let msg = msg?;
+        println!(&quot;Received: {}&quot;, msg);
+    }
+
+    Ok(())
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">On today's tokio-tungstenite the course line does not compile:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo build -p course_client   (the course&#x27;s ws_client, unchanged, on tokio-tungstenite 0.29)
+error[E0308]: mismatched types
+   --&gt; main.rs:7:33
+  7 |     let message = Message::Text(&quot;Hello&quot;.to_string());
+    |                   ------------- ^^^^^^^^^^^^^^^^^^^ expected `Utf8Bytes`, found `String`
+    |                   |</div><p class="small" style="margin:0.5mm 0 0 0;">A text message now holds <code>Utf8Bytes</code>, text that is already checked to be UTF-8 and cheap to share; <code>.into()</code> turns the String into it. Then the run. The course client asks for <code>localhost</code>; the robot timed it against the same client asking for 127.0.0.1:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  [ 2.14 s] Received: Hello
+  (stopped by the runner after 4 s: the program had not ended)
+
+(the polite client, 127.0.0.1:)
+  [ 0.12 s] Received: Hello</div><p class="small" style="margin:0.5mm 0 0 0;">2.14 s against 0.12 s. On Windows <code>localhost</code> is tried as ::1 first; the server listens on 127.0.0.1 only, and Windows takes about two seconds to give up on ::1. And the course client never ends on its own (Herbert: Ctrl-C): the robot stopped it after four seconds.</p></div><div class="scene"><h3>On the PLC panel</h3><p>Two PLCs talking over a fixed connection: the second one dials the first by its address. Dial a name that resolves to the wrong address first, and every reconnect after a power cycle waits for the timeout.</p></div><div class="chap"><div class="num">The Live Line · Chapter 3</div><h1>The order form on the line</h1><div class="video">video 6.7.4 JSON (7:12)</div><p class="story">&#x27;Plain text is often enough,&#x27; said Herbert. &#x27;But usually you want structured data, and the browser speaks JSON. And I love sending enums on a protocol.&#x27;</p></div><div class="scene"><h3>A request enum and a point</h3><p>The server knows two orders, <code>NextPoint</code> and <code>Quit</code>, and answers with a <code>Point</code>. Each order arrives as text, <code>serde_json::from_str</code> turns it into the enum, <code>match</code> does the work: a spiral, cos and sin of <code>tick</code> growing outwards.</p><div class="lbl">WRITTEN (ws_json/src/main.rs, lines 21-31)</div><div class="code">#[derive(Serialize, Deserialize)]
+enum Request {
+    NextPoint,
+    Quit
+}
+
+#[derive(Serialize, Deserialize)]
+struct Point {
+    x: f32,
+    y: f32,
+}</div><div class="lbl">WRITTEN (main.rs, lines 42-66)</div><div class="code">async fn handle_socket(mut socket: WebSocket) {
+    let mut tick = 0.0f32;
+    while let Some(Ok(msg)) = socket.recv().await {
+        let text = msg.to_text().unwrap();
+        let req: Request = serde_json::from_str(text).unwrap();
+        match req {
+            Request::NextPoint =&gt; {
+                let response = Point {
+                    x: tick.cos() * (tick / 10.0),
+                    y: tick.sin() * (tick / 10.0),
+                };
+                let response = serde_json::to_string(&amp;response).unwrap();
+                socket.send(response.into()).await.unwrap();
+
+                tick += 0.01;
+                if tick &gt; 4_000.0 {
+                    tick = 0.0;
+                }
+            }
+            Request::Quit =&gt; {
+                break;
+            }
+        }
+    }
+}</div></div><div class="mentor"><b>The Old Mechanic:</b> handle_socket runs once per caller, for as long as the line stands. So a plain local variable is that caller&#x27;s own state: tick here, or &#x27;who is this, and did they log in&#x27;. Check the badge once at the start and keep it; no layers on every message.</div><div class="scene"><h3>The page draws one pixel per question</h3><p>json.html sends <code>{ NextPoint: null }</code> when the line opens, draws each point it gets (shifted to the middle of a 600 x 600 canvas, the red cycling), and asks again, 200,000 times; then it shows the time and sends Quit. Herbert ran it in release mode: 'every one of these pixels is a network request', and not one new connection.</p></div><figure style="margin:1.5mm 0; text-align:center;"><img src="code/browser_json.png" style="width:40%; border:1.5px solid #000; filter: grayscale(1);"><figcaption class="small">The canvas after 200,000 points in Chrome: 58351 ms, 3.43 points/ms (real run, printed in grey).</figcaption></figure><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The same page in Chrome on this PC, against the release server:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --release -p ws_json   (then http://localhost:3001/ opened in Chrome)
+  (the page&#x27;s counter line:) Iterations: 200000 Time: 58351 Speed: 3.43 points/ms</div><p class="small" style="margin:0.5mm 0 0 0;">And a Rust client doing the page's job (no drawing), debug and release builds:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  [ 0.11 s] reply      2: {&quot;x&quot;:0.0009999499,&quot;y&quot;:0.000009999832}
+  [12.32 s] 200000 points in 12213 ms = 16.38 points/ms
+  [12.32 s] after Quit: Err(Protocol(ResetWithoutClosingHandshake))
+  [ 0.03 s] reply      2: {&quot;x&quot;:0.0009999499,&quot;y&quot;:0.000009999832}
+  [ 5.70 s] 200000 points in 5667 ms = 35.29 points/ms
+  [ 5.70 s] after Quit: Err(Protocol(ResetWithoutClosingHandshake))</div><p class="small" style="margin:0.5mm 0 0 0;">3,600,000 bytes of questions and 5,865,733 bytes of points went over one connection. After Quit the client gets <code>ResetWithoutClosingHandshake</code>: the <code>break</code> drops the socket without a goodbye, Herbert's 'on close' at the client. serde also takes the bare string <code>&quot;NextPoint&quot;</code>; a non-JSON <code>NextPoint</code> panics that caller's task (<code>expected value</code>) and the line drops, while the server keeps serving everyone else.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The enum is the command byte of a telegram: 1 = next value, 2 = stop. Every PLC programmer has written that CASE. And the per-connection variable is the instance data of a function block: one instance per caller, its own memory.</p></div><div class="chap"><div class="num">The Live Line · Chapter 4</div><h1>Where should the building stand?</h1><div class="video">video 6.8.1 Service Deployment (5:52)</div><p class="story">&#x27;No two companies deploy the same way,&#x27; said Herbert. &#x27;I&#x27;ve yet to see two Kubernetes setups that are exactly the same. And if you picked Rust for speed, one size fits all isn&#x27;t even good.&#x27;</p></div><svg viewBox="0 0 700 210" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="30" width="150" height="150" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="85.0" y="81.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">bare metal</text><text x="85.0" y="100.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">your program</text><text x="85.0" y="119.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">on the OS</text><text x="85.0" y="138.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">fastest</text><rect x="180" y="30" width="150" height="150" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="255.0" y="81.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">a VM</text><text x="255.0" y="100.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">rented space</text><text x="255.0" y="119.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">CPU, RAM quotas</text><text x="255.0" y="138.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">small overhead</text><rect x="350" y="30" width="150" height="150" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="425.0" y="81.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Docker</text><text x="425.0" y="100.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">a container</text><text x="425.0" y="119.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">on Linux</text><text x="425.0" y="138.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">low overhead</text><rect x="520" y="30" width="170" height="150" rx="6" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="7,5"/><text x="605.0" y="81.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Docker in a VM</text><text x="605.0" y="100.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">two layers</text><text x="605.0" y="119.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">every system call</text><text x="605.0" y="138.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">passed through twice</text><text x="350" y="205" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">each step to the right: easier to manage, a little further from the hardware</text></svg><div class="scene"><h3>Four places to stand</h3><p>Straight on the operating system: without question the fastest (short of writing your own OS: "possible, not recommended"). Herbert's packet-inspecting services handled 40 Gbit/s on bare metal and struggled to get much above 12 on a virtual system. But you buy or rent the hardware. A VM (DigitalOcean, Amazon): a contained virtual space with guaranteed CPU and RAM, probably shared with others; modern VM overhead is small. Docker straight on a Linux machine: low overhead. Docker inside a VM, what he sees most: two layers of indirection, and with millions of calls 'what you're hosting on can make a huge performance difference'.</p></div><div class="mentor"><b>The Old Mechanic:</b> Rust often comes in to fix one performance problem. Then ask how much hardware that speed is worth. For two customers, start a VM and scale later; no giant Kubernetes cluster. As everything in IT: a trade-off, no silver bullet.</div><div class="scene"><h3>On the PLC panel</h3><p>The same choice as a soft PLC: a dedicated IPC with a real-time kernel, or a virtual machine on the plant's server. The VM is easier to back up and move; the IPC is the one that holds a 1 ms cycle.</p></div><div class="chap"><div class="num">The Live Line · Chapter 5</div><h1>The bookstore</h1><div class="video">video 6.8.2 Build a Test Service &amp; Native Host Deployment (9:17), first half</div><p class="story">&#x27;To talk about deployment you need something to deploy,&#x27; said Herbert. &#x27;So I built a bookstore. Use it as a template.&#x27;</p></div><div class="scene"><h3>A building with departments</h3><p>One program, two departments: <code>auth</code> (users, logins, tokens) and <code>bookstore</code> (the books), each a folder module with its own configuration and its own SQLite database (a new type tells the two pools apart), each with a secure part behind a token layer, and a folder <code>static_html</code> of HTML and JavaScript as the shop window. A <code>.env</code> mocks the variables for testing; the admin login is 'the wonderful admin admin'. main stays tiny:</p><div class="lbl">WRITTEN (main.rs, as it runs today: one line changed, see below)</div><div class="code">#[tokio::main]
+async fn main() -&gt; Result&lt;()&gt; {
+    tracing_subscriber::fmt::init();
+    let service_settings = service_config::ServiceConfig::load()?;
+    let auth_router = auth::setup_service().await?;
+    let books_router = bookstore::setup_service(service_settings.listen_port.clone()).await?;
+
+    // Listen address from configuration
+    let listen_address = format!(
+        &quot;{}:{}&quot;,
+        service_settings.listen_address, service_settings.listen_port
+    );
+    let listener = tokio::net::TcpListener::bind(&amp;listen_address).await?;
+    tracing::info!(&quot;Listening on {}&quot;, listen_address);
+
+    // The default web server
+    let static_content = ServiceBuilder::new()
+        .layer(CorsLayer::very_permissive())
+        .service(ServeDir::new(&amp;service_settings.static_content));
+
+    // Build the master router
+    let master_router = axum::Router::new()
+        .layer(CorsLayer::very_permissive())
+        .nest(&quot;/api/v1/auth&quot;, auth_router)
+        .nest(&quot;/api/v1/books&quot;, books_router)
+        .layer(Extension(service_settings))
+        .fallback_service(static_content);
+
+    // Launch Axum
+    axum::serve(listener, master_router).await?;
+
+    Ok(())
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Moved onto today's crates the course code compiles without a single change. Then it stops at start-up, three times, one panic each; the robot put the course's lines back one at a time:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run   (the course&#x27;s routes, /:id)
+  [ 0.29 s] thread &#x27;main&#x27; (3184) panicked at src\auth\mod.rs:18:10:
+  [ 0.29 s] Path segments must not start with `:`. For capture groups, use `{capture}`. If you meant to literally m...
+$ cargo run   (routes fixed; auth still nests its secure routes at &quot;/&quot;)
+  [ 0.28 s] thread &#x27;main&#x27; (12904) panicked at src\auth\mod.rs:30:10:
+  [ 0.28 s] Nesting at the root is no longer supported. Use merge instead.
+$ cargo run   (auth fixed; main still nests the web pages at &quot;/&quot;)
+  [ 0.30 s] thread &#x27;main&#x27; (10112) panicked at src\main.rs:35:10:
+  [ 0.30 s] Nesting at the root is no longer supported. Use fallback_service instead.</div><p class="small" style="margin:0.5mm 0 0 0;">axum 0.8 writes path captures as <code>{id}</code> instead of <code>:id</code>, and nothing may be nested at the root any more: a router joins with <code>.merge</code>, the shop window becomes <code>.fallback_service</code>. None of it shows at compile time; the third one even waits until after 'Listening on'.</p></div><div class="scene"><h3>On the PLC panel</h3><p>A program that compiles clean and faults at the first scan: a renamed system variable, an address that moved. The only test is to start it.</p></div><div class="chap"><div class="num">The Live Line · Chapter 6</div><h1>Moving in, as it is</h1><div class="video">video 6.8.2 Build a Test Service &amp; Native Host Deployment (9:17), second half</div><p class="story">&#x27;Deploying natively is very easy,&#x27; said Herbert. &#x27;Build in release, copy one file and one folder, done.&#x27;</p></div><div class="scene"><h3>Three steps</h3><p><code>cargo build --release</code>: every optimization, no debug information, 'let it optimize, let it trim' (his build: 1 min 10 s; LTO can squeeze more). The executable is statically linked: no runtime, no libraries to install. Copy it and <code>static_html</code> to the server, tell it where the static content is (<code>APP_STATIC_CONTENT</code>), run. On Linux, a systemd file makes it a service in a couple of minutes.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Following the three steps to the letter on this PC:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">(the deploy folder: the program and the static_html folder, nothing else)
+  deploy_bookstore.exe              7,523,328 bytes
+  static_html/admin/admin.html          4,924 bytes
+  static_html/admin/book-edit.html      2,391 bytes
+  static_html/admin/index.html          2,330 bytes
+  static_html/book.html                 1,983 bytes
+  static_html/index.html                1,609 bytes
+$ ./deploy_bookstore   (in the deploy folder, nothing set)
+  [ 0.09 s] Error: missing configuration field &quot;listen_address&quot;
+  (exit code 1)</div><p class="small" style="margin:0.5mm 0 0 0;">The .env stayed behind, and with it every setting: <code>missing configuration field</code>. With the five variables set it runs, and the robot walked the API:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  &gt; POST /api/v1/auth/login   body {&quot;username&quot;: &quot;admin&quot;, &quot;password&quot;: &quot;admin&quot;}
+    200 {&quot;Success&quot;:{&quot;token&quot;:&quot;3889e198-46d1-4d44-b67a-0d31ef7a07b8&quot;}}
+  &gt; GET /api/v1/auth/users
+    401 invalid header
+  &gt; GET /api/v1/auth/users   Token: 3889e198-46d1-4d44-b67a-0d31ef7a07b8
+    200 [{&quot;id&quot;:1,&quot;username&quot;:&quot;admin&quot;,&quot;password&quot;:&quot;admin&quot;}]
+  &gt; GET /api/v1/auth/users   Token: nonsense
+    401 invalid header
+  (the book desk asks the auth desk for every token it is shown:)
+  &gt; POST /api/v1/books/add   body {&quot;id&quot;: 0, &quot;title&quot;: &quot;Rust as a Service&quot;, &quot;author&quot;: &quot;Ardan Labs&quot;}
+    401 invalid header
+  &gt; POST /api/v1/books/add   Token: nonsense   body {&quot;id&quot;: 0, &quot;title&quot;: &quot;The Settings Binder&quot;, &quot;author&quot;: &quot;anyone&quot;}
+    200 
+  &gt; GET /api/v1/books
+    200 (6 books; the last one: {&quot;id&quot;: 6, &quot;title&quot;: &quot;The Settings Binder&quot;, &quot;author&quot;: &quot;anyone&quot;})</div></p></div><div class="scene"><h3>Two faults the robot found</h3><p>The admin's user list hands out every password in plain text. And the book desk's lock lets anyone in: with <code>Token: nonsense</code> the book was stored. Its layer phones the auth desk, and here is why that never works:</p><div class="lbl">WRITTEN (auth_layers.rs, lines 60-69, the course&#x27;s code)</div><div class="code">        let url = format!(&quot;http://localhost:{}/api/auth/is_token_valid/{token}&quot;,
+                          listen_port.0);
+        let _body = reqwest::get(&amp;url)
+            .await.map_err(|_| (StatusCode::UNAUTHORIZED, &quot;Invalid token request&quot;.to_string()))?
+            .text()
+            .await.map_err(|_| (StatusCode::UNAUTHORIZED, &quot;Invalid token request&quot;.to_string()))?
+            ;
+        tracing::info!(&quot;Validated Token&quot;);
+
+        return Ok(next.run(req).await);</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  &gt; GET /api/auth/is_token_valid/nonsense      404
+  &gt; GET /api/auth/is_token_valid/&lt;real token&gt;  404
+  &gt; GET /api/v1/auth/is_token_valid/&lt;real token&gt;  200   (the address the auth desk really has)
+  &gt; GET /api/v1/auth/is_token_valid/nonsense      401</div><p>The auth desk lives under <code>/api/v1/auth</code>; the call goes to <code>/api/auth</code> and gets 404 for every token. And the answer goes into <code>_body</code> and is never read: only a token header that is missing, or that cannot be sent at all, is refused. A template, not a production lock.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The robot's first try was worse. Its deploy folder sat inside the project, and dotenvy, which looks in every folder above too, found the project's .env two floors up:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  [ 0.10 s] 2026-12-10T10:47:38.373182Z  INFO deploy_bookstore: Listening on 0.0.0.0:3001
+  (stopped by the runner after 10 s: the program had not ended)</div><p class="small" style="margin:0.5mm 0 0 0;">0.0.0.0 means every network card, and Windows raised its firewall dialog; it was closed with Cancel, so the door stayed shut. The run now deploys into a folder with no .env above it.</p></div><div class="scene"><h3>On the PLC panel</h3><p>Downloading to the real controller: the program alone is not the machine. The parameter file stays on the laptop unless you copy it, and a stray parameter file from the last project can quietly win.</p></div><div class="chap"><div class="num">The Live Line · Chapter 7</div><h1>The shipping container</h1><div class="video">video 6.8.3 Docker Deployment (7:54)</div><p class="story">&#x27;Docker has first-class Rust support,&#x27; said Herbert. &#x27;Type docker init, answer three questions, and you get a Dockerfile and a compose file. Then we change a few lines.&#x27;</p></div><div class="scene"><h3>Two stages: build, then ship</h3><p>The first stage downloads a whole Rust environment and builds the program; the second copies only the result into a small Alpine image. Herbert's additions to the second stage: a <code>/db</code> folder for the databases, and the shop window copied next to the server:</p><div class="lbl">WRITTEN (Dockerfile, the final stage, lines 65-89)</div><div class="code">FROM alpine:3.18 AS final
+
+# Create a non-privileged user that the app will run under.
+# See https://docs.docker.com/go/dockerfile-user-best-practices/
+ARG UID=10001
+RUN adduser \
+    --disabled-password \
+    --gecos &quot;&quot; \
+    --home &quot;/nonexistent&quot; \
+    --shell &quot;/sbin/nologin&quot; \
+    --no-create-home \
+    --uid &quot;${UID}&quot; \
+    appuser
+RUN mkdir -p /db &amp;&amp; chown -R appuser /db
+USER appuser
+
+# Copy the executable from the &quot;build&quot; stage.
+COPY --from=build /bin/server /bin/
+COPY static_html /bin/static_html
+
+# Expose the port that the application listens on.
+EXPOSE 3002
+
+# What the container should run when it is started.
+CMD [&quot;/bin/server&quot;]</div></div><div class="scene"><h3>The bill of lading</h3><p>compose.yaml adds what the program reads from its environment, and a volume so the databases survive a new container. Listen on 0.0.0.0: 'if you listen on localhost, you're listening on localhost inside the container and nothing from the outside is going to get to it'.</p><div class="lbl">WRITTEN (compose.yaml, lines 10-26)</div><div class="code">services:
+  server:
+    build:
+      context: .
+      target: final
+    ports:
+      - 3002:3002
+    environment:
+      - APP_LISTEN_ADDRESS=0.0.0.0
+      - APP_LISTEN_PORT=3002
+      - APP_STATIC_CONTENT=/bin/static_html
+      - AUTH_DB_FILENAME=/db/auth.db
+      - BOOKSTORE_DB_FILENAME=/db/bookstore.db
+    volumes:
+      - db:/db
+volumes:
+  db:</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">On this Windows PC the course's Dockerfile did not build at first:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ file Dockerfile
+  Dockerfile: Unicode text, UTF-8 text, with CRLF line terminators
+$ docker compose build   (exit code 1)
+  #19 [build 6/6] RUN --mount=type=bind,source=src,target=src     --mount=type=bind,source=Cargo.toml,target=Carg...
+  #19 0.240 /bin/sh: set: line 0: illegal option -
+  #19 ERROR: process &quot;/bin/sh -c set -e\r\nxx-cargo build --locked --release --target-dir ./target\r\ncp ./target...
+   &gt; [build 6/6] RUN --mount=type=bind,source=src,target=src     --mount=type=bind,source=Cargo.toml,target=Cargo...
+  0.240 /bin/sh: set: line 0: illegal option -</div><p class="small" style="margin:0.5mm 0 0 0;">Git (with <code>core.autocrlf=true</code>) had checked the file out with Windows line ends, and the build step's <code>set -e</code> reached Alpine's shell as <code>set -e\r</code>. With LF line ends it builds, exactly as in the video, Rust 1.75 and all:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ docker compose build   (109 s; whole log in docker_build_first.log, a few lines here)
+  #10 [build 1/6] FROM docker.io/library/rust:1.75.0-alpine@sha256:65aa0b28d02612a3811a7fd0c65b56e4ba766c35cef719...
+  #11 [xx 1/1] FROM docker.io/tonistiigi/xx:1.3.0@sha256:904fe94f236d36d65aeb5a2462f88f2c537b8360475f6342e7599194...
+  #16 [final 1/5] FROM docker.io/library/alpine:3.18@sha256:de0eb0b3f2a47ba1eb89389859a9bd88b28e82f5826b6969ad604...
+  #19 90.07    Compiling deploy_bookstore v0.1.0 (/app)
+  #19 105.9     Finished release [optimized] target(s) in 1m 45s
+  #22 exporting to image
+  #22 naming to docker.io/library/bookstore-server:latest done
+   Image bookstore-server Building 
+
+$ docker images
+  bookstore-server:latest  34.9MB</div></p></div><div class="mentor"><b>The Old Mechanic:</b> SSL? If axum does HTTPS itself you ship OpenSSL or use rustls. Most setups I see let a load balancer, nginx or similar, hold the certificates.</div><div class="scene"><h3>Up, and the volume</h3><p><code>docker compose up</code>: the container answered 0.4 s later, the same API, the same two faults. Herbert's Docker Desktop showed close to zero CPU and very little memory, and his oha run with a thousand connections on his MacBook stayed near 30% CPU with negligible RAM.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The robot's own load generator (1000 connections, 5 seconds, oha is not installed here), in Docker and natively:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ docker stats --no-stream
+  bookstore-server-1  CPU 0.00%  memory 2.141MiB / 15.18GiB
+$ loadtest http://127.0.0.1:3002/ 1000 5
+  1000 connections, 5.0 s: 88042 answers, 0 errors, 17448 requests/s
+  latency: fastest 0.69 ms, median 52.97 ms, 99% under 139.06 ms, slowest 304.08 ms
+$ loadtest http://127.0.0.1:3002/api/v1/books 1000 5
+  1000 connections, 5.1 s: 53944 answers, 0 errors, 10674 requests/s
+  latency: fastest 52.49 ms, median 88.74 ms, 99% under 157.02 ms, slowest 193.99 ms
+$ docker stats --no-stream   (after the load)
+  bookstore-server-1  CPU 0.00%  memory 12.6MiB / 15.18GiB
+$ docker compose up -d   (again: a new container, the same volume)
+  &gt; GET /api/v1/books
+    200 (26 books; the last one: {&quot;id&quot;: 26, &quot;title&quot;: &quot;Hop test&quot;, &quot;author&quot;: &quot;runner&quot;})</div><p class="small" style="margin:0.5mm 0 0 0;">Docker: 17,448 and 10,674 requests a second (the page, the book list from SQLite), no errors, memory 2.141MiB before and 12.6MiB after. Natively on Windows: 28,445 and 29,734 requests a second, 50 errors on the second run, about 11 MB before and 26 MB after. Docker Desktop's port forwarding costs here. The image is 34.9MB; the server inside it 17,165,016 bytes (Linux, musl, not stripped); the Windows exe 7,523,328 bytes. And after <code>down</code> and <code>up</code> a brand-new container still had all 26 books: the volume is the locker that stays.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The container is the pre-wired cabinet: built and tested in the workshop, shipped on a pallet, connected on site by its wiring list (compose). The retain memory (the volume) is not in the cabinet; it is the card you move over.</p></div><div class="chap"><div class="num">The Live Line · Chapter 8</div><h1>The company draws the plan</h1><div class="video">video 6.9.1 Service Design (5:08) · video 6.9.2 Understanding Your Company Architecture (9:54)</div><p class="story">&#x27;So far the nuts and bolts,&#x27; said Herbert. &#x27;Now design. Less code, more philosophy. And it starts with the company, not with the program.&#x27;</p></div><div class="scene"><h3>Why Rust at all?</h3><p>A service that mostly reads a database and formats some text isn't your bottleneck: use whatever language you like. Rust earns its place when you hit a pain point: too many resources, can't keep up, bad latency. Then small, fast services handling lots of transactions 'save the day', and Rust's safety keeps massively concurrent data in shape. A few hundred transactions a day: any language works, go with what you know.</p></div><div class="scene"><h3>Company architecture</h3><p>Program and company architecture are intertwined, and should be. Trouble starts with an architecture picked because 'you heard it's fantastic' on a company not set up for it. Microservices are often a political decision: teams own their part and work apart. The swing went to microservices, even nanoservices, and lately back to the modular monolith, which solves the same political problem: each team a chunk of one program; instrument it, and you see which chunk to break out when it is too slow. Asked when you need microservices, one of their inventors said: 'oh, you'll know'.</p></div><table class="t"><tr><th>Company</th><th>Needs</th><th>Goal</th></tr><tr><td>sole developer</td><td>keep it simple, avoid spaghetti; scale not the priority</td><td>modular monolith</td></tr><tr><td>small startup</td><td>low costs, move fast, telemetry to show growth</td><td>modular monolith</td></tr><tr><td>rapidly expanding</td><td>telemetry to find pain points, room for new developers</td><td>a modular monolith that can be divided</td></tr><tr><td>web scale</td><td>manageability, many teams working independently</td><td>readily divided services</td></tr></table><div class="mentor"><b>The Old Mechanic:</b> Be realistic. LibreQoS started on a $25 a month droplet; today about $31, data of some 10,000 customers, and the whole burn under $50 a month. Don&#x27;t front-load infrastructure debt and pray the revenue comes.</div><div class="scene"><h3>On the PLC panel</h3><p>Lay out the program the way the plant is run: one programmer per station means one function block per station. A line run by one person doesn't need a distributed system.</p></div><div class="chap"><div class="num">The Live Line · Chapter 9</div><h1>One department, one folder</h1><div class="video">video 6.9.3 Designing Individual Services (14:11)</div><p class="story">&#x27;A layout that has worked for me over and over again,&#x27; said Herbert. &#x27;Pick it up front and you save hours of refactoring. Though Rust makes refactoring easy anyway.&#x27;</p></div><svg viewBox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="10" y="10" width="300" height="170" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="160" y="34" font-size="14" text-anchor="middle" font-weight="bold" fill="#000">src/auth/   (one department)</text><text x="30" y="62" font-size="13" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">migrations/   the database&#x27;s history</text><text x="30" y="86" font-size="13" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">configuration.rs   AuthConfiguration</text><text x="30" y="110" font-size="13" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">db.rs   AuthDb(SqlitePool) + API</text><text x="30" y="134" font-size="13" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">web_service.rs   the handlers</text><text x="30" y="158" font-size="13" text-anchor="start" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">mod.rs   pub fn setup_service()</text><line x1="310" y1="95" x2="400" y2="95" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="355.0" y="89.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">a Router</text><rect x="400" y="40" width="290" height="110" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="545.0" y="80.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">main.rs: the reception desk</text><text x="545.0" y="99.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">listens, nests every Router,</text><text x="545.0" y="118.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">serves the shop window</text></svg><div class="scene"><h3>The pattern</h3><p>Each department is a module that could become its own crate tomorrow (<code>cargo new --lib</code>, fetched from git or a file server). Inside: the sqlx migrations (careful when they run by themselves: 'everybody's broken production at least once'), its own configuration, its database API, its web handlers, and a <code>mod.rs</code> that exposes <code>setup_service</code>. That file is the department's front door: document it well, and whatever is <code>pub</code> there, somebody will use.</p><div class="lbl">WRITTEN (auth/mod.rs, today&#x27;s version)</div><div class="code">pub async fn setup_service() -&gt; Result&lt;Router&gt; {
+    let config = configuration::AuthConfiguration::load()?;
+    let db_pool = db::get_connection_pool(&amp;config.db_filename).await?;
+
+    db::perform_migrations(db_pool.clone()).await?;
+
+    let secure_router = Router::new()
+        .layer(CorsLayer::very_permissive())
+        .route(&quot;/users&quot;, get(web_service::list_users))
+        .route(&quot;/users/{id}&quot;, get(web_service::get_user))
+        .route(&quot;/users/delete/{id}&quot;, get(web_service::delete_user))
+        .route(&quot;/users/add&quot;, post(web_service::add_user))
+        .route(&quot;/users/update/{id}&quot;, post(web_service::update_user))
+        .layer(Extension(config.clone()))
+        .layer(Extension(db_pool.clone()))
+        .route_layer(middleware::from_fn(auth_layers::require_token));
+
+    let router = Router::new()
+        .layer(CorsLayer::very_permissive())
+        .route(&quot;/login&quot;, post(web_service::do_login))
+        .route(&quot;/is_token_valid/{token}&quot;, get(web_service::is_token_valid))
+        .merge(secure_router)
+        .layer(Extension(config))
+        .layer(Extension(db_pool));
+
+    Ok(router)
+}</div></div><div class="mentor"><b>The Old Mechanic:</b> What isn&#x27;t here? No axum start, no listening. That belongs to whoever deploys the whole building, maybe on two ports. A strongly typed AuthConfiguration documents itself; a new-typed AuthDb means &#x27;please inject the auth database&#x27;, never a perfect query run on the wrong one.</div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Herbert's warning about calling your own department over the web, measured. The book desk's lock phones the auth desk on <code>localhost</code> for every token; the auth desk checks its own tokens in its own database:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">(one call at a time, 20 of each, the runner&#x27;s clock:)
+  GET /api/v1/auth/users with a token   (auth desk checks it in its own database)     3.70 ms a call
+  POST /api/v1/books/add with a token   (book desk phones http://localhost first)   310.71 ms a call
+
+(the same, in Docker)
+  GET /api/v1/auth/users with a token   (auth desk checks it in its own database)     2.62 ms a call
+  POST /api/v1/books/add with a token   (book desk phones http://localhost first)     7.47 ms a call</div><p class="small" style="margin:0.5mm 0 0 0;">Not 'a few microseconds': 311 ms a call on Windows, because reqwest tries ::1 first, nobody listens there, and it waits its 300 ms before trying 127.0.0.1. In the Linux container the refusal is instant: 7.5 ms against 2.6 ms. Inside one program, call the function.</p></div><div class="scene"><h3>On the PLC panel</h3><p>Each station's function block has its own parameters and its own data block, and the main task only calls the blocks. A block that asks another station over the network for something in the same CPU is the slowest call in the plant.</p></div><div class="chap"><div class="num">The Live Line · Chapter 10</div><h1>The reception desk</h1><div class="video">video 6.9.4 Combining Services into a Modular Monolith (3:42)</div><p class="story">&#x27;Each department stands alone,&#x27; said Herbert. &#x27;Now the top level: as simple as you can keep it.&#x27;</p></div><div class="scene"><h3>One call site</h3><p>The top level has its own small configuration (address, port, the shop window's folder), loaded the same way. main starts tracing, loads it, asks each department to set itself up (with no dependencies between them, a <code>join!</code> starts them together), builds the listener and the shop window (CORS, ServeDir; 'maybe I should have set up compression'), nests every router and launches axum. A gRPC part would be served from here too.</p></div><div class="mentor"><b>The Old Mechanic:</b> Departments are separated, the one coupling (the shared auth layer) is clearly labelled, the shop window is apart from the back office, and nobody depends on anybody&#x27;s innards. Nobody can come to rely on a bug of yours by calling straight into your code.</div><div class="scene"><h3>On the PLC panel</h3><p>The main program of a well-built PLC project: a list of FB calls, one per station, and nothing else. Anyone can find the station they are looking for.</p></div><div class="chap"><div class="num">The Live Line · Chapter 11</div><h1>The doors between departments</h1><div class="video">video 6.9.5 Service Exposure (3:42)</div><p class="story">&#x27;Exposure on two levels,&#x27; said Herbert. &#x27;What your code lets others call, and what your network lets the world call. Once the toothpaste has escaped the tube, it&#x27;s never going back in.&#x27;</p></div><div class="scene"><h3>Three doors</h3><p><code>pub</code>: anyone who can reach the module. <code>pub(crate)</code>: anyone inside this crate, nobody outside. Private (no keyword): this module only. One lazy <code>pub use my_module::*</code> and everything that was pub for internal use is the public API; twenty versions later you have CreateWindow, CreateWindowEx, CreateWindowEx2. And keep <code>#![warn(missing_docs)]</code> at the top of your lib.rs: every undocumented public item warns, so the ones you never meant to publish tell you.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">On the bookstore program: one warning, a program exports nothing. The auth desk as a library: six doors. With <code>pub(crate)</code> on its layers, four close, and the compiler names what nobody inside uses:</p><div class="lbl">THE MACHINE SAYS (real run; &#x27;missing documentation for&#x27; shortened to &#x27;no docs for&#x27;)</div><div class="out">$ cargo check  (#![warn(missing_docs)] on top of main.rs, the program as it is)
+  no docs for the crate  main.rs:1:1  #![warn(missing_docs)]
+
+$ cargo check --lib  (the auth desk as a library: src/lib.rs = the doc line + `pub mod auth;`)
+  no docs for a module  lib.rs:3:1  pub mod auth;
+  no docs for a module  auth\mod.rs:4:1  pub mod auth_layers;
+  no docs for a function  auth\mod.rs:9:1  pub async fn setup_service(..)
+  no docs for a struct  auth\auth_layers.rs:7:1  pub struct ValidUser(pub i32);
+  no docs for a function  auth\auth_layers.rs:9:1  pub async fn require_token(..)
+  no docs for a function  auth\auth_layers.rs:46:1  pub async fn require_remote_token(..)
+
+$ cargo check --lib  (the same, with `pub(crate) mod auth_layers;`)
+  no docs for a module  lib.rs:3:1  pub mod auth;
+  no docs for a function  auth\mod.rs:9:1  pub async fn setup_service(..)
+  (other warnings:)
+  field `0` is never read
+  struct `ListenPort` is never constructed
+  function `require_remote_token` is never used</div><p class="small" style="margin:0.5mm 0 0 0;"><code>ListenPort</code> and <code>require_remote_token</code> live in the auth department only for the bookstore: exactly the coupling Herbert said to label, now visible.</p></div><div class="scene"><h3>On the PLC panel</h3><p>VAR_INPUT and VAR_OUTPUT are the doors of a function block; VAR is the inside. If another station writes into your block's internal variable, you can never change that variable again.</p></div><div class="chap"><div class="num">The Live Line · Chapter 12</div><h1>When the building grows</h1><div class="video">video 6.9.6 Scaling Out (7:32) · video 6.10.1 Wrap Up (0:54)</div><p class="story">&#x27;Rust services are fast and small,&#x27; said Herbert. &#x27;In most cases you&#x27;ve got time. But when you scale out, three things bite: state, latency, accidental coupling. And the question that rages on Reddit every day.&#x27;</p></div><div class="scene"><h3>State</h3><p>The auth desk wouldn't scale as it is: all its data in one private SQLite file. Use a real database (or cluster) that every copy shares. A cache? Redis maybe, or just a little HashMap of valid tokens with expiry times: far faster than a network call. But if the load balancer sends the user to another copy next time, your cache misses. State is the biggest thing that decides how well a service scales; that is why people like stateless designs that pass a little state with each request.</p></div><div class="scene"><h3>Latency and coupling</h3><p>Split a busy service into three copies and its callers now go over the network: find a copy (a load balancer, DNS), ask, wait. Fine for async, but it adds up. Herbert met someone whose one call triggered 34 others before the answer could go back: Rust makes the processing fast, but the processing wasn't the problem. Telemetry shows the big picture; sometimes the fix is to un-modularize a little. Accidental coupling shows up when you scale: a utility everybody started using goes into shared code or a library; two services too tightly tied are merged, or rewritten.</p></div><div class="mentor"><b>The Old Mechanic:</b> Microservices, nanoservices, monoliths, modular monoliths? Read the near-infinite debates. It depends on what you have, what you need, your company and your network. I can&#x27;t answer it for everybody.</div><div class="scene"><h3>Wrap up</h3><p>The end of the class: the tools to slot Rust into a service architecture, whether through REST, gRPC or WebSockets, to a browser or business to business. 'Thank you for considering Rust.'</p></div><div class="scene"><h3>On the PLC panel</h3><p>A machine that grows to a line: retain data that lived in one PLC must move to a place every PLC can reach, and every extra hop between stations adds to the cycle. Draw the call chain on a napkin before you buy faster CPUs.</p></div><div class="chap"><div class="num">End of the fifth week</div><h1>What Arun keeps</h1><p class="story">The building has a live line to the browser, it moved into a new home twice, and its departments are laid out so a team can grow it. 'That's the class,' said Herbert. 'Now ship something.'</p></div><table class="t"><tr><th>rcnc, stage S8: the machine as a service</th><th>From this week</th></tr><tr><td>axis positions to the HMI over a WebSocket, one task per HMI, 127.0.0.1 or the HMI network only</td><td>1, 3</td></tr><tr><td>an <code>enum HmiRequest</code> (Jog, Home, StartBuild, Quit) as JSON on the line</td><td>3</td></tr><tr><td>the HMI's connection state (who, logged in) as a local variable of its task</td><td>3</td></tr><tr><td>routes as <code>{axis}</code>; start-up tested, not only compiled</td><td>5</td></tr><tr><td>a release build + its settings file, copied together; no .env in folders above</td><td>6</td></tr><tr><td>a Docker image next to the LinuxCNC sim: LF line ends, the job database on a volume</td><td>7</td></tr><tr><td>departments: motion, laser, job queue, each with setup_service and its own config</td><td>9, 10</td></tr><tr><td><code>#![warn(missing_docs)]</code> on the machine library; pub(crate) for everything internal</td><td>11</td></tr></table><div class="wisdom">Keep the line open while there is something to say, pack the building with its settings, and give every department a front door you are willing to keep for years.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the week</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>WebSocket</td><td>a message-oriented, two-way connection a browser can open</td><td>1</td></tr><tr><td><code>axum</code> feature <code>ws</code></td><td>turns on axum's WebSocket support</td><td>1</td></tr><tr><td><code>WebSocketUpgrade</code>, <code>on_upgrade</code></td><td>the request for a line; say yes, name the handler</td><td>1</td></tr><tr><td>101 Switching Protocols</td><td>the server's yes to the upgrade</td><td>1</td></tr><tr><td><code>Message::Text</code>, Close</td><td>a whole text message; the goodbye</td><td>1, 2</td></tr><tr><td><code>tokio-tungstenite</code>, <code>connect_async</code></td><td>the client side; <code>ws://</code> / <code>wss://</code></td><td>2</td></tr><tr><td><code>Utf8Bytes</code></td><td>checked UTF-8 text inside a message</td><td>2</td></tr><tr><td><code>SinkExt</code>, <code>StreamExt</code></td><td>send to and read from the line</td><td>2</td></tr><tr><td>per-connection state</td><td>local variables of the handler task</td><td>3</td></tr><tr><td>bare metal, VM, container</td><td>three places a service can stand</td><td>4</td></tr><tr><td><code>fallback_service</code>, <code>merge</code>, <code>{id}</code></td><td>axum 0.8: the root, joining routers, captures</td><td>5</td></tr><tr><td>statically linked</td><td>no libraries to install beside the exe</td><td>6</td></tr><tr><td><code>docker init</code>, two-stage Dockerfile</td><td>build in a Rust image, ship in a small one</td><td>7</td></tr><tr><td><code>compose.yaml</code>, <code>docker compose up</code></td><td>ports, environment and volumes, started together</td><td>7</td></tr><tr><td>volume</td><td>storage that outlives the container</td><td>7</td></tr><tr><td>CRLF / LF</td><td>Windows / Linux line ends; scripts in Linux need LF</td><td>7</td></tr><tr><td>modular monolith</td><td>one program, departments that could split</td><td>8, 10</td></tr><tr><td><code>setup_service()</code></td><td>a department sets itself up and returns its Router</td><td>9</td></tr><tr><td>new-typed pool</td><td><code>AuthDb(SqlitePool)</code>: inject databases by name</td><td>9</td></tr><tr><td><code>pub(crate)</code></td><td>public inside the crate only</td><td>11</td></tr><tr><td><code>#![warn(missing_docs)]</code></td><td>every undocumented public item warns</td><td>11</td></tr><tr><td>state, latency, accidental coupling</td><td>what bites when a service scales out</td><td>12</td></tr></table></body></html>

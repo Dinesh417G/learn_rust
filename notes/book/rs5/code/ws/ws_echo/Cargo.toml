@@ -1,0 +1,9 @@
+# The course's wss/ws_echo on today's axum (0.8.9, feature ws)
+[package]
+name = "ws_echo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = { version = "0.8.9", features = ["ws"] }
+tokio = { version = "1.54.1", features = ["full"] }

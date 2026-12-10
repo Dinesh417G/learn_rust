@@ -1,0 +1,2 @@
+$ cargo run --release -p ws_json   (then http://localhost:3001/ opened in Chrome)
+  (the page's counter line:) Iterations: 200000 Time: 58351 Speed: 3.43 points/ms

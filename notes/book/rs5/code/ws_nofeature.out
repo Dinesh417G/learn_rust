@@ -1,0 +1,10 @@
+$ cargo build -p nofeature   (ws_echo with axum added as `cargo add axum`, no -F ws)
+error[E0432]: unresolved imports `axum::extract::ws`, `axum::extract::WebSocketUpgrade`
+  --> main.rs:2:15
+   |
+ 2 |     extract::{ws::WebSocket, WebSocketUpgrade},
+   |               ^^             ^^^^^^^^^^^^^^^^ no `WebSocketUpgrade` in `extract`
+   |               |
+   |               could not find `ws` in `extract`
+   |
+   ... (rest of the message cut)

@@ -30,6 +30,27 @@ config 0.13, clap 4.4). Every example is rebuilt and run on today's crates; each
 - No ticks: capture playback is not the student's watch.
 
 ## Done
+- Book 27 DONE 2026-12-10: `books/27_rust_as_a_service_live_line_container.pdf` (25 p, The Live Line and the Shipping
+  Container: live line = WebSocket, asking for a direct line = the HTTP upgrade (101), caller from another building =
+  tokio-tungstenite client, order form = JSON enum Request, moving in natively = release exe + static_html, shipping
+  container = two-stage Dockerfile, bill of lading = compose.yaml, the locker that stays = the volume, departments =
+  service modules with setup_service, reception desk = main.rs, doors = pub / pub(crate)). Notes
+  `notes/book/rs5/notes.md`, real runs `notes/book/rs5/code` (ws_run.py parts echo, json, road, native, docker,
+  design; browser_catch.py for json.html in Chrome; extra bins polite, points, badjson, package loadtest, nofeature,
+  course_client; `bookstore` = the course's project unchanged, `bookstore_today` = moved to axum 0.8.9, config 0.15,
+  sqlx 0.8.6, all cached). Docker at the student's word ("Run bye rituals and continue to book 27"): images
+  rust:1.75.0-alpine, tonistiigi/xx:1.3.0, alpine:3.18, plus the locked crates cargo fetched inside the build. No
+  Ardan gate. Finds: Message::Text now holds Utf8Bytes (E0308, one .into()); localhost client 2.14 s vs 127.0.0.1
+  0.12 s; a proper Close makes the echo panic with SendAfterClosing (the video's reload error); Rust client 16.4
+  (debug) / 35.3 (release) points/ms, Chrome 3.43; bookstore compiles unchanged on today's crates, then 3 start-up
+  panics (:id, nest at root -> merge, nest_service at root -> fallback_service); the manual's 3 native steps miss the
+  config (missing field listen_address); a parent .env made it listen on 0.0.0.0 (firewall dialog, Cancel); the book
+  desk's lock lets any token in (wrong URL /api/auth, answer never read) and the user list shows plain passwords;
+  Dockerfile CRLF from git autocrlf -> `set: illegal option -`; Docker build 109 s, compile 1m45s, image 34.9 MB,
+  2.1 MiB idle; load 1000 connections: Docker 17,448 / 10,674 req/s, native 28,445 / 29,734 (and ~24k TIME_WAIT);
+  the localhost hop 310 ms native (reqwest ::1 fallback) vs 3.7 ms own DB, 7.5 vs 2.6 ms in Docker; missing_docs on a
+  binary = 1 warning, as a lib 6, pub(crate) leaves 2 and shows ListenPort/require_remote_token unused. Rust as a
+  Service complete in books 23-27. No ticks.
 - Book 26 DONE 2026-12-10: `books/26_rust_as_a_service_settings_radio.pdf` (25 p, The Settings Binder and the Radio
   Room: sticker = .env, operator's note = env var, settings binder = config crate, binder from head office = HTTP
   AsyncSource, front-panel switches = clap, call sheet = .proto, radio set = generated code, running commentary =

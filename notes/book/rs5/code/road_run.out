@@ -1,0 +1,18 @@
+$ cargo run   (the course's routes, /:id)
+  [ 0.29 s] 
+  [ 0.29 s] thread 'main' (3184) panicked at src\auth\mod.rs:18:10:
+  [ 0.29 s] Path segments must not start with `:`. For capture groups, use `{capture}`. If you meant to literally match a segment starting with a colon, call `without_v07_checks` on the router.
+  (exit code 101)
+
+$ cargo run   (routes fixed; auth still nests its secure routes at "/")
+  [ 0.28 s] 
+  [ 0.28 s] thread 'main' (12904) panicked at src\auth\mod.rs:30:10:
+  [ 0.28 s] Nesting at the root is no longer supported. Use merge instead.
+  (exit code 101)
+
+$ cargo run   (auth fixed; main still nests the web pages at "/")
+  [ 0.30 s] 2026-12-10T10:47:37.761354Z  INFO deploy_bookstore: Listening on 127.0.0.1:3001
+  [ 0.30 s] 
+  [ 0.30 s] thread 'main' (10112) panicked at src\main.rs:35:10:
+  [ 0.30 s] Nesting at the root is no longer supported. Use fallback_service instead.
+  (exit code 101)

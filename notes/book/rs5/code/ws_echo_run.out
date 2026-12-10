@@ -1,0 +1,40 @@
+$ cargo run -p ws_echo   (left running)
+$ curl -i http://127.0.0.1:3001/
+  HTTP/1.1 200 OK
+  content-type: text/html; charset=utf-8
+  content-length: 827
+  date: Thu, 10 Dec 2026 10:45:55 GMT
+  (... the page from echo.html)
+$ curl -i http://127.0.0.1:3001/ws
+  HTTP/1.1 400 Bad Request
+  content-type: text/plain; charset=utf-8
+  content-length: 43
+  date: Thu, 10 Dec 2026 10:45:56 GMT
+  
+  Connection header did not include 'upgrade'
+$ curl -i --max-time 1 -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' http://127.0.0.1:3001/ws
+  HTTP/1.1 101 Switching Protocols
+  connection: upgrade
+  upgrade: websocket
+  sec-websocket-accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+  date: Thu, 10 Dec 2026 10:45:56 GMT
+  
+
+$ cargo run -p ws_client   (the course's client: localhost, send Hello, print what comes)
+  [ 2.14 s] Received: Hello
+  (stopped by the runner after 4 s: the program had not ended)
+  (meanwhile the server prints:)
+    [ 3.62 s] Got message: Hello
+
+$ cargo run -p ws_client --bin polite   (127.0.0.1, one Hello, then a proper goodbye)
+  [ 0.12 s] Received: Hello
+  [ 0.12 s] Saying goodbye (Close)
+  [ 0.12 s] After goodbye, error: WebSocket protocol error: Connection reset without closing handshake
+  [ 0.12 s] Stream ended
+  (meanwhile the server prints:)
+    [ 5.90 s] Got message: Hello
+    [ 5.90 s] Got message:
+    [ 5.90 s] 
+    [ 5.90 s] thread 'tokio-rt-worker' (2072) panicked at ws_echo\src\main.rs:32:32:
+    [ 5.90 s] called `Result::unwrap()` on an `Err` value: Error { inner: Protocol(SendAfterClosing) }
+    [ 5.90 s] note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,90 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 618B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.53kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.9s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/tonistiigi/xx:1.3.0
+#5 ...
+
+#6 [internal] load metadata for docker.io/library/rust:1.75.0-alpine
+#6 DONE 0.8s
+
+#5 [internal] load metadata for docker.io/tonistiigi/xx:1.3.0
+#5 DONE 0.8s
+
+#7 [internal] load metadata for docker.io/library/alpine:3.18
+#7 DONE 0.8s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 674B done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 1.11kB done
+#9 DONE 0.0s
+
+#10 [final 1/5] FROM docker.io/library/alpine:3.18@sha256:de0eb0b3f2a47ba1eb89389859a9bd88b28e82f5826b6969ad604979713c2d4f
+#10 resolve docker.io/library/alpine:3.18@sha256:de0eb0b3f2a47ba1eb89389859a9bd88b28e82f5826b6969ad604979713c2d4f 0.0s done
+#10 DONE 0.0s
+
+#11 [xx 1/1] FROM docker.io/tonistiigi/xx:1.3.0@sha256:904fe94f236d36d65aeb5a2462f88f2c537b8360475f6342e7599194f291fb7e
+#11 resolve docker.io/tonistiigi/xx:1.3.0@sha256:904fe94f236d36d65aeb5a2462f88f2c537b8360475f6342e7599194f291fb7e 0.0s done
+#11 DONE 0.0s
+
+#12 [build 1/6] FROM docker.io/library/rust:1.75.0-alpine@sha256:65aa0b28d02612a3811a7fd0c65b56e4ba766c35cef71965f1cacae7555771a0
+#12 resolve docker.io/library/rust:1.75.0-alpine@sha256:65aa0b28d02612a3811a7fd0c65b56e4ba766c35cef71965f1cacae7555771a0 0.0s done
+#12 DONE 0.0s
+
+#13 [build 6/6] RUN --mount=type=bind,source=src,target=src     --mount=type=bind,source=Cargo.toml,target=Cargo.toml     --mount=type=bind,source=Cargo.lock,target=Cargo.lock     --mount=type=cache,target=/app/target/,id=rust-cache-deploy_bookstore-linux/amd64     --mount=type=cache,target=/usr/local/cargo/git/db     --mount=type=cache,target=/usr/local/cargo/registry/     <<EOF (set -e...)
+#13 CACHED
+
+#14 [final 2/5] RUN adduser     --disabled-password     --gecos ""     --home "/nonexistent"     --shell "/sbin/nologin"     --no-create-home     --uid "10001"     appuser
+#14 CACHED
+
+#15 [final 3/5] RUN mkdir -p /db && chown -R appuser /db
+#15 CACHED
+
+#16 [build 4/6] RUN apk add --no-cache clang lld musl-dev git file
+#16 CACHED
+
+#17 [build 5/6] RUN xx-apk add --no-cache musl-dev gcc
+#17 CACHED
+
+#18 [final 4/5] COPY --from=build /bin/server /bin/
+#18 CACHED
+
+#19 [build 2/6] WORKDIR /app
+#19 CACHED
+
+#20 [build 3/6] COPY --from=xx / /
+#20 CACHED
+
+#21 [final 5/5] COPY static_html /bin/static_html
+#21 CACHED
+
+#22 exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:63bcadbb958b16dfe5c5d0a83853c6a44435454ef90de81a01e87727bd4ee9d0 done
+#22 exporting config sha256:63cce0561f64761bb1c564f2d2057fe1df404269e33a41a2892ea369ac2a31f2 done
+#22 exporting attestation manifest sha256:aecd6963b85d0999646d7e18f6910445b1e6d7d7c0af0d4bbb387d7260be7b5d done
+#22 exporting manifest list sha256:37eb66fb54a541aa092363b79581453693c1aa91fe8b1ec3205a021d04bf0640 0.0s done
+#22 naming to docker.io/library/bookstore-server:latest
+#22 naming to docker.io/library/bookstore-server:latest done
+#22 unpacking to docker.io/library/bookstore-server:latest done
+#22 DONE 0.1s
+
+#23 resolving provenance for metadata file
+#23 DONE 0.0s
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image bookstore-server Building 
+ Image bookstore-server Built 

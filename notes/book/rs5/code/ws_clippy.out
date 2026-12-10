@@ -1,0 +1,6 @@
+$ cargo clippy -p ws_echo
+  warning: redundant closure
+    --> ws_echo\src\main.rs:26:19
+     |
+  26 |     ws.on_upgrade(move |sock| handle_socket(sock))
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace the closure with the function itself: `handle_socket`

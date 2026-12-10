@@ -1,0 +1,81 @@
+$ cargo build --release   (bookstore_today)
+(the deploy folder: the program and the static_html folder, nothing else)
+  deploy_bookstore.exe              7,523,328 bytes
+  static_html/admin/admin.html          4,924 bytes
+  static_html/admin/book-edit.html      2,391 bytes
+  static_html/admin/index.html          2,330 bytes
+  static_html/book.html                 1,983 bytes
+  static_html/index.html                1,609 bytes
+
+$ ./deploy_bookstore   (in the deploy folder, nothing set)
+  [ 0.09 s] Error: missing configuration field "listen_address"
+  (exit code 1)
+
+$ APP_LISTEN_ADDRESS=127.0.0.1 APP_LISTEN_PORT=3001 APP_STATIC_CONTENT=static_html AUTH_DB_FILENAME=auth.db BOOKSTORE_DB_FILENAME=bookstore.db ./deploy_bookstore
+  > GET /api/v1/books
+    200 [{"id":1,"title":"Hands-on Rust","author":"Wolverson, Herbert"},{"id":2,"title":"Rust Brain Teasers","author":"Wolverson, Herbert"},{"id":3,"title":"The Rust Programming Language","author":"Klabnik, Steve"},{"id":4,"title":"Programming Rust","author":"Blandy, Jim"},{"id":5,"title":"Rust in Action","author":"McNamara, Tim"}]
+  > POST /api/v1/auth/login   body {"username": "admin", "password": "wrong"}
+    200 {"Failure":{"reason":"Invalid username or password"}}
+  > POST /api/v1/auth/login   body {"username": "admin", "password": "admin"}
+    200 {"Success":{"token":"3889e198-46d1-4d44-b67a-0d31ef7a07b8"}}
+  > GET /api/v1/auth/users
+    401 invalid header
+  > GET /api/v1/auth/users   Token: 3889e198-46d1-4d44-b67a-0d31ef7a07b8
+    200 [{"id":1,"username":"admin","password":"admin"}]
+  > GET /api/v1/auth/users   Token: nonsense
+    401 invalid header
+  
+  (the book desk asks the auth desk for every token it is shown:)
+  > POST /api/v1/books/add   body {"id": 0, "title": "Rust as a Service", "author": "Ardan Labs"}
+    401 invalid header
+  > POST /api/v1/books/add   Token: nonsense   body {"id": 0, "title": "The Settings Binder", "author": "anyone"}
+    200 
+  > GET /api/v1/books
+    200 (6 books; the last one: {"id": 6, "title": "The Settings Binder", "author": "anyone"})
+  
+  (the address the book desk asks: http://localhost:<port>/api/auth/is_token_valid/<token>)
+  > GET /api/auth/is_token_valid/nonsense      404
+  > GET /api/auth/is_token_valid/<real token>  404
+  > GET /api/v1/auth/is_token_valid/<real token>  200   (the address the auth desk really has)
+  > GET /api/v1/auth/is_token_valid/nonsense      401
+(answering 0.30 s after start; memory in use 11,588 KB)
+
+$ loadtest http://127.0.0.1:3001/ 1000 5
+  1000 connections, 5.0 s: 142897 answers, 0 errors, 28445 requests/s
+  latency: fastest 7.43 ms, median 33.50 ms, 99% under 66.20 ms, slowest 109.93 ms
+$ loadtest http://127.0.0.1:3001/api/v1/books 1000 5
+  1000 connections, 5.0 s: 149536 answers, 50 errors, 29734 requests/s
+  latency: fastest 0.61 ms, median 27.38 ms, 99% under 161.18 ms, slowest 390.51 ms
+(memory in use after the load: 26,140 KB)
+
+(one call at a time, 20 of each, the runner's clock:)
+  GET /api/v1/auth/users with a token   (auth desk checks it in its own database)     3.70 ms a call
+  POST /api/v1/books/add with a token   (book desk phones http://localhost first)   310.71 ms a call
+  (the server prints:)
+    [ 0.02 s] 2026-12-10T11:31:00.821235Z  INFO deploy_bookstore: Listening on 127.0.0.1:3001
+    [ 0.64 s] 2026-12-10T11:31:01.447328Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [11.83 s] 2026-12-10T11:31:12.634479Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [12.15 s] 2026-12-10T11:31:12.948783Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [12.46 s] 2026-12-10T11:31:13.265916Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [12.77 s] 2026-12-10T11:31:13.573892Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [13.09 s] 2026-12-10T11:31:13.891713Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [13.39 s] 2026-12-10T11:31:14.196555Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [13.70 s] 2026-12-10T11:31:14.504545Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [14.01 s] 2026-12-10T11:31:14.811988Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [14.31 s] 2026-12-10T11:31:15.117956Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [14.62 s] 2026-12-10T11:31:15.427174Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [14.93 s] 2026-12-10T11:31:15.735109Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [15.24 s] 2026-12-10T11:31:16.043626Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [15.55 s] 2026-12-10T11:31:16.350305Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [15.85 s] 2026-12-10T11:31:16.658137Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [16.16 s] 2026-12-10T11:31:16.966660Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [16.47 s] 2026-12-10T11:31:17.271562Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [16.79 s] 2026-12-10T11:31:17.589187Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [17.10 s] 2026-12-10T11:31:17.907738Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [17.42 s] 2026-12-10T11:31:18.224521Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+    [17.73 s] 2026-12-10T11:31:18.533824Z  INFO deploy_bookstore::auth::auth_layers: Validated Token
+
+(the deploy folder afterwards)
+  auth.db                              24,576 bytes
+  bookstore.db                         20,480 bytes
+  deploy_bookstore.exe              7,523,328 bytes
