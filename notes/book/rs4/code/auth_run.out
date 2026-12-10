@@ -1,0 +1,18 @@
+$ cargo run --bin tonic_auth-server   (left running)
+$ cargo run --bin tonic_auth-client   (token: Bearer some-secret-token)
+  RESPONSE=Response { metadata: MetadataMap { headers: {"content-type": "application/grpc", "date": "Thu, 10 Dec 2026 09:22:10 GMT", "grpc-status": "0"} }, message: HelloReply { message: "Hello Tonic!" }, extensions: {} }
+
+$ cargo run --bin tonic_auth-notoken   (the insert line taken out, as at the end of the video)
+  Error: Status { code: Unauthenticated, message: "No valid auth token", metadata: MetadataMap { headers: {"content-type": "application/grpc", "date": "Thu, 10 Dec 2026 09:22:10 GMT"} }, source: None }
+  (exit code 1)
+
+$ cargo run --bin tonic_auth-badclient   (token: Bearer wrong-token)
+  Error: Status { code: Unauthenticated, message: "No valid auth token", metadata: MetadataMap { headers: {"content-type": "application/grpc", "date": "Thu, 10 Dec 2026 09:22:10 GMT"} }, source: None }
+  (exit code 1)
+
+$ cargo run --bin hello_tonic-client   (no token at all, and the proto's package is hello, not tonic_auth)
+  Error: Status { code: Unimplemented, metadata: MetadataMap { headers: {"content-type": "application/grpc", "date": "Thu, 10 Dec 2026 09:22:10 GMT", "content-length": "0"} }, source: None }
+  (exit code 1)
+
+  (the server prints:)
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "authorization": "Bearer some-secret-token", "user-agent": "tonic/0.14.2"} }, message: HelloRequest { name: "Tonic" }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }

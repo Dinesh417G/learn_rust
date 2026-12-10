@@ -1,0 +1,7 @@
+$ cargo run --bin hello_tonic-server   (left running)
+$ cargo run --bin hello_tonic-client
+  (the client prints:)
+    RESPONSE=Response { metadata: MetadataMap { headers: {"content-type": "application/grpc", "date": "Thu, 10 Dec 2026 09:21:59 GMT", "grpc-status": "0"} }, message: HelloReply { message: "Hello Tonic!" }, extensions: {} }
+
+  (the server prints:)
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: HelloRequest { name: "Tonic" }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }

@@ -1,0 +1,4 @@
+$ cargo run --bin hello_tonic-wire
+  HelloRequest { name: "Tonic" } -> 7 bytes: [0a, 05, 54, 6f, 6e, 69, 63]
+  decoded again: HelloRequest { name: "Tonic" }
+  HelloRequest { name: "" } -> 0 bytes

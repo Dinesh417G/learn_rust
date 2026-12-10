@@ -1,0 +1,3 @@
+$ cargo run --bin hello_tonic-server   (binds [::1]:50051; this runner knocks on both loopback addresses)
+        ::1 port 50051 -> connected   (10 ms)
+  127.0.0.1 port 50051 -> refused (ConnectionRefusedError)   (2003 ms)

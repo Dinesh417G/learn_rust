@@ -30,6 +30,22 @@ config 0.13, clap 4.4). Every example is rebuilt and run on today's crates; each
 - No ticks: capture playback is not the student's watch.
 
 ## Done
+- Book 26 DONE 2026-12-10: `books/26_rust_as_a_service_settings_radio.pdf` (25 p, The Settings Binder and the Radio
+  Room: sticker = .env, operator's note = env var, settings binder = config crate, binder from head office = HTTP
+  AsyncSource, front-panel switches = clap, call sheet = .proto, radio set = generated code, running commentary =
+  stream, call sign = bearer token interceptor, radio log = trace_fn). Notes `notes/book/rs4/notes.md`, real runs
+  `notes/book/rs4/code` (ws_run.py; extra bins envfile_why, config_typed, config_nested, hello_tonic-wire,
+  tonic_stream-quitter, tonic_auth-notoken/-badclient, package speed). Downloads at the student's word ("Run bye
+  rituals and proceed to book26"): tonic-prost(-build) 0.14, tonic-build 0.14.9, prost-build/types 0.14.6, config's
+  parsers. No Ardan gate (modules 3-4 already complete from the Book 25 playback). Finds: `TESTVAR=from file`
+  (unquoted space) fails to parse and `let _ =` hides it; a number becomes "42" in HashMap<String,String>, a
+  [section] crashes the flat map; the HTTP source added last wins; clap refuses 70000 before main runs (0.0.0.0
+  bind raised a Windows firewall prompt, closed with Cancel = block); course build.rs E0425 on tonic 0.14
+  (tonic_prost_build now); 91 crates, 24 build-only; HelloRequest = 7 bytes vs 16 JSON; HTTP/2 is TCP (not UDP) and
+  tonic sits on hyper/h2/axum; [::1] refuses 127.0.0.1; clippy: useless .into(); client hanging up mid-stream panics
+  the server task (SendError), server lives on; wrong/no token -> Unauthenticated, other proto package ->
+  Unimplemented, token in clear text over http; 12 h2 DEBUG lines per call; gRPC vs REST+JSON on loopback: one at a
+  time REST faster (~60 vs ~80 us), 2000 at once gRPC ~3x faster.
 - Book 25 DONE 2026-12-10: `books/25_rust_as_a_service_logbook_catalogue.pdf` (18 p, The Logbook and the Catalogue:
   logbook = tracing events, time card = span / #[instrument], ticket number = request id, archive room =
   tracing-appender, printed form = JSON, head office = OpenTelemetry collector, parts catalogue = OpenAPI). Notes

@@ -1,0 +1,69 @@
+$ cargo run --bin tonic_stream-server   (left running)
+$ cargo run --bin tonic_stream-client
+  (the client prints:)
+    Requesting squares up to 1
+    RESULT=Square { n: 0 }
+    Requesting squares up to 2
+    RESULT=Square { n: 0 }
+    RESULT=Square { n: 1 }
+    Requesting squares up to 3
+    RESULT=Square { n: 0 }
+    RESULT=Square { n: 1 }
+    RESULT=Square { n: 4 }
+    Requesting squares up to 4
+    RESULT=Square { n: 0 }
+    RESULT=Square { n: 1 }
+    RESULT=Square { n: 4 }
+    RESULT=Square { n: 9 }
+    Requesting squares up to 5
+    RESULT=Square { n: 0 }
+    RESULT=Square { n: 1 }
+    RESULT=Square { n: 4 }
+    RESULT=Square { n: 9 }
+    RESULT=Square { n: 16 }
+    Requesting squares up to 6
+    RESULT=Square { n: 0 }
+    RESULT=Square { n: 1 }
+    RESULT=Square { n: 4 }
+    RESULT=Square { n: 9 }
+    RESULT=Square { n: 16 }
+    RESULT=Square { n: 25 }
+    Requesting squares up to 7
+    RESULT=Square { n: 0 }
+    RESULT=Square { n: 1 }
+    RESULT=Square { n: 4 }
+    RESULT=Square { n: 9 }
+    RESULT=Square { n: 16 }
+    RESULT=Square { n: 25 }
+    RESULT=Square { n: 36 }
+    Requesting squares up to 8
+    RESULT=Square { n: 0 }
+    RESULT=Square { n: 1 }
+    RESULT=Square { n: 4 }
+    RESULT=Square { n: 9 }
+    RESULT=Square { n: 16 }
+    RESULT=Square { n: 25 }
+    RESULT=Square { n: 36 }
+    RESULT=Square { n: 49 }
+    Requesting squares up to 9
+    RESULT=Square { n: 0 }
+    RESULT=Square { n: 1 }
+    RESULT=Square { n: 4 }
+    RESULT=Square { n: 9 }
+    RESULT=Square { n: 16 }
+    RESULT=Square { n: 25 }
+    RESULT=Square { n: 36 }
+    RESULT=Square { n: 49 }
+    RESULT=Square { n: 64 }
+
+  (the server prints:)
+    Square Server listening on: [::1]:10000
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: Start { n: 1 }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: Start { n: 2 }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: Start { n: 3 }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: Start { n: 4 }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: Start { n: 5 }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: Start { n: 6 }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: Start { n: 7 }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: Start { n: 8 }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: Start { n: 9 }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }

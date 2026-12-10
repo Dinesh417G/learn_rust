@@ -1,0 +1,60 @@
+$ cargo run --bin config_minimal   (no files, no variables)
+  {}
+$ TEST=test cargo run --bin config_minimal
+  {}
+$ APP_TEST=test cargo run --bin config_minimal
+  {"test": "test"}
+$ APP_TEST=test APP_SECOND=second cargo run --bin config_minimal
+  {"second": "second", "test": "test"}
+
+$ cargo run --bin config_minimal   (a .env and a settings.toml)
+  (.env holds:)
+    APP_TEST=from_file
+  (settings.toml holds:)
+    test_toml = "from toml"
+  {"test_toml": "from toml", "test": "from_file"}
+$ APP_TEST_TOML=from_env cargo run --bin config_minimal   (the same key from a variable as well)
+  {"test": "from_file", "test_toml": "from_env"}
+$ cargo run --bin config_typed   (the video's struct MyConfig)
+  MyConfig { test_toml: "from toml", test: "from_file" }
+
+$ cargo run --bin config_typed   (settings.toml only: nothing gives `test`)
+  
+  thread 'main' (25736) panicked at settings\src\bin\config_typed.rs:21:66:
+  called `Result::unwrap()` on an `Err` value: missing configuration field "test"
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  (exit code 101)
+
+$ cargo run --bin config_minimal   (a number in the file, read into HashMap<String, String>)
+  (settings.toml holds:)
+    test_toml = "from toml"
+    test = 42
+  {"test": "42", "test_toml": "from toml"}
+
+$ cargo run --bin config_minimal   (a [network_config] section, read into the flat HashMap)
+  (settings.toml holds:)
+    test_toml = "from toml"
+    
+    [network_config]
+    address = "127.0.0.1"
+    port = 3001
+  
+  thread 'main' (6504) panicked at settings\src\bin\config_minimal.rs:17:10:
+  called `Result::unwrap()` on an `Err` value: invalid type: map, expected a string for key `network_config`
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  (exit code 101)
+$ cargo run --bin config_nested   (the same file into MyConfig with a NetworkConfig inside)
+  MyConfig {
+      test_toml: "from toml",
+      network_config: NetworkConfig {
+          address: "127.0.0.1",
+          port: 3001,
+      },
+  }
+$ APP_NETWORK_CONFIG.PORT=80 cargo run --bin config_nested   (can a variable reach inside the section?)
+  settings refused: port 80 is reserved, pick 1024 or above
+
+$ cargo run --bin config_nested   (port = 70000 in the file)
+  settings refused: invalid type: 64-bit unsigned integer `70000`, expected an unsigned 16 bit integer for key `network_config.port`
+$ cargo run --bin config_nested   (port = 80 in the file)
+  settings refused: port 80 is reserved, pick 1024 or above

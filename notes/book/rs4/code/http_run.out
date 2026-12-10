@@ -1,0 +1,12 @@
+$ cargo run --bin config_http   (no files, no variables)
+    listening on 127.0.0.1:3001
+    {"test_setting": "test"}
+  (the map was printed 1.33 s after the start)
+
+$ APP_TEST=from_env APP_TEST_SETTING=from_env cargo run --bin config_http   (settings.toml and two APP_ variables; one key, test_setting, comes from all three)
+  (settings.toml holds:)
+    test_toml = "from toml"
+    test_setting = "from toml"
+    listening on 127.0.0.1:3001
+    {"test": "from_env", "test_setting": "test", "test_toml": "from toml"}
+  (the map was printed 1.33 s after the start)

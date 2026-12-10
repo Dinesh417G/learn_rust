@@ -1,0 +1,31 @@
+# The course's grpc/tonic_auth on tonic 0.14: tonic-prost joins the dependencies, tonic-prost-build replaces tonic-build
+[package]
+name = "tonic_auth"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "tonic_auth-server"
+path = "src/server.rs"
+
+[[bin]]
+name = "tonic_auth-client"
+path = "src/client.rs"
+
+[dependencies]
+tonic = "0.14.2"
+tonic-prost = "0.14.2"
+prost = "0.14.6"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+
+
+[build-dependencies]
+tonic-prost-build = "0.14.2"
+
+[[bin]] # not in the course: the client with a wrong token
+name = "tonic_auth-badclient"
+path = "src/badclient.rs"
+
+[[bin]] # the video's last step: the client with the token line taken out
+name = "tonic_auth-notoken"
+path = "src/notoken.rs"

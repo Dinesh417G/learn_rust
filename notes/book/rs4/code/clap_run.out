@@ -1,0 +1,72 @@
+$ cargo run --bin config_clap
+  Run with --help for details
+
+$ cargo run --bin config_clap -- --help
+  Usage: config_clap.exe [COMMAND]
+  
+  Commands:
+    serve  Starts the server
+    help   Print this message or the help of the given subcommand(s)
+  
+  Options:
+    -h, --help     Print help
+    -V, --version  Print version
+
+$ cargo run --bin config_clap -- --version
+  simple_http_server 0.1.0
+
+$ cargo run --bin config_clap -- serve --help
+  Starts the server
+  
+  Usage: config_clap.exe serve [OPTIONS]
+  
+  Options:
+    -a, --address <ADDRESS>  Sets the IP address to bind to
+    -p, --port <PORT>        Sets the port to bind to
+    -h, --help               Print help
+
+$ cargo run --bin config_clap -- serve -p 70000
+  error: invalid value '70000' for '--port <PORT>': 70000 is not in 0..=65535
+  
+  For more information, try '--help'.
+  (exit code 2)
+
+$ cargo run --bin config_clap -- serve --port abc
+  error: invalid value 'abc' for '--port <PORT>': invalid digit found in string
+  
+  For more information, try '--help'.
+  (exit code 2)
+
+$ cargo run --bin config_clap -- srve
+  error: unrecognized subcommand 'srve'
+  
+    tip: a similar subcommand exists: 'serve'
+  
+  Usage: config_clap.exe [COMMAND]
+  
+  For more information, try '--help'.
+  (exit code 2)
+
+$ cargo run --bin config_clap -- serve --prot 3002
+  error: unexpected argument '--prot' found
+  
+    tip: a similar argument exists: '--port'
+  
+  Usage: config_clap.exe serve --port <PORT>
+  
+  For more information, try '--help'.
+  (exit code 2)
+
+$ cargo run --bin config_clap -- serve
+  (the server prints:)
+    listening on 127.0.0.1:3001
+> GET /
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  <h1>Hello, World!</h1>
+
+$ cargo run --bin config_clap -- serve -a 0.0.0.0 -p 3002
+  (the server prints:)
+    listening on 0.0.0.0:3002
+> GET /
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  <h1>Hello, World!</h1>

@@ -1,0 +1,24 @@
+$ cargo run --bin envfile   (no .env, TESTVAR not set)
+  default
+$ TESTVAR=hello cargo run --bin envfile   (no .env)
+  hello
+
+$ cargo run --bin envfile   (the .env line as the video says it)
+  (.env holds:)
+    TESTVAR=from file
+  default
+$ cargo run --bin envfile_why   (the same, printing what dotenv() returned)
+  dotenv() failed: Error parsing line: 'from file', error at line index: 5
+  default
+
+$ cargo run --bin envfile_why   (the value in quotes, and a comment)
+  (.env holds:)
+    # the line cards for the plant
+    TESTVAR="from file"   # quoted
+  dotenv() loaded .\.env
+  from file
+$ TESTVAR=hello cargo run --bin envfile   (the .env file AND the variable)
+  hello
+$ cd deeper/still deeper; cargo run --bin envfile_why   (no .env here, one two folders up)
+  dotenv() loaded .\.env
+  from file

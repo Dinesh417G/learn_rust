@@ -1,0 +1,23 @@
+$ cargo run --bin tonic_tracing-server   (left running)
+$ cargo run --bin tonic_tracing-client
+  (the client prints:)
+    RESPONSE=Response { metadata: MetadataMap { headers: {"content-type": "application/grpc", "date": "Thu, 10 Dec 2026 09:22:12 GMT", "grpc-status": "0"} }, message: HelloReply { message: "Hello Tonic!" }, extensions: {} }
+
+  (the server prints:)
+    2026-12-10T09:22:12.790593Z DEBUG ThreadId(13) <registry>\h2-0.4.20\src\codec\framed_write.rs:229: send frame=Settings { flags: (0x0), initial_window_size: 1048576, max_frame_size: 16384, max_header_list_size: 16384 }
+    2026-12-10T09:22:12.790962Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_read.rs:432: received frame=Settings { flags: (0x0), enable_push: 0, initial_window_size: 2097152, max_frame_size: 16384, max_header_list_size: 16384 } peer=Server
+    2026-12-10T09:22:12.791010Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_write.rs:229: send frame=Settings { flags: (0x1: ACK) } peer=Server
+    2026-12-10T09:22:12.791037Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_read.rs:432: received frame=WindowUpdate { stream_id: StreamId(0), size_increment: 5177345 } peer=Server
+    2026-12-10T09:22:12.791056Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_read.rs:432: received frame=Settings { flags: (0x1: ACK) } peer=Server
+    2026-12-10T09:22:12.791070Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\proto\settings.rs:56: received settings ACK; applying Settings { flags: (0x0), initial_window_size: 1048576, max_frame_size: 16384, max_header_list_size: 16384 } peer=Server
+    2026-12-10T09:22:12.791192Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_read.rs:432: received frame=Headers { stream_id: StreamId(1), flags: (0x4: END_HEADERS) } peer=Server
+    2026-12-10T09:22:12.791272Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_read.rs:432: received frame=Data { stream_id: StreamId(1) } peer=Server
+    2026-12-10T09:22:12.791297Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_read.rs:432: received frame=Data { stream_id: StreamId(1), flags: (0x1: END_STREAM) } peer=Server
+    2026-12-10T09:22:12.791329Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_write.rs:229: send frame=WindowUpdate { stream_id: StreamId(0), size_increment: 983041 } peer=Server
+    Got a request: Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: HelloRequest { name: "Tonic" }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }
+    2026-12-10T09:22:12.791616Z  INFO ThreadId(13) hello_server:say_hello: tonic_tracing\src\server.rs:18: close time.busy=19.8µs time.idle=4.40µs self=MyGreeter request=Request { metadata: MetadataMap { headers: {"te": "trailers", "content-type": "application/grpc", "user-agent": "tonic/0.14.2"} }, message: HelloRequest { name: "Tonic" }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }
+    2026-12-10T09:22:12.791677Z  INFO ThreadId(13) hello_server: tonic_tracing\src\server.rs:60: close time.busy=164µs time.idle=47.2µs
+    2026-12-10T09:22:12.791819Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_write.rs:229: send frame=Headers { stream_id: StreamId(1), flags: (0x4: END_HEADERS) } peer=Server
+    2026-12-10T09:22:12.791879Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_write.rs:229: send frame=Data { stream_id: StreamId(1) } peer=Server
+    2026-12-10T09:22:12.791910Z DEBUG ThreadId(13) Connection: <registry>\h2-0.4.20\src\codec\framed_write.rs:229: send frame=Headers { stream_id: StreamId(1), flags: (0x5: END_HEADERS | END_STREAM) } peer=Server
+    2026-12-10T09:22:12.792492Z DEBUG ThreadId(02) Connection: <registry>\h2-0.4.20\src\proto\connection.rs:158: close time.busy=759µs time.idle=853µs peer=Server

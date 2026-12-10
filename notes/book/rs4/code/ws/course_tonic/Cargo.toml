@@ -1,0 +1,21 @@
+# The course's grpc/hello_tonic with the versions `cargo add` picks today (tonic 0.10 -> 0.14, prost 0.12 -> 0.14)
+[package]
+name = "course_tonic"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "course-server"
+path = "src/server.rs"
+
+[[bin]]
+name = "course-client"
+path = "src/client.rs"
+
+[dependencies]
+tonic = "0.14.2"
+prost = "0.14.6"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+
+[build-dependencies]
+tonic-build = "0.14.2"

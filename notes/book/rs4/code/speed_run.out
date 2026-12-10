@@ -1,0 +1,24 @@
+$ cargo run --release -p speed   (run 1 of 3)
+  request body: protobuf 7 bytes, JSON 16 bytes
+  2000 calls one after another:
+    gRPC          161.9 ms in all,   80.9 µs a call
+    REST + JSON   121.9 ms in all,   61.0 µs a call
+  2000 calls all at once:
+    gRPC           21.1 ms in all,   10.5 µs a call   (2000 answered)
+    REST + JSON    56.8 ms in all,   28.4 µs a call   (2000 answered)
+
+$ cargo run --release -p speed   (run 2 of 3)
+  2000 calls one after another:
+    gRPC          162.8 ms in all,   81.4 µs a call
+    REST + JSON   125.3 ms in all,   62.7 µs a call
+  2000 calls all at once:
+    gRPC           22.9 ms in all,   11.4 µs a call   (2000 answered)
+    REST + JSON    55.4 ms in all,   27.7 µs a call   (2000 answered)
+
+$ cargo run --release -p speed   (run 3 of 3)
+  2000 calls one after another:
+    gRPC          160.8 ms in all,   80.4 µs a call
+    REST + JSON   110.9 ms in all,   55.5 µs a call
+  2000 calls all at once:
+    gRPC           21.5 ms in all,   10.7 µs a call   (2000 answered)
+    REST + JSON    79.9 ms in all,   39.9 µs a call   (2000 answered)

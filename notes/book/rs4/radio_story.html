@@ -1,0 +1,453 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Settings Binder and the Radio Room - Rust as a Service, lessons 5.0-6.12</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><style>.out { overflow-wrap: anywhere; }</style><div class="cover"><h1>The Settings Binder and the Radio Room</h1><h2>Arun&#x27;s fourth week: a sticker on the machine, a settings binder fed from three places, switches on the front panel, and a radio room where every call follows a printed call sheet (Rust as a Service: .env, config, clap, gRPC with tonic: calls, streams, call signs, the radio log)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="30" width="180" height="70" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="110.0" y="60.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">.env</text><text x="110.0" y="79.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the sticker</text><rect x="20" y="115" width="180" height="70" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="110.0" y="145.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">APP_ variables</text><text x="110.0" y="164.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the operator&#x27;s note</text><rect x="20" y="200" width="180" height="70" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="110.0" y="230.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">settings.toml</text><text x="110.0" y="249.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the binder</text><line x1="200" y1="150" x2="270" y2="150" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="235.0" y="144.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">config</text><rect x="270" y="105" width="140" height="90" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="340.0" y="145.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">one MyConfig</text><text x="340.0" y="164.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">port 3001</text><rect x="470" y="30" width="210" height="110" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="575.0" y="70.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the call sheet</text><text x="575.0" y="89.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">hello.proto</text><text x="575.0" y="108.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">SayHello(HelloRequest)</text><rect x="470" y="175" width="210" height="95" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="575.0" y="208.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the radio room</text><text x="575.0" y="227.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">[::1]:50051</text><text x="575.0" y="246.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">7 bytes a call</text><line x1="575" y1="140" x2="575" y2="175" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="350" y="292" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">settings from everywhere, calls in a language both ends agreed on</text></svg><p class="small">Black and white, for printing. Every box marked real run came from this PC.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The fourth of five books for Herbert Wolverson's Rust as a Service. The building writes down what it does; now it learns where its settings come from and how to talk to other buildings by radio. The videos used config 0.13, clap 4.4, axum 0.7, reqwest 0.11 and tonic 0.10; this PC runs config 0.15, clap 4.6, axum 0.8.9, reqwest 0.13 and tonic 0.14. Every settings program built unchanged. The gRPC programs needed one line changed in each build file (chapter 5). Every 'Today's road' box is something the runs showed that the video did not.</p></div><table class="t"><tr><th>In the story</th><th>In Rust</th><th>On the PLC panel</th></tr><tr><td>the sticker on the machine</td><td>a <code>.env</code> file, <code>dotenvy</code></td><td>the commissioning sheet in the door</td></tr><tr><td>the operator's note</td><td>an environment variable, <code>std::env::var</code></td><td>an HMI override</td></tr><tr><td>the settings binder</td><td>the <code>config</code> crate: sources in order</td><td>the recipe with its defaults</td></tr><tr><td>the binder sent by head office</td><td>an HTTP source, <code>AsyncSource</code></td><td>the MES downloading a recipe</td></tr><tr><td>the switches on the front panel</td><td><code>clap</code>: subcommands, arguments</td><td>the drive's start parameters</td></tr><tr><td>the call sheet</td><td>a <code>.proto</code> file</td><td>the agreed telegram layout</td></tr><tr><td>the radio set built from the sheet</td><td>code generated by <code>build.rs</code></td><td>the generated IO map</td></tr><tr><td>a running commentary</td><td>a gRPC stream</td><td>cyclic data instead of one read</td></tr><tr><td>the call sign</td><td>a bearer token in an interceptor</td><td>the HMI password level</td></tr><tr><td>the radio log</td><td>tracing with <code>trace_fn</code></td><td>the drive's communication trace</td></tr></table><div class="chap"><div class="num">The Radio Room · Chapter 1</div><h1>The sticker on the machine</h1><div class="video">text 6.5.1 Handling Service Configuration · video 6.5.2 Environment Variables with .env (8:34)</div><p class="story">&#x27;Settings come from everywhere,&#x27; said Herbert. &#x27;Variables that Docker or the cluster hands you, files, a server on the network, the command line. And never, ever your secrets in the code.&#x27;</p></div><div class="scene"><h3>Four places a setting can come from</h3><p>Environment variables, very common in Docker and Kubernetes: the database's name changes per installation, and the cluster feeds in the right one. Files, local or shared. HTTP, for orchestration systems that hand out settings. The command line: 'listen only on this address', or a flag that creates the first admin user instead of admin/admin. In a building with several departments, each one keeps its own settings: "don't rebuild the Windows Registry."</p></div><div class="scene"><h3>The sticker: a .env file</h3><p>A file named <code>.env</code> holds <code>NAME=value</code> lines, so nobody types a long string of variables before every run. The crate <code>dotenvy</code> reads it (<code>dotenv</code> did the same and is no longer maintained). <code>let _ =</code> throws the result away: no .env is fine, the variable may be set anyway. <code>std::env::var</code> returns a <code>Result</code>; a default comes from <code>unwrap_or_else</code>.</p><div class="lbl">WRITTEN (envfile.rs, lines 2-11)</div><div class="code">fn main() {
+    // Ignore the result of loading .env --- it&#x27;s ok if it doesn&#x27;t exist
+    let _ = dotenvy::dotenv();
+
+    // Obtain the contents of the TESTVAR environment variable
+    let testvar = std::env::var(&quot;TESTVAR&quot;).unwrap_or_else(|_| &quot;default&quot;.to_string());
+
+    // Print it
+    println!(&quot;{testvar}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin envfile   (no .env, TESTVAR not set)
+  default
+$ TESTVAR=hello cargo run --bin envfile   (no .env)
+  hello</div></div><div class="mentor"><b>The Old Mechanic:</b> Herbert&#x27;s third run had a .env with the line &#x27;TESTVAR equals from file&#x27;, and the program printed it.</div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Typed as it sounds, that line does not load:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin envfile   (the .env line as the video says it)
+  (.env holds:)
+    TESTVAR=from file
+  default
+$ cargo run --bin envfile_why   (the same, printing what dotenv() returned)
+  dotenv() failed: Error parsing line: &#x27;from file&#x27;, error at line index: 5
+  default</div><p class="small" style="margin:0.5mm 0 0 0;">An unquoted value may not contain a space, and <code>let _ =</code> threw the parse error away: the program quietly fell back to 'default'. With quotes it works, a comment after it is fine, a variable that is already set wins over the file, and a .env two folders up is found:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin envfile_why   (the value in quotes, and a comment)
+  (.env holds:)
+    # the line cards for the plant
+    TESTVAR=&quot;from file&quot;   # quoted
+  dotenv() loaded .\.env
+  from file
+$ TESTVAR=hello cargo run --bin envfile   (the .env file AND the variable)
+  hello
+$ cd deeper/still deeper; cargo run --bin envfile_why   (no .env here, one two folders up)
+  dotenv() loaded .\.env
+  from file</div><p class="small" style="margin:0.5mm 0 0 0;">Herbert's file must have read differently on screen. Ignore the result if you like, but not the error: print it once at start-up.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The .env is the commissioning sheet taped inside the cabinet door. An operator's override on the HMI (the variable) beats the sheet. And a sheet with a smudged line is worse than no sheet: the machine silently runs on its factory defaults.</p></div><div class="chap"><div class="num">The Radio Room · Chapter 2</div><h1>The settings binder</h1><div class="video">video 6.5.3 The Config Crate (11:38)</div><p class="story">&#x27;One variable per setting gets out of hand fast,&#x27; said Herbert. &#x27;Don&#x27;t write a clever system that looks for all of them. Someone already did: the config crate.&#x27;</p></div><div class="scene"><h3>A binder with tabs, read in order</h3><p><code>Config::builder()</code> starts empty; each <code>add_source</code> adds a tab: a file called <code>settings</code> in any format it knows (TOML, JSON, YAML, RON, INI...), not required, then every variable that starts with <code>APP_</code>, with the prefix cut off. <code>build()</code> gives a reader; <code>try_deserialize</code> pours everything into the type you name. A HashMap first, to see what arrives:</p><div class="lbl">WRITTEN (config_minimal.rs, lines 5-20)</div><div class="code">fn main() {
+    // Ignore the result of loading .env --- it&#x27;s ok if it doesn&#x27;t exist
+    let _ = dotenvy::dotenv();
+
+    let settings_reader = Config::builder()
+        .add_source(config::File::with_name(&quot;settings&quot;).required(false))
+        .add_source(config::Environment::with_prefix(&quot;APP&quot;))
+        .build()
+        .unwrap();
+
+    let settings = settings_reader
+        .try_deserialize::&lt;HashMap&lt;String, String&gt;&gt;()
+        .unwrap();
+
+    println!(&quot;{settings:?}&quot;);
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin config_minimal   (no files, no variables)
+  {}
+$ TEST=test cargo run --bin config_minimal
+  {}
+$ APP_TEST=test cargo run --bin config_minimal
+  {&quot;test&quot;: &quot;test&quot;}
+$ APP_TEST=test APP_SECOND=second cargo run --bin config_minimal
+  {&quot;second&quot;: &quot;second&quot;, &quot;test&quot;: &quot;test&quot;}
+$ cargo run --bin config_minimal   (a .env and a settings.toml)
+  (.env holds:)
+    APP_TEST=from_file
+  (settings.toml holds:)
+    test_toml = &quot;from toml&quot;
+  {&quot;test_toml&quot;: &quot;from toml&quot;, &quot;test&quot;: &quot;from_file&quot;}
+$ APP_TEST_TOML=from_env cargo run --bin config_minimal   (the same key from a variable as well)
+  {&quot;test&quot;: &quot;from_file&quot;, &quot;test_toml&quot;: &quot;from_env&quot;}</div></div><div class="mentor"><b>The Old Mechanic:</b> Prefixes keep the departments apart: APP_ for this one, something else for the next, and nobody&#x27;s DATABASE overwrites anybody else&#x27;s. The tab added last wins: here the variable beat the file.</div><div class="scene"><h3>Strongly typed: MyConfig</h3><p><code>cargo add serde -F derive</code>, a struct with <code>#[derive(Debug, Deserialize)]</code>, and the HashMap becomes MyConfig. Where a value came from no longer matters. Herbert's habit: strong types, plus a validation function that checks the settings before the program goes on.</p><div class="lbl">WRITTEN (config_typed.rs, lines 5-9)</div><div class="code">#[derive(Debug, Deserialize)]
+struct MyConfig {
+    test_toml: String,
+    test: String,
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin config_typed   (the video&#x27;s struct MyConfig)
+  MyConfig { test_toml: &quot;from toml&quot;, test: &quot;from_file&quot; }
+$ cargo run --bin config_typed   (settings.toml only: nothing gives `test`)
+  thread &#x27;main&#x27; (25736) panicked at settings\src\bin\config_typed.rs:21:66:
+  called `Result::unwrap()` on an `Err` value: missing configuration field &quot;test&quot;</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">What the binder does with surprises:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin config_minimal   (a number in the file, read into HashMap&lt;String, String&gt;)
+  (settings.toml holds:)
+    test_toml = &quot;from toml&quot;
+    test = 42
+  {&quot;test&quot;: &quot;42&quot;, &quot;test_toml&quot;: &quot;from toml&quot;}
+$ cargo run --bin config_minimal   (a [network_config] section, read into the flat HashMap)
+  (settings.toml holds:)
+    test_toml = &quot;from toml&quot;
+    [network_config]
+    address = &quot;127.0.0.1&quot;
+    port = 3001
+  called `Result::unwrap()` on an `Err` value: invalid type: map, expected a string for key `network_config`</div><p class="small" style="margin:0.5mm 0 0 0;">A number turns into the string "42" without complaint; a section does not fit a flat map. Herbert's nested struct takes it, and the two checks catch different things: serde refuses what cannot be a <code>u16</code>, <code>validate()</code> refuses what is a u16 but wrong.</p><div class="lbl">WRITTEN (config_nested.rs, lines 6-24: not in the video&#x27;s code, built from its words)</div><div class="code">#[derive(Debug, Deserialize)]
+struct NetworkConfig {
+    address: String,
+    port: u16,
+}
+
+#[derive(Debug, Deserialize)]
+struct MyConfig {
+    test_toml: String,
+    network_config: NetworkConfig,
+}
+
+impl MyConfig {
+    fn validate(&amp;self) -&gt; Result&lt;(), String&gt; {
+        if self.network_config.port &lt; 1024 {
+            return Err(format!(&quot;port {} is reserved, pick 1024 or above&quot;, self.network_config.port));
+        }
+        Ok(())
+    }</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin config_nested   (the same file into MyConfig with a NetworkConfig inside)
+  MyConfig {
+      test_toml: &quot;from toml&quot;,
+      network_config: NetworkConfig {
+          address: &quot;127.0.0.1&quot;,
+          port: 3001,
+      },
+  }
+$ APP_NETWORK_CONFIG.PORT=80 cargo run --bin config_nested   (can a variable reach inside the section?)
+  settings refused: port 80 is reserved, pick 1024 or above
+$ cargo run --bin config_nested   (port = 70000 in the file)
+  settings refused: invalid type: 64-bit unsigned integer `70000`, expected an unsigned 16 bit integer for key `network_config.port`
+$ cargo run --bin config_nested   (port = 80 in the file)
+  settings refused: port 80 is reserved, pick 1024 or above
+
+$ cargo run --bin config_nested   (port = 70000 in the file)
+  settings refused: invalid type: 64-bit unsigned integer `70000`, expected an unsigned 16 bit integer for key `network_config.port`
+$ cargo run --bin config_nested   (port = 80 in the file)
+  settings refused: port 80 is reserved, pick 1024 or above</div></p></div><div class="scene"><h3>On the PLC panel</h3><p>The config crate is the recipe handling: defaults from the recipe file, overridden by what the operator entered, in a fixed order. validate() is the plausibility check before a recipe is accepted: the value fits the data type, but is it a value this machine may run?</p></div><div class="chap"><div class="num">The Radio Room · Chapter 3</div><h1>The binder sent by head office</h1><div class="video">video 6.5.4 Loading Config via HTTP (7:16)</div><p class="story">&#x27;Some orchestration systems hand out settings over HTTP,&#x27; said Herbert. &#x27;The config crate does most of it. The bad news: you write the HTTP part yourself. The good news: you copy it, I use the same one every time.&#x27;</p></div><div class="scene"><h3>A source that fetches</h3><p>The program starts a tiny Axum server on 3001 that answers <code>test_setting = &quot;test&quot;</code> (a line of TOML; Herbert calls it JSON), and a task that waits a second and then builds the binder with one more tab: <code>add_async_source(HttpSource {...})</code>, built with <code>.await</code>.</p><div class="lbl">WRITTEN (config_http.rs, lines 35-44)</div><div class="code">    let settings_reader = Config::builder()
+        .add_source(config::File::with_name(&quot;settings&quot;).required(false))
+        .add_source(config::Environment::with_prefix(&quot;APP&quot;))
+        .add_async_source(HttpSource {
+            uri: &quot;http://localhost:3001/&quot;.into(),
+            format: FileFormat::Toml,
+        })
+        .build()
+        .await
+        .unwrap();</div><div class="lbl">WRITTEN (config_http.rs, lines 59-74)</div><div class="code">#[async_trait]
+impl&lt;F: Format + Send + Sync + Debug&gt; AsyncSource for HttpSource&lt;F&gt; {
+    async fn collect(&amp;self) -&gt; Result&lt;Map&lt;String, config::Value&gt;, ConfigError&gt; {
+        reqwest::get(&amp;self.uri)
+            .await
+            .map_err(|e| ConfigError::Foreign(Box::new(e)))? // error conversion is possible from custom AsyncSource impls
+            .text()
+            .await
+            .map_err(|e| ConfigError::Foreign(Box::new(e)))
+            .and_then(|text| {
+                self.format
+                    .parse(Some(&amp;self.uri), &amp;text)
+                    .map_err(ConfigError::Foreign)
+            })
+    }
+}</div><p><code>ConfigError::Foreign(Box::new(e))</code> is the Box-of-any-error from Foundations, wrapped in the crate's own enum: "clever, not the most readable."</p></div><div class="scene"><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin config_http   (no files, no variables)
+    listening on 127.0.0.1:3001
+    {&quot;test_setting&quot;: &quot;test&quot;}
+  (the map was printed 1.33 s after the start)
+$ APP_TEST=from_env APP_TEST_SETTING=from_env cargo run --bin config_http   (settings.toml and two APP_ variables; one key, test_setting, comes from all three)
+  (settings.toml holds:)
+    test_toml = &quot;from toml&quot;
+    test_setting = &quot;from toml&quot;
+    listening on 127.0.0.1:3001
+    {&quot;test&quot;: &quot;from_env&quot;, &quot;test_setting&quot;: &quot;test&quot;, &quot;test_toml&quot;: &quot;from toml&quot;}
+  (the map was printed 1.33 s after the start)</div><p>The tab added last wins: <code>test_setting</code> came from the file, a variable and the web, and the web's answer is the one in the map. Change the order of the <code>add_source</code> calls and you change who wins.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Herbert added the crate <code>async-trait</code> because async functions in traits were "a little unfinished, the full version in the next couple of months". They are stable since Rust 1.75 (December 2023), but config 0.15 still declares <code>AsyncSource</code> with <code>#[async_trait]</code>, so the crate is still needed: the course file built unchanged. The map arrived 1.3 s after the start: one second of waiting, and <code>localhost</code> tried ::1 first before 127.0.0.1 answered, as in Book 24.</p></div><div class="scene"><h3>On the PLC panel</h3><p>Head office's binder is the MES downloading the recipe to the line. Useful, but the line now depends on the MES answering: here, a server that is down means <code>unwrap()</code> stops the program at start-up.</p></div><div class="chap"><div class="num">The Radio Room · Chapter 4</div><h1>The switches on the front panel</h1><div class="video">video 6.5.5 CLI configuration with Clap (10:07)</div><p class="story">&#x27;In Foundations we used clap&#x27;s derive,&#x27; said Herbert. &#x27;This time the builder, so you know both. Same result.&#x27;</p></div><div class="scene"><h3>Command, subcommand, arguments</h3><p>Clap is a pattern matcher: <code>Command::new</code> with a version and an author, a subcommand <code>serve</code> with an <code>address</code> (-a) and a <code>port</code> (-p). <code>value_parser!(u16)</code> makes clap parse the port and refuse anything that is not a u16 before your code sees it. <code>get_matches()</code> reads the command line; <code>subcommand_matches(&quot;serve&quot;)</code> is Some or None.</p><div class="lbl">WRITTEN (config_clap.rs, the command)</div><div class="code">    let matches = Command::new(&quot;simple_http_server&quot;)
+        .version(&quot;0.1.0&quot;)
+        .author(&quot;Herbert&quot;)
+        .subcommand(
+            Command::new(&quot;serve&quot;)
+                .about(&quot;Starts the server&quot;)
+                .arg(
+                    Arg::new(&quot;address&quot;)
+                        .short(&#x27;a&#x27;)
+                        .long(&quot;address&quot;)
+                        .value_name(&quot;ADDRESS&quot;)
+                        .help(&quot;Sets the IP address to bind to&quot;),
+                )
+                .arg(
+                    Arg::new(&quot;port&quot;)
+                        .short(&#x27;p&#x27;)
+                        .long(&quot;port&quot;)
+                        .value_name(&quot;PORT&quot;)
+                        .help(&quot;Sets the port to bind to&quot;)
+                        .value_parser(value_parser!(u16)),
+                ),
+        )
+        .get_matches();</div><div class="lbl">WRITTEN (config_clap.rs, what was asked)</div><div class="code">    if let Some(matches) = matches.subcommand_matches(&quot;serve&quot;) {
+        let address: String = matches
+            .get_one(&quot;address&quot;)
+            .cloned()
+            .unwrap_or(&quot;127.0.0.1&quot;.to_string());
+        let port: u16 = *matches.get_one(&quot;port&quot;).unwrap_or(&amp;3001);
+        let bind_address = format!(&quot;{}:{}&quot;, address, port);
+        serve(&amp;bind_address).await;
+    } else {
+        println!(&quot;Run with --help for details&quot;);
+    }</div></div><div class="scene"><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin config_clap -- --help
+  Usage: config_clap.exe [COMMAND]
+  Commands:
+    serve  Starts the server
+    help   Print this message or the help of the given subcommand(s)
+  Options:
+    -h, --help     Print help
+    -V, --version  Print version
+$ cargo run --bin config_clap -- serve --help
+  Starts the server
+  Usage: config_clap.exe serve [OPTIONS]
+  Options:
+    -a, --address &lt;ADDRESS&gt;  Sets the IP address to bind to
+    -p, --port &lt;PORT&gt;        Sets the port to bind to
+    -h, --help               Print help</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin config_clap -- serve -a 0.0.0.0 -p 3002
+  (the server prints:)
+    listening on 0.0.0.0:3002
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  &lt;h1&gt;Hello, World!&lt;/h1&gt;</div></div><div class="mentor"><b>The Old Mechanic:</b> The double dash passes the rest to your program, not to cargo. 0.0.0.0 means every network card: Herbert&#x27;s Mac firewall complained, and here Windows put up its own Security window (closed with Cancel). His advice for the week: .env plus config, a prefix per department, HTTP only when the house asks, clap around the start.</div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The author 'Herbert' never shows: the default help leaves it out (<code>--version</code> prints <code>simple_http_server 0.1.0</code>). And the switches guard themselves:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin config_clap -- serve -p 70000
+  error: invalid value &#x27;70000&#x27; for &#x27;--port &lt;PORT&gt;&#x27;: 70000 is not in 0..=65535
+  For more information, try &#x27;--help&#x27;.
+  (exit code 2)
+$ cargo run --bin config_clap -- srve
+  error: unrecognized subcommand &#x27;srve&#x27;
+    tip: a similar subcommand exists: &#x27;serve&#x27;
+  Usage: config_clap.exe [COMMAND]
+  For more information, try &#x27;--help&#x27;.
+  (exit code 2)
+$ cargo run --bin config_clap -- serve --prot 3002
+  error: unexpected argument &#x27;--prot&#x27; found
+    tip: a similar argument exists: &#x27;--port&#x27;
+  Usage: config_clap.exe serve --port &lt;PORT&gt;
+  For more information, try &#x27;--help&#x27;.</div><p class="small" style="margin:0.5mm 0 0 0;">Exit code 2 each time, and a suggestion for every typo: that is the 'suggestions' feature Herbert listed.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The switches on the front panel are the drive's start parameters. A drive refuses a parameter out of range with a fault number; clap refuses 70000 with '70000 is not in 0..=65535' before the program even starts.</p></div><div class="chap"><div class="num">The Radio Room · Chapter 5</div><h1>The call sheet</h1><div class="video">text 6.6.1 gRPC · videos 6.6.2 Hello Tonic (6:34) · 6.6.3 Project Definition and Build (8:25)</div><p class="story">&#x27;A lot of REST looks like calling a function somewhere else,&#x27; said Herbert. &#x27;Google made that a protocol: gRPC. Both sides agree on a call sheet, and the code for both sides is written for you.&#x27;</p></div><div class="scene"><h3>The call sheet: hello.proto</h3><p>Protobuf, version 3. A <code>package</code>, a <code>service</code> with one <code>rpc</code>, and two <code>message</code>s, like C structs. The file is often the documentation itself: no Swagger needed. Tonic is the Tokio team's gRPC, a cousin of Axum and Tower.</p><div class="lbl">WRITTEN (hello.proto)</div><div class="code">syntax = &quot;proto3&quot;;
+package hello;
+
+service Greeter {
+    rpc SayHello (HelloRequest) returns (HelloReply);
+}
+
+message HelloRequest {
+   string name = 1;
+}
+
+message HelloReply {
+    string message = 1;
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Two things Herbert said that today's runs answer differently. "HTTP2 is actually UDP": HTTP/2 runs on TCP (it is HTTP/3 that uses UDP); the server's request in chapter 6 names <code>TcpConnectInfo</code>. "Tonic doesn't need hyper": tonic is built on hyper and h2, and every request carries axum's <code>UrlParams</code>. And <code>= 1</code> does not mean 'required': it is the field's number on the wire. Nothing is required in proto3; an empty name is simply not sent:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin hello_tonic-wire
+  HelloRequest { name: &quot;Tonic&quot; } -&gt; 7 bytes: [0a, 05, 54, 6f, 6e, 69, 63]
+  decoded again: HelloRequest { name: &quot;Tonic&quot; }
+  HelloRequest { name: &quot;&quot; } -&gt; 0 bytes</div><p class="small" style="margin:0.5mm 0 0 0;">Seven bytes: 0a = field 1, a string; 05 = five letters; then 'Tonic'. The same request in JSON, <code>{&quot;name&quot;:&quot;Tonic&quot;}</code>, is 16 bytes.</p></div><div class="scene"><h3>The radio set is built from the sheet</h3><p>Two programs in one package (<code>[[bin]]</code> sections for a server and a client), tokio, tonic, prost (the Rust side of protobuf), and a build dependency that runs the protobuf compiler. You need <code>protoc</code> installed. A <code>build.rs</code> next to Cargo.toml runs before every build. The course's, on today's crates:</p><div class="lbl">WRITTEN (the course&#x27;s build.rs)</div><div class="code">fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    tonic_build::compile_protos(&quot;proto/hello.proto&quot;)?;
+    Ok(())
+}</div><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo build   (the course&#x27;s hello_tonic, with the versions cargo add picks today)
+error[E0425]: cannot find function `compile_protos` in crate `tonic_build`
+ --&gt; build.rs:2:18
+2 |     tonic_build::compile_protos(&quot;proto/hello.proto&quot;)?;
+  |                  ^^^^^^^^^^^^^^ not found in `tonic_build`</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Tonic 0.14 moved the code generator for prost into new crates: <code>tonic-prost-build</code> at build time, <code>tonic-prost</code> at run time. One word in build.rs changes, everything else stays as the video wrote it. Herbert warned in lesson 6.9 that tonic would change; this is the change.</p><div class="lbl">WRITTEN (build.rs today)</div><div class="code">fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    tonic_prost_build::compile_protos(&quot;proto/hello.proto&quot;)?;
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ protoc --version
+  libprotoc 36.0
+$ cargo tree -p hello_tonic   (different crates, counted)
+  everything: 91   in the program itself: 67   only for building (the code generator): 24</div></p></div><div class="scene"><p>Herbert's generated hello.rs had 294 lines; today's has 301. A module <code>greeter_client</code> with a <code>GreeterClient</code>, a module <code>greeter_server</code> with a trait <code>Greeter</code> to fill in, compression options, Tower services underneath, and the two messages as plain structs:</p><div class="lbl">THE GENERATED FILE (real build)</div><div class="out">(target/debug/build/hello_tonic-.../out/hello.rs: 301 lines written by tonic-prost-build from a 14-line hello.proto; the first message:)
+// This file is @generated by prost-build.
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct HelloRequest {
+    #[prost(string, tag = &quot;1&quot;)]
+    pub name: ::prost::alloc::string::String,
+}
+(line 136: #[async_trait], the line above the server&#x27;s trait)
+(lines with &#x27;pub trait Greeter&#x27;: 1, &#x27;pub struct GreeterClient&#x27;: 1, &#x27;pub struct GreeterServer&#x27;: 1)</div><p>Most of the crates are for the build only: 24 of the 91 never reach the program. And the client's 'channel' is not a channel like in Foundations: it is one HTTP/2 connection kept open.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The .proto is the telegram layout two PLCs agree on before they talk: byte 0 is this, byte 1 is that. Both engineering tools generate their data blocks from the same layout, and nobody maps a register by hand.</p></div><div class="chap"><div class="num">The Radio Room · Chapter 6</div><h1>The first call</h1><div class="video">videos 6.6.4 Hello Tonic - The Server (8:28) · 6.6.5 The Client (5:03)</div><p class="story">&#x27;The generated code takes care of all the network pain,&#x27; said Herbert. &#x27;You write the part that does something.&#x27;</p></div><div class="scene"><h3>The server: fill in the trait</h3><p><code>tonic::include_proto!(&quot;hello&quot;)</code> pulls the generated file into a module of its own, so the names don't spill everywhere. <code>MyGreeter</code> is the empty struct the trait goes on. <code>#[tonic::async_trait]</code> because, Herbert said, async traits had only just been stabilised. <code>into_inner()</code> gets past the wrapping to the plain HelloRequest.</p><div class="lbl">WRITTEN (server.rs, lines 15-29)</div><div class="code">#[tonic::async_trait]
+impl Greeter for MyGreeter {
+    async fn say_hello(
+        &amp;self,
+        request: Request&lt;HelloRequest&gt;,
+    ) -&gt; Result&lt;Response&lt;HelloReply&gt;, Status&gt; {
+        println!(&quot;Got a request: {:?}&quot;, request);
+
+        let reply = hello_world::HelloReply {
+            message: format!(&quot;Hello {}!&quot;, request.into_inner().name).into(),
+        };
+
+        Ok(Response::new(reply))
+    }
+}</div><div class="lbl">WRITTEN (server.rs, lines 31-42)</div><div class="code">#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let addr = &quot;[::1]:50051&quot;.parse()?;
+    let greeter = MyGreeter::default();
+
+    Server::builder()
+        .add_service(GreeterServer::new(greeter))
+        .serve(addr)
+        .await?;
+
+    Ok(())
+}</div></div><div class="scene"><h3>The client: call it like a local function</h3><p><code>GreeterClient::connect</code> (mutable: it keeps state), a <code>tonic::Request</code> around a HelloRequest, <code>say_hello(...).await?</code>. Herbert counts 21 lines of client and 40 of server.</p><div class="lbl">WRITTEN (client.rs, lines 9-22)</div><div class="code">#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let mut client = GreeterClient::connect(&quot;http://[::1]:50051&quot;).await?;
+
+    let request = tonic::Request::new(HelloRequest {
+        name: &quot;Tonic&quot;.into(),
+    });
+
+    let response = client.say_hello(request).await?;
+
+    println!(&quot;RESPONSE={:?}&quot;, response);
+
+    Ok(())
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  (the client prints:)
+    RESPONSE=Response { metadata: MetadataMap { headers: {&quot;content-type&quot;: &quot;application/grpc&quot;, &quot;date&quot;: &quot;Thu, 10 Dec 2026 09:21:59 GMT&quot;, &quot;grpc-status&quot;: &quot;0&quot;} }, message: HelloReply { message: &quot;Hello Tonic!&quot; }, extensions: {} }
+  (the server prints:)
+    Got a request: Request { metadata: MetadataMap { headers: {&quot;te&quot;: &quot;trailers&quot;, &quot;content-type&quot;: &quot;application/grpc&quot;, &quot;user-agent&quot;: &quot;tonic/0.14.2&quot;} }, message: HelloRequest { name: &quot;Tonic&quot; }, extensions: {tonic::transport::server::conn::TcpConnectInfo, axum::routing::url_params::UrlParams} }</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Three more claims, three real answers. "[::1] also listens on localhost on IPv4":</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin hello_tonic-server   (binds [::1]:50051; this runner knocks on both loopback addresses)
+        ::1 port 50051 -&gt; connected   (10 ms)
+  127.0.0.1 port 50051 -&gt; refused (ConnectionRefusedError)   (2003 ms)</div><p class="small" style="margin:0.5mm 0 0 0;">[::1] is the IPv6 loopback only; for both, bind <code>[::]</code> or <code>0.0.0.0</code>. ".into() because message wraps the string a little":</p><div class="lbl">THE INSPECTOR SAYS (cargo clippy, real run)</div><div class="out">$ cargo clippy --bin hello_tonic-server
+warning: useless conversion to the same type: `std::string::String`
+  --&gt; server.rs:24:22</div><p class="small" style="margin:0.5mm 0 0 0;">The field is a plain String. And with no server running, the client's <code>?</code> ends the program with the connection error:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin hello_tonic-client   (no server running)
+  Error: tonic::transport::Error(Transport, ConnectError(ConnectError(&quot;tcp connect error&quot;, [::1]:50051, Os { code: 10061, kind: ConnectionRefused, message: &quot;No connection could be made because the target machine actively refused it.&quot; })))
+  (exit code 1)</div></p></div><div class="scene"><h3>On the PLC panel</h3><p>The server is the slave with its address and its data block; the client is the master's request. Listening on [::1] and asking on 127.0.0.1 is like wiring the master to port 2 of a switch where the slave sits on port 1 of another one: both are 'local', and they never meet.</p></div><div class="chap"><div class="num">The Radio Room · Chapter 7</div><h1>The running commentary</h1><div class="video">videos 6.6.6 gRPC Streaming and Protocol Definition (4:18) · 6.6.7 The Server (5:03) · 6.6.8 The Client (3:24) · 6.6.9 Recap So Far (1:36)</div><p class="story">&#x27;The real strength of gRPC is streaming,&#x27; said Herbert. &#x27;Ask once, and the answers keep coming: markers on a map, results of a long calculation, a dashboard that fills itself.&#x27;</p></div><div class="scene"><h3>One word on the call sheet: stream</h3><p>A new package with <code>tokio-stream</code> for the helpers. The rpc <code>Squares</code> takes a Start and returns <code>stream Square</code>: messages keep coming until the server says it is done.</p><div class="lbl">WRITTEN (streaming.proto)</div><div class="code">syntax = &quot;proto3&quot;;
+
+package streaming;
+
+service streaming {
+    rpc Squares(Start) returns (stream Square);
+}
+
+message Start {
+    int32 n = 1;
+}
+
+message Square {
+    int32 n = 1;
+}</div></div><div class="scene"><h3>The server: a channel behind the stream</h3><p>The stream's type is spelled out: a <code>ReceiverStream</code> of <code>Result&lt;Square, Status&gt;</code>. A bounded channel of 4, so a flood cannot eat the memory; a spawned task computes the squares and sends them; when the loop ends the sender drops, the channel closes, and so does the stream. The client gets the receiving end.</p><div class="lbl">WRITTEN (server.rs, inside impl Streaming)</div><div class="code">    type SquaresStream = ReceiverStream&lt;Result&lt;Square, Status&gt;&gt;;
+
+    async fn squares(&amp;self, request: Request&lt;Start&gt;) -&gt; Result&lt;Response&lt;Self::SquaresStream&gt;, Status&gt; {
+        println!(&quot;Got a request: {:?}&quot;, request);
+        let (tx, rx) = tokio::sync::mpsc::channel(4);
+
+        tokio::spawn(async move {
+            for i in 0..request.into_inner().n {
+                let square = Square {
+                    n: i * i,
+                };
+                tx.send(Ok(square)).await.unwrap();
+            }
+        });
+
+        Ok(Response::new(ReceiverStream::new(rx)))</div></div><div class="scene"><h3>The client: read until None</h3><p>Nine requests (<code>1..10</code> stops before 10; Herbert said ten) over one connection; <code>stream.message().await</code> gives Some(square) until the stream ends.</p><div class="lbl">WRITTEN (client.rs, lines 8-19)</div><div class="code">#[tokio::main]
+async fn main() {
+    let mut client = StreamingClient::connect(&quot;http://[::1]:10000&quot;).await.unwrap();
+    for n in 1..10 {
+        println!(&quot;Requesting squares up to {}&quot;, n);
+        let request = tonic::Request::new(Start { n });
+        let mut stream = client.squares(request).await.unwrap().into_inner();
+        while let Some(result) = stream.message().await.unwrap() {
+            println!(&quot;RESULT={:?}&quot;, result);
+        }
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin tonic_stream-client   (the first 4 of 54 lines; the server prints one &#x27;Got a request&#x27; per request)
+    Requesting squares up to 1
+    RESULT=Square { n: 0 }
+    Requesting squares up to 2
+    RESULT=Square { n: 0 }</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">What happens when a listener switches off in the middle of the commentary? A client that asks for 1000 squares, reads 3 and hangs up:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin tonic_stream-quitter   (asks for 1000 squares, reads 3, hangs up)
+  (the client prints:)
+    RESULT=Some(Square { n: 0 })
+    RESULT=Some(Square { n: 1 })
+    RESULT=Some(Square { n: 4 })
+    hung up after 3 of 1000
+$ cargo run --bin tonic_stream-client   (straight after, the ordinary client)
+  (45 RESULT lines, the same as before)
+  (the server prints:)
+    Square Server listening on: [::1]:10000
+    Got a request: Request { ... }
+    thread &#x27;tokio-rt-worker&#x27; (24596) panicked at tonic_stream\src\server.rs:27:43:
+    called `Result::unwrap()` on an `Err` value: SendError { .. }
+    (and 9 more &#x27;Got a request&#x27; lines)</div><p class="small" style="margin:0.5mm 0 0 0;">The <code>unwrap()</code> on <code>tx.send</code> panics when nobody listens any more. Only that task dies: the next client is served normally. In real code, stop the loop when <code>send</code> fails instead of unwrapping it.</p></div><div class="mentor"><b>The Old Mechanic:</b> Recap warning: tonic will change; pin the exact version, upgrade in a test environment first.</div><div class="scene"><h3>On the PLC panel</h3><p>A stream is cyclic data instead of one acyclic read: the HMI subscribes once and the values keep arriving. When the HMI drops the connection, the sending task in the PLC must notice and stop, not fault.</p></div><div class="chap"><div class="num">The Radio Room · Chapter 8</div><h1>The call sign</h1><div class="video">video 6.6.10 Authentication (8:09)</div><p class="story">&#x27;gRPC has authentication built in,&#x27; said Herbert. &#x27;If it fits your needs, use it rather than invent your own.&#x27;</p></div><div class="scene"><h3>The server: an interceptor checks every call</h3><p>The Greeter itself is untouched. One function, <code>check_auth</code>, sees each request before the service does, like an Axum layer: the metadata (headers) must carry <code>authorization: Bearer some-secret-token</code>, or the call ends with <code>Status::unauthenticated</code>. <code>GreeterServer::with_interceptor</code> fits it in front.</p><div class="lbl">WRITTEN (server.rs, check_auth and the start of main)</div><div class="code">fn check_auth(req: Request&lt;()&gt;) -&gt; Result&lt;Request&lt;()&gt;, Status&gt; {
+    use tonic::metadata::MetadataValue;
+    let token: MetadataValue&lt;_&gt; = &quot;Bearer some-secret-token&quot;.parse().unwrap();
+
+    match req.metadata().get(&quot;authorization&quot;) {
+        Some(t) if token == t =&gt; Ok(req),
+        _ =&gt; Err(Status::unauthenticated(&quot;No valid auth token&quot;)),
+    }
+}
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let addr = &quot;[::1]:50051&quot;.parse()?;
+    let greeter = MyGreeter::default();
+
+    let svc = GreeterServer::with_interceptor(greeter, check_auth);</div></div><div class="scene"><h3>The client: the call sign on every call</h3><p>The channel is built by hand, and <code>with_interceptor</code> takes a closure that runs on every outgoing request and inserts the token: written once, used by every call.</p><div class="lbl">WRITTEN (client.rs, lines 15-22)</div><div class="code">    let channel = Channel::from_static(&quot;http://[::1]:50051&quot;)
+        .connect()
+        .await?;
+    let token: MetadataValue&lt;_&gt; = &quot;Bearer some-secret-token&quot;.parse()?;
+    let mut client = GreeterClient::with_interceptor(channel, move |mut req: Request&lt;()&gt;| {
+        req.metadata_mut().insert(&quot;authorization&quot;, token.clone());
+        Ok(req)
+    });</div></div><div class="scene"><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin tonic_auth-server   (left running)
+$ cargo run --bin tonic_auth-client   (token: Bearer some-secret-token)
+  RESPONSE=Response { metadata: MetadataMap { headers: {&quot;content-type&quot;: &quot;application/grpc&quot;, &quot;date&quot;: &quot;Thu, 10 Dec 2026 09:22:10 GMT&quot;, &quot;grpc-status&quot;: &quot;0&quot;} }, message: HelloReply { message: &quot;Hello Tonic!&quot; }, extensions: {} }
+$ cargo run --bin tonic_auth-notoken   (the insert line taken out, as at the end of the video)
+  Error: Status { code: Unauthenticated, message: &quot;No valid auth token&quot;, metadata: MetadataMap { headers: {&quot;content-type&quot;: &quot;application/grpc&quot;, &quot;date&quot;: &quot;Thu, 10 Dec 2026 09:22:10 GMT&quot;} }, source: None }
+  (exit code 1)
+$ cargo run --bin tonic_auth-badclient   (token: Bearer wrong-token)
+  Error: Status { code: Unauthenticated, message: &quot;No valid auth token&quot;, metadata: MetadataMap { headers: {&quot;content-type&quot;: &quot;application/grpc&quot;, &quot;date&quot;: &quot;Thu, 10 Dec 2026 09:22:10 GMT&quot;} }, source: None }
+  (exit code 1)
+$ cargo run --bin hello_tonic-client   (no token at all, and the proto&#x27;s package is hello, not tonic_auth)
+  Error: Status { code: Unimplemented, metadata: MetadataMap { headers: {&quot;content-type&quot;: &quot;application/grpc&quot;, &quot;date&quot;: &quot;Thu, 10 Dec 2026 09:22:10 GMT&quot;, &quot;content-length&quot;: &quot;0&quot;} }, source: None }
+  (exit code 1)
+  (the server prints:)
+    Got a request: Request { metadata: ..., message: HelloRequest { name: &quot;Tonic&quot; }, extensions: ... }</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Herbert's last run took the token line out: Unauthenticated, as here. Two more from this PC: a wrong token gets the same answer, and the hello client from chapter 6 gets <code>Unimplemented</code>, because the proto's package is part of the call's address (<code>/hello.Greeter/SayHello</code> is not <code>/tonic_auth.Greeter/SayHello</code>). And look at the server's line: the token arrives in clear text over <code>http://</code>. Anyone on the path can read it. A real token needs TLS on the channel.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The call sign is the HMI's password level: every write must carry it. Sent unencrypted it is a Modbus TCP write with the password in the telegram: it keeps out the honest mistakes, not the people listening on the wire.</p></div><div class="chap"><div class="num">The Radio Room · Chapter 9</div><h1>The radio log</h1><div class="video">video 6.6.11 Tracing (4:01)</div><p class="story">&#x27;Everything you know about tracing still applies,&#x27; said Herbert. &#x27;Logs, JSON, OpenTelemetry. One new thing: tonic has a trace function built in.&#x27;</p></div><div class="scene"><h3>The same logbook, one new line</h3><p>The subscriber from the tracing week (DEBUG, compact, file and line, thread ids, span close events). On the server builder, <code>trace_fn</code> opens a span <code>hello_server</code> around each call; <code>#[tracing::instrument]</code> on <code>say_hello</code> adds its own.</p><div class="lbl">WRITTEN (server.rs, the end of main)</div><div class="code">    Server::builder()
+        .trace_fn(|_| tracing::info_span!(&quot;hello_server&quot;))
+        .add_service(GreeterServer::new(greeter))
+        .serve(addr)
+        .await?;</div></div><div class="scene"><div class="lbl">THE MACHINE SAYS (real run; dates and h2&#x27;s file paths shortened)</div><div class="out">$ cargo run --bin tonic_tracing-server   (left running)
+$ cargo run --bin tonic_tracing-client
+  (the client prints:)
+    RESPONSE=Response { metadata: MetadataMap { headers: {&quot;content-type&quot;: &quot;application/grpc&quot;, &quot;date&quot;: &quot;Thu, 10 Dec 2026 09:22:12 GMT&quot;, &quot;grpc-status&quot;: &quot;0&quot;} }, message: HelloReply { message: &quot;Hello Tonic!&quot; }, extensions: {} }
+  (the server prints:)
+    09:22:12.790593 DEBUG ThreadId(13) h2: send frame=Settings { flags: (0x0), initial_window_size: 1048576, max_frame_size: 16384, max_header_list_size: 16384 }
+    09:22:12.790962 DEBUG ThreadId(13) Connection: h2: received frame=Settings { flags: (0x0), enable_push: 0, initial_window_size: 2097152, max_frame_size: 16384, max_header_list_size: 16384 } peer=Server
+    09:22:12.791010 DEBUG ThreadId(13) Connection: h2: send frame=Settings { flags: (0x1: ACK) } peer=Server
+    09:22:12.791037 DEBUG ThreadId(13) Connection: h2: received frame=WindowUpdate { stream_id: StreamId(0), size_increment: 5177345 } peer=Server
+    09:22:12.791056 DEBUG ThreadId(13) Connection: h2: received frame=Settings { flags: (0x1: ACK) } peer=Server
+    09:22:12.791070 DEBUG ThreadId(13) Connection: h2: received settings ACK; applying Settings { flags: (0x0), initial_window_size: 1048576, max_frame_size: 16384, max_header_list_size: 16384 } peer=Server
+    09:22:12.791192 DEBUG ThreadId(13) Connection: h2: received frame=Headers { stream_id: StreamId(1), flags: (0x4: END_HEADERS) } peer=Server
+    09:22:12.791272 DEBUG ThreadId(13) Connection: h2: received frame=Data { stream_id: StreamId(1) } peer=Server
+    09:22:12.791297 DEBUG ThreadId(13) Connection: h2: received frame=Data { stream_id: StreamId(1), flags: (0x1: END_STREAM) } peer=Server
+    09:22:12.791329 DEBUG ThreadId(13) Connection: h2: send frame=WindowUpdate { stream_id: StreamId(0), size_increment: 983041 } peer=Server
+    Got a request: Request { metadata: ..., message: HelloRequest { name: &quot;Tonic&quot; }, extensions: ... }
+    09:22:12.791616  INFO ThreadId(13) hello_server:say_hello: tonic_tracing\src\server.rs:18: close time.busy=19.8µs time.idle=4.40µs self=MyGreeter request=...
+    09:22:12.791677  INFO ThreadId(13) hello_server: tonic_tracing\src\server.rs:60: close time.busy=164µs time.idle=47.2µs
+    09:22:12.791819 DEBUG ThreadId(13) Connection: h2: send frame=Headers { stream_id: StreamId(1), flags: (0x4: END_HEADERS) } peer=Server
+    09:22:12.791879 DEBUG ThreadId(13) Connection: h2: send frame=Data { stream_id: StreamId(1) } peer=Server
+    09:22:12.791910 DEBUG ThreadId(13) Connection: h2: send frame=Headers { stream_id: StreamId(1), flags: (0x5: END_HEADERS | END_STREAM) } peer=Server
+    09:22:12.792492 DEBUG ThreadId(02) Connection: h2: close time.busy=759µs time.idle=853µs peer=Server</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">14 DEBUG lines for one call, and every one of them comes from the <code>h2</code> crate, the HTTP/2 engine under tonic: the Settings, WindowUpdate, Headers and Data frames Herbert pointed at. Then the two time cards: say_hello busy for microseconds, the whole call a few hundred. One more lesson for the robot: knocking on the port to see if the server was up showed in this log as a connection 'forcibly closed', so this run waits two seconds instead.</p></div><div class="mentor"><b>The Old Mechanic:</b> Thorough enough for any debugging, and far too much for production: tame it to INFO, or you fill log files nobody will ever read.</div><div class="scene"><h3>On the PLC panel</h3><p>The radio log is the drive's communication trace: every telegram on the bus with its time. You switch it on to find a fault, and off again before it fills the memory.</p></div><div class="chap"><div class="num">The Radio Room · Chapter 10</div><h1>Radio or counter?</h1><div class="video">video 6.6.12 When to use gRPC (2:56)</div><p class="story">&#x27;So when gRPC and when REST?&#x27; said Herbert. &#x27;I get asked that a lot.&#x27;</p></div><div class="scene"><h3>Herbert&#x27;s answer</h3><p>REST is the lingua franca: everybody speaks it, the APIs are documented with Swagger and Redoc, you are running in no time. JSON is chatty ("better than XML"), not a compact binary protocol. gRPC is for tight procedure calls when performance matters: compressed data, low latency, "no new connection every time" ("a busy web page with 30 images makes 30 short-lived connections"), and streams instead of asking again and again. It costs a little more programming time. Both are good standards.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The robot put both in one program on this PC: the hello service as gRPC and as REST + JSON (Axum), one client each, 2000 calls one after another, then 2000 at once, three times:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --release -p speed   (run 1 of 3)
+  request body: protobuf 7 bytes, JSON 16 bytes
+  2000 calls one after another:
+    gRPC          161.9 ms in all,   80.9 µs a call
+    REST + JSON   121.9 ms in all,   61.0 µs a call
+  2000 calls all at once:
+    gRPC           21.1 ms in all,   10.5 µs a call   (2000 answered)
+    REST + JSON    56.8 ms in all,   28.4 µs a call   (2000 answered)</div><p class="small" style="margin:0.5mm 0 0 0;">Averages over the three runs, one after another: gRPC 81 µs a call, REST 60 µs. All at once: gRPC 11 µs, REST 32 µs. A single call is not faster by gRPC: the REST client also keeps its connection open, so there is no new connection per call. The win is many calls in flight: gRPC carries them all over one HTTP/2 connection, and 7 bytes instead of 16 on the way. Measure your own case before you pick.</p></div><div class="scene"><h3>On the PLC panel</h3><p>REST is the acyclic request: ask, wait, read, one at a time, and every device understands it. gRPC with streams is closer to cyclic IO: one connection set up once, many messages in flight. A single read is no quicker; a busy line is.</p></div><div class="chap"><div class="num">End of the fourth week</div><h1>What Arun keeps</h1><p class="story">The building reads its settings from the sticker, the binder and the switches, and it can call the next building on the radio. 'One week left,' said Herbert. 'A live line to the browser, and then we box the whole building up and ship it.'</p></div><table class="t"><tr><th>rcnc, stage S8: the machine as a service</th><th>From this week</th></tr><tr><td>machine limits in <code>machine.toml</code>, overridable by <code>RCNC_</code> variables</td><td>2</td></tr><tr><td><code>validate()</code>: refuse a Z travel beyond the plate before the controller starts</td><td>2</td></tr><tr><td><code>rcnc serve --address --port</code> with clap; bind the HMI network, not 0.0.0.0</td><td>4, 6</td></tr><tr><td>a <code>machine.proto</code> for the HMI command channel: Jog, Home, StartBuild</td><td>5, 6</td></tr><tr><td>axis positions streamed per layer to the HMI; stop sending when the HMI hangs up</td><td>7</td></tr><tr><td>an operator token in an interceptor, and TLS on the channel</td><td>8</td></tr><tr><td>calls traced at INFO in production, DEBUG only on the bench</td><td>9</td></tr></table><div class="wisdom">Write each setting down once, read it from wherever the plant keeps it, check it before you run, and agree on the call sheet before you pick up the radio.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the week</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td><code>.env</code>, <code>dotenvy::dotenv()</code></td><td>a file of NAME=value lines loaded as variables</td><td>1</td></tr><tr><td><code>std::env::var</code></td><td>read one environment variable; a Result</td><td>1</td></tr><tr><td><code>config::Config::builder()</code></td><td>a settings reader built from sources</td><td>2</td></tr><tr><td><code>File::with_name</code>, <code>Environment::with_prefix</code></td><td>a settings file / every APP_ variable</td><td>2</td></tr><tr><td><code>try_deserialize::&lt;T&gt;()</code></td><td>pour the settings into a HashMap or a struct</td><td>2</td></tr><tr><td>validation function</td><td>check the settings before the program goes on</td><td>2</td></tr><tr><td><code>AsyncSource</code>, <code>add_async_source</code></td><td>a settings source that has to wait (HTTP)</td><td>3</td></tr><tr><td><code>async-trait</code></td><td>async functions in traits, for crates that still use it</td><td>3</td></tr><tr><td><code>clap</code>: <code>Command</code>, <code>Arg</code>, subcommand</td><td>a command line described in code</td><td>4</td></tr><tr><td><code>value_parser!(u16)</code></td><td>clap parses and refuses before your code runs</td><td>4</td></tr><tr><td>gRPC, protobuf</td><td>remote procedure calls with a binary call sheet</td><td>5</td></tr><tr><td><code>.proto</code>, <code>message</code>, <code>rpc</code>, field number</td><td>the call sheet and its parts</td><td>5</td></tr><tr><td><code>build.rs</code></td><td>a program that runs before the build</td><td>5</td></tr><tr><td><code>tonic-prost-build</code>, <code>protoc</code></td><td>turn the .proto into Rust</td><td>5</td></tr><tr><td><code>tonic::include_proto!</code></td><td>pull the generated code into a module</td><td>6</td></tr><tr><td><code>#[tonic::async_trait]</code></td><td>the generated service trait you fill in</td><td>6</td></tr><tr><td>[::1], 127.0.0.1, [::]</td><td>IPv6 loopback, IPv4 loopback, every IPv6 address</td><td>6</td></tr><tr><td><code>stream</code>, <code>ReceiverStream</code></td><td>answers that keep coming over one call</td><td>7</td></tr><tr><td>interceptor, metadata, <code>Status::unauthenticated</code></td><td>check every call's headers before the service</td><td>8</td></tr><tr><td><code>trace_fn</code></td><td>a span around every call on the server</td><td>9</td></tr><tr><td>HTTP/2, h2</td><td>the connection under gRPC: many calls in flight at once</td><td>9, 10</td></tr></table></body></html>

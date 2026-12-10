@@ -1,0 +1,18 @@
+$ cargo run --bin tonic_stream-server   (left running)
+$ cargo run --bin tonic_stream-quitter   (asks for 1000 squares, reads 3, hangs up)
+  (the client prints:)
+    RESULT=Some(Square { n: 0 })
+    RESULT=Some(Square { n: 1 })
+    RESULT=Some(Square { n: 4 })
+    hung up after 3 of 1000
+$ cargo run --bin tonic_stream-client   (straight after, the ordinary client)
+  (45 RESULT lines, the same as before)
+
+  (the server prints:)
+    Square Server listening on: [::1]:10000
+    Got a request: Request { ... }
+    
+    thread 'tokio-rt-worker' (24596) panicked at tonic_stream\src\server.rs:27:43:
+    called `Result::unwrap()` on an `Err` value: SendError { .. }
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    (and 9 more 'Got a request' lines)

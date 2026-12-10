@@ -1,0 +1,3 @@
+[workspace]
+members = ["settings", "course_tonic", "hello_tonic", "tonic_stream", "tonic_auth", "tonic_tracing", "speed"]
+resolver = "3"

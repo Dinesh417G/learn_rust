@@ -1,0 +1,6 @@
+$ cargo build   (the course's hello_tonic, with the versions cargo add picks today)
+error[E0425]: cannot find function `compile_protos` in crate `tonic_build`
+ --> build.rs:2:18
+  |
+2 |     tonic_build::compile_protos("proto/hello.proto")?;
+  |                  ^^^^^^^^^^^^^^ not found in `tonic_build`

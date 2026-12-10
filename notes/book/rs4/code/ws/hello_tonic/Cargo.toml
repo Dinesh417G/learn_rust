@@ -1,0 +1,27 @@
+# The course's grpc/hello_tonic on tonic 0.14: tonic-prost joins the dependencies, tonic-prost-build replaces tonic-build
+[package]
+name = "hello_tonic"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "hello_tonic-server"
+path = "src/server.rs"
+
+[[bin]]
+name = "hello_tonic-client"
+path = "src/client.rs"
+
+[dependencies]
+tonic = "0.14.2"
+tonic-prost = "0.14.2"
+prost = "0.14.6"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+
+
+[build-dependencies]
+tonic-prost-build = "0.14.2"
+
+[[bin]] # not in the course: the bytes of one request
+name = "hello_tonic-wire"
+path = "src/wire.rs"

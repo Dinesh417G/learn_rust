@@ -1,0 +1,4 @@
+$ protoc --version
+  libprotoc 36.0
+$ cargo tree -p hello_tonic   (different crates, counted)
+  everything: 91   in the program itself: 67   only for building (the code generator): 24
