@@ -1,0 +1,32 @@
+# Plan: Part 6 Rust as a Service (items 6.0.1-6.10.1) as story books 23-27
+
+Student 2026-12-10: "Okay continue to next book". Rule: show this plan, then start on the student's go.
+
+Part 6 = 60 videos, 6 h 12 min, plus 7 text pages (6.0.1, 6.2.1, 6.2.4, 6.3.1, 6.5.1, 6.6.1, 6.7.1). No review PDFs,
+no quizzes. Course code: `ardan/ArdanRustService/code` (axum 0.7, tonic 0.10, opentelemetry 0.21, utoipa 4,
+config 0.13, clap 4.4). Every example is rebuilt and run on today's crates; each change shows as a "Today's road" box.
+
+| Book | Items | Videos | Story picture (working title) | Crates |
+|---|---|---|---|---|
+| 23 | 6.0.1, 6.1.1, 6.2.1-6.2.11: intro, minimal server, service stack, extractors, state and layers | 11, ~64 min | the service counter: a request slip, the clerk (handler), the forms the clerk reads (extractors), the shared ledger (state) | cached: axum 0.8.9, tower-http 0.6, tokio |
+| 24 | 6.2.12-6.2.24: nested routers, calling other services, status codes, IntoResponse and errors, static files, header auth, middleware, layers | 13, ~68 min | the back office: departments (nested routers), the phone to the depot (reqwest), the stamp on the reply (status codes), the guard at the door (auth middleware) | cached: axum, tower-http, reqwest 0.13 |
+| 25 | 6.3.1-6.3.8, 6.4.1: tracing, Axum spans, logs to file and JSON, OpenTelemetry, OpenAPI | 8, ~58 min | the logbook and the catalogue: every job's time card (spans), the printed parts catalogue (OpenAPI) | DOWNLOAD: opentelemetry family, utoipa (+ a trace viewer image if the video uses one) |
+| 26 | 6.5.1-6.5.5, 6.6.1-6.6.12: .env, config crate, config over HTTP, Clap; gRPC: Tonic, streaming, auth, tracing, when to use it | 15, ~95 min | the settings card and the radio link: .env = the sticker on the machine, config = the settings binder, gRPC = the company radio with a fixed call sheet (.proto) | DOWNLOAD: tonic, prost, dotenvy (protoc 36 installed); config 0.15, clap cached |
+| 27 | 6.7.1-6.7.4, 6.8.1-6.8.3, 6.9.1-6.9.6, 6.10.1: WebSockets, deployment (native, Docker), service design, scaling, wrap-up | 13, ~88 min | the open line and the new branch: a WebSocket = the phone left off the hook, deployment = opening a branch workshop, design = the company map | cached: tokio-tungstenite 0.29; Docker build needs a base image DOWNLOAD |
+
+## Rules (same as Books 18-22)
+- Capture each video at 1.75x, audio only, into `ardan/capture/<id>` (gitignored); transcript; RMS check.
+- Text pages read, their points in notes.md. 6.0.1 may gate the videos: mark it complete only at the student's yes.
+- notes.md with every point + "(note: ...)" for today's differences; real runs in `notes/book/<b>/code/ws` (ws_run.py);
+  a server is started, called with real requests (curl or reqwest), stopped; every box is real output.
+- Story: Arun and the Old Mechanic, Herbert Wolverson is the teacher in these videos; vehicle pictures; "On the PLC
+  panel" per chapter (REST = the HMI asking the PLC; state = the global variable list; middleware = the safety
+  relay before the drive; gRPC = a fixed-format fieldbus telegram; WebSocket = a cyclic connection).
+- Epilogue: what goes into rcnc S8 (GET /axes, POST /job, browser HMI, operator token, spans per layer, gRPC
+  command channel, live positions over WebSockets, Docker image).
+- Downloads only on the student's word (books 25, 26, 27).
+- Disk: D: had 11 GB free on 2026-12-10. One ws per book; `cargo clean` it after the book is sent (outputs, notes,
+  sources and the PDF stay). Check `df -h /d` before each build.
+- No ticks: capture playback is not the student's watch.
+
+## Done
