@@ -32,22 +32,22 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-10 10:53:50 +05:30 (trigger: PreCompact)
-- Branch: main    HEAD: 7b30bdf
-- Budget band: **winddown** - 5h at 86% -> winddown.
-- 5h used: 86%    7-day used: 32%
+- Refreshed: 2026-12-10 13:04:31 +05:30 (trigger: PreCompact)
+- Branch: main    HEAD: 2433975
+- Budget band: **normal** - 5h at 12% -> normal.
+- 5h used: 12%    7-day used: 34%
 
 ### Working tree
 ```
-?? notes/book/rs2/
+(clean)
 ```
 
 ### Last 5 commits
 ```
+2433975 docs: correct book 25 finish time
+a5a8f95 book 25: the logbook and the catalogue (Rust as a Service 3.0-4.0)
+a346b3c book 24: the back office (Rust as a Service 2.8-2.21)
 7b30bdf book 23: the service counter (Rust as a Service 1.0, 2.0-2.7)
 75fd3c0 docs: session save, Part 6 plan go, disk note
-25864c9 plan: Part 6 Rust as a Service as books 23-27
-9853461 book 22: the test track and the fairground (Ultimate Rust 2, Road Race + Car Shoot + final review)
-f499cfd book 21: the driving simulator (Ultimate Rust 2, Module 3 Rusty Engine tutorial)
 ```
 <!-- AUTO:END -->
