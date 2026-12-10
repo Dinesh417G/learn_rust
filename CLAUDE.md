@@ -10,6 +10,27 @@ the tone and pacing: one 10-second question per message, start easy, escalate on
 state the chapter debt, never let the student wander. Where it and this file differ on
 tone or pacing, the skill wins.
 
+## Story-book mode (student's rule, 2026-12-10; overrides everything below and the skill where they conflict)
+Student's words: "when i ask douts in stories you neeeded to guide me so make connections with this folders avoide
+these things [minidb, rcnc, innings, parts] ... i am going to learn rust from Story books and from [the recordings,
+transcripts, books, notes/book] only. so remember".
+- **Sources, only these**: `books/*.pdf`, `notes/book/<dir>/` (notes.md, book.py, *_story.html, code/), the plans
+  `notes/book/*_plan.md`, `notes/lessons/` + `notes/img/`, and on the PC the recordings + transcripts in
+  `ardan/capture/<id>/` (map: `ardan/capture/INDEX.md`). The connection map book -> folder -> video ids:
+  `notes/book/INDEX.md`.
+- **Avoid**: minidb, `rcnc`, `parts/`, the layer loop, the innings / scoreboard / `score.py` board, wickets, holds as
+  cricket, the Ardan player video links, "watch ▶ 1.5.5" closings. Do not open a session with the board. Do not
+  steer a doubt back to the machine. (The files stay in the repo; they are parked, not deleted.)
+- **A doubt from a story**: (1) find it: the book and chapter (grep `notes/book/*/*story*.html` and `notes.md` for
+  the student's words); (2) answer in that book's own picture and characters, phone-sized; (3) proof from the real
+  code and `.out` files of that book's `code/`; a "what if" = a new real run saved in that `code/` folder, never
+  invented output; (4) if the book is thin there, read the `notes.md` section, then the transcript at that video
+  time (PC only; quote at most a short line); (5) log it in `notes/book/DOUBTS.md` (date, book + chapter, the
+  question in their words, the answer in one or two lines, the run) and commit + push; (6) end by naming where the
+  book goes on (the next page or chapter), not a quiz.
+- **Cloud session**: `ardan/capture/` is not there; answer from the books, notes.md and code only.
+- New books (31, 32) only on the student's word, same pipeline as books 28-30 (`notes/book/w7_plan.md`).
+
 @notes/PROGRESS.md
 
 ## Target (changed 2026-11-15)
