@@ -1,0 +1,15 @@
+(5.3.12's rand 0.8 calls on rand 0.9: thread_rng().gen_range(..))
+$ cargo run --bin v_old_rand
+error[E0425]: cannot find function `thread_rng` in this scope
+   --> sim\src\bin\v_old_rand.rs:128:32
+    |
+128 |         ferris.translation.x = thread_rng().gen_range(-550.0..550.0);
+    |                                ^^^^^^^^^^ not found in this scope
+error[E0425]: cannot find function `thread_rng` in this scope
+   --> sim\src\bin\v_old_rand.rs:129:32
+    |
+129 |         ferris.translation.y = thread_rng().gen_range(-325.0..325.0);
+    |                                ^^^^^^^^^^ not found in this scope
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `sim` (bin "v_old_rand") due to 2 previous errors
+(exit code 101)

@@ -1,0 +1,25 @@
+sprite_centre: as written  ->  shots/sprite_centre.png (build exit 0, robot notes ['stopped by the robot (game was still running)'])
+sprite_200_100: Vec2::new(200.0, 100.0)  ->  shots/sprite_200_100.png (build exit 0, robot notes ['stopped by the robot (game was still running)'])
+sprite_200_m300: Vec2::new(200.0, -300.0)  ->  shots/sprite_200_m300.png (build exit 0, robot notes ['stopped by the robot (game was still running)'])
+sprite_pi_halves: player.rotation = std::f32::consts::FRAC_PI_2;  ->  shots/sprite_pi_halves.png (build exit 0, robot notes ['stopped by the robot (game was still running)'])
+sprite_south_west: player.rotation = SOUTH_WEST;  ->  shots/sprite_south_west.png (build exit 0, robot notes ['stopped by the robot (game was still running)'])
+sprite_scale_3: player.scale = 3.0;  ->  shots/sprite_scale_3.png (build exit 0, robot notes ['stopped by the robot (game was still running)'])
+sprite_scale_01: player.scale = 0.1;  ->  shots/sprite_scale_01.png (build exit 0, robot notes ['stopped by the robot (game was still running)'])
+sprite_layers_00_00:     player.layer = 0.0;
+
+    let temporary = game.add_sprite("temporary", SpritePreset::RacingCarRed);
+    temporary.translation = Vec2::new(30.0, 0.0);
+    temporary.layer = 0.0;
+  ->  shots/sprite_layers_00_00.png (build exit 0, robot notes ['stopped by the robot (game was still running)'])
+sprite_layers_10_00:     player.layer = 1.0;
+
+    let temporary = game.add_sprite("temporary", SpritePreset::RacingCarRed);
+    temporary.translation = Vec2::new(30.0, 0.0);
+    temporary.layer = 0.0;
+  ->  shots/sprite_layers_10_00.png (build exit 0, robot notes ['stopped by the robot (game was still running)'])
+sprite_layers_10_11:     player.layer = 1.0;
+
+    let temporary = game.add_sprite("temporary", SpritePreset::RacingCarRed);
+    temporary.translation = Vec2::new(30.0, 0.0);
+    temporary.layer = 1.1;
+  ->  shots/sprite_layers_10_11.png (build exit 0, robot notes ['stopped by the robot (game was still running)'])

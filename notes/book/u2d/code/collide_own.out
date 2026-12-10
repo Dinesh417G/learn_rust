@@ -1,0 +1,10 @@
+$ cargo run --bin v_own    (car1 = "my_barrel.png", no my_barrel.collider next to it; 5.4 s)
+warning: could not find collider file assets\my_barrel.collider -- consider creating one with the `collider` example.
+(robot: stopped by the robot (game was still running))
+(window 'Rusty Engine', 1280 x 720 pixels; exit code 1, 6.4 s)
+
+$ copy sprite\racing\barrel_blue.collider  assets\my_barrel.collider
+$ cargo run --bin v_own    (same program, the picture now has a collider file)
+Current score: 1
+(robot: stopped by the robot (game was still running))
+(window 'Rusty Engine', 1280 x 720 pixels; exit code 1, 6.4 s)

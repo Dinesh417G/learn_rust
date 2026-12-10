@@ -1,0 +1,18 @@
+(5.3.4 as the video types it: Timer::from_seconds(1.0, false))
+$ cargo run --bin v_timer_bool
+error[E0308]: mismatched types
+  --> sim\src\bin\v_timer_bool.rs:18:51
+   |
+18 |             spawn_timer: Timer::from_seconds(1.0, false),
+   |                          -------------------      ^^^^^ expected `TimerMode`, found `bool`
+   |                          |
+   |                          arguments to this function are incorrect
+   |
+note: associated function defined here
+  --> <registry>\bevy_time-0.18.1\src\timer.rs:61:12
+   |
+61 |     pub fn from_seconds(duration: f32, mode: TimerMode) -> Self {
+   |            ^^^^^^^^^^^^
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `sim` (bin "v_timer_bool") due to 1 previous error
+(exit code 101)

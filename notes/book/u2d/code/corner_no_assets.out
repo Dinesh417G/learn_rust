@@ -1,0 +1,4 @@
+$ cd ws && target\debug\t3_logic.exe      (no assets folder here)
+FATAL: Could not find assets directory. Have you downloaded the assets?
+https://github.com/CleanCut/rusty_engine#you-must-download-the-assets-separately
+(exit code 1)

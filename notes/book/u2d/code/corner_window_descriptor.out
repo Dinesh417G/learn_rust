@@ -1,0 +1,10 @@
+(5.3.13 as the video types it: WindowDescriptor with width and height)
+$ cargo run --bin v_window_descriptor
+error[E0422]: cannot find struct, variant or union type `WindowDescriptor` in this scope
+  --> sim\src\bin\v_window_descriptor.rs:27:26
+   |
+27 |     game.window_settings(WindowDescriptor {
+   |                          ^^^^^^^^^^^^^^^^ not found in this scope
+For more information about this error, try `rustc --explain E0422`.
+error: could not compile `sim` (bin "v_window_descriptor") due to 1 previous error
+(exit code 101)

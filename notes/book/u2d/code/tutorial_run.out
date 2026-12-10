@@ -1,0 +1,4 @@
+$ cargo run --bin tutorial   (the robot: 4 clicks, hold Right 4.2 s, R, Up 1.5 s, Left 1 s, Q)
+(nothing printed on the console: the score is on the screen now)
+(window 'Tutorial!', 1280 x 720 pixels; exit code 0, 12.5 s)
+sound heard by the PC's loopback in the first 6 s: RMS 809.7 (0 = silence)

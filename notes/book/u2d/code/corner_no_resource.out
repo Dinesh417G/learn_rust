@@ -1,0 +1,28 @@
+(5.3.4 without the #[derive(Resource)] line the video never needed)
+$ cargo run --bin v_no_resource
+error[E0277]: `GameState` is not a `Resource`
+   --> sim\src\bin\v_no_resource.rs:23:20
+    |
+ 23 |     let mut game = Game::new();
+    |                    ^^^^ invalid `Resource`
+    |
+help: the trait `rusty_engine::prelude::Resource` is not implemented for `GameState`
+   --> sim\src\bin\v_no_resource.rs:4:1
+    |
+  4 | struct GameState {
+    | ^^^^^^^^^^^^^^^^
+    = note: consider annotating `GameState` with `#[derive(Resource)]`
+    = help: the following other types implement trait `rusty_engine::prelude::Resource`:
+              AccessibilityRequested
+              AccumulatedMouseMotion
+              AccumulatedMouseScroll
+              AppTypeRegistry
+              AssetProcessor
+              AssetServer
+              AssetSourceBuilders
+              Assets<A>
+            and 211 others
+note: required by a bound in `rusty_engine::game::Game`
+   --> <registry>\rusty_engine-7.0.0\src\game.rs:255:20
+... (65 more lines)
+(exit code 101)

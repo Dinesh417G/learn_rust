@@ -1,0 +1,17 @@
+$ cargo run --bin t5_events       (window open 5 s)
+CollisionEvent {
+    state: Begin,
+    pair: CollisionPair(
+        "player",
+        "car1",
+    ),
+}
+CollisionEvent {
+    state: End,
+    pair: CollisionPair(
+        "player",
+        "car1",
+    ),
+}
+(robot: stopped by the robot (game was still running))
+(window 'Rusty Engine', 1280 x 720 pixels; exit code 1, 6.0 s)

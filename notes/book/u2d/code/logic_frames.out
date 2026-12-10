@@ -1,0 +1,14 @@
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+warning: `sim` (bin "t3_logic") generated 2 warnings (run `cargo fix --bin "t3_logic" -p sim` to apply 1 suggestion)
+$ cargo run --bin t3_logic       (window open 4.5 s, then stopped)
+Current score: 1
+Current score: 2
+Current score: 3
+...
+Current score: 256
+Current score: 257
+(robot: stopped by the robot (game was still running))
+(window 'Rusty Engine', 1280 x 720 pixels; exit code 1, 5.5 s)
+frames in each whole second: [50, 50, 50, 50]
+this screen: 1920 x 1080 at 50 Hz

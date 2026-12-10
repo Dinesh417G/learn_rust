@@ -1,0 +1,15 @@
+(5.3.8's key names from rusty_engine 5.0: KeyCode::Up, KeyCode::W)
+$ cargo run --bin v_old_keys
+error[E0599]: no variant, associated function, or constant named `Up` found for enum `rusty_engine::keyboard::KeyCode` in the current scope
+  --> sim\src\bin\v_old_keys.rs:89:33
+   |
+89 |         .pressed_any(&[KeyCode::Up, KeyCode::W])
+   |                                 ^^ variant, associated function, or constant not found in `rusty_engine::keyboard::KeyCode`
+error[E0599]: no variant, associated function, or constant named `W` found for enum `rusty_engine::keyboard::KeyCode` in the current scope
+  --> sim\src\bin\v_old_keys.rs:89:46
+   |
+89 |         .pressed_any(&[KeyCode::Up, KeyCode::W])
+   |                                              ^ variant, associated function, or constant not found in `rusty_engine::keyboard::KeyCode`
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `sim` (bin "v_old_keys") due to 2 previous errors
+(exit code 101)

@@ -1,0 +1,4 @@
+$ cargo run --bin t6_collide      (window open 5.5 s)
+Current score: 1
+(robot: stopped by the robot (game was still running))
+(window 'Rusty Engine', 1280 x 720 pixels; exit code 1, 6.5 s)

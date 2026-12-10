@@ -1,0 +1,4 @@
+(the engine's own log lines at start-up, first 6)
+2026-12-10T02:16:04.957053Z  INFO bevy_render::renderer: AdapterInfo { name: "AMD Radeon(TM) Graphics", vendor: 4098, device: 5056, device_type: IntegratedGpu, driver: "AMD proprietary driver", driver_info: "25.10.30.02 (AMD proprietary shader compiler)", backend: Vulkan }
+2026-12-10T02:16:05.057348Z  INFO bevy_render::batching::gpu_preprocessing: GPU preprocessing is fully supported on this device.
+2026-12-10T02:16:05.060646Z  INFO bevy_winit::system: Creating new window Rusty Engine (0v0)

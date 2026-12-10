@@ -1,0 +1,64 @@
+(the video's 5.3.3 main: game.run(()))
+$ cargo run --bin t1_unit
+error[E0277]: `()` is not a `Resource`
+   --> sim\src\bin\t1_unit.rs:5:20
+    |
+  5 |     let mut game = Game::new();
+    |                    ^^^^ invalid `Resource`
+    |
+    = note: consider annotating `()` with `#[derive(Resource)]`
+              AccessibilityRequested
+              AccumulatedMouseMotion
+              AccumulatedMouseScroll
+              AppTypeRegistry
+              AssetProcessor
+              AssetServer
+              AssetSourceBuilders
+              Assets<A>
+            and 211 others
+note: required by a bound in `rusty_engine::game::Game`
+   --> <registry>\rusty_engine-7.0.0\src\game.rs:255:20
+    |
+255 | pub struct Game<S: Resource + Send + Sync + 'static> {
+    |                    ^^^^^^^^ required by this bound in `Game`
+error[E0277]: `()` is not a `Resource`
+   --> sim\src\bin\t1_unit.rs:5:20
+    |
+  5 |     let mut game = Game::new();
+    |                    ^^^^^^^^^^^ invalid `Resource`
+    |
+    = note: consider annotating `()` with `#[derive(Resource)]`
+              AccessibilityRequested
+              AccumulatedMouseMotion
+              AccumulatedMouseScroll
+              AppTypeRegistry
+              AssetProcessor
+              AssetServer
+              AssetSourceBuilders
+              Assets<A>
+            and 211 others
+note: required by a bound in `rusty_engine::game::Game::<S>::new`
+   --> <registry>\rusty_engine-7.0.0\src\game.rs:276:9
+    |
+276 | impl<S: Resource + Send + Sync + 'static> Game<S> {
+    |         ^^^^^^^^ required by this bound in `Game::<S>::new`
+277 |     /// Create an new, empty [`Game`] with an empty [`Engine`]
+278 |     pub fn new() -> Self {
+    |            --- required by a bound in this associated function
+error[E0277]: `()` is not a `Resource`
+   --> sim\src\bin\t1_unit.rs:9:10
+    |
+  9 |     game.run(());
+    |          ^^^ invalid `Resource`
+    |
+    = note: consider annotating `()` with `#[derive(Resource)]`
+              AccessibilityRequested
+              AccumulatedMouseMotion
+              AccumulatedMouseScroll
+              AppTypeRegistry
+              AssetProcessor
+              AssetServer
+              AssetSourceBuilders
+              Assets<A>
+... (11 more lines)
+(exit code 101)
