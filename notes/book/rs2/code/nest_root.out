@@ -1,0 +1,5 @@
+$ cargo run --bin nest_root   (the service nested at "/")
+
+thread 'main' (11016) panicked at service\src\bin\nest_root.rs:6:29:
+Nesting at the root is no longer supported. Use merge instead.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,7 @@
+$ cargo run --bin client_ip   (the handler calls 127.0.0.1 instead of localhost)
+> GET /
+  <h1>Remote Counter: 0 </h1>   (3 ms)
+> GET /
+  <h1>Remote Counter: 1 </h1>   (11 ms)
+> GET /
+  <h1>Remote Counter: 2 </h1>   (1 ms)

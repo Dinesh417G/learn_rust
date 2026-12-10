@@ -1,0 +1,16 @@
+$ cargo run --bin nested_state
+> GET /
+  200  content-type: text/html; charset=utf-8  (33 bytes)
+  <h1>You are visitor number 1</h1>
+> GET /1
+  200  content-type: text/html; charset=utf-8  (34 bytes)
+  Service One, my state 5, visitor 2
+> GET /1
+  200  content-type: text/html; charset=utf-8  (34 bytes)
+  Service One, my state 5, visitor 3
+> GET /2
+  200  content-type: text/html; charset=utf-8  (23 bytes)
+  Service Two, my state 2
+> GET /
+  200  content-type: text/html; charset=utf-8  (33 bytes)
+  <h1>You are visitor number 4</h1>

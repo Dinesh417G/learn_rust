@@ -1,0 +1,12 @@
+$ cargo run --bin status
+> GET /
+  503  content-type: None  (0 bytes)
+> GET /teapot
+  418  content-type: None  (0 bytes)
+
+(every byte of the 418 reply:)
+  HTTP/1.1 418 I'm a teapot\r\n
+  connection: close\r\n
+  content-length: 0\r\n
+  date: Thu, 10 Dec 2026 05:03:35 GMT\r\n
+  \r\n

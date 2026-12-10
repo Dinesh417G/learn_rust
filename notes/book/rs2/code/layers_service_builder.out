@@ -1,0 +1,10 @@
+$ cargo run --bin service_builder
+  Accept-Encoding: gzip             -> 200, 698902 bytes   content-encoding: gzip   vary: origin, access-control-request-method, access-control-request-headers; vary: accept-encoding
+$ curl -i -X OPTIONS -H Origin: http://hmi.local -H Access-Control-Request-Method: POST http://127.0.0.1:3001/
+  HTTP/1.1 200 OK
+  vary: origin, access-control-request-method, access-control-request-headers
+  access-control-allow-methods: GET,POST
+  access-control-allow-origin: *
+  allow: GET,HEAD
+  content-length: 0
+  date: Thu, 10 Dec 2026 05:20:07 GMT

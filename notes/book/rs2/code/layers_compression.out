@@ -1,0 +1,7 @@
+$ cargo run --bin compression   (curl, one request per line)
+  Accept-Encoding: (none sent)      -> 200, 1905694 bytes   content-encoding: (none)   vary: accept-encoding
+  Accept-Encoding: gzip             -> 200, 698902 bytes   content-encoding: gzip   vary: accept-encoding
+  Accept-Encoding: deflate          -> 200, 698890 bytes   content-encoding: deflate   vary: accept-encoding
+  Accept-Encoding: br               -> 200, 644307 bytes   content-encoding: br   vary: accept-encoding
+  Accept-Encoding: zstd             -> 200, 673443 bytes   content-encoding: zstd   vary: accept-encoding
+  Accept-Encoding: gzip, br, zstd   -> 200, 673443 bytes   content-encoding: zstd   vary: accept-encoding

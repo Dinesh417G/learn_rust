@@ -1,0 +1,13 @@
+$ cargo run --bin nested
+> GET /1
+  200  content-type: text/html; charset=utf-8  (11 bytes)
+  Service One
+> GET /2
+  200  content-type: text/html; charset=utf-8  (11 bytes)
+  Service Two
+> GET /1/
+  404  content-type: None  (0 bytes)
+> GET /
+  404  content-type: None  (0 bytes)
+> GET /3
+  404  content-type: None  (0 bytes)

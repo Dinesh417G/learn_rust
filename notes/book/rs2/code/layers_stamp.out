@@ -1,0 +1,8 @@
+$ cargo run --bin stamp
+  HTTP/1.1 200 OK
+  content-type: text/html; charset=utf-8
+  x-served-by: rcnc-counter-1
+  content-length: 22
+  date: Thu, 10 Dec 2026 05:20:22 GMT
+  
+  <h1>Hello, World!</h1>

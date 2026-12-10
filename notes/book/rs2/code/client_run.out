@@ -1,0 +1,22 @@
+$ cargo run --bin client   (the server prints, start to end:)
+  listening on 127.0.0.1:3001
+  Sending GET request
+  /inc service called
+  Sending GET request
+  /inc service called
+  Sending GET request
+  /inc service called
+  /inc service called
+
+(asked by this runner:)
+> GET /
+  <h1>Remote Counter: 0 </h1>   (318 ms)
+> GET /
+  <h1>Remote Counter: 1 </h1>   (313 ms)
+> GET /
+  <h1>Remote Counter: 2 </h1>   (315 ms)
+> GET /inc
+  200  content-type: application/json  (1 bytes)
+  3
+  (the server prints:)
+  /inc service called

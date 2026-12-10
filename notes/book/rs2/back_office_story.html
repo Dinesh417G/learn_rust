@@ -1,0 +1,393 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Back Office - Rust as a Service, lessons 2.8-2.21</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><div class="cover"><h1>The Back Office</h1><h2>Arun&#x27;s second week: departments behind the counter, a phone line to the depot, a stamp on every reply, a shop window, a guard at the door and a packing bench for parcels on the way out (Rust as a Service: nested routers, calling services, status codes, errors, static files, middleware and layers)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="30" width="200" height="120" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="85.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Department 1</text><text x="120.0" y="104.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">/1</text><rect x="20" y="165" width="200" height="120" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="120.0" y="220.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Department 2</text><text x="120.0" y="239.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">/2</text><rect x="250" y="90" width="170" height="130" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="335.0" y="150.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the guard</text><text x="335.0" y="169.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">x-request-id?</text><line x1="420" y1="155" x2="480" y2="155" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="450.0" y="149.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">401 / pass</text><rect x="480" y="30" width="200" height="120" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="580.0" y="85.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the packing bench</text><text x="580.0" y="104.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">gzip br zstd</text><g transform="translate(500,190) scale(0.6)"><rect x="52" y="0" width="118" height="54" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M0,54 L0,24 Q0,16 8,16 L34,16 L48,32 L48,54 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M7,21 L31,21 L42,32 L7,32 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="24" cy="56" r="11" fill="#000"/><circle cx="24" cy="56" r="4.18" fill="#fff"/><circle cx="110" cy="56" r="11" fill="#000"/><circle cx="110" cy="56" r="4.18" fill="#fff"/><circle cx="142" cy="56" r="11" fill="#000"/><circle cx="142" cy="56" r="4.18" fill="#fff"/></g><text x="350" y="292" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the same counter, now with a building behind it</text></svg><p class="small">Black and white, for printing. Every box marked real run came from this PC.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The second of five books for Herbert Wolverson's Rust as a Service. Last week the counter opened. This week the building behind it fills up: departments with their own desks, a phone to call another workshop, a stamp that says how the job went, a shop window for printed sheets, a guard who checks the pass, and a packing bench that shrinks the parcel before it goes out. The videos used axum 0.7, tower 0.4, tower-http 0.5 and reqwest 0.11; this PC runs axum 0.8.9, tower 0.5.3, tower-http 0.6 and reqwest 0.13. Every course program built unchanged; every 'Today's road' box is something the runs showed that the video did not.</p></div><table class="t"><tr><th>In the story</th><th>In Rust (Axum, Tower)</th><th>On the PLC panel</th></tr><tr><td>a department with its own desks</td><td>a function that returns a <code>Router</code>, nested at <code>/1</code></td><td>a program organisation unit per machine section</td></tr><tr><td>one door, several departments</td><td><code>.merge(...)</code></td><td>two POUs on one network</td></tr><tr><td>the phone to the depot</td><td><code>reqwest::get(...)</code></td><td>a read request to another PLC</td></tr><tr><td>the stamp on the reply</td><td><code>StatusCode</code>: 200, 401, 404, 418, 500, 503</td><td>the status word</td></tr><tr><td>any kind of reply, one promise</td><td><code>impl IntoResponse</code></td><td>a common output interface</td></tr><tr><td>the job slip: done, or the reason</td><td><code>Result&lt;impl IntoResponse, StatusCode&gt;</code></td><td>OK bit plus error code</td></tr><tr><td>the shop window</td><td><code>ServeDir</code> as the fallback service</td><td>the HMI's file server</td></tr><tr><td>the guard at the door</td><td>middleware: <code>middleware::from_fn(auth)</code></td><td>the safety relay before the drive</td></tr><tr><td>the guard's note for the desk</td><td><code>req.extensions_mut().insert(...)</code></td><td>a permissive bit passed down</td></tr><tr><td>the packing bench</td><td>tower-http layers: compression, CORS; tower: concurrency limits</td><td>the comms settings</td></tr></table><div class="chap"><div class="num">The Back Office · Chapter 1</div><h1>Departments behind the counter</h1><div class="video">videos 6.2.12 Nesting Multiple Routers (5:37) · 6.2.13 Nested Routers with State (5:36)</div><p class="story">&#x27;Look at your counter,&#x27; said Herbert. &#x27;One router doing everything, shared state, a pile of handlers. Change one part and you touch main. Picture two teams, each with a service, rolled out together. That&#x27;s more of a modular monolith than nano services, and it&#x27;s very common. It might just be you.&#x27;</p></div><div class="scene"><h3>A department is a function that returns a router</h3><p>Each service is a plain function (not async, "but it could be") that builds its own <code>Router</code>. The handler can sit inside as an async closure when it is this small. Main calls the functions and <code>.nest</code>s each router under a base address: the department's own route <code>/</code> becomes <code>/1</code>.</p><div class="lbl">WRITTEN (nested.rs, lines 5-9)</div><div class="code">async fn main() {
+
+    let app = Router::new()
+        .nest(&quot;/1&quot;, service_one())
+        .nest(&quot;/2&quot;, service_two());</div><div class="lbl">WRITTEN (nested.rs, lines 20-23)</div><div class="code">fn service_one() -&gt; Router {
+    Router::new().route(&quot;/&quot;, get(|| async { 
+        Html(&quot;Service One&quot;.to_string()) }))
+}</div><div class="lbl">WRITTEN (nested.rs, lines 25-28)</div><div class="code">fn service_two() -&gt; Router {
+    Router::new().route(&quot;/&quot;, get(|| async { 
+        Html(&quot;Service Two&quot;.to_string()) }))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin nested
+&gt; GET /1
+  200  content-type: text/html; charset=utf-8  (11 bytes)
+  Service One
+&gt; GET /2
+  200  content-type: text/html; charset=utf-8  (11 bytes)
+  Service Two
+&gt; GET /1/
+  404  content-type: None  (0 bytes)
+&gt; GET /
+  404  content-type: None  (0 bytes)
+&gt; GET /3
+  404  content-type: None  (0 bytes)</div></div><div class="mentor"><b>The Old Mechanic:</b> A module per service, in its own file, exposing one function that returns a router. Each team keeps control of the API it shows the world, and the building needs only one front door: one port.</div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Two things the video did not try. <code>/1/</code> with a trailing slash is a 404: the department answers at <code>/1</code> exactly. And a department nested at the root does not start:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin nest_root   (the service nested at &quot;/&quot;)
+thread &#x27;main&#x27; (11016) panicked at service\src\bin\nest_root.rs:6:29:
+Nesting at the root is no longer supported. Use merge instead.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</div><p class="small" style="margin:0.5mm 0 0 0;">The message names the fix; chapter 5 uses it.</p></div><div class="scene"><h3>Whose ledger? State in a department</h3><p>The shared counter and text sit as <code>Extension</code> layers on the top router; service one's handler asks for the counter though its own router adds no layer. Layers belong to Tower, not to one router, so the data reaches every department below. Then service one gets a ledger of its own, <code>MyState(5)</code>, behind <code>.with_state(MyState(5))</code> in its router. The video's handler, rebuilt:</p><div class="lbl">WRITTEN (nested_state.rs, lines 54-60)</div><div class="code">async fn sv1_handler(
+    Extension(counter): Extension&lt;Arc&lt;MyCounter&gt;&gt;,
+    State(state): State&lt;Arc&lt;MyState&gt;&gt;,
+) -&gt; Html&lt;String&gt; {
+    let n = counter.counter.fetch_add(1, Ordering::Relaxed) + 1;
+    Html(format!(&quot;Service One, my state {}, visitor {}&quot;, state.0, n))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin nested_state
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (33 bytes)
+  &lt;h1&gt;You are visitor number 1&lt;/h1&gt;
+&gt; GET /1
+  200  content-type: text/html; charset=utf-8  (34 bytes)
+  Service One, my state 5, visitor 2
+&gt; GET /1
+  200  content-type: text/html; charset=utf-8  (34 bytes)
+  Service One, my state 5, visitor 3
+&gt; GET /2
+  200  content-type: text/html; charset=utf-8  (23 bytes)
+  Service Two, my state 2
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (33 bytes)
+  &lt;h1&gt;You are visitor number 4&lt;/h1&gt;</div></div><div class="mentor"><b>The Old Mechanic:</b> One tally for the whole building, one ledger per department. Keep state local to your API unless it is really shared; then give it a module of its own.</div><div class="scene"><h3>On the PLC panel</h3><p>A nested router is a program organisation unit for one section of the machine: its own local variables (State), while the global variable list (the Extension layers at the top) is visible to every unit below.</p></div><div class="chap"><div class="num">The Back Office · Chapter 2</div><h1>The phone to the depot</h1><div class="video">video 6.2.14 Calling Other Services (5:35)</div><p class="story">&#x27;Sometimes your service is a customer too,&#x27; said Herbert. &#x27;It has to call another service before it can answer. Same pattern as in Foundations.&#x27; He picked up the workshop phone and dialled his own number.</p></div><div class="scene"><h3>A service that calls a service</h3><p><code>/inc</code> adds one to the counter and answers with the old value as <code>Json</code>. The handler on <code>/</code> calls <code>/inc</code> over HTTP with reqwest (<code>cargo add reqwest -F json</code>), awaits the reply (the rest of the server keeps running), parses the body as a number, and shows it. A full HTTP round trip to itself: normally the other service is somewhere else ("if you're both on the same machine it's probably quicker to just call the function").</p><div class="lbl">WRITTEN (client.rs, lines 30-34)</div><div class="code">async fn increment(State(counter): State&lt;Arc&lt;Counter&gt;&gt;) -&gt; Json&lt;usize&gt; {
+    println!(&quot;/inc service called&quot;);
+    let current_value = counter.count.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    Json(current_value)
+}</div><div class="lbl">WRITTEN (client.rs, lines 36-46)</div><div class="code">async fn handler() -&gt; Html&lt;String&gt; {
+    println!(&quot;Sending GET request&quot;);
+    let current_count = reqwest::get(&quot;http://localhost:3001/inc&quot;)
+        .await
+        .unwrap()
+        .json::&lt;i32&gt;()
+        .await
+        .unwrap();
+
+    Html(format!(&quot;&lt;h1&gt;Remote Counter: {current_count} &lt;/h1&gt;&quot;))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin client   (the server prints, start to end:)
+  listening on 127.0.0.1:3001
+  Sending GET request
+  /inc service called
+  Sending GET request
+  /inc service called
+  Sending GET request
+  /inc service called
+  /inc service called
+(asked by this runner:)
+&gt; GET /
+  &lt;h1&gt;Remote Counter: 0 &lt;/h1&gt;   (318 ms)
+&gt; GET /
+  &lt;h1&gt;Remote Counter: 1 &lt;/h1&gt;   (313 ms)
+&gt; GET /
+  &lt;h1&gt;Remote Counter: 2 &lt;/h1&gt;   (315 ms)
+&gt; GET /inc
+  200  content-type: application/json  (1 bytes)
+  3
+  (the server prints:)
+  /inc service called</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">Look at the times in brackets: about 313-318 ms for one local call. The same program with <code>127.0.0.1</code> in place of <code>localhost</code>:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin client_ip   (the handler calls 127.0.0.1 instead of localhost)
+&gt; GET /
+  &lt;h1&gt;Remote Counter: 0 &lt;/h1&gt;   (3 ms)
+&gt; GET /
+  &lt;h1&gt;Remote Counter: 1 &lt;/h1&gt;   (11 ms)
+&gt; GET /
+  &lt;h1&gt;Remote Counter: 2 &lt;/h1&gt;   (1 ms)</div><p class="small" style="margin:0.5mm 0 0 0;">The server listens on 127.0.0.1 only. <code>localhost</code> also means ::1, the IPv6 address, where nobody answers; 300 ms fits hyper-util's 'happy eyeballs' wait before it tries the next address. Dial the number the depot actually answers.</p></div><div class="mentor"><b>The Old Mechanic:</b> Herbert&#x27;s other point: get, post, put, delete, the same verbs as in Axum. And reqwest runs on hyper too, so the client and the server share one HTTP engine.</div><div class="scene"><h3>On the PLC panel</h3><p>The phone call is a read request to another controller. Writing the station name instead of its address costs a name lookup and, here, a wrong first guess on every single call.</p></div><div class="chap"><div class="num">The Back Office · Chapter 3</div><h1>The stamp on the reply</h1><div class="video">videos 6.2.15 Returning Status Codes (2:44) · 6.2.16 Using IntoResponse and Error Handling with IntoResponse (11:51) · 6.2.17 Quick Recap (2:24)</div><p class="story">&#x27;So far everything worked,&#x27; said Herbert. &#x27;Nice positive thinking. The real world disagrees. Tell the customer what went wrong, don&#x27;t tell them what they shouldn&#x27;t know, and use the stamps HTTP already has.&#x27;</p></div><div class="scene"><h3>A reply that is only a stamp</h3><p><code>axum::http::StatusCode</code> is an enum of every HTTP status, "including I'm a teapot, which is one of the more curious status codes". Returning HTML was always a 200 plus the content.</p><div class="lbl">WRITTEN (status.rs, lines 18-20)</div><div class="code">async fn handler() -&gt; StatusCode {
+    StatusCode::SERVICE_UNAVAILABLE
+}</div><div class="lbl">WRITTEN (status.rs, lines 23-25)</div><div class="code">async fn teapot() -&gt; StatusCode {
+    StatusCode::IM_A_TEAPOT
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin status
+&gt; GET /
+  503  content-type: None  (0 bytes)
+&gt; GET /teapot
+  418  content-type: None  (0 bytes)
+(every byte of the 418 reply:)
+  HTTP/1.1 418 I&#x27;m a teapot\r\n
+  connection: close\r\n
+  content-length: 0\r\n
+  date: Thu, 10 Dec 2026 05:03:35 GMT\r\n
+  \r\n</div></div><div class="scene"><h3>One promise, many kinds of reply: IntoResponse</h3><p>A function that returns <code>StatusCode</code> can never succeed. StatusCode, Html and Json all implement Axum's trait <code>IntoResponse</code>, so a handler may promise <code>impl IntoResponse</code> and return any one of them. But only one: the type is fixed when the program is built. Herbert's "unreachable code" with two kinds of reply:</p><div class="lbl">WRITTEN (two_types.rs, lines 12-18)</div><div class="code">async fn handler() -&gt; impl IntoResponse {
+    if 1 == 2 {
+        Html(&quot;&lt;h1&gt;Never happens&lt;/h1&gt;&quot;)
+    } else {
+        Json(42)
+    }
+}</div><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo run --bin two_types
+error[E0308]: `if` and `else` have incompatible types
+  --&gt; two_types.rs:16:9
+13 | /     if 1 == 2 {
+14 | |         Html(&quot;&lt;h1&gt;Never happens&lt;/h1&gt;&quot;)
+   | |         ------------------------------ expected because of this
+15 | |     } else {
+16 | |         Json(42)
+   | |         ^^^^^^^^ expected `Html&lt;&amp;str&gt;`, found `Json&lt;{integer}&gt;`
+17 | |     }
+   | |_____- `if` and `else` have incompatible types
+   = note: expected struct `Html&lt;&amp;str&gt;`
+              found struct `Json&lt;{integer}&gt;`</div><p>Rust is not a dynamic language: no looking up types at run time in a high-throughput service.</p></div><div class="scene"><h3>The job slip: Result</h3><p>So the good path and the bad path go into a <code>Result</code>: <code>Ok</code> with anything that is a response, <code>Err</code> with a status code (Axum lets StatusCode act as an error). The same shape as every other Rust function.</p><div class="lbl">WRITTEN (responses.rs, lines 29-35)</div><div class="code">async fn error_handler() -&gt; Result&lt;impl IntoResponse, StatusCode&gt; {
+    if 1 == 2 {
+        Ok(Html(&quot;&lt;h1&gt;Never happens&lt;/h1&gt;&quot;))
+    } else {
+        Err(StatusCode::SERVICE_UNAVAILABLE)
+    }
+}</div></div><div class="scene"><h3>The question mark, with map_err</h3><p>No anyhow, no boxed errors: <code>map_err</code> turns each failure into the server's error type, then <code>?</code> bails out. The clock can fail (<code>duration_since</code> returns a Result: "this actually bit me recently", a process started at boot before the clock was set). A division by the seconds modulo 3 gives an <code>Option</code>, so <code>ok_or</code> turns None into the error. The closure is also the place to log what really happened.</p><div class="lbl">WRITTEN (responses.rs, lines 37-45)</div><div class="code">async fn maybe_error() -&gt; Result&lt;impl IntoResponse, StatusCode&gt; {
+    let start = std::time::SystemTime::now();
+    let seconds_wrapped = start
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
+        .as_secs() % 3;
+    let divided = 100u64.checked_div(seconds_wrapped).ok_or(StatusCode::INTERNAL_SERVER_ERROR)?;
+    Ok(Json(divided))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; GET /maybe   (7 times, half a second apart)
+  second 1796879964 (% 3 = 0): 500  (empty body)
+  second 1796879964 (% 3 = 0): 500  (empty body)
+  second 1796879965 (% 3 = 1): 200  100
+  second 1796879965 (% 3 = 1): 200  100
+  second 1796879966 (% 3 = 2): 200  50
+  second 1796879966 (% 3 = 2): 200  50
+  second 1796879967 (% 3 = 0): 500  (empty body)</div></div><div class="scene"><h3>A stamp with a note</h3><p>A tuple <code>(StatusCode, &amp;&#x27;static str)</code> adds words for the customer. Herbert's notes in the video were "your clock is bad" and "you divided by 0"; the course file says:</p><div class="lbl">WRITTEN (responses.rs, lines 47-55)</div><div class="code">async fn maybe_error_verbose() -&gt; Result&lt;impl IntoResponse, (StatusCode, &amp;&#x27;static str)&gt; {
+    let start = std::time::SystemTime::now();
+    let seconds_wrapped = start
+        .duration_since(std::time::UNIX_EPOCH,)
+        .map_err(|_| (StatusCode::INTERNAL_SERVER_ERROR, &quot;Time went backwards!&quot;))?
+        .as_secs() % 3;
+    let divided = 100u64.checked_div(seconds_wrapped).ok_or((StatusCode::INTERNAL_SERVER_ERROR, &quot;Division by zero&quot;))?;
+    Ok(Json(divided))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; GET /verbose   (7 times, half a second apart)
+  second 1796879967 (% 3 = 0): 500  Division by zero
+  second 1796879968 (% 3 = 1): 200  100
+  second 1796879968 (% 3 = 1): 200  100
+  second 1796879969 (% 3 = 2): 200  50
+  second 1796879969 (% 3 = 2): 200  50
+  second 1796879970 (% 3 = 0): 500  Division by zero
+  second 1796879970 (% 3 = 0): 500  Division by zero</div></div><div class="mentor"><b>The Old Mechanic:</b> Seven calls half a second apart, and the second hand decides: % 3 = 0 is a 500, 1 is 100, 2 is 50. The plain StatusCode sends an empty body; the tuple sends the note. Log the detail for yourself, send the customer only what helps them.</div><div class="scene"><h3>The recap (6.2.17)</h3><p>Routers bundle the application and offer State and extension layers; nested routers make multi-tenant services; reqwest calls other services; <code>IntoResponse</code> cleans up the signatures; <code>Result</code> with a status code, or a status code and text, is the bad path; <code>map_err</code> logs and converts without losing <code>?</code>, so there is no big blob of error handling every few lines.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The status code is the status word of a function block: done, or which error. <code>Result</code> is the OK bit with an error code next to it; <code>map_err</code> translates a device's own fault number into the line's fault list.</p></div><div class="chap"><div class="num">The Back Office · Chapter 4</div><h1>The shop window</h1><div class="video">video 6.2.18 Serving Static Content with Tower (4:52)</div><p class="story">&#x27;Remember the road of a slip,&#x27; said Herbert. &#x27;The layers stood before the router. That&#x27;s because a layer can be a router itself.&#x27; He pointed at the shop window, where the printed price sheets hung.</p></div><div class="scene"><h3>A fallback that serves files</h3><p>A fallback service catches every address no route matched. tower-http ("if you use Tower and you're working on a web, you'll use Tower HTTP") has <code>ServeDir</code>, behind its <code>fs</code> feature flag (everything in tower-http is gated; there is <code>full</code>, "quite unnecessary"). The files are read from the folder <code>web</code> beside the program, not built into it: the UI people's build, or plain HTML.</p><div class="lbl">WRITTEN (static_files.rs, lines 6-9)</div><div class="code">async fn main() {
+    let app = Router::new()
+        .route(&quot;/static&quot;, get(static_handler))
+        .fallback_service(ServeDir::new(&quot;web&quot;));</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin static_files   (folder ws/web holds demo.html)
+&gt; GET /static
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  &lt;h1&gt;Hello, World!&lt;/h1&gt;
+&gt; GET /demo.html
+  200  content-type: text/html  (118 bytes)
+  &lt;!DOCTYPE html&gt;
+  &lt;html&gt;
+  &lt;head&gt;
+      &lt;title&gt;demo&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+      &lt;h1&gt;demo&lt;/h1&gt;
+      &lt;p&gt;demo&lt;/p&gt;
+  &lt;/html&gt;
+&gt; GET /demo2.html
+  404  content-type: None  (0 bytes)
+&gt; GET /
+  404  content-type: None  (0 bytes)
+&gt; GET /web/demo.html
+  404  content-type: None  (0 bytes)</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The file's name is the route: <code>/demo.html</code> works, <code>/web/demo.html</code> does not, and <code>/</code> is a 404 (no index.html). Two addresses that try to climb out of the window, sent as raw bytes so nothing tidies them on the way:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">  HTTP/1.1 404 Not Found\r\n
+  connection: close\r\n
+  content-length: 0\r\n
+  date: Thu, 10 Dec 2026 05:03:44 GMT\r\n
+  \r\n
+  HTTP/1.1 404 Not Found\r\n
+  connection: close\r\n
+  content-length: 0\r\n
+  date: Thu, 10 Dec 2026 05:03:44 GMT\r\n
+  \r\n</div><p class="small" style="margin:0.5mm 0 0 0;">Both 404: the <code>Cargo.toml</code> beside <code>web/</code> stayed private.</p></div><div class="scene"><h3>On the PLC panel</h3><p>ServeDir is the file server in the HMI panel: it shows what is in its folder, and nothing above it.</p></div><div class="chap"><div class="num">The Back Office · Chapter 5</div><h1>The guard at the door</h1><div class="video">videos 6.2.19 Simple Header-Based Authentication (4:13) · 6.2.20 Header-Based Auth with Middleware (8:02) · 6.2.21 Middleware Auth with Injection (5:53) · 6.2.22 Selectively Applying Layers (2:17)</div><p class="story">&#x27;Most REST traffic proves who it is with a header,&#x27; said Herbert. &#x27;A token: a really big, glorified password. It says who you are and what you may do, and carries no secrets itself.&#x27;</p></div><div class="scene"><h3>The clerk checks the pass himself</h3><p>First the plain way: the handler reads <code>HeaderMap</code>. To show both ends, main also spawns a task that waits a second and calls the server with reqwest, adding <code>x-request-id: 1234</code>.</p><div class="lbl">WRITTEN (header_auth.rs, lines 37-45)</div><div class="code">async fn header_handler(
+    headers: HeaderMap
+) -&gt; Html&lt;String&gt; {
+    if let Some(header) = headers.get(&quot;x-request-id&quot;) {
+        Html(format!(&quot;x-request-id: {}&quot;, header.to_str().unwrap()))
+    } else {
+        Html(&quot;x-request-id not found&quot;.to_string())
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin header_auth   (it calls itself with x-request-id: 1234; the server prints:)
+  listening on 127.0.0.1:3001
+  x-request-id: 1234
+(then asked from outside:)
+  (header {&#x27;x-request-id&#x27;: &#x27;1234&#x27;})
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (18 bytes)
+  x-request-id: 1234
+  (header {&#x27;x-request-id&#x27;: &#x27;bad&#x27;})
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (17 bytes)
+  x-request-id: bad
+  (header none)
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  x-request-id not found
+&gt; GET /nothing-here
+  404  content-type: None  (0 bytes)
+&gt; GET /nothing-here
+  404  content-type: None  (0 bytes)</div></div><div class="mentor"><b>The Old Mechanic:</b> The clerk only reads the pass: &#x27;bad&#x27; got a 200 too. And thirty handlers would need thirty copies of the check. A guard at the door instead.</div><div class="scene"><h3>A guard: middleware from a function</h3><p><code>.route_layer(middleware::from_fn(auth))</code> wraps a plain async function into a Tower layer. The shape is always the same: any extractors (the header map here), the whole <code>Request</code>, and last <code>next</code>. The guard never calls the next layer by name: <code>next.run(req).await</code> passes the request on, whatever comes next. Anything else is refused with 401. (Passwords in source: "an example, not a production piece of software".)</p><div class="lbl">WRITTEN (mw_auth.rs, lines 55-69)</div><div class="code">async fn auth(
+    headers: HeaderMap,
+    req: Request,
+    next: Next,
+) -&gt; Result&lt;impl IntoResponse, (StatusCode, String)&gt; {    
+    // TODO: Fix this to not succeed when there isn&#x27;t a header
+    if let Some(header) = headers.get(&quot;x-request-id&quot;) {
+        // Validate the header
+        if header.to_str().unwrap() == &quot;1234&quot; {
+            return Ok(next.run(req).await);
+        }
+    }
+
+    Err((StatusCode::UNAUTHORIZED, &quot;invalid header&quot;.to_string()))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin mw_auth   (it calls itself with 1234, then with bad; the server prints:)
+  listening on 127.0.0.1:3001
+  x-request-id: 1234
+  invalid header
+(then asked from outside:)
+  (header {&#x27;x-request-id&#x27;: &#x27;1234&#x27;})
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (18 bytes)
+  x-request-id: 1234
+  (header {&#x27;x-request-id&#x27;: &#x27;bad&#x27;})
+&gt; GET /
+  401  content-type: text/plain; charset=utf-8  (14 bytes)
+  invalid header
+  (header none)
+&gt; GET /
+  401  content-type: text/plain; charset=utf-8  (14 bytes)
+  invalid header
+&gt; GET /nothing-here
+  404  content-type: None  (0 bytes)
+&gt; GET /nothing-here
+  404  content-type: None  (0 bytes)</div></div><div class="scene"><h3>route_layer or layer</h3><p>Notice <code>/nothing-here</code>: a 404 with the pass and without it. <code>route_layer</code> guards only routes that matched. The same guard with <code>.layer</code>:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; GET /nothing-here
+  404  content-type: None  (0 bytes)
+&gt; GET /nothing-here
+  401  content-type: text/plain; charset=utf-8  (14 bytes)
+  invalid header</div><p>Now an unknown address without a pass is a 401: the guard stands before the router and turns the stranger away before anyone looks for the page.</p></div><div class="scene"><h3>The guard&#x27;s note for the desk: injection</h3><p>The request is owned by the guard (it was moved in), so with <code>mut req</code> the guard may change it. It puts its own type into the request's extensions; the handler asks for it with <code>Extension</code> and contains no header or password code at all. <code>AuthHeader</code> derives Clone (it is cloned into the handler) and needs no Arc: one small note per request, gone when the reply is sent.</p><div class="lbl">WRITTEN (mw_inject.rs, lines 55-78)</div><div class="code">#[derive(Clone)]
+struct AuthHeader { id: String }
+
+async fn auth(
+    headers: HeaderMap,
+    mut req: Request,
+    next: Next,
+) -&gt; Result&lt;impl IntoResponse, (StatusCode, String)&gt; {    
+    if let Some(header) = headers.get(&quot;x-request-id&quot;) {
+        // Validate the header
+        let header = header.to_str().unwrap();
+        if header == &quot;1234&quot; {
+            req.extensions_mut().insert(AuthHeader { id: header.to_string() });
+            return Ok(next.run(req).await);                
+        }
+    }
+
+    Err((StatusCode::UNAUTHORIZED, &quot;invalid header&quot;.to_string()))
+}
+
+async fn header_handler(
+    Extension(auth): Extension&lt;AuthHeader&gt;) -&gt; Html&lt;String&gt; {
+    Html(format!(&quot;x-request-id: {}&quot;, auth.id))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">(then asked from outside:)
+  (header {&#x27;x-request-id&#x27;: &#x27;1234&#x27;})
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (18 bytes)
+  x-request-id: 1234
+  (header {&#x27;x-request-id&#x27;: &#x27;bad&#x27;})
+&gt; GET /
+  401  content-type: text/plain; charset=utf-8  (14 bytes)
+  invalid header
+  (header none)
+&gt; GET /
+  401  content-type: text/plain; charset=utf-8  (14 bytes)
+  invalid header
+&gt; GET /nothing-here
+  404  content-type: None  (0 bytes)
+&gt; GET /nothing-here
+  404  content-type: None  (0 bytes)</div></div><div class="scene"><h3>Public and private on one front: merge</h3><p><code>.nest</code> adds a prefix; <code>.merge</code> pulls two routers together on the same addresses. Herbert's two routers first wanted the same route:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin merge_clash   (both routers want &quot;/&quot;)
+thread &#x27;main&#x27; (17192) panicked at service\src\bin\merge_clash.rs:7:54:
+Overlapping method route. Handler for `GET /` already exists
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</div><p>"It won't let you make this mistake." With <code>/other</code> they merge, and that is the pattern for guarded and open pages side by side:</p></div><div class="scene"><div class="lbl">WRITTEN (public_private.rs, lines 13-19)</div><div class="code">async fn main() {
+    let private = Router::new()
+        .route(&quot;/secret&quot;, get(|| async { Html(&quot;the secret page&quot;) }))
+        .route_layer(middleware::from_fn(auth));
+    let app = Router::new()
+        .route(&quot;/&quot;, get(|| async { Html(&quot;the public page&quot;) }))
+        .merge(private);</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin public_private
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (15 bytes)
+  the public page
+&gt; GET /secret
+  401  content-type: text/plain; charset=utf-8  (14 bytes)
+  invalid header
+&gt; GET /secret
+  200  content-type: text/html; charset=utf-8  (15 bytes)
+  the secret page
+&gt; GET /nothing-here
+  404  content-type: None  (0 bytes)</div></div><div class="scene"><h3>On the PLC panel</h3><p>Middleware is the safety relay in front of the drive: the drive's own program never checks the door switch, because nothing reaches it while the relay is open. The injected note is the permissive bit the relay passes down with the enable.</p></div><div class="chap"><div class="num">The Back Office · Chapter 6</div><h1>The packing bench</h1><div class="video">videos 6.2.23 Router Layers (7:05) · 6.2.24 Layer Recap (1:58)</div><p class="story">&#x27;Layers work on the way out too,&#x27; said Herbert. &#x27;No nginx in front of you? Then shrink the parcel yourself.&#x27; He dropped a very thick book on the bench: War and Peace. &#x27;I admit I have not read all of it.&#x27;</p></div><div class="scene"><h3>Compression as one line</h3><p><code>CompressionLayer::new()</code> with tower-http's <code>compression-full</code>: every encoding browsers use ("most of them these days use Brotli", older ones deflate or gzip). The handler serves the whole of War and Peace, built into the program with <code>include_str!</code>. In Herbert's browser: 1.87 MB, about 600 KB on the wire.</p><div class="lbl">WRITTEN (compression.rs, lines 6-9)</div><div class="code">async fn main() {
+    let app = Router::new()
+        .route(&quot;/&quot;, get(handler))
+        .layer(CompressionLayer::new());</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin compression   (curl, one request per line)
+  Accept-Encoding: (none sent)      -&gt; 200, 1905694 bytes   content-encoding: (none)   vary: accept-encoding
+  Accept-Encoding: gzip             -&gt; 200, 698902 bytes   content-encoding: gzip   vary: accept-encoding
+  Accept-Encoding: deflate          -&gt; 200, 698890 bytes   content-encoding: deflate   vary: accept-encoding
+  Accept-Encoding: br               -&gt; 200, 644307 bytes   content-encoding: br   vary: accept-encoding
+  Accept-Encoding: zstd             -&gt; 200, 673443 bytes   content-encoding: zstd   vary: accept-encoding
+  Accept-Encoding: gzip, br, zstd   -&gt; 200, 673443 bytes   content-encoding: zstd   vary: accept-encoding</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">War and Peace is 1,905,694 bytes. Brotli made it the smallest (644,307), then zstd (673,443), gzip (698,902). A browser that offers gzip, br and zstd gets zstd, not the smallest: the layer prefers zstd when the client offers it, and today's Chrome offers it (Book 23 saw its accept-encoding: gzip, deflate, br, zstd).</p></div><div class="scene"><h3>A bench of layers: ServiceBuilder</h3><p>More from tower and tower-http: <code>CorsLayer</code> (cross-origin rules, "it can also be quite the pain"), <code>ConcurrencyLimitLayer</code> (never more than 100 at once), and timeouts, rate limits, load balancing, metrics. <code>ServiceBuilder</code> bundles them, so a router takes one <code>service.into_inner()</code>.</p><div class="lbl">WRITTEN (service_builder.rs, lines 7-19)</div><div class="code">async fn main() {
+    let service = ServiceBuilder::new()
+        .layer(CompressionLayer::new())
+        .layer(
+            CorsLayer::new()
+                .allow_methods([Method::GET, Method::POST])
+        .       allow_origin(Any)
+        )
+        .layer(ConcurrencyLimitLayer::new(100));
+
+    let app = Router::new()
+        .route(&quot;/&quot;, get(handler))
+        .layer(service.into_inner());</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin service_builder
+  Accept-Encoding: gzip             -&gt; 200, 698902 bytes   content-encoding: gzip   vary: origin, access-control-request-method, access-control-request-headers; vary: accept-encoding
+$ curl -i -X OPTIONS -H Origin: http://hmi.local -H Access-Control-Request-Method: POST http://127.0.0.1:3001/
+  HTTP/1.1 200 OK
+  vary: origin, access-control-request-method, access-control-request-headers
+  access-control-allow-methods: GET,POST
+  access-control-allow-origin: *
+  allow: GET,HEAD
+  content-length: 0
+  date: Thu, 10 Dec 2026 05:20:07 GMT</div></div><div class="mentor"><b>The Old Mechanic:</b> The browser&#x27;s question before a cross-site POST, the OPTIONS request, got its answer from the CORS layer: any origin, GET and POST. Your handler was never asked.</div><div class="scene"><h3>Does the limit hold?</h3><p>A limit of 100 is hard to see, so the robot tried 2, with a handler that takes one second, and sent six requests at the same moment:</p><div class="lbl">WRITTEN (limit.rs, lines 9-11)</div><div class="code">    let app = Router::new()
+        .route(&quot;/&quot;, get(slow))
+        .layer(ConcurrencyLimitLayer::new(2));</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin limit   (ConcurrencyLimitLayer::new(2), each answer takes 1 s)
+  6 requests sent at the same moment, three times; seconds until each answer arrived:
+  1.1  1.1  1.1  1.1  1.1  1.1
+  1.0  1.0  1.0  1.0  1.0  1.0
+  1.0  1.0  1.0  1.0  1.0  1.0
+$ cargo run --bin limit_global   (GlobalConcurrencyLimitLayer::new(2), each answer takes 1 s)
+  6 requests sent at the same moment, three times; seconds until each answer arrived:
+  1.0  1.0  2.0  2.0  3.0  3.0
+  1.0  1.0  2.0  2.0  3.0  3.0
+  1.0  1.0  2.0  2.0  3.0  3.0</div><p>With the plain layer all six came back after one second: the limit never held. tower's own docs say why it can happen: <code>ConcurrencyLimitLayer</code> "enforces a per-service concurrency limit" (every time the layer is applied it makes a new counter), while the global one's counter "can be shared across multiple services". Axum built more than one layered service for these six requests. <code>GlobalConcurrencyLimitLayer</code> gave the waves of two the video promised: 1, 1, 2, 2, 3, 3 seconds.</p></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The course's ServiceBuilder uses the plain <code>ConcurrencyLimitLayer::new(100)</code>. Measure a limit before you trust it; on this stack the global layer is the one that held.</p></div><div class="scene"><h3>A layer for the way out</h3><p>"Exactly the same as writing a layer for a request": let the handler run first, then change the reply. A stamp on every parcel:</p><div class="lbl">WRITTEN (stamp.rs, lines 23-27)</div><div class="code">async fn stamp(req: Request, next: Next) -&gt; Response {
+    let mut response = next.run(req).await; // the handler (and every inner layer) runs here
+    response.headers_mut().insert(&quot;x-served-by&quot;, HeaderValue::from_static(&quot;rcnc-counter-1&quot;));
+    response
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin stamp
+  HTTP/1.1 200 OK
+  content-type: text/html; charset=utf-8
+  x-served-by: rcnc-counter-1
+  content-length: 22
+  date: Thu, 10 Dec 2026 05:20:22 GMT
+  &lt;h1&gt;Hello, World!&lt;/h1&gt;</div></div><div class="scene"><h3>The recap (6.2.24)</h3><p>A router per application or part; nest several; merge routers so one set of addresses can have different layers; every service produces a router, pulled in at the top, nobody reaches into another team's work. State and extension layers, reqwest to other services, <code>IntoResponse</code>, status codes with or without words, your own middleware for token auth, and tower and tower-http for compression, timeouts, CORS, rate and concurrency limits. "I've used this stack in production many times now ... very robust and very solid and very fast."</p></div><div class="scene"><h3>On the PLC panel</h3><p>The packing bench is the communication settings of a fieldbus port: compression is the telegram packing, CORS the list of allowed partners, the concurrency limit the number of connections the port accepts. And like any setting: test it on the machine, not in the manual.</p></div><div class="chap"><div class="num">End of the second week</div><h1>What Arun keeps</h1><p class="story">The guard locked the door, the packing bench was swept, and the phone to the depot now dialled 127.0.0.1. 'Next week,' said Herbert, 'the logbook: what every desk did, and how long it took.' That one needs new parts from the depot first.</p></div><table class="t"><tr><th>rcnc, stage S8: the machine as a service</th><th>From this week</th></tr><tr><td>one router per machine section (<code>/axes</code>, <code>/job</code>, <code>/laser</code>), nested in main</td><td>1</td></tr><tr><td>the controller calls the drive simulator's service (by its IP, not by name)</td><td>2</td></tr><tr><td><code>POST /job</code> returns <code>Result</code>: 202 accepted, or 409 with "machine not homed"</td><td>3</td></tr><tr><td>the browser HMI as static files in <code>web/</code>, served by <code>ServeDir</code></td><td>4</td></tr><tr><td>the operator token checked by middleware on the motion router only; status pages stay public</td><td>5</td></tr><tr><td>the operator's name injected for the event log</td><td>5</td></tr><tr><td>compressed layer previews; a global limit on simultaneous job uploads, measured</td><td>6</td></tr></table><div class="wisdom">Give each department its own router, dial the address that answers, let the guard stand at the door, and measure every limit before you trust it.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the week</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td><code>.nest(&quot;/1&quot;, router)</code></td><td>put a router under an address prefix</td><td>1</td></tr><tr><td><code>.merge(router)</code></td><td>join two routers on the same addresses</td><td>5</td></tr><tr><td>modular monolith</td><td>one program in clear parts that could move out later</td><td>1</td></tr><tr><td>router-local state</td><td><code>.with_state</code> inside a nested router, unseen by the others</td><td>1</td></tr><tr><td><code>reqwest::get</code>, <code>.json::&lt;T&gt;()</code></td><td>call another service; read its JSON reply</td><td>2</td></tr><tr><td><code>localhost</code> vs <code>127.0.0.1</code></td><td>a name with two addresses vs the address itself</td><td>2</td></tr><tr><td><code>StatusCode</code></td><td>every HTTP status as an enum (418 I'm a teapot included)</td><td>3</td></tr><tr><td><code>impl IntoResponse</code></td><td>any one reply type, chosen when the program is built</td><td>3</td></tr><tr><td><code>Result&lt;impl IntoResponse, StatusCode&gt;</code></td><td>a reply or an error status</td><td>3</td></tr><tr><td><code>map_err</code>, <code>ok_or</code></td><td>turn an error or a None into the server's error, then <code>?</code></td><td>3</td></tr><tr><td><code>(StatusCode, &amp;str)</code></td><td>an error status with words for the customer</td><td>3</td></tr><tr><td>E0308</td><td>mismatched types: here if and else return different replies</td><td>3</td></tr><tr><td><code>fallback_service</code>, <code>ServeDir</code></td><td>serve files for any address no route matched</td><td>4</td></tr><tr><td>feature flag</td><td>an optional part of a crate, switched on in Cargo.toml</td><td>4, 6</td></tr><tr><td>token</td><td>a long secret in a header that says who you are</td><td>5</td></tr><tr><td>middleware, <code>from_fn</code></td><td>a plain async fn turned into a Tower layer</td><td>5</td></tr><tr><td><code>Next</code>, <code>next.run(req)</code></td><td>pass the request on to whatever comes next</td><td>5</td></tr><tr><td><code>route_layer</code> vs <code>layer</code></td><td>guard matched routes only / guard every request</td><td>5</td></tr><tr><td><code>extensions_mut().insert</code></td><td>put your own data into the request for later</td><td>5</td></tr><tr><td>401 Unauthorized</td><td>the guard's refusal</td><td>5</td></tr><tr><td><code>CompressionLayer</code></td><td>shrink replies: gzip, deflate, br, zstd</td><td>6</td></tr><tr><td><code>CorsLayer</code></td><td>which other sites may call you, and with which methods</td><td>6</td></tr><tr><td><code>ConcurrencyLimitLayer</code>, <code>GlobalConcurrencyLimitLayer</code></td><td>per-service count / one shared count</td><td>6</td></tr><tr><td><code>ServiceBuilder</code></td><td>a bundle of layers applied as one</td><td>6</td></tr></table></body></html>

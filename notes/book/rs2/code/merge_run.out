@@ -1,0 +1,7 @@
+$ cargo run --bin merge
+> GET /
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  <h1>Hello, World!</h1>
+> GET /other
+  200  content-type: text/html; charset=utf-8  (24 bytes)
+  <h1>Hello, World 2!</h1>

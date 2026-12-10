@@ -30,6 +30,13 @@ config 0.13, clap 4.4). Every example is rebuilt and run on today's crates; each
 - No ticks: capture playback is not the student's watch.
 
 ## Done
+- Book 24 DONE 2026-12-10: `books/24_rust_as_a_service_back_office.pdf` (20 p, The Back Office: departments = nested
+  routers, phone to the depot = reqwest, stamp = StatusCode / IntoResponse, shop window = ServeDir, guard = auth
+  middleware, guard's note = injected Extension, packing bench = tower/tower-http layers). Notes `notes/book/rs2/notes.md`,
+  real runs `notes/book/rs2/code` (ws_run.py). Finds: `.nest("/")` panics (use merge); merged routers with the same
+  route panic "Overlapping method route"; localhost call ~315 ms vs 127.0.0.1 ~3 ms; `.layer` auth turns an unknown
+  address into 401, `.route_layer` keeps 404; zstd picked over br though br is smaller; ConcurrencyLimitLayer(2) did
+  not hold (all 6 in 1 s), GlobalConcurrencyLimitLayer(2) did (1,1,2,2,3,3 s).
 - Book 23 DONE 2026-12-10: `books/23_rust_as_a_service_service_counter.pdf` (18 p, The Service Counter). Notes
   `notes/book/rs1/notes.md`, real runs `notes/book/rs1/code` (ws_run.py, axum 0.8.9 with the `macros` feature,
   offline; one real Chrome visit). Road-today finds: `/book/:id` panics at start-up; `Option<Query<_>>` is E0277

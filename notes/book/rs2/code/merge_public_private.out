@@ -1,0 +1,12 @@
+$ cargo run --bin public_private
+> GET /
+  200  content-type: text/html; charset=utf-8  (15 bytes)
+  the public page
+> GET /secret
+  401  content-type: text/plain; charset=utf-8  (14 bytes)
+  invalid header
+> GET /secret
+  200  content-type: text/html; charset=utf-8  (15 bytes)
+  the secret page
+> GET /nothing-here
+  404  content-type: None  (0 bytes)

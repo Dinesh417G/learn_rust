@@ -1,0 +1,21 @@
+$ cargo run --bin header_auth   (it calls itself with x-request-id: 1234; the server prints:)
+  listening on 127.0.0.1:3001
+  x-request-id: 1234
+
+(then asked from outside:)
+  (header {'x-request-id': '1234'})
+> GET /
+  200  content-type: text/html; charset=utf-8  (18 bytes)
+  x-request-id: 1234
+  (header {'x-request-id': 'bad'})
+> GET /
+  200  content-type: text/html; charset=utf-8  (17 bytes)
+  x-request-id: bad
+  (header none)
+> GET /
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  x-request-id not found
+> GET /nothing-here
+  404  content-type: None  (0 bytes)
+> GET /nothing-here
+  404  content-type: None  (0 bytes)

@@ -1,0 +1,15 @@
+$ cargo run --bin two_types
+error[E0308]: `if` and `else` have incompatible types
+  --> two_types.rs:16:9
+   |
+13 | /     if 1 == 2 {
+14 | |         Html("<h1>Never happens</h1>")
+   | |         ------------------------------ expected because of this
+15 | |     } else {
+16 | |         Json(42)
+   | |         ^^^^^^^^ expected `Html<&str>`, found `Json<{integer}>`
+17 | |     }
+   | |_____- `if` and `else` have incompatible types
+   |
+   = note: expected struct `Html<&str>`
+              found struct `Json<{integer}>`

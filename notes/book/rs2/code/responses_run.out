@@ -1,0 +1,25 @@
+$ cargo run --bin responses
+> GET /html
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  <h1>Hello, World!</h1>
+> GET /json
+  200  content-type: application/json  (2 bytes)
+  32
+> GET /error
+  503  content-type: None  (0 bytes)
+> GET /maybe   (7 times, half a second apart)
+  second 1796879964 (% 3 = 0): 500  (empty body)
+  second 1796879964 (% 3 = 0): 500  (empty body)
+  second 1796879965 (% 3 = 1): 200  100
+  second 1796879965 (% 3 = 1): 200  100
+  second 1796879966 (% 3 = 2): 200  50
+  second 1796879966 (% 3 = 2): 200  50
+  second 1796879967 (% 3 = 0): 500  (empty body)
+> GET /verbose   (7 times, half a second apart)
+  second 1796879967 (% 3 = 0): 500  Division by zero
+  second 1796879968 (% 3 = 1): 200  100
+  second 1796879968 (% 3 = 1): 200  100
+  second 1796879969 (% 3 = 2): 200  50
+  second 1796879969 (% 3 = 2): 200  50
+  second 1796879970 (% 3 = 0): 500  Division by zero
+  second 1796879970 (% 3 = 0): 500  Division by zero

@@ -1,0 +1,33 @@
+$ cargo run --bin static_files   (folder ws/web holds demo.html)
+> GET /static
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  <h1>Hello, World!</h1>
+> GET /demo.html
+  200  content-type: text/html  (118 bytes)
+  <!DOCTYPE html>
+  <html>
+  <head>
+      <title>demo</title>
+  </head>
+  <body>
+      <h1>demo</h1>
+      <p>demo</p>
+  </html>
+> GET /demo2.html
+  404  content-type: None  (0 bytes)
+> GET /
+  404  content-type: None  (0 bytes)
+> GET /web/demo.html
+  404  content-type: None  (0 bytes)
+
+(a path that climbs out of web/, sent as raw bytes so nothing tidies it first:)
+  HTTP/1.1 404 Not Found\r\n
+  connection: close\r\n
+  content-length: 0\r\n
+  date: Thu, 10 Dec 2026 05:03:44 GMT\r\n
+  \r\n
+  HTTP/1.1 404 Not Found\r\n
+  connection: close\r\n
+  content-length: 0\r\n
+  date: Thu, 10 Dec 2026 05:03:44 GMT\r\n
+  \r\n

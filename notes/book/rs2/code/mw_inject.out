@@ -1,0 +1,22 @@
+$ cargo run --bin mw_inject   (it calls itself with 1234, then with bad; the server prints:)
+  listening on 127.0.0.1:3001
+  x-request-id: 1234
+  invalid header
+
+(then asked from outside:)
+  (header {'x-request-id': '1234'})
+> GET /
+  200  content-type: text/html; charset=utf-8  (18 bytes)
+  x-request-id: 1234
+  (header {'x-request-id': 'bad'})
+> GET /
+  401  content-type: text/plain; charset=utf-8  (14 bytes)
+  invalid header
+  (header none)
+> GET /
+  401  content-type: text/plain; charset=utf-8  (14 bytes)
+  invalid header
+> GET /nothing-here
+  404  content-type: None  (0 bytes)
+> GET /nothing-here
+  404  content-type: None  (0 bytes)
