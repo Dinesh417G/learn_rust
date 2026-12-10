@@ -37,8 +37,12 @@ today's crates; each change shows as a "Today's road" box.
   SQLite, 38 µs without, debug 363 µs, JSON 104 ns release / 2,660 debug; localhost adds 0.3 s hidden in the thrown-away
   first request; TCP 26-27 µs, the server panics (UnexpectedEof) on every client disconnect; `irrefutable if let`
   warning; crust overflow test fails in debug, passes in release (both wrap alike); edition 2024 wants `unsafe extern`
-  and `#[unsafe(no_mangle)]`; say_hello called from Python ctypes (Go not installed). NOT RUN: PyO3 (not cached,
-  maturin absent) and Go (not installed): ask before downloading. No ticks.
+  and `#[unsafe(no_mangle)]`; say_hello called from Python ctypes. No ticks.
+  REBUILT 2026-12-10 ~21:00 (22 p) after the student's word: PyO3 0.18.3 + 0.30.1 crates, maturin 1.16 (venv
+  C:\Users\work\tools\pyo3-venv), Go 1.27.5 (zip, C:\Users\work\tools\go). Parts py + go in ws_run.py. Finds: course
+  PyO3 0.18 code works on Python 3.13; on 0.30 E0599 add_wrapped / E0277 Bound; Rust 64x on a heavy loop but 1M tiny
+  calls slower than Python (40 vs 25 ms); cgo needs gcc (absent), Go calls the DLL via syscall.NewLazyDLL; Go's
+  Windows clock reads 0s; ~0.7 µs per crossing.
 - Book 29 DONE 2026-12-10: `books/29_webinar_fearless_concurrency_crew.pdf` (30 p, The Crew on One Job: thread = a
   mechanic, scope = the shift, Rayon = the agency crew, Mutex = the tool cabinet with one key, RwLock = the notice
   board, interior mutability = the parts counter with a clerk, Arc = the shared manual with a sign-out count,

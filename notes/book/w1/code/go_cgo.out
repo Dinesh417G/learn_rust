@@ -1,0 +1,7 @@
+$ go version
+  go version go1.27.5 windows/amd64
+$ go build ./rustgo   (the course's rustgo.go, cgo)
+  package rustgo/rustgo/rustgo: build constraints exclude all Go files in rustgo
+$ set CGO_ENABLED=1 && go build ./rustgo
+  # runtime/cgo
+  cgo: C compiler "gcc" not found: exec: "gcc": executable file not found in %PATH%

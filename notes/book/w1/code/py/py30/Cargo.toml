@@ -1,0 +1,3 @@
+[workspace]
+members = ["course_code", "mypylib_now"]
+resolver = "3"

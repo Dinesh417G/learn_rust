@@ -9,7 +9,7 @@ ws/crust24, say_hello24   the same two crates with edition = "2024" (what `cargo
 
 Every server listens on 127.0.0.1 only and is stopped by this runner.
 
-Usage: python notes/book/w1/code/ws_run.py [road|hello|db|timed|json|tcp|crust|ffi|warn ...]   (no argument: all)
+Usage: python notes/book/w1/code/ws_run.py [road|hello|db|timed|json|tcp|crust|ffi|warn|py|go ...]   (no argument: all)
 """
 import os
 import pathlib
@@ -303,6 +303,94 @@ def ffi_part():
          + ["  " + l for l in clean(r.stdout + r.stderr).rstrip().splitlines()])
 
 
+# ------------------------------------------------------------------------------------------------ py (PyO3, added 2026-12-10)
+PY = HERE / "py"
+PYTHON = r"C:\Python313\python.exe"
+VENV = pathlib.Path(r"C:\Users\work\tools\pyo3-venv\Scripts")   # maturin 1.16 installed here at the student's word
+
+
+def sh(args, cwd, env=None):
+    r = subprocess.run([str(a) for a in args], cwd=cwd, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", env=env_of({"PYO3_PYTHON": PYTHON, **(env or {})}))
+    return r, clean(r.stdout + r.stderr)
+
+
+def py_part():
+    # 1. The course's crate unchanged: pyo3 0.18.3, built against today's Python 3.13.
+    r, _ = sh(["cargo", "build", "--offline", "--color", "never"], PY / "mypylib")
+    assert r.returncode == 0, r.stderr
+    shutil.copy(PY / "mypylib" / "target" / "debug" / "mypylib.dll", PY / "mypylib" / "mypylib.pyd")
+    _, out = sh([PYTHON, "test.py"], PY / "mypylib")
+    ver = subprocess.run([PYTHON, "--version"], capture_output=True, text=True).stdout.strip()
+    save("py_course", ["$ cargo build   (the course's mypylib: pyo3 0.18.3, edition 2021)", "  Finished",
+                       "$ copy target\\debug\\mypylib.dll mypylib.pyd", f"$ python test.py   ({ver})"]
+         + ["  " + l for l in out.rstrip().splitlines()])
+    (PY / "mypylib" / "mypylib.pyd").unlink()
+    # 2. The same code on today's pyo3 0.30.
+    r, out = sh(["cargo", "build", "--offline", "--color", "never", "-p", "course_code"], PY / "py30")
+    save("py_course_on_030", ["$ cargo build   (the same lib.rs, pyo3 = \"0.30\")"] + errors_of(r.stderr))
+    # 3. Today's version (py30/mypylib_now), release, and the speed test.
+    r, _ = sh(["cargo", "build", "--offline", "--color", "never", "--release", "-p", "mypylib_now"], PY / "py30")
+    assert r.returncode == 0, r.stderr
+    shutil.copy(PY / "py30" / "target" / "release" / "mypylib.dll", PY / "mypylib.pyd")
+    _, out = sh([PYTHON, "speed.py"], PY)
+    save("py_speed", ["$ python speed.py   (mypylib.pyd built from py30/mypylib_now, release)"]
+         + ["  " + l for l in out.rstrip().splitlines()])
+    (PY / "mypylib.pyd").unlink()
+    # 4. maturin: the usual way, a wheel installed into a virtual environment.
+    r, out = sh([VENV / "maturin.exe", "build", "--release", "-i", VENV / "python.exe", "--color", "never"],
+                PY / "py30" / "mypylib_now")
+    whl = sorted((PY / "py30" / "target" / "wheels").glob("*.whl"))[-1]
+    sh([VENV / "python.exe", "-m", "pip", "install", "-q", "--no-index", "--force-reinstall", whl], PY)
+    _, imp = sh([VENV / "python.exe", "-c", "import mypylib; print(mypylib.say_hello())"], pathlib.Path.home())
+    mver = sh([VENV / "maturin.exe", "--version"], PY)[1].strip()
+    keep = [l for l in out.splitlines() if l.startswith(("🐍", "🔗", "📦"))]
+    save("py_maturin", [f"$ maturin build --release   ({mver})"]
+         + ["  " + l.replace(str(PY / "py30") + "\\", "") for l in keep]
+         + [f"  ({whl.name}: {whl.stat().st_size:,} bytes)", f"$ pip install {whl.name}",
+            "$ python -c \"import mypylib; print(mypylib.say_hello())\""] + ["  " + l for l in imp.strip().splitlines()])
+
+
+# ------------------------------------------------------------------------------------------------ go (added 2026-12-10)
+GO = pathlib.Path(r"C:\Users\work\tools\go\bin\go.exe")   # go1.27.5 zip from go.dev, at the student's word
+GODIR = HERE / "go"
+
+
+def go_part():
+    env = {"GOTOOLCHAIN": "local"}
+    ver = sh([GO, "version"], GODIR, env)[1].strip()
+    out = [f"$ go version", f"  {ver}", "$ go build ./rustgo   (the course's rustgo.go, cgo)"]
+    out += ["  " + l.replace(str(GODIR) + "\\", "") for l in
+            sh([GO, "build", "-o", "rustgo.exe", "./rustgo"], GODIR, env)[1].strip().splitlines()]
+    out += ["$ set CGO_ENABLED=1 && go build ./rustgo"]
+    out += ["  " + l for l in sh([GO, "build", "-o", "rustgo.exe", "./rustgo"], GODIR,
+                                 {**env, "CGO_ENABLED": "1"})[1].strip().splitlines()]
+    save("go_cgo", out)
+    built("-p", "say_hello")
+    dll = WS / "target" / "debug" / "say_hello.dll"
+    r, o = sh([GO, "build", "-o", "rustgo_dll.exe", "./rustgo_dll"], GODIR, env)
+    assert r.returncode == 0, o
+    exe_ = GODIR / "rustgo_dll.exe"
+    out = [f"$ go build ./rustgo_dll   (no cgo: the DLL loaded at run time; rustgo_dll.exe "
+           f"{exe_.stat().st_size:,} bytes)", "$ rustgo_dll say_hello.dll"]
+    out += ["  " + l for l in sh([exe_, dll], GODIR)[1].strip().splitlines()]
+    for target, label in ((subprocess.DEVNULL, "NUL"), ("file", "a file")):
+        for run_no in (1, 2):
+            if target == "file":
+                with open(GODIR / "avg.txt", "w") as f:
+                    r = subprocess.run([str(exe_), str(dll), "avg"], cwd=GODIR, stdout=f, stderr=subprocess.PIPE,
+                                       text=True, encoding="utf-8")
+            else:
+                r = subprocess.run([str(exe_), str(dll), "avg"], cwd=GODIR, stdout=target, stderr=subprocess.PIPE,
+                                   text=True, encoding="utf-8")
+            out.append(f"$ rustgo_dll say_hello.dll avg > {label}   (run {run_no})")
+            out.append("  " + r.stderr.strip())
+    (GODIR / "avg.txt").unlink(missing_ok=True)
+    for f in ("rustgo.exe", "rustgo_dll.exe"):
+        (GODIR / f).unlink(missing_ok=True)
+    save("go_dll", out)
+
+
 # ------------------------------------------------------------------------------------------------ warnings
 def warn_part():
     r = cargo("build", "-p", "tcp_client", "-p", "tcp_server", "-p", "crust")
@@ -314,7 +402,7 @@ def warn_part():
 
 
 PARTS = {"road": road_part, "hello": hello_part, "db": db_part, "timed": timed_part, "json": json_part,
-         "tcp": tcp_part, "crust": crust_part, "ffi": ffi_part, "warn": warn_part}
+         "tcp": tcp_part, "crust": crust_part, "ffi": ffi_part, "warn": warn_part, "py": py_part, "go": go_part}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or PARTS:

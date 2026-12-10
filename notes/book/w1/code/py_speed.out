@@ -1,0 +1,6 @@
+$ python speed.py   (mypylib.pyd built from py30/mypylib_now, release)
+  Hello, world!
+  round 1: sum of i*i % 7 below 10,000,000 = 19,999,999: Python 383 ms, Rust 5.8 ms
+  round 2: sum of i*i % 7 below 10,000,000 = 19,999,999: Python 370 ms, Rust 5.8 ms
+  round 1: add one to 1,000,000 numbers: Python 25 ms, Rust 1,000,000 calls 41 ms, Rust one call 18 ms
+  round 2: add one to 1,000,000 numbers: Python 25 ms, Rust 1,000,000 calls 40 ms, Rust one call 17 ms

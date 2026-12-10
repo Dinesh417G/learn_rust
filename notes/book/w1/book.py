@@ -4,7 +4,8 @@ architecture (web server, JSON, SQLite, timing, raw TCP), message queues, Rust i
 
 Source: the captured webinar 7.1.1, the slide deck and the course code (every detail in notes.md). Every output box is
 a real run on this PC: python notes/book/w1/code/ws_run.py (axum 0.8.9, sqlx 0.8.6, reqwest 0.13, bincode 1.3.3, cc).
-PyO3 and Go were not run (not on this PC); the Go example's C door was called from Python with ctypes instead.
+PyO3 (0.18.3 and 0.30.1, maturin 1.16) and Go 1.27.5 were added on 2026-12-10 at the student's word (parts py and
+go); cgo needs gcc, which this PC lacks, so Go loads the Rust DLL at run time.
 Build: python notes/book/w1/book.py
 """
 import html
@@ -78,7 +79,9 @@ def plc(s):
     b.raw(f'<div class="scene"><h3>{PLC}</h3><p>{s}</p></div>')
 
 
-def today(s):
+def today(s, *blocks, after=""):
+    if blocks or after:
+        s = s + "</p>" + "".join(blocks) + (more(after) if after else '<p style="margin:0">')
     b.raw(f'<div class="road"><b>Today\'s road</b><p class="small" style="margin:0.5mm 0 0 0;">{s}</p></div>')
 
 
@@ -130,6 +133,18 @@ LIB_BYTES = find("ffi_python", r"say_hello\.lib\s+([\d,]+) bytes").group(1)
 DLL_BYTES = find("ffi_python", r"say_hello\.dll\s+([\d,]+) bytes").group(1)
 
 
+PY_SPEED = [float(a.replace(",", "")) / float(b_) for a, b_ in
+            re.findall(r"round 2: sum of i\*i % 7 below 10,000,000 = [\d,]+: Python ([\d,]+) ms, Rust ([\d.]+) ms",
+                       b.out_text("py_speed"))]
+assert len(PY_SPEED) == 1 and "Hello, world!" in b.out_text("py_course")
+assert "no method named `add_wrapped`" in b.out_text("py_course_on_030")
+assert b.out_text("py_maturin").rstrip().endswith("Hello, world!")
+assert 'C compiler "gcc" not found' in b.out_text("go_cgo")
+GO_FIRST = find("go_dll", r"round 1: go print \S+, rust call (\S+)").group(1)
+GO_AVG = re.findall(r"average of 10000: go print (\S+), rust call (\S+)", b.out_text("go_dll"))
+assert len(GO_AVG) == 4
+
+
 def lines_of(name, start, end=None):
     rows = b.out_text(name).splitlines()
     i = next(n for n, r in enumerate(rows) if re.search(start, r))
@@ -152,8 +167,8 @@ b.cover("The New Machine on the Old Line",
             arrow(170, 65, 275, 120, ""),
             arrow(170, 155, 275, 145, ""),
             arrow(170, 240, 275, 175, ""),
-            box(530, 20, 150, 60, ["the Python shop", "PyO3"], r=6, dash=True),
-            box(530, 110, 150, 60, ["the Go shop", "C door"], r=6, dash=True),
+            box(530, 20, 150, 60, ["the Python shop", "PyO3"], r=6),
+            box(530, 110, 150, 60, ["the Go shop", "C door"], r=6),
             box(530, 200, 150, 70, ["the old relay cabinet", "legacy C + tests"], r=6),
             arrow(425, 120, 530, 50, ""),
             arrow(425, 145, 530, 140, ""),
@@ -165,9 +180,8 @@ b.raw('<div class="chap"><div class="num">Before the first lesson</div><h1>How t
       "<p class=\"story\">The first of five books for the bundle's webinars. This one is a single hour, recorded live "
       "with questions in the chat: Herbert Wolverson on where Rust goes in a company that already has a fleet of "
       "systems. His code is from May 2023 (axum 0.6, sqlx 0.6, reqwest 0.11, pyo3 0.18, edition 2021). This PC "
-      "runs it on axum 0.8.9, sqlx 0.8.6 and reqwest 0.13; the course code is kept where it still builds. Two parts "
-      "did not run here: PyO3 is not in this PC's crate store and Go is not installed. For the Go part the same "
-      "Rust library was called from Python through the same C door. Every 'Today's road' box is something the runs "
+      "runs it on axum 0.8.9, sqlx 0.8.6 and reqwest 0.13; the course code is kept where it still builds. The Python "
+      "and Go parts were run later the same evening (PyO3, maturin and Go downloaded at the student's word). Every 'Today's road' box is something the runs "
       "showed that the webinar did not.</p></div>")
 b.table(["In the story", "In Rust", PLC], [
     ["the new machine", "one Rust program in an existing system", "a new drive on an old line"],
@@ -396,10 +410,25 @@ panel("Why bother",
       "shaping rules: calling the tools from Python took about 2.5 seconds. Bundling them into one call to Rust "
       "through PyO3, with Rust talking to the kernel: 0.02 seconds. Keep the Python, fix the pain point; NumPy does "
       "the same with C.")
-today("Not run on this PC: PyO3 is not in the crate store here and downloads need the student's word. The course's "
-      + k("run.sh") + " is for Linux; on Windows the built file is " + k("mypylib.dll") + " and Python wants it named "
-      + k("mypylib.pyd") + ". PyO3 has changed since 0.18 (the module function now takes a "
-      + k("&Bound<'_, PyModule>") + "): a rebuild with today's PyO3 will show the difference.")
+today("The course's crate unchanged (pyo3 0.18.3, May 2023) still builds against today's Python 3.13 and "
+      "works. On Windows the built file is " + k("mypylib.dll") + " and Python wants it named " + k("mypylib.pyd")
+      + " (the course's " + k("run.sh") + " is for Linux):", outbox("py_course"),
+      after="The same " + k("lib.rs") + " on today's PyO3 0.30.1 does not build. The module function now receives a "
+      + k("&Bound<'_, PyModule>") + " (a module bound to the running Python), and " + k("add_wrapped") + " is gone "
+      "(a second error, E0277, says the same about the argument):")
+b.raw(compiler("py_course_on_030", 1, 6))
+panel("Today's version",
+      "The module function takes the bound module and adds each function with " + k("add_function") + "; "
+      + k("wrap_pyfunction!") + " now wants the module too. A function no longer needs the " + k("Python")
+      + " token unless it uses it. The three extra functions are for the speed test below.",
+      src("py/py30/mypylib_now/src/lib.rs", 3, 10, "WRITTEN (py/py30/mypylib_now/src/lib.rs, lines 3-10, PyO3 0.30.1)"))
+today(f"Herbert's point in numbers (" + k("py/speed.py") + ", release build). Heavy work in one call: Rust "
+      f"{PY_SPEED[0]:.0f}x faster. But a million tiny calls into Rust are slower than plain Python, and one call with "
+      "the whole list wins back only a little, because converting the list costs too: one big trailer, and a job "
+      "big enough to pay for the crossing.", outbox("py_speed", first=2),
+      after="The usual build tool is " + k("maturin") + ": one command builds a wheel that " + k("pip")
+      + " installs into a virtual environment, and " + k("import mypylib") + " works from anywhere:")
+b.raw(box_of([r for r in b.out_text("py_maturin").splitlines() if not r.lstrip().startswith(("🐍", "🔗"))]))
 plc("PyO3 is a gateway card: the old controller keeps its bus and its program, and one fast module sits behind a "
     "plate that speaks the old bus's language. Move the slow block, not the whole program.")
 
@@ -422,13 +451,23 @@ panel("Coupling takes time",
       "needs Rust, and tow one big trailer, not many small ones: one call that does a lot of work. At the border both "
       "sides speak only C's simple types; build a nice interface, it will never be as pretty as either language. A Go "
       "project for a smoother border existed, not ready to demo.")
-today("Go is not installed here, so the same crate was built as a static and a dynamic library and called from Python "
-      "through the same C door (" + k("ctypes") + ", no PyO3). The static library is " + LIB_BYTES + " bytes (a copy "
-      "of the standard library inside), the dynamic one " + DLL_BYTES + ":</p>"
+today("Go 1.27.5 on this PC. The course's program uses cgo, and cgo on Windows needs a gcc (MinGW), which this "
+      "PC does not have: by default Go switches cgo off and skips the file; switched on, it looks for gcc.",
+      outbox("go_cgo", first=3),
+      after="Without cgo, Go can load the Rust library at run time (" + k("syscall.NewLazyDLL") + ") and call "
+      + k("hello") + " through the same C door. The same crate, built as a " + k("cdylib") + ":")
+b.raw(src("go/rustgo_dll/main.go", 13, 16, "WRITTEN (go/rustgo_dll/main.go, lines 13-16: not in the course)")
+      + outbox("go_dll", first=2, last=11))
+today(f"Go's clock on Windows is coarse: a single print or call reads 0s, and the first call ({GO_FIRST}) includes "
+      f"loading the DLL. Averaged over 10,000 calls, output to NUL: Go print {GO_AVG[0][0]}, Rust call "
+      f"{GO_AVG[0][1]}; to a file: {GO_AVG[2][0]} and {GO_AVG[2][1]}. Crossing the border and Rust's own locked print "
+      "cost about 0.7 µs here (Herbert, through cgo on his VM: 3.7 µs).")
+today("The same library from Python, through the same C door (" + k("ctypes") + ", no PyO3). The static library is "
+      + LIB_BYTES + " bytes (a copy of the standard library inside), the dynamic one " + DLL_BYTES + ":</p>"
       + box_of(lines_of("ffi_python", r"Hello from Python!"))
       + more(f"The first round pays the warm-up ({ROUNDS[0][2]} µs for the first call into Rust); after that both "
-             "sides take a few microseconds, and which is faster changes from round to round. With today's "
-             "edition the attribute itself must be marked:</p>") + compiler("road_say_hello24", 2, 5))
+             "sides take a few microseconds. With today's edition the attribute itself must be marked:</p>")
+      + compiler("road_say_hello24", 2, 5))
 plc("The C ABI is the 24 V signal and the 4-20 mA loop: every device on the line speaks it, so a new device plugs "
     "into any old one. And every signal conversion costs a little time, so you send one block of data per cycle, not "
     "one bit per telegram.")
@@ -504,11 +543,14 @@ b.table(["Word", "In one line", "Ch"], [
     [k("read_u64") + ", " + k("read_exact"), "read the size, then exactly that many bytes", "7"],
     ["message queue", "Kafka, ZeroMQ, RabbitMQ: post and go on", "8"],
     ["PyO3, " + k("#[pymodule]") + ", " + k("#[pyfunction]"), "Rust as a Python module", "9"],
+    [k("&Bound<'_, PyModule>") + ", " + k("add_function"), "today's PyO3: a value tied to the running Python", "9"],
+    [k("maturin") + ", wheel", "builds the module into a package " + k("pip") + " installs", "9"],
     [k("cdylib") + ", " + k("staticlib"), "a C-style dynamic / static library", "9, 10"],
     ["FFI", "foreign function interface: calls between languages", "10"],
     [k('extern "C"') + ", " + k("#[no_mangle]"), "callable from C, under its plain name", "10"],
     [k("CStr") + ", " + k("c_char"), "a C string borrowed from a pointer", "10"],
     ["cgo, " + k("cbindgen") + ", " + k("bindgen"), "Go's C bridge; header from Rust; Rust from a header", "10, 11"],
+    [k("syscall.NewLazyDLL"), "Go loading a DLL at run time, without cgo or gcc", "10"],
     ["marshalling", "converting data at the border; costs time", "10"],
     [k("cc") + ", " + k("build.rs"), "compile C as part of the Rust build", "11"],
     ["overflow: wrapping, saturating, checked", "what to do when a number runs past its type", "11"],

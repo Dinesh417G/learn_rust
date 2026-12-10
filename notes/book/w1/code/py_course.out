@@ -1,0 +1,5 @@
+$ cargo build   (the course's mypylib: pyo3 0.18.3, edition 2021)
+  Finished
+$ copy target\debug\mypylib.dll mypylib.pyd
+$ python test.py   (Python 3.13.5)
+  Hello, world!

@@ -122,8 +122,14 @@ Wolverson, live webinar with chat questions. Real runs: `code/ws_run.py` -> `cod
 - Why: Python is slow at heavy number crunching. LibreQoS: ~20,000 tc traffic-shaping rules from Python took about
   2.5 s; batched and sent to Rust via PyO3 doing the netlink update: 0.02 s. Fix the pain point, keep the Python
   (like NumPy, which is C/C++).
-  (note, today: pyo3 is not in this PC's crate cache and maturin is not installed: not run. The course's run.sh is
-  Linux-only (`libmypylib.so` -> `mypylib.so`); on Windows the file is mypylib.dll renamed mypylib.pyd.)
+  (note, today, run 2026-12-10 after the downloads at the student's word: `py_course.out`: the course crate
+  unchanged (pyo3 0.18.3) builds against Python 3.13.5 and prints Hello, world!; the course's run.sh is Linux-only,
+  on Windows the file is mypylib.dll renamed mypylib.pyd. `py_course_on_030.out`: the same lib.rs on pyo3 0.30.1:
+  E0599 no `add_wrapped`, E0277 `&PyModule` from `&Bound<'_, PyModule>`. Today's form in py/py30/mypylib_now
+  (`m: &Bound<'_, PyModule>`, `m.add_function(wrap_pyfunction!(f, m)?)`). `py_speed.out` (not in the course): sum of
+  i*i % 7 below 10M: Python ~370 ms, Rust 5.8 ms (64x); add one to 1M numbers: Python 25 ms, 1M calls into Rust
+  40 ms, one Rust call with the list 17 ms. `py_maturin.out`: maturin 1.16 builds a 99,718-byte wheel, pip installs
+  it into a venv, import works.)
 
 ## 25:57 Inside existing services: Go (slides 23-26)
 - A Go-side project (rustgo) exists but is not mature; the repo has a working Go + Rust example.
@@ -139,7 +145,12 @@ Wolverson, live webinar with chat questions. Real runs: `code/ws_run.py` -> `cod
 - Pitfalls (slide 27): marshalling costs (Python objects, cgo stack switching); make sure the task needs Rust; avoid
   many small calls, make one big call that does a lot; at the boundary you are stuck with C-friendly types, losing
   some of both languages; make a nice interface; never as pretty as native.
-  (note, today: Go is not installed: not run. `ffi_python.out`: the same `say_hello` crate built as staticlib +
+  (note, today, run 2026-12-10 with Go 1.27.5 at the student's word: `go_cgo.out`: cgo on Windows needs gcc
+  (MinGW), not on this PC: by default `build constraints exclude all Go files`, with CGO_ENABLED=1 `cgo: C compiler
+  "gcc" not found`. `go_dll.out`: without cgo, `syscall.NewLazyDLL` loads say_hello.dll and calls `hello`: single
+  timings read 0s (Go's clock on Windows is coarse), first call ~0.5 ms incl. loading the DLL; average of 10,000:
+  Go print ~0.2-0.36 µs vs Rust call ~0.93-0.99 µs to NUL, 1.46 vs 2.19 µs to a file (~0.7 µs per crossing +
+  Rust's locked print). `ffi_python.out`: the same `say_hello` crate built as staticlib +
   cdylib, called from Python with ctypes (call_from_python.py, not in the course): first round print 21.6 µs vs Rust
   call 42.8 µs, later rounds 3-5 µs each. say_hello.lib 12,065,256 bytes (std inside), say_hello.dll 125,440.
   `road_say_hello24.out`: edition 2024 refuses `#[no_mangle]`: `unsafe attribute used without unsafe`.)

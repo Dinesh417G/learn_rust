@@ -1,0 +1,19 @@
+$ go build ./rustgo_dll   (no cgo: the DLL loaded at run time; rustgo_dll.exe 2,528,768 bytes)
+$ rustgo_dll say_hello.dll
+  Hello from GoLang!
+  Hello from Rust!
+  round 1: go print 0s, rust call 529.1µs
+  Hello from GoLang!
+  Hello from Rust!
+  round 2: go print 0s, rust call 0s
+  Hello from GoLang!
+  Hello from Rust!
+  round 3: go print 0s, rust call 0s
+$ rustgo_dll say_hello.dll avg > NUL   (run 1)
+  average of 10000: go print 207ns, rust call 987ns
+$ rustgo_dll say_hello.dll avg > NUL   (run 2)
+  average of 10000: go print 288ns, rust call 884ns
+$ rustgo_dll say_hello.dll avg > a file   (run 1)
+  average of 10000: go print 1.463µs, rust call 2.195µs
+$ rustgo_dll say_hello.dll avg > a file   (run 2)
+  average of 10000: go print 1.459µs, rust call 2.188µs

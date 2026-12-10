@@ -1,0 +1,8 @@
+$ maturin build --release   (maturin 1.16.0)
+  🐍 Found CPython 3.13 at C:\Users\work\tools\pyo3-venv\Scripts\python.exe
+  🔗 Found pyo3 bindings
+  📦 Built wheel for CPython 3.13 to target\wheels\mypylib_now-0.1.0-cp313-cp313-win_amd64.whl
+  (mypylib_now-0.1.0-cp313-cp313-win_amd64.whl: 99,718 bytes)
+$ pip install mypylib_now-0.1.0-cp313-cp313-win_amd64.whl
+$ python -c "import mypylib; print(mypylib.say_hello())"
+  Hello, world!
