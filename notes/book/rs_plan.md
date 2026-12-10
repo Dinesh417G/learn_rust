@@ -30,3 +30,9 @@ config 0.13, clap 4.4). Every example is rebuilt and run on today's crates; each
 - No ticks: capture playback is not the student's watch.
 
 ## Done
+- Book 23 DONE 2026-12-10: `books/23_rust_as_a_service_service_counter.pdf` (18 p, The Service Counter). Notes
+  `notes/book/rs1/notes.md`, real runs `notes/book/rs1/code` (ws_run.py, axum 0.8.9 with the `macros` feature,
+  offline; one real Chrome visit). Road-today finds: `/book/:id` panics at start-up; `Option<Query<_>>` is E0277
+  (use `Result<Query<_>, QueryRejection>`); h2 not in the default build (55 crates); fetch_add-then-load shows
+  duplicate visitor numbers under 200 parallel requests (1-7 per run), keeping fetch_add's return fixes it; a missing
+  Extension layer builds and answers 500; two same-type layers: the first added wins silently. ws cleaned (1.7 GB).

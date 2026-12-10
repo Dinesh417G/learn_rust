@@ -1,0 +1,5 @@
+$ cargo run --bin path_old   (route "/book/:id", the course's axum 0.7 spelling)
+
+thread 'main' (12096) panicked at service\src\bin\path_old.rs:8:10:
+Path segments must not start with `:`. For capture groups, use `{capture}`. If you meant to literally match a segment starting with a colon, call `without_v07_checks` on the router.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

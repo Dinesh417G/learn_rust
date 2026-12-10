@@ -1,0 +1,9 @@
+$ cargo run --bin no_state
+error[E0277]: the trait bound `Router<Arc<MyConfig>>: Service<IncomingStream<'a, TcpListener>>` is not satisfied
+   --> no_state.rs:15:27
+    |
+ 15 |     axum::serve(listener, app).await.unwrap();
+    |     -----------           ^^^ the trait `for<'a> tower_service::Service<IncomingStream<'a, tokio::net::TcpListener>>` is not implemented for `Router<Arc<MyConfig>>`
+    |     |
+    |     required by a bound introduced by this call
+    |

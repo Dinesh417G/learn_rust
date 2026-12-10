@@ -1,0 +1,8 @@
+$ cargo run --bin plain_counter
+error[E0594]: cannot assign to data in an `Arc`
+  --> plain_counter.rs:19:5
+   |
+19 |     config.counter += 1;
+   |     ^^^^^^^^^^^^^^^^^^^ cannot assign
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<MyConfig>`

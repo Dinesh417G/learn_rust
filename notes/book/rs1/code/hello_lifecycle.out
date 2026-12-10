@@ -1,0 +1,19 @@
+$ (a raw TCP connection to 127.0.0.1:3001, these bytes sent:)
+  GET / HTTP/1.1\r\nHost: 127.0.0.1:3001\r\nConnection: close\r\n\r\n
+(every byte that came back:)
+  HTTP/1.1 200 OK\r\n
+  content-type: text/html; charset=utf-8\r\n
+  content-length: 22\r\n
+  connection: close\r\n
+  date: Thu, 10 Dec 2026 04:13:44 GMT\r\n
+  \r\n
+  <h1>Hello, World!</h1>
+
+$ (the same connection, but bytes that are not HTTP:)
+  hello there\r\n\r\n
+(every byte that came back:)
+  HTTP/1.1 400 Bad Request\r\n
+  connection: close\r\n
+  content-length: 0\r\n
+  date: Thu, 10 Dec 2026 04:13:44 GMT\r\n
+  \r\n

@@ -1,0 +1,5 @@
+$ cargo run --bin hello   (a second copy, while the first one still listens)
+
+thread 'main' (19960) panicked at service\src\bin\hello.rs:10:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 10048, kind: AddrInUse, message: "Only one usage of each socket address (protocol/network address/port) is normally permitted." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

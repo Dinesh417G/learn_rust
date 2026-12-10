@@ -1,0 +1,7 @@
+$ cargo run --bin combo   (Path + Query + HeaderMap in one handler)
+> GET /book/7?colour=red
+  200  content-type: text/html; charset=utf-8  (64 bytes)
+  book 7, query {"colour": "red"}, user-agent Some("rcnc-hmi/0.1")
+> GET /book/7
+  200  content-type: text/html; charset=utf-8  (55 bytes)
+  book 7, query {}, user-agent Some("Python-urllib/3.13")

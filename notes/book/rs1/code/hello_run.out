@@ -1,0 +1,11 @@
+$ cargo run --bin hello   (the server prints:)
+listening on 127.0.0.1:3001
+
+(the browser's side, asked by this runner:)
+> GET /
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  <h1>Hello, World!</h1>
+> GET /nothing-here
+  404  content-type: None  (0 bytes)
+> POST /
+  405  content-type: None  (0 bytes)

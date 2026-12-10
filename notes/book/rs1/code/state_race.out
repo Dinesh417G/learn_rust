@@ -1,0 +1,20 @@
+$ cargo run --bin state_mut
+  200 requests at once: pages showed 199 different numbers, highest 200
+  shown more than once: [58]
+  never shown: [57]
+  200 requests at once: pages showed 193 different numbers, highest 200
+  shown more than once: [14, 67, 92, 98, 100, 111, 179]
+  never shown: [13, 66, 91, 97, 99, 110, 178]
+  200 requests at once: pages showed 199 different numbers, highest 200
+  shown more than once: [65]
+  never shown: [64]
+$ cargo run --bin state_ticket
+  200 requests at once: pages showed 200 different numbers, highest 200
+  shown more than once: none
+  never shown: none
+  200 requests at once: pages showed 200 different numbers, highest 200
+  shown more than once: none
+  never shown: none
+  200 requests at once: pages showed 200 different numbers, highest 200
+  shown more than once: none
+  never shown: none

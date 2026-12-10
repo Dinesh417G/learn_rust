@@ -1,0 +1,11 @@
+$ cargo tree -p service -e normal   (55 different crates)
+  axum         in the build
+  tokio        in the build
+  hyper        in the build
+  hyper-util   in the build
+  tower        in the build
+  tower-http   NOT in the build
+  h2           NOT in the build
+  http         in the build
+  mio          in the build
+  serde_json   in the build

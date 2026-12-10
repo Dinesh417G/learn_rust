@@ -1,0 +1,6 @@
+$ cargo run --bin missing_layer   (it builds; the server prints:)
+listening on 127.0.0.1:3001
+
+> GET /
+  500  content-type: text/plain; charset=utf-8  (157 bytes)
+  Missing request extension: Extension of type `alloc::sync::Arc<missing_layer::MyCounter>` was not found. Perhaps you forgot to add it? See `axum::Extension`.

@@ -1,0 +1,354 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Service Counter - Rust as a Service, lessons 1.0-2.7</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; color: #000; line-height: 1.38; margin: 0; }
+.cover { height: 265mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm 0; letter-spacing: 1px; }
+.cover h2 { font-size: 15pt; font-weight: normal; font-style: italic; margin: 0 0 10mm 0; }
+.chap { break-before: page; }
+.chap .num { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+.chap h1 { font-size: 24pt; margin: 2mm 0 1mm 0; }
+.chap .video { font-size: 10pt; font-style: italic; margin-bottom: 3mm; }
+p { margin: 0 0 2.2mm 0; }
+.story { font-size: 12pt; }
+.story::first-letter { font-size: 26pt; float: left; line-height: 1; margin: 1mm 2mm 0 0; font-weight: bold; }
+.scene { margin: 0 0 5mm 0; }
+.scene h3, .lbl { break-after: avoid; }
+.scene p { orphans: 3; widows: 3; }
+.scene h3 { font-size: 13.5pt; margin: 3mm 0 1.5mm 0; border-left: 5px solid #000; padding-left: 2.5mm; font-family: Arial, sans-serif; }
+.mentor { font-style: italic; border-left: 2px solid #000; padding: 0 0 0 3mm; margin: 2mm 0 3mm 2mm; }
+.mentor b { font-style: normal; }
+.wisdom { text-align: center; font-style: italic; font-size: 12.5pt; margin: 6mm 10mm; padding: 3mm 0; border-top: 1px solid #000; border-bottom: 1px solid #000; break-inside: avoid; }
+svg { display: block; margin: 2mm auto; max-width: 100%; height: auto; break-inside: avoid; }
+.code, .out { font-family: Consolas, 'Courier New', monospace; font-size: 8.9pt; line-height: 1.28; white-space: pre-wrap; margin: 1.5mm 0; padding: 2mm 3mm; break-inside: avoid; }
+.code { border: 1.2px solid #000; background: #efefef; }
+.out { border: 1.6px dashed #000; }
+.lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1px; margin-top: 2mm; }
+table.t { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 2mm 0; break-inside: avoid; }
+table.t td, table.t th { border: 1px solid #000; padding: 1.2mm 2mm; vertical-align: top; }
+table.t th { background: #e4e4e4; font-family: Arial, sans-serif; text-align: left; }
+.road { border: 2.5px double #000; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.road b { font-family: Arial, sans-serif; }
+.small { font-size: 9.5pt; }
+</style></head><body><div class="cover"><h1>The Service Counter</h1><h2>Arun&#x27;s first week behind the counter of a busy workshop: the window opens, the slips come in, the clerk reads them, and a tally on the wall counts every customer (Rust as a Service: introduction, the minimal HTTP server, the service stack, extractors, State and Extension layers)</h2><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="30" y="40" width="200" height="170" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="130.0" y="120.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the window</text><text x="130.0" y="139.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">port 3001</text><rect x="60" y="120" width="140" height="60" rx="2" fill="#fff" stroke="#000" stroke-width="2"/><text x="130.0" y="154.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">GET /book/12</text><line x1="230" y1="125" x2="300" y2="125" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="265.0" y="119.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">slip</text><rect x="300" y="60" width="170" height="130" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="385.0" y="120.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the clerk</text><text x="385.0" y="139.4" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">(the handler)</text><line x1="470" y1="125" x2="540" y2="125" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="505.0" y="119.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">reply</text><rect x="540" y="40" width="140" height="170" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="610.0" y="129.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">Hello, 12!</text><rect x="300" y="215" width="170" height="50" rx="2" fill="#fff" stroke="#000" stroke-width="2"/><text x="385.0" y="244.9" font-size="14" text-anchor="middle" font-weight="normal" font-family="Consolas, monospace" xml:space="preserve" fill="#000">tally: 200</text><g transform="translate(40,230) scale(0.55)"><path d="M0,52 L0,36 Q0,30 9,28 L32,25 L48,8 L98,8 L116,25 L132,29 Q140,31 140,40 L140,52 Z" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M52,13 L72,13 L72,25 L38,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M77,13 L95,13 L109,25 L77,25 Z" fill="#ccc" stroke="#000" stroke-width="1.5"/><circle cx="32" cy="54" r="11" fill="#000"/><circle cx="32" cy="54" r="4.18" fill="#fff"/><circle cx="110" cy="54" r="11" fill="#000"/><circle cx="110" cy="54" r="4.18" fill="#fff"/></g><text x="350" y="292" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">every slip is bytes in and bytes out; the stack does the reading</text></svg><p class="small">Black and white, for printing. Every box marked real run came from this PC.</p></div><div class="chap"><div class="num">Before the first lesson</div><h1>How to read this story</h1><p class="story">The first of five books for Herbert Wolverson's Rust as a Service. Foundations already built a web server in a few lines; this course goes much deeper: how a company runs Rust services, one building block at a time. This book is the counter: the server opens its window, a request slip comes in, the clerk reads the boxes on it, and some things are remembered from one customer to the next. The videos used axum 0.7; this PC runs axum 0.8.9, and every 'Today's road' box is a real difference seen here. Every server in this book was started, asked by a small robot over the network (a raw socket, Python, curl and once a real Chrome), and stopped again.</p></div><table class="t"><tr><th>In the story</th><th>In Rust (Axum)</th><th>On the PLC panel</th></tr><tr><td>the counter window on the street</td><td><code>TcpListener::bind(&quot;127.0.0.1:3001&quot;)</code></td><td>the HMI's IP and port</td></tr><tr><td>the request slip</td><td>an HTTP request: plain bytes on a TCP connection</td><td>a read request telegram</td></tr><tr><td>the receptionist who reads the slip</td><td>Hyper, the HTTP layer</td><td>the comms driver</td></tr><tr><td>the checks before the clerk</td><td>Tower layers</td><td>the safety relay before the drive</td></tr><tr><td>the board: which desk does which job</td><td><code>Router</code> and <code>.route(...)</code></td><td>the CASE on the job number</td></tr><tr><td>the clerk at the desk</td><td>the handler, an <code>async fn</code></td><td>the FB that answers</td></tr><tr><td>the boxes on the slip</td><td>extractors: <code>Path</code>, <code>Query</code>, <code>HeaderMap</code></td><td>the telegram's fields</td></tr><tr><td>the ledger on the wall</td><td><code>State</code> in an <code>Arc</code></td><td>the global variable list</td></tr><tr><td>the tally counter</td><td><code>AtomicUsize</code></td><td>a counter that one scan writes in one step</td></tr><tr><td>a tray handed to each desk</td><td><code>Extension</code> layers</td><td>parameters wired into one FB only</td></tr></table><div class="chap"><div class="num">The Service Counter · Chapter 1</div><h1>The counter opens</h1><div class="video">videos 6.1.1 Introduction (5:58) · 6.2.2 Minimal HTTP Server (9:09) · text pages 6.0.1, 6.2.1</div><p class="story">&#x27;Every company runs its services its own way,&#x27; said Herbert. &#x27;So I can&#x27;t hand you one answer. I can hand you the building blocks: services that run fast, run efficiently and run safely, so you don&#x27;t expose data you shouldn&#x27;t, and you don&#x27;t get data races.&#x27; The Old Mechanic nodded. &#x27;A counter first. Then the paperwork.&#x27;</p></div><div class="scene"><h3>The road through the course</h3><p>The plan of the whole course, as Herbert tells it. A REST server first (JSON over HTTP, "pretty ubiquitous"): a minimal one, then state, then service layers so you don't rewrite authentication over and over, then routers that nest, so a big program stays a modular monolith until "we suddenly found ourselves with a million users" and one part moves out into its own service. Then error handling, the built-in middleware, headers. Then tracing, "better called observability": not a hundred million log lines with the one you need "somewhere around line 900,000", but the numbers that show where the latency is and what to fix. Then OpenAPI docs written next to the code, configuration from one host to a cluster, gRPC with Tonic, WebSockets for live dashboards, a complete service to examine and deploy (alone, in Docker, in a cluster), and last, service design: templates that work again and again, fitted to what your company needs.</p></div><table class="t"><tr><th>Book</th><th>Lessons</th><th>The picture</th></tr><tr><td>23 (this one)</td><td>1.0, 2.0-2.7</td><td>the counter: the server, the slip, the clerk, the ledger</td></tr><tr><td>24</td><td>2.8-2.21</td><td>the back office: departments, the phone to the depot, the stamp, the guard</td></tr><tr><td>25</td><td>3.x, 4.0</td><td>the logbook and the catalogue: spans, logs, OpenTelemetry, OpenAPI</td></tr><tr><td>26</td><td>5.x, 6.x</td><td>the settings card and the radio link: configuration, gRPC</td></tr><tr><td>27</td><td>7.x-10.0</td><td>the open line and the new branch: WebSockets, deployment, design</td></tr></table><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The course's outline page (6.0.1) lists five Foundations titles under Tracing (Tokio futures, blocking tasks, unit tests, errors, file I/O); the real Tracing lessons are timing spans, Axum spans, logging to a file, JSON and OpenTelemetry. Book 25 follows the lessons, not the outline.</p></div><div class="scene"><h3>Fourteen lines and a window</h3><p>An empty project, then two crates: <code>cargo add tokio -F full</code> (every feature while learning; turn them down later if size matters) and <code>cargo add axum</code>, the web stack from the people who built Tokio, usually among the five fastest HTTP servers. The <code>tokio::main</code> macro makes <code>main</code> async: the program waits on the network far more than it computes. A <code>Router</code> says which function answers which address (the builder pattern again); Tokio's own <code>TcpListener</code> binds the window to 127.0.0.1 port 3001 (bind is the name of the OS call, and it is awaited because the OS answers later); a printed line tells whoever runs it where to point the browser; and <code>axum::serve</code> turns control over to Axum, which from now on calls your handler for every request.</p><div class="lbl">WRITTEN (hello.rs, lines 1-18)</div><div class="code">// 6.2.2 the minimal server, as typed in the video (course: rest_service/simple_http_server)
+use axum::{response::Html, routing::get, Router};
+
+#[tokio::main]
+async fn main() {
+    let app = Router::new().route(&quot;/&quot;, get(handler));
+
+    let listener = tokio::net::TcpListener::bind(&quot;127.0.0.1:3001&quot;)
+        .await
+        .unwrap();
+
+    println!(&quot;listening on {}&quot;, listener.local_addr().unwrap());
+    axum::serve(listener, app).await.unwrap();
+}
+
+async fn handler() -&gt; Html&lt;&amp;&#x27;static str&gt; {
+    Html(&quot;&lt;h1&gt;Hello, World!&lt;/h1&gt;&quot;)
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin hello   (the server prints:)
+listening on 127.0.0.1:3001
+(the browser&#x27;s side, asked by this runner:)
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (22 bytes)
+  &lt;h1&gt;Hello, World!&lt;/h1&gt;
+&gt; GET /nothing-here
+  404  content-type: None  (0 bytes)
+&gt; POST /
+  405  content-type: None  (0 bytes)</div></div><div class="mentor"><b>The Old Mechanic:</b> The handler is async too: it says nothing about the network, but every handler waits on something sooner or later. And look at the 404 and the 405: you wrote neither. The stack answered them.</div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The course file builds unchanged on axum 0.8.9. The build pulls in 55 different crates: hyper, hyper-util, tower, http, mio, serde_json are among them, h2 (HTTP/2) is not. In the video the build went past H2; axum 0.8 turns on HTTP/1 only by default.</p></div><div class="scene"><h3>When the window is already taken</h3><p>Herbert's <code>unwrap</code> after <code>bind</code> stands for the cases a real program must handle: the port in use, an address that is not valid. Here a second copy was started while the first still held the port:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin hello   (a second copy, while the first one still listens)
+thread &#x27;main&#x27; (19960) panicked at service\src\bin\hello.rs:10:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 10048, kind: AddrInUse, message: &quot;Only one usage of each socket address (protocol/network address/port) is normally permitted.&quot; }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</div><p>On Windows the code is 10048, <code>AddrInUse</code>. For a service that cannot run without its port, stopping right there is a fair answer; the message says exactly why.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The listener is the HMI's IP address and port: one program owns it. The second copy is a second PLC on the same address: it does not share, it faults. <code>axum::serve</code> is the cyclic task you start once; from then on the runtime calls your code, you do not call it.</p></div><div class="chap"><div class="num">The Service Counter · Chapter 2</div><h1>What happens to a slip</h1><div class="video">video 6.2.3 Understanding the Service Stack (6:58)</div><p class="story">&#x27;Fourteen lines,&#x27; said Arun, &#x27;and it already answers three kinds of request.&#x27; &#x27;Because three layers of people stand behind your clerk,&#x27; said Herbert. &#x27;Let&#x27;s follow one slip from the street to the desk and back.&#x27;</p></div><svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1"/></pattern></defs><rect x="20" y="20" width="140" height="46" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="90.0" y="47.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">the browser</text><rect x="20" y="190" width="660" height="46" rx="4" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="217.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Tokio: the runtime, tasks, the socket (green threads with work stealing)</text><rect x="20" y="140" width="660" height="40" rx="4" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="164.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Hyper: bytes &lt;-&gt; a typed HTTP request (also under Actix and Rocket)</text><rect x="20" y="90" width="660" height="40" rx="4" fill="#fff" stroke="#000" stroke-width="2"/><text x="350.0" y="114.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Tower: the layers (auth, timeouts, limits, compression)</text><rect x="330" y="20" width="150" height="46" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="405.0" y="47.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">Router</text><rect x="530" y="20" width="150" height="46" rx="6" fill="#fff" stroke="#000" stroke-width="2"/><text x="605.0" y="47.9" font-size="14" text-anchor="middle" font-weight="normal" fill="#000">your handler</text><line x1="160" y1="43" x2="330" y2="43" stroke="#000" stroke-width="2" marker-end="url(#ar)"/><text x="245.0" y="36" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#000">the slip (bytes)</text><line x1="480" y1="43" x2="530" y2="43" stroke="#000" stroke-width="2" marker-end="url(#ar)"/></svg><div class="scene"><h3>The slip&#x27;s road</h3><p>The browser writes the request: the address, the host, who it is, what it accepts, which languages, whether it takes compression, where it came from, its cookies: "quite a bit of text". It opens a TCP connection to port 3001; the bound socket wakes up; Axum starts a new task for this customer (a task, not a thread). The slip arrives as plain bytes. Hyper reads them into a typed request. Tower runs every layer you switched on. The router matches the address and calls your handler. On the way back: the outbound layers (compression, HTTPS), Hyper turns the answer into bytes, the task sends them. "You didn't write anything. That's what the stack is doing for you."</p></div><div class="scene"><h3>The slip itself, byte for byte</h3><p>The same road, without a browser: the robot opened a plain TCP connection and typed the request by hand. Every byte that came back is shown, the line ends written as \r\n.</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ (a raw TCP connection to 127.0.0.1:3001, these bytes sent:)
+  GET / HTTP/1.1\r\nHost: 127.0.0.1:3001\r\nConnection: close\r\n\r\n
+(every byte that came back:)
+  HTTP/1.1 200 OK\r\n
+  content-type: text/html; charset=utf-8\r\n
+  content-length: 22\r\n
+  connection: close\r\n
+  date: Thu, 10 Dec 2026 04:13:44 GMT\r\n
+  \r\n</div><p>The status line, three headers Hyper added on its own (the type, the length, the date), a blank line, then your 22 bytes.</p></div><div class="scene"><h3>A slip in the wrong language</h3><p>Then two words that are not HTTP at all:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ (the same connection, but bytes that are not HTTP:)
+  hello there\r\n\r\n
+(every byte that came back:)
+  HTTP/1.1 400 Bad Request\r\n
+  connection: close\r\n
+  content-length: 0\r\n
+  date: Thu, 10 Dec 2026 04:13:44 GMT\r\n
+  \r\n</div><p>Hyper answered 400 Bad Request and closed. Your handler never ran: the receptionist sent the customer away at the door.</p></div><div class="mentor"><b>The Old Mechanic:</b> Every hand-over on that road is an await. Await means: this may take a moment, serve someone else. That is how one small program keeps thousands of customers moving.</div><div class="scene"><h3>On the PLC panel</h3><p>Tokio is the PLC's task scheduler, Hyper is the comms driver that unpacks the telegram, Tower is the row of permissives before the output, and the handler is the one function block that answers. A malformed telegram is rejected by the driver, long before your FB sees it.</p></div><div class="chap"><div class="num">The Service Counter · Chapter 3</div><h1>Reading the boxes on the slip</h1><div class="video">text page 6.2.4 · videos 6.2.5 Path Extraction (5:43) · 6.2.6 Query Extraction (4:10)</div><p class="story">&#x27;So far your clerk gives every customer the same card,&#x27; said Herbert. &#x27;Static. Let&#x27;s make him read the slip. Say we run a bookstore, I like reading books, and the customer asks for book number twelve.&#x27;</p></div><div class="scene"><h3>The registration number on the slip: Path</h3><p>The handler of chapter 1 takes no parameters: it asks for nothing about the request. An extractor is a parameter that asks: it runs in the request part of the road, before your code. <code>Path</code> reads a piece of the address. The route marks the piece with a placeholder; the parameter <code>Path(id): Path&lt;u32&gt;</code> destructures it (destructuring in a parameter, "doesn't get used very often") and says what type it must be. The function's name has no link to the route but the router: no magic.</p><div class="lbl">WRITTEN (path.rs, lines 1-23)</div><div class="code">// 6.2.5 path extractor (course: rest_service/axum_extract_path); axum 0.8 writes the placeholder as {id}
+use axum::{response::Html, routing::get, Router};
+use axum::extract::Path;
+
+#[tokio::main]
+async fn main() {
+    let app = Router::new()
+        .route(&quot;/book/{id}&quot;, get(path_extract));
+
+    let listener = tokio::net::TcpListener::bind(&quot;127.0.0.1:3001&quot;)
+        .await
+        .unwrap();
+
+    println!(&quot;listening on {}&quot;, listener.local_addr().unwrap());
+    axum::serve(listener, app).await.unwrap();
+}
+
+async fn path_extract(
+    Path(id): Path&lt;u32&gt;,
+) -&gt; Html&lt;String&gt;
+{
+    Html(format!(&quot;Hello, {}!&quot;, id))
+}</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">The course writes the placeholder <code>/book/:id</code>. On axum 0.8.9 that program builds, then stops at start-up:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin path_old   (route &quot;/book/:id&quot;, the course&#x27;s axum 0.7 spelling)
+thread &#x27;main&#x27; (12096) panicked at service\src\bin\path_old.rs:8:10:
+Path segments must not start with `:`. For capture groups, use `{capture}`. If you meant to literally match a segment starting with a colon, call `without_v07_checks` on the router.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</div><p class="small" style="margin:0.5mm 0 0 0;">The 0.8 spelling is <code>/book/{id}</code>, the one in the listing above.</p></div><div class="scene"><h3>What the customer gets when the box is wrong</h3><p>Herbert: give it a word or 3.14 "and the handler will not be called". The robot tried, and read what came back:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; GET /book/12
+  200  content-type: text/html; charset=utf-8  (10 bytes)
+  Hello, 12!
+&gt; GET /book/word
+  400  content-type: text/plain; charset=utf-8  (43 bytes)
+  Invalid URL: Cannot parse `word` to a `u32`
+&gt; GET /book/3.14
+  400  content-type: text/plain; charset=utf-8  (43 bytes)
+  Invalid URL: Cannot parse `3.14` to a `u32`
+&gt; GET /book/-1
+  400  content-type: text/plain; charset=utf-8  (41 bytes)
+  Invalid URL: Cannot parse `-1` to a `u32`
+&gt; GET /book/4294967295
+  200  content-type: text/html; charset=utf-8  (18 bytes)
+  Hello, 4294967295!
+&gt; GET /book/4294967296
+  400  content-type: text/plain; charset=utf-8  (49 bytes)
+  Invalid URL: Cannot parse `4294967296` to a `u32`
+&gt; GET /book/
+  404  content-type: None  (0 bytes)
+&gt; GET /book/12/extra
+  404  content-type: None  (0 bytes)</div></div><div class="mentor"><b>The Old Mechanic:</b> The clerk never saw word, 3.14, -1 or the number one past the largest u32. Axum sent them back with a 400 and the reason, and the clerk&#x27;s code has no checks at all. The type is the check.</div><div class="scene"><h3>The ticked options: Query</h3><p>Older and more complicated systems pass a query string: <code>?id=12&amp;foo=bar</code>. The route names no placeholder; the handler takes <code>Query(params): Query&lt;HashMap&lt;String, String&gt;&gt;</code> and decides what to do with whatever came. Herbert dumps it back with <code>{:#?}</code>. Browsers use it a lot; server to server usually posts a big JSON request instead.</p><div class="lbl">WRITTEN (query.rs, lines 20-25)</div><div class="code">async fn query_extract(
+    Query(params): Query&lt;HashMap&lt;String, String&gt;&gt;,
+) -&gt; Html&lt;String&gt;
+{
+    Html(format!(&quot;{:#?}&quot;, params))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; GET /book?id=12&amp;foo=bar&amp;colour=red
+  200  content-type: text/html; charset=utf-8  (58 bytes)
+  {
+      &quot;colour&quot;: &quot;red&quot;,
+      &quot;id&quot;: &quot;12&quot;,
+      &quot;foo&quot;: &quot;bar&quot;,
+  }
+&gt; GET /book
+  200  content-type: text/html; charset=utf-8  (2 bytes)
+  {}
+&gt; GET /book?id=12&amp;id=13
+  200  content-type: text/html; charset=utf-8  (19 bytes)
+  {
+      &quot;id&quot;: &quot;13&quot;,
+  }
+&gt; GET /book?name=Arun%20Kumar&amp;note=a+b
+  200  content-type: text/html; charset=utf-8  (48 bytes)
+  {
+      &quot;note&quot;: &quot;a b&quot;,
+      &quot;name&quot;: &quot;Arun Kumar&quot;,
+  }</div><p>Stopped and started again, the server gave the first dump in the same order: colour, id, foo.</p></div><div class="mentor"><b>The Old Mechanic:</b> Four things the dump told us that the video did not. The order is the map&#x27;s, not yours: id, foo, colour came back as colour, id, foo. No query at all is an empty map, and the clerk still runs. A key sent twice keeps only the last value. And %20 and + arrive as spaces: Axum decoded them.</div><div class="scene"><h3>On the PLC panel</h3><p>Path is a telegram field at a fixed position with a fixed type: wrong type, the driver rejects the telegram. Query is a list of optional named parameters, like a recipe with only the values the operator changed.</p></div><div class="chap"><div class="num">The Service Counter · Chapter 4</div><h1>The envelope and every box at once</h1><div class="video">video 6.2.7 Header Extraction &amp; More Extractors (6:29)</div><p class="story">&#x27;The slip comes in an envelope,&#x27; said Herbert, &#x27;and the envelope is covered in stamps the customer never noticed putting there.&#x27; He held up his own: &#x27;host, user agent, what I accept, my language, my compression.&#x27;</p></div><div class="scene"><h3>The stamps on the envelope: HeaderMap</h3><p>Headers are usually handled by layers, but a bespoke handler may read them to shape the reply or to decide about access. <code>HeaderMap</code> lives in <code>axum::http::header</code>, not with the extractors, because it works on both sides: on the slip and on the reply. No destructuring this time: the type alone asks for it.</p><div class="lbl">WRITTEN (headers.rs, lines 18-23)</div><div class="code">async fn header_extract(
+    headers: HeaderMap,
+) -&gt; Html&lt;String&gt;
+{
+    Html(format!(&quot;{:#?}&quot;, headers))
+}</div></div><div class="scene"><h3>Three customers, three envelopes</h3><p>Python and curl send a few stamps each; curl carried one of our own, <code>x-operator: arun</code>, and it arrived like any other:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">(asked by Python&#x27;s urllib:)
+&gt; GET /book
+  200  content-type: text/html; charset=utf-8  (135 bytes)
+  {
+      &quot;accept-encoding&quot;: &quot;identity&quot;,
+      &quot;host&quot;: &quot;127.0.0.1:3001&quot;,
+      &quot;user-agent&quot;: &quot;Python-urllib/3.13&quot;,
+      &quot;connection&quot;: &quot;close&quot;,
+  }
+(asked by curl, with one header of our own:)
+$ curl -i -H x-operator: arun http://127.0.0.1:3001/book
+  HTTP/1.1 200 OK
+  content-type: text/html; charset=utf-8
+  content-length: 113
+  date: Thu, 10 Dec 2026 04:12:40 GMT
+  {
+      &quot;host&quot;: &quot;127.0.0.1:3001&quot;,
+      &quot;user-agent&quot;: &quot;curl/8.23.0&quot;,
+      &quot;accept&quot;: &quot;*/*&quot;,
+      &quot;x-operator&quot;: &quot;arun&quot;,
+  }</div></div><div class="scene"><h3>And a real browser</h3><p>Then Chrome on this PC opened the same address. The page showed 13 stamps:</p><div class="lbl">THE MACHINE SAYS (real run, read off the Chrome page)</div><div class="out">$ cargo run --bin headers   (then Chrome 158 on this PC opened http://127.0.0.1:3001/book; the page showed:)
+{
+    &quot;host&quot;: &quot;127.0.0.1:3001&quot;,
+    &quot;connection&quot;: &quot;keep-alive&quot;,
+    &quot;sec-ch-ua&quot;: &quot;\&quot;Chromium\&quot;;v=\&quot;158\&quot;, \&quot;Not.A/Brand\&quot;;v=\&quot;24\&quot;, \&quot;Google Chrome\&quot;;v=\&quot;158\&quot;&quot;,
+    &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+    &quot;sec-ch-ua-platform&quot;: &quot;\&quot;Windows\&quot;&quot;,
+    &quot;upgrade-insecure-requests&quot;: &quot;1&quot;,
+    &quot;user-agent&quot;: &quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36&quot;,
+    &quot;accept&quot;: &quot;text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7&quot;,
+    &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+    &quot;sec-fetch-mode&quot;: &quot;navigate&quot;,
+    &quot;sec-fetch-dest&quot;: &quot;document&quot;,
+    &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+    &quot;accept-language&quot;: &quot;en-GB,en-US;q=0.9,en;q=0.8&quot;,
+}</div><p>Herbert's Firefox sent the same kinds: the browser, what it accepts, the language, the compressions. Chrome adds client hints (<code>sec-ch-ua</code>) and fetch metadata (<code>sec-fetch-*</code>). No cookie: nobody has set one for 127.0.0.1.</p></div><div class="scene"><h3>Every box at once</h3><p>Axum's docs list "a truly exhaustive" set of extractors: the whole body as text or bytes, Hyper's whole request, JSON straight into a strong type (Herbert's advice when the shape is predictable). And one handler can take as many as it wants:</p><div class="lbl">WRITTEN (combo.rs, lines 16-25)</div><div class="code">async fn all_three(
+    headers: HeaderMap,
+    Path(id): Path&lt;u32&gt;,
+    Query(params): Query&lt;HashMap&lt;String, String&gt;&gt;,
+) -&gt; Html&lt;String&gt; {
+    Html(format!(
+        &quot;book {id}, query {params:?}, user-agent {:?}&quot;,
+        headers.get(&quot;user-agent&quot;)
+    ))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; GET /book/7?colour=red
+  200  content-type: text/html; charset=utf-8  (64 bytes)
+  book 7, query {&quot;colour&quot;: &quot;red&quot;}, user-agent Some(&quot;rcnc-hmi/0.1&quot;)
+&gt; GET /book/7
+  200  content-type: text/html; charset=utf-8  (55 bytes)
+  book 7, query {}, user-agent Some(&quot;Python-urllib/3.13&quot;)</div></div><div class="scene"><h3>A box the customer may leave empty</h3><p>Last, Herbert wraps the query in an <code>Option</code>: Some with the map when there is a query string, None when there is not. The same handler, on this PC:</p><div class="lbl">WRITTEN (query_option.rs, lines 20-28)</div><div class="code">async fn query_extract(
+    params: Option&lt;Query&lt;HashMap&lt;String, String&gt;&gt;&gt;,
+) -&gt; Html&lt;String&gt;
+{
+    match params {
+        Some(Query(p)) =&gt; Html(format!(&quot;Some: {:?}&quot;, p)),
+        None =&gt; Html(&quot;None&quot;.to_string()),
+    }
+}</div><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo run --bin query_option
+error[E0277]: the trait bound `fn(Option&lt;Query&lt;...&gt;&gt;) -&gt; ... {query_extract}: Handler&lt;_, _&gt;` is not satisfied
+   --&gt; query_option.rs:10:29
+ 10 |         .route(&quot;/book&quot;, get(query_extract));
+    |                         --- ^^^^^^^^^^^^^ the trait `Handler&lt;_, _&gt;` is not implemented for fn item `fn(Option&lt;Query&lt;HashMap&lt;String, String&gt;&gt;&gt;) -&gt; ... {query_extract}`
+    |                         |
+    |                         required by a bound introduced by this call
+    = note: Consider using `#[axum::debug_handler]` to improve the error message
+note: required by a bound in `axum::routing::get`</div></div><div class="road"><b>Today's road</b><p class="small" style="margin:0.5mm 0 0 0;">In axum 0.8 an <code>Option&lt;T&gt;</code> extractor needs <code>T</code> to say what 'missing' means (the trait <code>OptionalFromRequestParts</code>), and <code>Query</code> does not. What builds is the <code>Result</code>: Ok with the map, or Err with the reason it could not be read. And a missing query string is not an error at all: it is an empty map.</p><div class="lbl">WRITTEN (query_result.rs, lines 15-22)</div><div class="code">async fn query_extract(
+    params: Result&lt;Query&lt;HashMap&lt;String, u32&gt;&gt;, QueryRejection&gt;,
+) -&gt; Html&lt;String&gt; {
+    match params {
+        Ok(Query(p)) =&gt; Html(format!(&quot;Ok: {:?}&quot;, p)),
+        Err(e) =&gt; Html(format!(&quot;Err: {}&quot;, e)),
+    }
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin query_result
+&gt; GET /book
+  200  content-type: text/html; charset=utf-8  (6 bytes)
+  Ok: {}
+&gt; GET /book?id=12
+  200  content-type: text/html; charset=utf-8  (14 bytes)
+  Ok: {&quot;id&quot;: 12}
+&gt; GET /book?id=twelve
+  200  content-type: text/html; charset=utf-8  (74 bytes)
+  Err: Failed to deserialize query string: id: invalid digit found in string</div><p class="small" style="margin:0.5mm 0 0 0;">With <code>u32</code> values, <code>id=twelve</code> lands in Err; the clerk decides what to say instead of a bare 400.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The envelope's stamps are the telegram header: source address, length, type. A field the operator may leave out needs a rule for 'not there': a default value, or an explicit 'not set' flag, never a guess.</p></div><div class="chap"><div class="num">The Service Counter · Chapter 5</div><h1>The ledger on the wall</h1><div class="video">videos 6.2.8 Add a Simple Tower Layer: State (7:19) · 6.2.9 Mutable State (6:17)</div><p class="story">&#x27;A counter that forgets every customer is not much of a counter,&#x27; said the Old Mechanic. &#x27;Somewhere it has to remember: the settings, the way to the parts store, how many came in today.&#x27; &#x27;State,&#x27; said Herbert. &#x27;It is what blows up web servers, because there are so many ways to do it. Axum gives you two. The simple one first.&#x27;</p></div><div class="scene"><h3>One ledger, many readers: State in an Arc</h3><p>The settings go in a struct, the struct in an <code>Arc</code>: one copy, and every clone is a pointer and an atomic count, "almost free", hundreds of nanoseconds. When the last pointer goes, the value is freed: "garbage collection light", with no collector. <code>.with_state(...)</code> hangs the ledger on the router, and any handler that asks with <code>State(config): State&lt;Arc&lt;MyConfig&gt;&gt;</code> gets it: no global variables.</p><div class="lbl">WRITTEN (state.rs, lines 6-16)</div><div class="code">struct MyConfig {
+    config_string: String,
+}
+
+#[tokio::main]
+async fn main() {
+    let shared_config = Arc::new(MyConfig {
+        config_string: &quot;My Config String&quot;.to_string(),
+    });
+
+    let app = Router::new()</div><div class="lbl">WRITTEN (state.rs, lines 28-30)</div><div class="code">async fn handler(State(config): State&lt;Arc&lt;MyConfig&gt;&gt;) -&gt; Html&lt;String&gt; {
+    Html(format!(&quot;&lt;h1&gt;{}&lt;/h1&gt;&quot;, config.config_string))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin state
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (25 bytes)
+  &lt;h1&gt;My Config String&lt;/h1&gt;</div></div><div class="scene"><h3>If the ledger is never hung up</h3><p>The handler asks for State but the router never got <code>.with_state</code>. The compiler stops it, at <code>axum::serve</code>:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo run --bin no_state
+error[E0277]: the trait bound `Router&lt;Arc&lt;MyConfig&gt;&gt;: Service&lt;IncomingStream&lt;&#x27;a, TcpListener&gt;&gt;` is not satisfied
+   --&gt; no_state.rs:15:27
+ 15 |     axum::serve(listener, app).await.unwrap();
+    |     -----------           ^^^ the trait `for&lt;&#x27;a&gt; tower_service::Service&lt;IncomingStream&lt;&#x27;a, tokio::net::TcpListener&gt;&gt;` is not implemented for `Router&lt;Arc&lt;MyConfig&gt;&gt;`
+    |     |
+    |     required by a bound introduced by this call</div><p>A <code>Router&lt;Arc&lt;MyConfig&gt;&gt;</code> is a router that still owes its handlers a value of that type. Only a router that owes nothing can be served.</p></div><div class="mentor"><b>The Old Mechanic:</b> Herbert&#x27;s caveat: one with_state per router. For a small program with the same settings everywhere it is the right tool. For a big one, wait for chapter 6.</div><div class="scene"><h3>A tally on the wall: a counter in the state</h3><p>Rust's rule holds for servers too: many readers, or one writer. A plain number cannot be shared for writing. Herbert's first sentence was "if we try to make that, say, a U32", and here is what happens when you do:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo run --bin plain_counter
+error[E0594]: cannot assign to data in an `Arc`
+  --&gt; plain_counter.rs:19:5
+19 |     config.counter += 1;
+   |     ^^^^^^^^^^^^^^^^^^^ cannot assign
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc&lt;MyConfig&gt;`</div><p>An <code>Arc</code> only lends shared references. So the counter becomes an <code>AtomicUsize</code>: interior mutability, a number that can be changed through a shared reference, safely.</p></div><div class="scene"><h3>You are visitor number...</h3><p>The GeoCities counter, rebuilt: <code>fetch_add(1, Ordering::Relaxed)</code> adds one, <code>load</code> reads it for the page. Relaxed is enough for a counter, because the order of the additions does not change the total. (The other orderings come from the C++ standard; Herbert keeps them for a later class.)</p><div class="lbl">WRITTEN (state_mut.rs, lines 29-34)</div><div class="code">async fn handler(State(config): State&lt;Arc&lt;MyConfig&gt;&gt;) -&gt; Html&lt;String&gt; {
+    config.counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    Html(format!(&quot;&lt;h1&gt;You are visitor number: {}&lt;/h1&gt;&quot;, 
+        config.counter.load(std::sync::atomic::Ordering::Relaxed)
+    ))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; GET /
+  200  content-type: text/html; charset=utf-8  (34 bytes)
+  &lt;h1&gt;You are visitor number: 1&lt;/h1&gt;
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (34 bytes)
+  &lt;h1&gt;You are visitor number: 2&lt;/h1&gt;
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (34 bytes)
+  &lt;h1&gt;You are visitor number: 3&lt;/h1&gt;</div></div><div class="scene"><h3>Two hundred customers at the same moment</h3><p>One after the other it counts 1, 2, 3. Then the robot sent 200 requests at exactly the same moment, three times over, and collected the number every page showed:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin state_mut
+  200 requests at once: pages showed 199 different numbers, highest 200
+  shown more than once: [58]
+  never shown: [57]
+  200 requests at once: pages showed 193 different numbers, highest 200
+  shown more than once: [14, 67, 92, 98, 100, 111, 179]
+  never shown: [13, 66, 91, 97, 99, 110, 178]
+  200 requests at once: pages showed 199 different numbers, highest 200
+  shown more than once: [65]
+  never shown: [64]</div><p>The tally never lost a customer: the highest number is 200 every time. But some pages showed the same number twice, and the number below it never. The add and the read are two steps: between them, another customer's add slips in. Both see the later total.</p></div><div class="scene"><h3>Keep the ticket you were handed</h3><p><code>fetch_add</code> already returns the value it replaced. Keep that, add one, and each visitor has a number nobody else can get:</p><div class="lbl">WRITTEN (state_ticket.rs, lines 20-23)</div><div class="code">async fn handler(State(config): State&lt;Arc&lt;MyConfig&gt;&gt;) -&gt; Html&lt;String&gt; {
+    let mine = config.counter.fetch_add(1, Ordering::Relaxed) + 1;
+    Html(format!(&quot;&lt;h1&gt;You are visitor number: {}&lt;/h1&gt;&quot;, mine))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin state_ticket
+  200 requests at once: pages showed 200 different numbers, highest 200
+  shown more than once: none
+  never shown: none
+  200 requests at once: pages showed 200 different numbers, highest 200
+  shown more than once: none
+  never shown: none
+  200 requests at once: pages showed 200 different numbers, highest 200
+  shown more than once: none
+  never shown: none</div><p>Three runs, 200 different numbers every time. No lock, no race; just one step instead of two.</p></div><div class="mentor"><b>The Old Mechanic:</b> Herbert said there is no chance of a race, and for the tally he is right: no visit is lost, nothing is torn. The race is in the page. Atomic makes one operation safe; two atomic operations in a row are not one atomic operation.</div><div class="scene"><h3>When the ledger gets big</h3><p>Bigger state: a <code>Mutex</code> around the whole thing, or many small locks inside it, one per piece, so each handler locks only what it needs. Lock the whole ledger and every other handler queues behind you.</p></div><div class="scene"><h3>On the PLC panel</h3><p>The ledger is the global variable list. The tally is the classic double-scan bug: one rung adds, the next rung reads, and an interrupt task adds in between. On a PLC you read the result of the same instruction that did the add; <code>fetch_add</code>'s return value is exactly that.</p></div><div class="chap"><div class="num">The Service Counter · Chapter 6</div><h1>A tray for each desk</h1><div class="video">videos 6.2.10 Multiple States (8:56) · 6.2.11 Quick Recap on State and Layers (2:44)</div><p class="story">&#x27;One ledger for the whole company,&#x27; said Herbert, &#x27;and every department wants to write in it. Now you have locks, queues and three teams arguing over one struct. Better: small trays, each with one thing in it, and every desk takes only the trays it needs.&#x27;</p></div><div class="scene"><h3>Two trays: Extension layers</h3><p><code>Extension</code> is how Axum talks to Tower: data inserted on the way in and pulled out by the handler (or, later, whole layers you write yourself). Each piece goes in its own <code>Arc</code> (extensions must be cloneable), each gets its own <code>.layer(Extension(...))</code>, and the handler asks for each by type. Tower clones the pointers and hands them over in the layers part of the road from chapter 2.</p><div class="lbl">WRITTEN (multi_state.rs, lines 7-27)</div><div class="code">struct MyCounter {
+    counter: AtomicUsize,
+}
+
+#[derive(Clone)]
+struct MyConfig {
+    text: String,
+}
+
+#[tokio::main]
+async fn main() {
+    let shared_counter = Arc::new(MyCounter {
+        counter: AtomicUsize::new(0),
+    });
+    let shared_text = Arc::new(MyConfig {
+        text: &quot;You are dynamic visitor #&quot;.to_string(),
+    });
+
+    let app = Router::new()
+        .route(&quot;/&quot;, get(handler))
+        .layer(Extension(shared_counter))</div><div class="lbl">WRITTEN (multi_state.rs, lines 38-47)</div><div class="code">async fn handler(
+    Extension(counter): Extension&lt;Arc&lt;MyCounter&gt;&gt;,
+    Extension(config): Extension&lt;Arc&lt;MyConfig&gt;&gt;,
+) -&gt; Html&lt;String&gt; {
+    counter.counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    Html(format!(&quot;&lt;h1&gt;{} {}&lt;/h1&gt;&quot;,
+        config.text,
+        counter.counter.load(std::sync::atomic::Ordering::Relaxed)
+    ))
+}</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">&gt; GET /
+  200  content-type: text/html; charset=utf-8  (36 bytes)
+  &lt;h1&gt;You are dynamic visitor # 1&lt;/h1&gt;
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (36 bytes)
+  &lt;h1&gt;You are dynamic visitor # 2&lt;/h1&gt;</div></div><div class="scene"><h3>A tray nobody put out</h3><p>Leave one <code>.layer</code> out. With State, the compiler stopped us. With Extension:</p><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin missing_layer   (it builds; the server prints:)
+listening on 127.0.0.1:3001
+&gt; GET /
+  500  content-type: text/plain; charset=utf-8  (157 bytes)
+  Missing request extension: Extension of type `alloc::sync::Arc&lt;missing_layer::MyCounter&gt;` was not found. Perhaps you forgot to add it? See `axum::Extension`.</div><p>It builds, it starts, and the first customer gets a 500. State is checked when you build; Extension only when a request arrives. The message is good; the timing is not.</p></div><div class="scene"><h3>Two trays of the same kind</h3><p>Herbert: Axum matches the trays by type, so give each database its own strong type, "please use a better name" than database 1 and database 2. Here two <code>Arc&lt;String&gt;</code> trays, the books database first, the products database second:</p><div class="lbl">WRITTEN (same_type.rs, lines 8-14)</div><div class="code">    let books_db = Arc::new(&quot;the books database&quot;.to_string());
+    let products_db = Arc::new(&quot;the products database&quot;.to_string());
+
+    let app = Router::new()
+        .route(&quot;/&quot;, get(handler))
+        .layer(Extension(books_db))
+        .layer(Extension(products_db));</div><div class="lbl">THE MACHINE SAYS (real run)</div><div class="out">$ cargo run --bin same_type
+&gt; GET /
+  200  content-type: text/html; charset=utf-8  (40 bytes)
+  &lt;h1&gt;I was handed the books database&lt;/h1&gt;</div><p>The handler got the books database, and nothing warned anyone. Each <code>.layer</code> wraps the ones before it, so the last one added runs first; the first one added puts its tray down last, on top. One type, one tray: the other is silently gone.</p></div><div class="scene"><h3>A tray that cannot be copied</h3><p>Extensions must be cloneable. A counter without <code>Arc</code> and without <code>Clone</code>:</p><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">$ cargo run --bin no_clone
+error[E0277]: the trait bound `fn(Extension&lt;MyCounter&gt;) -&gt; impl Future&lt;Output = Html&lt;String&gt;&gt; {handler}: Handler&lt;_, _&gt;` is not satisfied
+   --&gt; no_clone.rs:13:25
+ 13 |         .route(&quot;/&quot;, get(handler))
+    |                     --- ^^^^^^^ the trait `Handler&lt;_, _&gt;` is not implemented for fn item `fn(Extension&lt;MyCounter&gt;) -&gt; impl Future&lt;Output = Html&lt;String&gt;&gt; {handler}`
+    |                     |
+    |                     required by a bound introduced by this call</div><p>The handler error says nothing about Clone. The message itself suggests <code>#[axum::debug_handler]</code> (it needs Axum's <code>macros</code> feature). Put on the handler, it adds a message that points at the parameter:</p></div><div class="scene"><div class="lbl">THE COMPILER SAYS (real run)</div><div class="out">(the third message in full:)
+error[E0277]: the trait bound `MyCounter: Clone` is not satisfied
+  --&gt; no_clone_debug.rs:20:38
+20 | async fn handler(Extension(counter): Extension&lt;MyCounter&gt;) -&gt; Html&lt;String&gt; {
+   |                                      ^^^^^^^^^ unsatisfied trait bound
+help: the trait `Clone` is not implemented for `MyCounter`
+  --&gt; no_clone_debug.rs:6:1
+ 6 | struct MyCounter {
+   | ^^^^^^^^^^^^^^^^</div></div><div class="scene"><h3>The recap (6.2.11)</h3><p>A router connects a request to what you want done. It holds state to inject, and it offers layers: code that runs, or data to inject. State: light and shared by the whole router. Extension data: smaller, focused pieces, spread where they are needed. Routers can hold routers, each with its own state, unseen by the other: a hierarchy for teams, later in the course. And no exceptions to Rust's rules just because it is a web server: the state goes in an <code>Arc</code> so it is not copied per customer, and anything that changes needs an atomic, a <code>Mutex</code> or an <code>RwLock</code>, outside (<code>Arc&lt;Mutex&lt;MyData&gt;&gt;</code>) or inside (<code>Arc&lt;MyData&gt;</code> with atomic or locked fields). "The safety isn't optional. You're stuck with it. It's also something that you benefit from."</p></div><div class="scene"><h3>On the PLC panel</h3><p>Extension layers are parameters wired into one function block's inputs instead of a global list: each FB sees only what it is given. Two inputs of the same type and no names is the classic wiring mistake: the FB reads whichever wire was landed last.</p></div><div class="chap"><div class="num">End of the first week</div><h1>What Arun keeps</h1><p class="story">Arun turned the sign on the window to Closed and killed the last server by hand. 'Tomorrow,' said Herbert, 'the back office: departments behind the counter, a phone to the depot, a stamp on every reply, and a guard at the door.' The Old Mechanic was already drawing: a counter window, and behind it a printer.</p></div><table class="t"><tr><th>rcnc, stage S8: the machine as a service</th><th>From this week</th></tr><tr><td>the controller's HMI port: one listener, its address printed at start</td><td>1</td></tr><tr><td><code>GET /axes</code> answers from a handler; wrong addresses and methods get 404 and 405 for free</td><td>1, 2</td></tr><tr><td><code>GET /axes/{name}</code> with a typed <code>Path</code>: <code>/axes/q</code> is refused before your code runs</td><td>3</td></tr><tr><td>optional settings in the query (<code>?units=um</code>), with a rule for 'not there'</td><td>3, 4</td></tr><tr><td>an <code>x-operator</code> header read in one handler (the operator token comes in Book 24)</td><td>4</td></tr><tr><td>the machine's state (positions, layer number) in an <code>Arc</code> behind <code>with_state</code></td><td>5</td></tr><tr><td>the layer counter as an atomic, the number taken from the same <code>fetch_add</code> that moved it</td><td>5</td></tr><tr><td>separate trays for the drive status and the job queue, each its own type</td><td>6</td></tr></table><div class="wisdom">Let the type check the slip, take your number from the same step that counted you, and give every tray its own name.</div><div class="chap"><div class="num">The word garage</div><h1>Every new word of the week</h1></div><style>table.t:last-of-type { break-inside: auto; } table.t tr { break-inside: avoid; }</style><table class="t"><tr><th>Word</th><th>In one line</th><th>Ch</th></tr><tr><td>REST, JSON over HTTP</td><td>services that answer HTTP requests, usually with JSON</td><td>1</td></tr><tr><td>modular monolith</td><td>one program in clear parts, any of which can move out later</td><td>1</td></tr><tr><td>observability</td><td>seeing what a running service does: logs, timings, metrics</td><td>1</td></tr><tr><td><code>axum</code></td><td>the web framework on top of Tokio, Hyper and Tower</td><td>1</td></tr><tr><td><code>Router</code>, <code>.route()</code></td><td>the table from address and method to handler</td><td>1</td></tr><tr><td><code>TcpListener::bind</code></td><td>take a port on an address; fails if it is in use</td><td>1</td></tr><tr><td><code>axum::serve</code></td><td>hand the listener and the router to Axum, which runs them</td><td>1</td></tr><tr><td>handler</td><td>an async fn that answers one route</td><td>1</td></tr><tr><td><code>Html&lt;T&gt;</code></td><td>a response sent as text/html</td><td>1</td></tr><tr><td>404, 405, 400, 500</td><td>not found / wrong method / bad request / server error</td><td>1-6</td></tr><tr><td>Hyper</td><td>the HTTP layer: bytes to a typed request and back</td><td>2</td></tr><tr><td>Tower</td><td>the middleware layers between Hyper and the router</td><td>2</td></tr><tr><td>await boundary</td><td>a point where the task may wait and others run</td><td>2</td></tr><tr><td>extractor</td><td>a handler parameter that reads part of the request</td><td>3</td></tr><tr><td><code>Path&lt;T&gt;</code></td><td>a typed piece of the address; <code>{id}</code> in the route (0.7: <code>:id</code>)</td><td>3</td></tr><tr><td><code>Query&lt;T&gt;</code></td><td>the query string, <code>?a=1&amp;b=2</code>, into a map or a struct</td><td>3</td></tr><tr><td><code>HeaderMap</code></td><td>every header of the request (or of a reply)</td><td>4</td></tr><tr><td><code>Result&lt;Query&lt;T&gt;, QueryRejection&gt;</code></td><td>a query that may fail, with the reason</td><td>4</td></tr><tr><td><code>#[axum::debug_handler]</code></td><td>a macro for clearer handler errors (feature <code>macros</code>)</td><td>6</td></tr><tr><td><code>State&lt;T&gt;</code>, <code>.with_state()</code></td><td>one shared value for a router, checked by the compiler</td><td>5</td></tr><tr><td><code>Arc&lt;T&gt;</code></td><td>one value, many cheap pointers, freed when the last goes</td><td>5</td></tr><tr><td><code>AtomicUsize</code>, <code>fetch_add</code>, <code>load</code></td><td>a number changed safely through a shared reference</td><td>5</td></tr><tr><td><code>Ordering::Relaxed</code></td><td>no ordering promise beyond the operation itself: enough for a tally</td><td>5</td></tr><tr><td>interior mutability</td><td>changing something through a shared reference, safely</td><td>5</td></tr><tr><td>E0594</td><td>cannot assign to data in an <code>Arc</code></td><td>5</td></tr><tr><td><code>Extension&lt;T&gt;</code></td><td>data put on the request by a layer, matched by type, checked at run time</td><td>6</td></tr><tr><td><code>.layer()</code></td><td>wrap the router in a Tower layer; the last added runs first</td><td>6</td></tr></table></body></html>

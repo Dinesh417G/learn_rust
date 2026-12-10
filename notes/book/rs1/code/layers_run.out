@@ -1,0 +1,7 @@
+$ cargo run --bin multi_state
+> GET /
+  200  content-type: text/html; charset=utf-8  (36 bytes)
+  <h1>You are dynamic visitor # 1</h1>
+> GET /
+  200  content-type: text/html; charset=utf-8  (36 bytes)
+  <h1>You are dynamic visitor # 2</h1>

@@ -1,0 +1,24 @@
+$ cargo run --bin headers
+(asked by Python's urllib:)
+> GET /book
+  200  content-type: text/html; charset=utf-8  (135 bytes)
+  {
+      "accept-encoding": "identity",
+      "host": "127.0.0.1:3001",
+      "user-agent": "Python-urllib/3.13",
+      "connection": "close",
+  }
+
+(asked by curl, with one header of our own:)
+$ curl -i -H x-operator: arun http://127.0.0.1:3001/book
+  HTTP/1.1 200 OK
+  content-type: text/html; charset=utf-8
+  content-length: 113
+  date: Thu, 10 Dec 2026 04:12:40 GMT
+  
+  {
+      "host": "127.0.0.1:3001",
+      "user-agent": "curl/8.23.0",
+      "accept": "*/*",
+      "x-operator": "arun",
+  }

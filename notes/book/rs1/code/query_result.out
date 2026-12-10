@@ -1,0 +1,10 @@
+$ cargo run --bin query_result
+> GET /book
+  200  content-type: text/html; charset=utf-8  (6 bytes)
+  Ok: {}
+> GET /book?id=12
+  200  content-type: text/html; charset=utf-8  (14 bytes)
+  Ok: {"id": 12}
+> GET /book?id=twelve
+  200  content-type: text/html; charset=utf-8  (74 bytes)
+  Err: Failed to deserialize query string: id: invalid digit found in string

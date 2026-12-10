@@ -1,0 +1,25 @@
+$ cargo run --bin path   (the server prints:)
+listening on 127.0.0.1:3001
+
+> GET /book/12
+  200  content-type: text/html; charset=utf-8  (10 bytes)
+  Hello, 12!
+> GET /book/word
+  400  content-type: text/plain; charset=utf-8  (43 bytes)
+  Invalid URL: Cannot parse `word` to a `u32`
+> GET /book/3.14
+  400  content-type: text/plain; charset=utf-8  (43 bytes)
+  Invalid URL: Cannot parse `3.14` to a `u32`
+> GET /book/-1
+  400  content-type: text/plain; charset=utf-8  (41 bytes)
+  Invalid URL: Cannot parse `-1` to a `u32`
+> GET /book/4294967295
+  200  content-type: text/html; charset=utf-8  (18 bytes)
+  Hello, 4294967295!
+> GET /book/4294967296
+  400  content-type: text/plain; charset=utf-8  (49 bytes)
+  Invalid URL: Cannot parse `4294967296` to a `u32`
+> GET /book/
+  404  content-type: None  (0 bytes)
+> GET /book/12/extra
+  404  content-type: None  (0 bytes)

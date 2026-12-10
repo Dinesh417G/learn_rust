@@ -1,0 +1,18 @@
+$ cargo run --bin no_clone_debug   (#[axum::debug_handler] on the handler; every error's first line:)
+error[E0277]: the trait bound `fn(Extension<MyCounter>) -> impl Future<Output = Html<String>> {handler}: Handler<_, _>` is not satisfied
+error[E0277]: the trait bound `MyCounter: Clone` is not satisfied
+error[E0277]: the trait bound `MyCounter: Clone` is not satisfied
+error: could not compile `service` (bin "no_clone_debug") due to 3 previous errors
+
+(the third message in full:)
+error[E0277]: the trait bound `MyCounter: Clone` is not satisfied
+  --> no_clone_debug.rs:20:38
+   |
+20 | async fn handler(Extension(counter): Extension<MyCounter>) -> Html<String> {
+   |                                      ^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `Clone` is not implemented for `MyCounter`
+  --> no_clone_debug.rs:6:1
+   |
+ 6 | struct MyCounter {
+   | ^^^^^^^^^^^^^^^^
