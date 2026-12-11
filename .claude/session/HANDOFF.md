@@ -32,10 +32,10 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-10 22:21:38 +05:30 (trigger: SessionEnd)
-- Branch: main    HEAD: f86c793
-- Budget band: **unknown** - No 5-hour rate_limits reading yet (the statusline has not seen an API response this session, or this is not a Pro/Max OAuth login). Treat as normal, but re-check after the first completed task.
-- 5h used: %    7-day used: %
+- Refreshed: 2026-12-11 15:37:25 +05:30 (trigger: SessionEnd)
+- Branch: main    HEAD: 0c0505c
+- Budget band: **winddown** - 5h at 65% -> drain. 7-day at 78% is over 70%, so dropped one band tighter to winddown.
+- 5h used: 65%    7-day used: 78%
 
 ### Working tree
 ```
@@ -44,10 +44,10 @@ _Not yet written._
 
 ### Last 5 commits
 ```
+0c0505c docs: session open 2026-12-11 (story-book mode)
 f86c793 docs: story-book mode, book map and doubt log
 a80082e book 30: the dispatcher's desk
 c3bd221 docs: book 28 rebuilt, docker leftovers cleared
 ec169a0 book 28: run the PyO3 and Go chapters
-17de471 docs: session save before book 28 rebuild
 ```
 <!-- AUTO:END -->
