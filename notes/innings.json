@@ -8,49 +8,12 @@
   "orange_at": 0.75,
   "runs_quiz": 1,
   "runs_page": 1,
-  "innings": 3,
+  "innings": 4,
   "ticked": [
     "1.5.3"
   ],
   "last_score": 138,
-  "wickets": [
-    {
-      "date": "2026-11-30",
-      "how": "broken return (promised back at 14:00)"
-    },
-    {
-      "date": "2026-12-01",
-      "how": "broken return (promised back at 14:00)"
-    },
-    {
-      "date": "2026-12-02",
-      "how": "broken return (promised back at 22:00)"
-    },
-    {
-      "date": "2026-12-03",
-      "how": "broken return (promised back at 22:00)"
-    },
-    {
-      "date": "2026-12-04",
-      "how": "broken return (promised back at 22:00)"
-    },
-    {
-      "date": "2026-12-05",
-      "how": "broken return (promised back at 22:00)"
-    },
-    {
-      "date": "2026-12-06",
-      "how": "broken return (promised back at 22:00)"
-    },
-    {
-      "date": "2026-12-08",
-      "how": "missed day (0 runs)"
-    },
-    {
-      "date": "2026-12-09",
-      "how": "missed day (0 runs)"
-    }
-  ],
+  "wickets": [],
   "wicket_days": [
     "2026-11-17",
     "2026-11-18",
@@ -73,23 +36,24 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
   ],
   "holds": {
     "date": "2026-12-08",
     "count": 1
   },
   "hold_open": null,
-  "below_par": 1,
+  "below_par": 0,
   "green_run": 0,
   "rain_days": [],
   "rain_left": 2,
   "bosses": [],
   "follow_on_next": false,
-  "open_day": "2026-12-10",
+  "open_day": "2026-12-11",
   "open_start": 138,
-  "open_par": 135.22222222222223,
-  "open_follow_on": false,
+  "open_par": 214.76470588235296,
+  "open_follow_on": true,
   "overs": [
     {
       "date": "2026-11-17",
@@ -251,6 +215,13 @@
       "runs": 0,
       "colour": "red",
       "follow_on": false
+    },
+    {
+      "date": "2026-12-10",
+      "par": 135.2,
+      "runs": 0,
+      "colour": "red",
+      "follow_on": false
     }
   ],
   "matches": [
@@ -266,6 +237,12 @@
       "score": 132,
       "wickets": 3,
       "date": "2026-11-30"
+    },
+    {
+      "innings": 3,
+      "result": "all out",
+      "score": 138,
+      "date": "2026-12-10"
     }
   ],
   "finished": false
