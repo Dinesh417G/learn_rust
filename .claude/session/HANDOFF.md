@@ -32,22 +32,23 @@ _Not yet written._
 <!-- AUTO:BEGIN - rewritten by the dtree hooks. Edit outside this block. -->
 ## Machine snapshot
 
-- Refreshed: 2026-12-11 15:37:25 +05:30 (trigger: SessionEnd)
-- Branch: main    HEAD: 0c0505c
-- Budget band: **winddown** - 5h at 65% -> drain. 7-day at 78% is over 70%, so dropped one band tighter to winddown.
-- 5h used: 65%    7-day used: 78%
+- Refreshed: 2026-12-12 12:12:57 +05:30 (trigger: SessionEnd)
+- Branch: main    HEAD: 06c3adc
+- Budget band: **winddown** - 5h at 100% -> winddown.
+- 5h used: 100%    7-day used: 13%
 
 ### Working tree
 ```
-(clean)
+M .claude/session/HANDOFF.md
+ M notes/innings.json
 ```
 
 ### Last 5 commits
 ```
+06c3adc docs: Book 1 ch 1 release page, debug vs release size run
+79864ef docs: session open, Book 1 ch 1 started (story-book mode)
+47b0bae docs: session open 2026-12-11 16:34 (story-book mode)
 0c0505c docs: session open 2026-12-11 (story-book mode)
 f86c793 docs: story-book mode, book map and doubt log
-a80082e book 30: the dispatcher's desk
-c3bd221 docs: book 28 rebuilt, docker leftovers cleared
-ec169a0 book 28: run the PyO3 and Go chapters
 ```
 <!-- AUTO:END -->
