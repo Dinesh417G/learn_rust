@@ -1,0 +1,4 @@
+target/debug/hello.exe    133,120 bytes
+target/debug/hello.pdb  1,363,968 bytes
+target/release/hello.exe    130,560 bytes
+target/release/hello.pdb  1,314,816 bytes
