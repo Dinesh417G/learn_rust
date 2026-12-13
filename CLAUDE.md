@@ -95,6 +95,7 @@ transcripts, books, notes/book] only. so remember".
    Skipped since 2026-12-07: the coach is retired (see Focus coach). Never `coach start` unless the student asks.
 
 ## Focus coach (PC; the student put the teacher in charge of focus, 2026-10-16)
+**Rust Teacher logon pop-up OFF 2026-12-13** (student: "stop this rust pop up ... i will tell in cluade when to reopen that"): `Rust Teacher.lnk` is in `rust_learn/disabled-startup/`; move it back to the Startup folder only on their word.
 **RETIRED 2026-12-07** (student: "the rust teacher is always calling we have changed the concept of reading so terminate it"; they now learn from the printed story books). Daemon quit, its logon shortcut moved to `rust_learn/disabled-startup/`. Do not start it or route pauses through it; `score.py hold/back` still apply. Restore only on the student's word (move the shortcut back to the Startup folder, `coach start`).
 Act on these at once, no confirmation, with `D:\RustroverProjects\rust_learn\bin\coach.exe`:
 - "pause" / "hold" / "pause for N min" / "leave me for N hrs" / "back in N" -> first offer the
